@@ -162,3 +162,13 @@ CREATE TABLE IF NOT EXISTS public.money_debt_payments (
   memo text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now()
 );
 -- 권한은 위 가계부 표와 같음 (승인된 본인만), 상환은 내 부채에만 (Supabase 마이그레이션 money_debts 참고)
+
+-- 전월 이월금: 그 달 장부가 혼자서 읽히도록 달마다 계좌별로 한 줄씩 적어 둔다.
+-- 잔액·합계에는 안 들어간다 (앱의 isReal 에서 뺌).
+ALTER TABLE public.money_transactions DROP CONSTRAINT IF EXISTS money_transactions_kind_check;
+ALTER TABLE public.money_transactions ADD CONSTRAINT money_transactions_kind_check
+  CHECK (kind IN ('expense', 'income', 'transfer', 'saving', 'cancel', 'carry'));
+ALTER TABLE public.money_transactions ADD COLUMN IF NOT EXISTS carry_month text;
+-- 계좌마다 한 달에 한 줄만
+CREATE UNIQUE INDEX IF NOT EXISTS money_tx_carry
+  ON public.money_transactions (user_id, account_id, carry_month) WHERE carry_month IS NOT NULL;

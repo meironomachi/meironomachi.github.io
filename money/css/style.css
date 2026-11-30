@@ -244,6 +244,11 @@ main.wrap { padding-bottom: 120px; }
 .tx-amt.income, td.income { color: var(--income); }
 .tx-amt.transfer, .tx-amt.saving, .tx-amt.cancel, td.transfer, td.saving, td.cancel { color: var(--muted-fg); font-weight: 500; }
 .tx-amt.cancel, td.cancel { text-decoration: line-through; }
+/* 전월 이월금: 저절로 적히는 줄이라 누를 수 없고 흐리게 */
+.tx.tx-carry { cursor: default; background: color-mix(in srgb, var(--muted) 55%, transparent); }
+.tx.tx-carry:hover { background: color-mix(in srgb, var(--muted) 55%, transparent); }
+.tx-cat.carry-cat { background: var(--muted); color: var(--muted-fg); }
+.tx-amt.carry { color: var(--muted-fg); font-weight: 600; }
 .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--muted); color: var(--muted-fg); margin-right: 6px; text-decoration: none; vertical-align: 1px; }
 .tag.saving { background: var(--accent); color: var(--accent-fg); }
 @media (max-width: 480px) { .tx { grid-template-columns: minmax(0, 1fr) auto; } .tx-cat { grid-column: 1 / -1; } }

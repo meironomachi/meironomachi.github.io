@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202611261306";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202611301545";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
-  monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
+  isReal, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202611261306";
+} from "./money.js?v=202611301545";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -223,6 +223,46 @@ function plannedSection(txs) {
 }
 
 /* ---------- 이번 달 ---------- */
+/* ---------- 전월 이월금 ----------
+   그 달 장부만 봐도 읽히도록, 달마다 계좌마다 '전월 이월금' 한 줄을 적어 둔다.
+   금액은 그 달 1일 0시(한국) 직전까지의 그 계좌 잔액.
+   이 줄은 잔액·합계에 안 들어간다 (money.js 의 isReal 에서 뺌). 안 그러면 두 번 세진다.
+   뒤늦게 지난달 내역을 가져오면 이월금도 달라지므로 그 달을 볼 때마다 다시 맞춘다. */
+async function syncCarry(m) {
+  const at = monthRange(m)[0];
+  const [before, have] = await Promise.all([
+    selectAll(() => sb.from("money_transactions").select("*").lt("occurred_at", at)),
+    selectAll(() => sb.from("money_transactions").select("*").eq("carry_month", m)),
+  ]);
+  const add = [], del = [], upd = [];
+  for (const a of base.accounts) {
+    const want = Math.round(accountBalance(a, before, base.categories));
+    const row = have.find((t) => t.kind === "carry" && t.carry_month === m && t.account_id === a.id);
+    // 0원이면 적을 것이 없다 (금액이 0인 내역은 애초에 못 넣는다)
+    if (!want) { if (row) del.push(row.id); continue; }
+    if (!row) add.push({ account_id: a.id, occurred_at: at, amount: want, kind: "carry", place: "전월 이월금", carry_month: m });
+    else if (row.amount !== want) upd.push({ id: row.id, amount: want });
+  }
+  if (!add.length && !del.length && !upd.length) return false;
+  if (add.length) await sb.from("money_transactions").insert(add);
+  if (del.length) await sb.from("money_transactions").delete().in("id", del);
+  for (const u of upd) await sb.from("money_transactions").update({ amount: u.amount }).eq("id", u.id);
+  return true;
+}
+
+// 그려 둔 뒤에 맞추고, 달라졌을 때만 다시 그린다 (첫 화면이 늦어지지 않게).
+// 다시 그리기는 달마다 한 번까지. 쓰기가 막혀 '달라짐'이 계속 참이어도 맴돌지 않는다
+const carryDrew = new Set();
+function syncCarryLater(m, route) {
+  const here = () => (location.hash.split("?")[0] || "#/");
+  const was = here();
+  syncCarry(m).then((changed) => {
+    if (!changed || carryDrew.has(m)) return;
+    carryDrew.add(m);
+    if (here() === was && was === route) rerender();
+  }).catch(() => {});
+}
+
 async function renderMonth(params) {
   const m = params.get("m") || thisMonth();
   document.title = `${monthLabel(m)} — $TDL`;
@@ -318,6 +358,7 @@ async function renderMonth(params) {
     ${txs.length ? `<section class="recent"><div class="section-head"><h3>최근 내역</h3><a class="btn ghost sm" href="#/list?m=${m}">전체 보기</a></div>${txList(txs.slice(0, 6))}</section>` : ""}`);
   bindTxRows();
   bindFlow(flow);
+  syncCarryLater(m, "#/");
 }
 
 /* ---------- 날짜별 지출·수입 꺾은선그래프 ---------- */
@@ -465,6 +506,12 @@ document.addEventListener("toggle", (e) => {
 /* ---------- 내역 ---------- */
 function txRow(t) {
   const c = catOf(t.category_id), a = accOf(t.account_id);
+  // 전월 이월금은 저절로 적히고 저절로 맞춰지는 줄이라 누르지 못하게 한다
+  if (t.kind === "carry") return `<li><div class="tx tx-carry">
+    <span class="tx-cat carry-cat">이월</span>
+    <span class="tx-main"><b>전월 이월금</b><span class="muted small">${esc(a?.name ?? "")} · 지난달 말 잔액</span></span>
+    <span class="tx-amt carry">${won(t.amount)}</span>
+  </div></li>`;
   const title = t.place || c?.name || t.tx_type || kindName(t.kind);
   const tag = (t.planned ? '<span class="tag planned">예정</span>' : "") + (t.recurring_id ? '<span class="tag fixed">고정</span>' : "") + (t.kind === "expense" || t.kind === "income" ? "" : `<span class="tag ${t.kind}">${kindName(t.kind)}</span>`);
   return `<li><button type="button" class="tx${t.planned ? " is-planned" : ""}" data-tx="${t.id}">
@@ -518,7 +565,7 @@ async function renderList(params) {
     const q = $("#q").value.trim().toLowerCase(), acc = $("#f-acc").value, cat = $("#f-cat").value, kind = $("#f-kind").value;
     const list = txs.filter((t) => (!q || `${t.place} ${t.memo} ${t.tx_type}`.toLowerCase().includes(q)) && (!acc || t.account_id === acc)
       && (!cat || (cat === "none" ? !t.category_id && t.kind === (kind || "expense") : t.category_id === cat)) && (!kind || t.kind === kind));
-    const real = list.filter((t) => !t.planned), plannedN = list.length - real.length;
+    const real = list.filter(isReal), plannedN = list.filter((t) => t.planned).length;
     const out = real.filter((t) => t.kind === "expense").reduce((s, t) => s - t.amount, 0), inc = real.filter((t) => t.kind === "income").reduce((s, t) => s + t.amount, 0);
     $("#count").textContent = `${real.length}건 · 지출 ${won(out)} · 수입 ${won(inc)}${plannedN ? ` · 예정 ${plannedN}건(합계 제외)` : ""}`;
     $("#rows").innerHTML = list.length ? txList(list) : '<p class="empty">내역이 없어요.</p>';
@@ -542,7 +589,8 @@ async function renderList(params) {
     $("#sel-toggle").textContent = selecting ? "그만 고르기" : "여러 개 지우기";
     draw();
   };
-  $("#sel-all").onclick = () => { visible.forEach((t) => picked.add(t.id)); syncSel(); };
+  // 이월 줄은 저절로 맞춰지는 줄이라 고르지 않는다
+  $("#sel-all").onclick = () => { visible.filter((t) => t.kind !== "carry").forEach((t) => picked.add(t.id)); syncSel(); };
   $("#sel-none").onclick = () => { picked.clear(); syncSel(); };
   $("#sel-del").onclick = async () => {
     const chosen = txs.filter((t) => picked.has(t.id));
@@ -561,6 +609,7 @@ async function renderList(params) {
   };
   ["q", "f-acc", "f-cat", "f-kind"].forEach((id) => $(`#${id}`).addEventListener("input", draw));
   draw();
+  syncCarryLater(m, "#/list");
 }
 
 /* ---------- 빠른 입력 / 고치기 ---------- */
@@ -576,7 +625,7 @@ async function txDialog(tx) {
   }
   const dlg = document.createElement("dialog");
   dlg.className = "tx-dialog";
-  const kinds = KINDS.filter((k) => k.id !== "cancel" || kind === "cancel");
+  const kinds = KINDS.filter((k) => !["cancel", "carry"].includes(k.id) || kind === k.id);
   dlg.innerHTML = `<form method="dialog" id="tx-form">
     <h2>${editing ? "내역 고치기" : "빠른 입력"}</h2>
     <button class="btn ghost sm dialog-close" type="button" value="cancel" aria-label="닫기">닫기</button>
@@ -826,7 +875,7 @@ async function renderSaving(params) {
   const all = await selectAll(() => sb.from("money_transactions").select("*"));
   // 이 계좌로 들어온 돈: 계좌의 + 내역(넣는 계좌로 저장한 저축 등) + 이름으로 잡힌 다른 통장의 저축
   const deposits = [
-    ...all.filter((t) => t.account_id === a.id && t.amount > 0 && t.kind !== "cancel").map((t) => ({ date: kstDay(t.occurred_at), amount: t.amount, planned: !!t.planned, tx: t })),
+    ...all.filter((t) => t.account_id === a.id && t.amount > 0 && t.kind !== "cancel" && t.kind !== "carry").map((t) => ({ date: kstDay(t.occurred_at), amount: t.amount, planned: !!t.planned, tx: t })),
     ...savingDeposits(a, all, base.categories).map((t) => ({ date: kstDay(t.occurred_at), amount: -t.amount, tx: t })),
   ];
   const today = kstDay(new Date().toISOString());
@@ -1248,9 +1297,9 @@ async function renderBudget(params = new URLSearchParams()) {
 
     <section class="paper cats-manage">
       <div class="section-head"><h3>분류</h3><span class="muted small">이름과 색을 바꾸면 바로 저장돼요</span></div>
-      ${KINDS.filter((k) => k.id !== "cancel").map((k) => `<h4>${k.name}</h4><ul class="label-list">${base.categories.filter((c) => c.kind === k.id).map((c) => `<li data-id="${c.id}">
+      ${KINDS.filter((k) => !["cancel", "carry"].includes(k.id)).map((k) => `<h4>${k.name}</h4><ul class="label-list">${base.categories.filter((c) => c.kind === k.id).map((c) => `<li data-id="${c.id}">
         <input type="color" value="${c.color}" aria-label="${esc(c.name)} 색"><input class="input" value="${esc(c.name)}" aria-label="분류 이름"><button class="btn ghost sm danger" type="button">삭제</button></li>`).join("")}</ul>`).join("")}
-      <form class="label-add" id="cat-add"><input type="color" value="#5c7cfa" aria-label="새 분류 색"><select class="input" style="width:auto;min-width:96px" aria-label="새 분류 종류">${KINDS.filter((k) => k.id !== "cancel").map((k) => `<option value="${k.id}">${k.name}</option>`).join("")}</select><input class="input" placeholder="새 분류 이름" aria-label="새 분류 이름" required><button class="btn primary" type="submit">추가</button></form>
+      <form class="label-add" id="cat-add"><input type="color" value="#5c7cfa" aria-label="새 분류 색"><select class="input" style="width:auto;min-width:96px" aria-label="새 분류 종류">${KINDS.filter((k) => !["cancel", "carry"].includes(k.id)).map((k) => `<option value="${k.id}">${k.name}</option>`).join("")}</select><input class="input" placeholder="새 분류 이름" aria-label="새 분류 이름" required><button class="btn primary" type="submit">추가</button></form>
     </section>`);
   const sumDraw = () => {
     const parts = $$("[data-b]").filter((i) => i.dataset.b).reduce((s, i) => s + (parseAmount(i.value) ?? 0), 0);
@@ -1338,7 +1387,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202611261306");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202611301545");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);

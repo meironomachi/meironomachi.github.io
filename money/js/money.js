@@ -7,6 +7,9 @@ export const KINDS = [
   { id: "transfer", name: "이체" },
   { id: "saving", name: "저축" },
   { id: "cancel", name: "취소" },
+  // 전월 이월금. 달마다 계좌별로 한 줄씩 저절로 적히고, 손으로 만들지 않는다.
+  // 잔액·합계에는 안 들어간다 (isReal 에서 뺌) — 안 그러면 두 번 세진다
+  { id: "carry", name: "이월" },
 ];
 export const kindName = (id) => KINDS.find((k) => k.id === id)?.name ?? "";
 
@@ -286,7 +289,8 @@ export function classify(t, rules, categories) {
 
 /* ---------- 취소·이체·겹침 ---------- */
 /** 예정 내역(아직 실제로 오가지 않은 돈)은 합계·잔액·짝 찾기에서 뺌 */
-export const isReal = (t) => !t.planned;
+// 합계·잔액에 들어가는 내역. 예정 내역과 전월 이월금 줄은 뺀다
+export const isReal = (t) => !t.planned && t.kind !== "carry";
 const within = (a, b, ms) => Math.abs(Date.parse(a) - Date.parse(b)) <= ms;
 
 /** 결제 뒤 같은 금액이 '취소·환불·체크카드(기타)'로 들어오면 둘 다 취소로 표시할 짝 [[결제, 취소]] */

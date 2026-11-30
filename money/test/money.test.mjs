@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace,
-  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon,
+  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon, isReal,
 } from "../js/money.js";
 
 // 보내 주신 카카오뱅크 캡처와 같은 모양 (내용 칸은 예시)
@@ -610,4 +610,21 @@ test("뺀 거래가 넣은 거래보다 세다", () => {
   const txs = [거래("t1", "2026-10-25", -150000, "한국장학재단")];
   const got = debtPayments({ id: "d1", match: "한국장학재단", tx_in: ["t1"], tx_out: ["t1"] }, [], txs);
   assert.equal(got.length, 0);
+});
+
+test("전월 이월금 줄은 잔액과 합계에 두 번 세지 않는다", () => {
+  const acc = { id: "a1", opening_balance: 0 };
+  const txs = [
+    { account_id: "a1", occurred_at: "2026-01-05T09:00:00+09:00", amount: 300000, kind: "income" },
+    { account_id: "a1", occurred_at: "2026-01-20T09:00:00+09:00", amount: -120000, kind: "expense" },
+  ];
+  const before = accountBalance(acc, txs, []);
+  const sumBefore = monthSummary(txs);
+  // 2월 장부에 1월 말 잔액을 이월금으로 적어 둬도
+  const withCarry = [...txs, { account_id: "a1", occurred_at: "2026-02-01T00:00:00+09:00",
+    amount: before, kind: "carry", carry_month: "2026-02" }];
+  assert.equal(accountBalance(acc, withCarry, []), before, "잔액이 그대로여야 한다");
+  const s = monthSummary(withCarry);
+  assert.deepEqual([s.income, s.expense, s.net], [sumBefore.income, sumBefore.expense, sumBefore.net]);
+  assert.equal(isReal(withCarry.at(-1)), false);
 });

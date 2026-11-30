@@ -55,17 +55,36 @@ p.on("console", (m) => { if (m.type() === "error") errs.push("console: " + m.tex
 
 await p.addInitScript(`
   window.__TABLES = ${JSON.stringify(TABLES)};
-  const rows = (t) => window.__TABLES[t] ?? [];
+  const rows = (t) => (window.__TABLES[t] ??= []);
+  // 거르개(eq·lt·gte·in·is)와 넣기·고치기·지우기까지 흉내 낸다.
+  // 안 그러면 '그 달 것만' 같은 조건이 통째로 무시돼 화면이 엉뚱하게 나온다
   function builder(t) {
+    const f = [];
+    const keep = (r) => f.every(([k, v, op]) =>
+      op === "gte" ? String(r[k]) >= String(v)
+      : op === "lt" ? String(r[k]) < String(v)
+      : op === "in" ? v.includes(r[k])
+      : op === "is" ? (r[k] ?? null) === v
+      : String(r[k] ?? "") === String(v));
+    let op = "select", patch = null, add = null;
+    const run = () => {
+      if (op === "insert") { add.forEach((r, i) => rows(t).push({ id: "new-" + t + "-" + (rows(t).length + i), ...r })); return { data: null, error: null }; }
+      if (op === "update") { rows(t).filter(keep).forEach((r) => Object.assign(r, patch)); return { data: null, error: null }; }
+      if (op === "delete") { window.__TABLES[t] = rows(t).filter((r) => !keep(r)); return { data: null, error: null }; }
+      return { data: rows(t).filter(keep), error: null };
+    };
     const o = {
-      select: () => o, order: () => o, or: () => o, not: () => o, gte: () => o, lt: () => o,
-      eq: () => o, limit: () => o, in: () => o, is: () => o, ilike: () => o,
-      update: () => o, delete: () => o,
-      range: (a) => Promise.resolve({ data: a === 0 ? rows(t) : [], error: null }),
-      insert: () => Promise.resolve({ data: null, error: null }),
-      maybeSingle: () => Promise.resolve({ data: rows(t)[0] ?? null, error: null }),
-      single: () => Promise.resolve({ data: rows(t)[0] ?? null, error: null }),
-      then: (res, rej) => Promise.resolve({ data: rows(t), error: null }).then(res, rej),
+      select: () => o, order: () => o, or: () => o, not: () => o, limit: () => o, ilike: () => o,
+      gte: (k, v) => (f.push([k, v, "gte"]), o), lt: (k, v) => (f.push([k, v, "lt"]), o),
+      eq: (k, v) => (f.push([k, v, "eq"]), o), in: (k, v) => (f.push([k, v, "in"]), o),
+      is: (k, v) => (f.push([k, v, "is"]), o),
+      insert: (r) => { op = "insert"; add = Array.isArray(r) ? r : [r]; return o; },
+      update: (pa) => { op = "update"; patch = pa; return o; },
+      delete: () => { op = "delete"; return o; },
+      range: (a) => Promise.resolve(a === 0 ? run() : { data: [], error: null }),
+      maybeSingle: () => Promise.resolve({ data: run().data?.[0] ?? null, error: null }),
+      single: () => Promise.resolve({ data: run().data?.[0] ?? null, error: null }),
+      then: (res, rej) => Promise.resolve(run()).then(res, rej),
     };
     return o;
   }
