@@ -38,7 +38,12 @@ const TABLES = {
                   match: "한국장학재단", due_on: "2031-03-01", rate: 1.7, closed: false, sort: 0, memo: "",
                   // 곳은 맞지만 뺀 것 하나, 곳은 안 맞지만 넣은 것 하나
                   tx_out: ["2025-12-25-한국장학재단 학자금대출"],
-                  tx_in: ["2025-11-15-엄마"] }],
+                  tx_in: ["2025-11-15-엄마"] },
+    // 카드가 여러 장일 때 줄이 어떻게 서는지 보려고 둘 더 (하나는 내용이 짧다)
+    { id: "d2", name: "전세자금대출", lender: "국민은행", principal: 9000000, match: "", due_on: "2027-03-02",
+      rate: 3.2, closed: false, sort: 1, memo: "", tx_out: [], tx_in: [] },
+    { id: "d3", name: "김성훈", lender: "", principal: 20000, match: "", due_on: null,
+      rate: null, closed: false, sort: 2, memo: "", tx_out: [], tx_in: [] }],
   money_debt_payments: [],
   money_accounts: [{ id: "a1", name: "카카오뱅크", kind: "bank", opening_balance: 0, sort: 0 }],
   money_categories: [{ id: "c1", name: "식비", kind: "expense", color: "#e8590c", sort: 0 }],

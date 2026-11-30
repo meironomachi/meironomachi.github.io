@@ -278,8 +278,10 @@ dialog.tx-dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dv
 /* 계좌 */
 .total-balance { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; }
 .total-balance b { font-size: 28px; font-variant-numeric: tabular-nums; }
-.accounts { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.accounts li { padding: 18px 20px; display: grid; gap: 4px; }
+/* align-items: start 가 없으면 한 줄의 카드가 모두 가장 긴 카드 높이로 늘어나고,
+   카드 안이 또 격자라 글줄까지 위아래로 벌어진다 (상환 칸을 편 부채 카드 옆에서 그랬다) */
+.accounts { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; align-items: start; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.accounts li { padding: 18px 20px; display: grid; gap: 4px; align-content: start; }
 .accounts p { margin: 0; }
 .acc-head { display: flex; align-items: center; gap: 8px; }
 .bank { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--muted); color: var(--muted-fg); }
