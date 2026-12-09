@@ -379,6 +379,24 @@ export const INTEREST_WORDS = /이자/;
  * 이미 거래구분까지 보고 있어서, 붙일 때만 곳만 보면 앞뒤가 안 맞는다 */
 export const debtText = (t) => normalizePlace(`${t.place ?? ""} ${t.tx_type ?? ""} ${t.memo ?? ""}`);
 
+/** 이 부채에 걸리는 거래인가. 들어온 돈·나간 돈 모두 같은 규칙으로 본다 */
+function debtHits(debt, txs, sign) {
+  const out = new Set(debt.tx_out ?? []);
+  const inn = new Set(debt.tx_in ?? []);
+  const key = debt.match ? normalizePlace(debt.match) : null;
+  return (txs ?? []).filter((t) => isReal(t) && Math.sign(t.amount) === sign && !out.has(t.id)
+    && (inn.has(t.id) || (key && debtText(t).includes(key))));
+}
+
+/** 이 부채로 '들어온' 돈. 대출을 받은 거래가 여기 잡힌다.
+ * 은행 파일에서는 이런 거래가 수입으로 분류되기 쉬운데, 빌린 돈은 수입이 아니다 */
+export function debtBorrowings(debt, txs) {
+  return debtHits(debt, txs, 1)
+    .map((t) => ({ tx_id: t.id, on: kstDay(t.occurred_at), amount: t.amount,
+                   place: t.place ?? "", kind: t.kind ?? "" }))
+    .sort((a, b) => a.on.localeCompare(b.on));
+}
+
 export function debtPayments(debt, manual, txs) {
   const mine = (manual ?? []).filter((p) => p.debt_id === debt.id);
   const out = new Set(debt.tx_out ?? []);   // 곳은 맞지만 내가 뺀 거래

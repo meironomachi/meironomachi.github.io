@@ -40,7 +40,7 @@ const TABLES = {
                   tx_out: ["2025-12-25-한국장학재단 학자금대출"],
                   tx_in: ["2025-11-15-엄마"] },
     // 카드가 여러 장일 때 줄이 어떻게 서는지 보려고 둘 더 (하나는 내용이 짧다)
-    { id: "d2", name: "전세자금대출", lender: "국민은행", principal: 9000000, match: "", due_on: "2027-03-02",
+    { id: "d2", name: "전세자금대출", lender: "국민은행", principal: 9000000, match: "국민은행 전세자금", due_on: "2027-03-02",
       rate: 3.2, closed: false, sort: 1, memo: "", tx_out: [], tx_in: [] },
     { id: "d3", name: "김성훈", lender: "", principal: 20000, match: "", due_on: null,
       rate: null, closed: false, sort: 2, memo: "", tx_out: [], tx_in: [] }],

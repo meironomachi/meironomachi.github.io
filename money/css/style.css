@@ -467,6 +467,11 @@ details.cat-section .cat-rows { margin-bottom: 12px; }
 .pay-list li { display: flex; align-items: center; gap: 8px; }
 .pay-list li b { font-variant-numeric: tabular-nums; }
 .pay-list li button { margin-left: auto; }
+/* 빌린 돈이 수입으로 잡혀 있을 때 */
+.borrow-warn { margin: 6px 0 0; padding: 9px 11px; border-radius: 10px; font-size: 13px; line-height: 1.55;
+  background: color-mix(in srgb, var(--warn, #e8590c) 12%, transparent); color: var(--fg); }
+.borrow-warn b { font-weight: 700; }
+.borrow-warn .btn { margin-left: 6px; vertical-align: 1px; }
 .debt-edit { margin-top: 10px; }
 .debt-edit .field.full { grid-column: 1 / -1; }
 .closed-debts { margin-bottom: 20px; }

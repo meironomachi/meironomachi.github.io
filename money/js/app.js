@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612090156";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612090202";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
-  isReal, debtText, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
+  isReal, debtText, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612090156";
+} from "./money.js?v=202612090202";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -978,7 +978,7 @@ async function renderDebts() {
     sb.from("money_debt_payments").select("*").order("paid_on"),
     // 후보를 찾으려면 거래를 두루 봐야 한다. 필요한 칸만 받는다.
     // 여기서 터지면 부채 화면이 통째로 안 그려지므로 빈 배열로 떨어뜨린다
-    selectAll(() => sb.from("money_transactions").select("id, occurred_at, amount, place, tx_type, planned"))
+    selectAll(() => sb.from("money_transactions").select("id, occurred_at, amount, place, tx_type, memo, planned, kind"))
       .catch(() => null),
   ]);
   if (d.error || p.error) { fill('<div class="paper notice"><h2>부채 표가 아직 없어요</h2><p>money.sql의 부채 부분을 실행해 주세요.</p></div>'); return; }
@@ -1012,6 +1012,19 @@ async function renderDebts() {
         if (picked) bits.push(`내가 넣은 ${picked}건`);
         if (dropped) bits.push(`뺀 ${dropped}건`);
         return `<p class="muted small auto-note">거래내역에서 ${bits.join(" · ")}</p>`;
+      })()}
+      ${(() => {
+        // 빌린 돈이 들어온 거래. 은행 파일은 이걸 수입으로 분류하기 쉬운데,
+        // 빌린 돈은 수입이 아니라 갚아야 할 돈이라 수입 합계에 들어가면 안 된다
+        const got = debtBorrowings(x, txs);
+        if (!got.length) return "";
+        const sum = got.reduce((a, g) => a + g.amount, 0);
+        const asIncome = got.filter((g) => g.kind === "income");
+        return `<p class="muted small auto-note">거래내역에서 <b>들어온 돈</b> ${got.length}건 · ${won(sum)}
+            <span class="muted">(${got.map((g) => dd(g.on)).join(", ")})</span></p>
+          ${asIncome.length ? `<p class="borrow-warn">그중 ${asIncome.length}건이 <b>수입</b>으로 잡혀 있어요.
+            빌린 돈은 수입이 아니라서, 그 달 수입 합계가 ${won(asIncome.reduce((a, g) => a + g.amount, 0))} 부풀어요.
+            <button class="btn ghost sm" type="button" data-borrow="${x.id}">이체로 바꾸기</button></p>` : ""}`;
       })()}
       <p class="muted small">${x.due_on ? `만기 ${dd(x.due_on)} (${dday(x.due_on)})` : "만기 없음"}${r.payoffMonth && !x.closed ? ` · 지금 속도면 ${r.payoffMonth.replace("-", "년 ")}월에 다 갚아요` : ""}${r.last ? ` · 마지막 상환 ${dd(r.last.paid_on)}` : ""}</p>
       ${x.closed ? "" : `<form class="pay-add grid2">
@@ -1097,6 +1110,20 @@ async function renderDebts() {
   const num = (v) => parseAmount(String(v ?? "").replace(/[^\d]/g, ""));
   $$("input.money").forEach((el) => el.addEventListener("input", () => { const n = num(el.value); el.value = n ? n.toLocaleString("ko-KR") : ""; }));
   const fields = (f) => ({ name: f.name.value.trim(), lender: f.lender.value.trim(), principal: num(f.principal.value), rate: f.rate.value.trim() ? Number(f.rate.value) : null, started_on: f.started.value || null, due_on: f.due.value || null, match: f.match ? (f.match.value.trim() || null) : null });
+  // 빌린 돈으로 들어온 거래를 이체로 바꾼다. 잔액은 그대로 두고 수입 합계에서만 뺀다
+  $$("[data-borrow]").forEach((btn) => btn.onclick = async () => {
+    const x = debts.find((d) => d.id === btn.dataset.borrow);
+    const got = debtBorrowings(x, txs).filter((g) => g.kind === "income");
+    if (!got.length) return;
+    if (!confirm(`'${x.name}' 으로 들어온 ${got.length}건을 이체로 바꿀까요?\n`
+      + `잔액은 그대로이고 수입 합계에서만 빠져요.`)) return;
+    btn.disabled = true;
+    const { error } = await sb.from("money_transactions").update({ kind: "transfer" })
+      .in("id", got.map((g) => g.tx_id));
+    if (error) { btn.disabled = false; toast("바꾸지 못했어요.", "error"); return; }
+    toast(`${got.length}건을 이체로 바꿨어요`); rerender();
+  });
+
   // 곳 이름으로 직접 찾기. 내가 고른 단서 낱말에 안 걸리는 부채를 위해 둔다.
   // 찾은 거래를 그대로 보여 주고, 그 말을 match 로 걸어 부채로 등록할 수 있다.
   const findBox = $("#cand-find");
@@ -1396,7 +1423,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612090156");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612090202");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
