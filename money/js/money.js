@@ -364,7 +364,8 @@ export const budgetAmount = (budgets, categoryId, month) =>
 /* ---------- 거래내역에서 부채 찾기 ---------- */
 
 /** 부채로 보이는 거래의 단서. 은행 파일의 '거래구분'과 '내용'에 흔히 찍히는 말 */
-export const DEBT_WORDS = /대출|상환|융자|차입|원리금|할부금|학자금|전세자금|주택자금|마이너스통장|카드론|loan/i;
+export const DEBT_WORDS =
+  /대출|상환|융자|차입|원리금|할부금|학자금|전세자금|주택자금|마이너스통장|카드론|캐피탈|저축은행|약관대출|신용대출|햇살론|버팀목|디딤돌|장학재단|리스료|loan/i;
 /** 이자만 따로 나가는 거래 */
 export const INTEREST_WORDS = /이자/;
 
@@ -373,6 +374,11 @@ export const INTEREST_WORDS = /이자/;
  * debt.match 에 곳 이름을 적어 두면 그 곳으로 '나간' 거래가 모두 이 부채의 상환이
  * 된다. 손으로 적으면서 거래를 이어 둔 것(tx_id)은 두 번 세지 않는다.
  */
+/** 부채를 붙일 때 들여다보는 글자. 곳 이름만 보면, 은행 파일이 이름을 '거래구분'
+ * 쪽에 적어 두거나 내가 메모에 적어 둔 경우를 놓친다. 후보를 찾을 때(debtCandidates)
+ * 이미 거래구분까지 보고 있어서, 붙일 때만 곳만 보면 앞뒤가 안 맞는다 */
+export const debtText = (t) => normalizePlace(`${t.place ?? ""} ${t.tx_type ?? ""} ${t.memo ?? ""}`);
+
 export function debtPayments(debt, manual, txs) {
   const mine = (manual ?? []).filter((p) => p.debt_id === debt.id);
   const out = new Set(debt.tx_out ?? []);   // 곳은 맞지만 내가 뺀 거래
@@ -382,7 +388,7 @@ export function debtPayments(debt, manual, txs) {
   const linked = new Set(mine.map((p) => p.tx_id).filter(Boolean));
   const auto = (txs ?? [])
     .filter((t) => isReal(t) && t.amount < 0 && !linked.has(t.id) && !out.has(t.id)
-      && (inn.has(t.id) || (key && normalizePlace(t.place ?? "").includes(key))))
+      && (inn.has(t.id) || (key && debtText(t).includes(key))))
     .map((t) => ({
       id: "tx:" + t.id, debt_id: debt.id, tx_id: t.id,
       paid_on: kstDay(t.occurred_at), amount: -t.amount,
@@ -410,7 +416,7 @@ export function debtCandidates(txs, debts = [], minCount = 2) {
   const groups = new Map();
   for (const t of txs ?? []) {
     if (!isReal(t) || !t.place) continue;
-    if (!DEBT_WORDS.test((t.tx_type ?? "") + " " + t.place)) continue;
+    if (!DEBT_WORDS.test(`${t.tx_type ?? ""} ${t.place} ${t.memo ?? ""}`)) continue;
     const key = normalizePlace(t.place);
     if (!key || taken.some((x) => x && key.includes(x))) continue;
     if (!groups.has(key)) groups.set(key, { key, place: t.place.trim(), out: 0, in: 0, txs: [] });

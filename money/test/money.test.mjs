@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace,
-  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon, isReal,
+  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon, isReal, debtText,
 } from "../js/money.js";
 
 // 보내 주신 카카오뱅크 캡처와 같은 모양 (내용 칸은 예시)
@@ -627,4 +627,23 @@ test("전월 이월금 줄은 잔액과 합계에 두 번 세지 않는다", () 
   const s = monthSummary(withCarry);
   assert.deepEqual([s.income, s.expense, s.net], [sumBefore.income, sumBefore.expense, sumBefore.net]);
   assert.equal(isReal(withCarry.at(-1)), false);
+});
+
+test("부채 붙이기: 곳 말고 거래구분·메모에 적힌 이름도 잡는다", () => {
+  const debt = { id: "d1", match: "한국장학재단", tx_out: [], tx_in: [] };
+  const txs = [
+    { id: "t1", occurred_at: "2026-01-25T09:00:00+09:00", amount: -150000, place: "한국장학재단", tx_type: "자동이체", memo: "" },
+    { id: "t2", occurred_at: "2026-02-25T09:00:00+09:00", amount: -150000, place: "", tx_type: "한국장학재단 학자금", memo: "" },
+    { id: "t3", occurred_at: "2026-03-25T09:00:00+09:00", amount: -150000, place: "자동이체", tx_type: "", memo: "한국 장학재단" },
+    { id: "t4", occurred_at: "2026-04-25T09:00:00+09:00", amount: -150000, place: "엄마", tx_type: "이체", memo: "" },
+  ];
+  const got = debtPayments(debt, [], txs).map((p) => p.tx_id);
+  assert.deepEqual(got, ["t1", "t2", "t3"], "곳·거래구분·메모 어디에 적혀 있어도 잡고, 상관없는 건 안 잡는다");
+});
+
+test("부채 붙이기: 띄어쓰기와 점은 무시한다", () => {
+  const debt = { id: "d1", match: "국민은행 전세자금", tx_out: [], tx_in: [] };
+  const txs = [{ id: "t1", occurred_at: "2026-01-02T09:00:00+09:00", amount: -300000,
+                 place: "국민은행전세자금대출", tx_type: "", memo: "" }];
+  assert.equal(debtPayments(debt, [], txs).length, 1);
 });
