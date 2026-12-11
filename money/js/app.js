@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612090202";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612111650";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
-  isReal, debtText, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
+  isReal, debtText, debtLikePattern, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612090202";
+} from "./money.js?v=202612111650";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -182,17 +182,14 @@ async function loadDebtTxs(debts) {
   // 곳이 안 맞아도 손으로 골라 넣은 거래가 있다. 그것도 같이 받아 와야 한다
   const picked = [...new Set((debts ?? []).flatMap((d) => d.tx_in ?? []))];
   if (!keys.length && !picked.length) return [];
-  // place.ilike.%말% 를 or 로 묶는다. 쉼표·괄호는 질의 문법을 깨뜨리고,
-  // %·* 는 아무 데나 맞아 버리므로 뺀다
   // 서버에서는 넓게 긁어 오고, 어느 거래가 이 부채인지는 화면 쪽 규칙(debtPayments)이
-  // 정한다. 서버 쪽 ilike 는 띄어쓰기·점을 그대로 보는데 화면 규칙은 그걸 지우고 보므로,
-  // 서버가 더 빡빡하면 화면이 받아들였을 거래가 아예 안 넘어온다.
-  // 그래서 적어 둔 말에서 가장 긴 토막만 쓰고, 곳·거래구분·메모를 함께 본다
+  // 정한다. 서버가 화면보다 빡빡하면 화면이 받아들였을 거래가 아예 안 넘어오므로,
+  // debtLikePattern 이 글자 사이마다 % 를 끼워 띄어쓰기·점을 넘어서게 한다.
+  // 곳·거래구분·메모를 함께 본다 (화면 규칙도 셋을 함께 본다)
   const parts = keys.flatMap((k) => {
-    const token = k.replace(/[,()%*]/g, " ").split(/\s+/).filter(Boolean)
-      .sort((a, b) => b.length - a.length)[0];
-    if (!token) return [];
-    return [`place.ilike.%${token}%`, `tx_type.ilike.%${token}%`, `memo.ilike.%${token}%`];
+    const pat = debtLikePattern(k);
+    if (!pat) return [];
+    return [`place.ilike.${pat}`, `tx_type.ilike.${pat}`, `memo.ilike.${pat}`];
   });
   if (picked.length) parts.push(`id.in.(${picked.join(",")})`);
   return selectAll(() => sb.from("money_transactions")
@@ -1423,7 +1420,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612090202");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612111650");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
