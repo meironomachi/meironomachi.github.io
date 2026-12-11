@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612111703";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612111708";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
   isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612111703";
+} from "./money.js?v=202612111708";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -978,7 +978,7 @@ async function renderDebts() {
   const debts = d.data ?? [], pays = p.data ?? [], txs = all ?? [];
   const txLoadFailed = all === null;
   const today = kstDay(new Date().toISOString());
-  const st = new Map(debts.map((x) => [x.id, debtStatus(x, debtPayments(x, pays, txs), today)]));
+  const st = new Map(debts.map((x) => [x.id, debtStatus(x, debtPayments(x, pays, txs), today, txs)]));
   const skipped = new Set(JSON.parse(remember("money-debt-skip") ?? "[]"));
   const cands = debtCandidates(txs, debts).filter((g) => !skipped.has(g.key));
   const excluded = new Map(debts.map((x) => [x.id, debtExcluded(x, txs)]));
@@ -995,7 +995,9 @@ async function renderDebts() {
       <div class="acc-head"><b>${esc(x.name)}</b>${x.lender ? `<span class="muted small">${esc(x.lender)}</span>` : ""}${x.closed ? '<span class="tag">다 갚음</span>' : ""}</div>
       <p class="acc-bal">${won(r.remaining)} <small class="muted">남음</small></p>
       <div class="meter debt-meter"><span style="width:${Math.round(r.ratio * 100)}%"></span></div>
-      <p class="muted small">원금 ${won(x.principal)} 중 ${won(r.paidPrincipal)} 갚음 (${Math.round(r.ratio * 100)}%)${r.paidInterest ? ` · 이자 ${won(r.paidInterest)}` : ""}${x.rate ? ` · 연 ${x.rate}%` : ""}</p>
+      <p class="muted small">빌린 ${won(r.borrowed)}${r.fromTxs ? ' <span class="muted">(거래내역)</span>' : ""} 중 ${won(r.paidPrincipal)} 갚음 (${Math.round(r.ratio * 100)}%)${r.paidInterest ? ` · 이자 ${won(r.paidInterest)}` : ""}${x.rate ? ` · 연 ${x.rate}%` : ""}</p>${
+        r.fromTxs && Number(x.principal) !== r.borrowed
+          ? `<p class="muted small">적어 둔 원금은 ${won(Number(x.principal))}이에요. 거래내역에서 잡힌 ${won(r.borrowed)}을 씁니다.</p>` : ""}
       ${(() => {
         const auto = r.payments.filter((q) => q.auto);
         const picked = auto.filter((q) => q.picked).length, dropped = excluded.get(x.id)?.length ?? 0;
@@ -1014,7 +1016,7 @@ async function renderDebts() {
         const sum = got.reduce((a, g) => a + g.amount, 0);
         const asIncome = got.filter((g) => g.kind === "income");
         return `<p class="muted small auto-note">거래내역에서 <b>들어온 돈</b> ${got.length}건 · ${won(sum)}
-            <span class="muted">(${got.map((g) => dd(g.on)).join(", ")})</span></p>
+            <span class="muted">(${got.map((g) => dd(g.on)).join(", ")})</span> — 이 합계를 빌린 금액으로 씁니다</p>
           ${asIncome.length ? `<p class="borrow-warn">그중 ${asIncome.length}건이 <b>수입</b>으로 잡혀 있어요.
             빌린 돈은 수입이 아니라서, 그 달 수입 합계가 ${won(asIncome.reduce((a, g) => a + g.amount, 0))} 부풀어요.
             <button class="btn ghost sm" type="button" data-borrow="${x.id}">이체로 바꾸기</button></p>` : ""}`;
@@ -1049,7 +1051,7 @@ async function renderDebts() {
         <form class="debt-edit grid2">
           <label class="field">이름<input class="input" name="name" value="${esc(x.name)}" required></label>
           <label class="field">빌린 곳<input class="input" name="lender" value="${esc(x.lender)}"></label>
-          <label class="field">원금<input class="input money" name="principal" inputmode="numeric" value="${Number(x.principal).toLocaleString("ko-KR")}" required></label>
+          <label class="field">원금 <span class="muted">(들어온 돈이 거래내역에 잡히면 그 합계를 씁니다)</span><input class="input money" name="principal" inputmode="numeric" value="${Number(x.principal).toLocaleString("ko-KR")}" required></label>
           <label class="field">연 이율 (%)<input class="input" name="rate" inputmode="decimal" value="${x.rate ?? ""}"></label>
           <label class="field">빌린 날<input class="input" type="date" name="started" value="${x.started_on ?? ""}"></label>
           <label class="field">만기<input class="input" type="date" name="due" value="${x.due_on ?? ""}"></label>
@@ -1416,7 +1418,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612111703");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612111708");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);

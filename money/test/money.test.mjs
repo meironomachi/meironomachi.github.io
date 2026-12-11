@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace, ruleFits, DEFAULT_CATEGORIES,
-  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon, isReal, debtText,
+  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtStatus, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon, isReal, debtText,
 } from "../js/money.js";
 
 // 보내 주신 카카오뱅크 캡처와 같은 모양 (내용 칸은 예시)
@@ -681,4 +681,41 @@ test("ruleFits: 지출·수입만 부호를 따진다", () => {
     assert.equal(ruleFits({ kind: k }, 100), true);
     assert.equal(ruleFits({ kind: k }, -100), true);
   }
+});
+
+/* 빚으로 들어온 돈은 거래내역에 + 로 찍힌다. 그 합계가 빌린 금액이라,
+   마이너스통장처럼 더 빌리면 남은 빚도 저절로 늘어나야 한다 */
+test("빌린 금액: 거래내역의 + 합계를 쓰고, 없을 때만 적어 둔 원금", () => {
+  const debt = { id: "d1", name: "마이너스통장", principal: 1000000, match: "국민은행", closed: false };
+  const tx = (id, on, amount) => ({ id, occurred_at: `${on}T09:00:00+09:00`, amount,
+    place: "국민은행", tx_type: "", memo: "", planned: false, kind: amount > 0 ? "income" : "expense" });
+  const today = "2026-12-11";
+
+  // + 가 하나도 없으면 적어 둔 원금을 쓴다
+  let st = debtStatus(debt, [], today, []);
+  assert.equal(st.borrowed, 1000000);
+  assert.equal(st.fromTxs, false);
+  assert.equal(st.remaining, 1000000);
+
+  // 두 번 빌렸으면 합계가 빌린 금액 — 적어 둔 1,000,000 은 안 쓴다
+  const txs = [tx("t1", "2026-03-02", 1000000), tx("t2", "2026-07-10", 500000)];
+  st = debtStatus(debt, [], today, txs);
+  assert.equal(st.borrowed, 1500000);
+  assert.equal(st.fromTxs, true);
+  assert.equal(st.remaining, 1500000);
+
+  // 갚은 만큼 줄고 진행률도 빌린 금액 기준
+  const pays = [{ id: "p1", debt_id: "d1", paid_on: "2026-08-01", amount: 300000, interest: 0 }];
+  st = debtStatus(debt, pays, today, txs);
+  assert.equal(st.remaining, 1200000);
+  assert.equal(Math.round(st.ratio * 100), 20);
+
+  // 내가 뺀 거래(tx_out)는 빌린 금액에서도 빠진다
+  st = debtStatus({ ...debt, tx_out: ["t2"] }, [], today, txs);
+  assert.equal(st.borrowed, 1000000);
+
+  // 합계도 같은 값을 쓴다
+  const tot = debtTotal([debt], pays, today, txs);
+  assert.equal(tot.principal, 1500000);
+  assert.equal(tot.remaining, 1200000);
 });

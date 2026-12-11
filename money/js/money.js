@@ -404,6 +404,18 @@ function debtHits(debt, txs, sign) {
 
 /** 이 부채로 '들어온' 돈. 대출을 받은 거래가 여기 잡힌다.
  * 은행 파일에서는 이런 거래가 수입으로 분류되기 쉬운데, 빌린 돈은 수입이 아니다 */
+/** 실제로 빌린 금액.
+ *
+ * 빚으로 들어온 돈은 거래내역에 + 로 찍힌다. 그 합계가 곧 빌린 금액이라,
+ * 잡힌 + 가 하나라도 있으면 그것을 쓴다 — 마이너스통장처럼 더 빌리면 남은 빚도
+ * 저절로 늘어난다. 하나도 없을 때만 등록할 때 손으로 적은 원금을 쓴다.
+ * (가져오지 않은 옛 거래가 있으면 빌린 금액이 실제보다 적게 잡힐 수 있다.
+ *  그럴 때는 그 입금 거래를 '찾아 넣기' 로 담으면 된다.) */
+export function debtBorrowed(debt, txs) {
+  const got = debtBorrowings(debt, txs);
+  return got.length ? got.reduce((s, g) => s + g.amount, 0) : Number(debt.principal);
+}
+
 export function debtBorrowings(debt, txs) {
   return debtHits(debt, txs, 1)
     .map((t) => ({ tx_id: t.id, on: kstDay(t.occurred_at), amount: t.amount,
@@ -476,14 +488,14 @@ export function debtCandidates(txs, debts = [], minCount = 2) {
 /** 아직 갚아야 할 빚을 모두 더한다. 다 갚음으로 표시한 것은 뺀다. */
 export function debtTotal(debts, payments, today, txs = []) {
   const open = (debts ?? []).filter((d) => !d.closed);
-  const each = open.map((d) => ({ debt: d, st: debtStatus(d, debtPayments(d, payments, txs), today) }));
+  const each = open.map((d) => ({ debt: d, st: debtStatus(d, debtPayments(d, payments, txs), today, txs) }));
   const remaining = each.reduce((s, x) => s + x.st.remaining, 0);
   const thisMonth = each.reduce((s, x) => s + x.st.thisMonth, 0);
   // 가장 가까운 갚는 날 (적어 둔 것만)
   const dues = open.map((d) => d.due_on).filter(Boolean).sort();
   return {
     count: open.length, remaining, thisMonth,
-    principal: open.reduce((s, d) => s + Number(d.principal), 0),
+    principal: each.reduce((s, x) => s + x.st.borrowed, 0),
     nextDue: dues[0] ?? null,
     each: each.sort((a, b) => b.st.remaining - a.st.remaining),
   };
@@ -580,18 +592,22 @@ export function dailyFlow(txs, month, today) {
 
 /* ---------- 부채 ---------- */
 /** 부채 하나의 상환 상태: 갚은 원금(상환액 − 이자), 낸 이자, 남은 원금, 진행률, 최근 3개월 평균으로 본 다 갚는 예상 달 */
-export function debtStatus(debt, payments, today) {
+export function debtStatus(debt, payments, today, txs = []) {
   const mine = payments.filter((p) => p.debt_id === debt.id).sort((a, b) => a.paid_on.localeCompare(b.paid_on));
   const paidPrincipal = mine.reduce((s, p) => s + p.amount - (p.interest ?? 0), 0);
   const paidInterest = mine.reduce((s, p) => s + (p.interest ?? 0), 0);
-  const remaining = Math.max(0, debt.principal - paidPrincipal);
+  // 빌린 금액은 거래내역의 + 합계. 잡힌 것이 없을 때만 손으로 적은 원금
+  const borrowed = debtBorrowed(debt, txs);
+  const fromTxs = debtBorrowings(debt, txs).length > 0;
+  const remaining = Math.max(0, borrowed - paidPrincipal);
   // 최근 3개월(이번 달 빼고) 평균 원금 상환액으로 남은 개월 수 추정
   const months = [1, 2, 3].map((k) => shiftMonth(today.slice(0, 7), -k));
   const recent = mine.filter((p) => months.includes(p.paid_on.slice(0, 7))).reduce((s, p) => s + p.amount - (p.interest ?? 0), 0) / 3;
   const monthsLeft = remaining && recent > 0 ? Math.ceil(remaining / recent) : null;
   return {
     payments: mine, paidPrincipal, paidInterest, remaining,
-    ratio: Math.min(1, paidPrincipal / debt.principal),
+    borrowed, fromTxs,
+    ratio: borrowed > 0 ? Math.min(1, paidPrincipal / borrowed) : 0,
     last: mine.at(-1) ?? null,
     payoffMonth: monthsLeft !== null ? shiftMonth(today.slice(0, 7), monthsLeft) : null,
     thisMonth: mine.filter((p) => p.paid_on.startsWith(today.slice(0, 7))).reduce((s, p) => s + p.amount, 0),
