@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612111654";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612111703";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
-  isReal, debtText, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
+  isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612111654";
+} from "./money.js?v=202612111703";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -673,14 +673,17 @@ async function txDialog(tx) {
   };
   // 같은 곳의 지난 내역 (분류 규칙을 정하면 함께 바꿈)
   let samePlace = [];
-  const all = await selectAll(() => sb.from("money_transactions").select("id, place, kind, category_id, pair_id"));
-  const sameAs = (place) => (all ?? []).filter((t) => t.id !== tx?.id && !t.pair_id && t.kind !== "cancel" && normalizePlace(t.place) === normalizePlace(place));
+  const all = await selectAll(() => sb.from("money_transactions").select("id, place, kind, category_id, pair_id, amount"));
+  // 부호가 어긋나는 것은 빼다 — '엄마' 를 수입으로 정한다고 엄마에게 보낸 돈까지
+  // 수입이 되면 안 된다 (classify 의 ruleFits 와 같은 잣대)
+  const sameAs = (place, k) => (all ?? []).filter((t) => t.id !== tx?.id && !t.pair_id && t.kind !== "cancel"
+    && normalizePlace(t.place) === normalizePlace(place) && ruleFits({ kind: k }, t.amount));
   const drawRule = () => {
     const place = $("#t-place", dlg).value.trim();
     const show = !!place && !!cat && (!editing || cat !== tx.category_id || kind !== tx.kind);
     $("#rule-wrap", dlg).hidden = !show;
     if (!show) return;
-    samePlace = sameAs(place).filter((t) => t.category_id !== cat || t.kind !== kind);
+    samePlace = sameAs(place, kind === "cancel" ? "expense" : kind).filter((t) => t.category_id !== cat || t.kind !== kind);
     const name = catOf(cat)?.name ?? "";
     $("#rule-text", dlg).textContent = samePlace.length
       ? `'${place}' 지난 내역 ${samePlace.length}건도 ${name}(으)로 바꾸고, 다음부터도 ${name}(으)로 분류`
@@ -1413,7 +1416,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612111654");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612111703");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);

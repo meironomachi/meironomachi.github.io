@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace,
+  parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace, ruleFits, DEFAULT_CATEGORIES,
   findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon, isReal, debtText,
 } from "../js/money.js";
 
@@ -648,3 +648,37 @@ test("부채 붙이기: 띄어쓰기와 점은 무시한다", () => {
   assert.equal(debtPayments(debt, [], txs).length, 1);
 });
 
+
+/* 곳 이름만 보던 규칙이 부호를 무시해, '엄마' 에게서 용돈을 받아 생긴 수입 규칙이
+   엄마에게 보낸 돈까지 수입으로 만들었다. 은행 파일을 부를 때마다 수입이 부풀었다 */
+test("내 규칙: 부호가 어긋나면 쓰지 않는다", () => {
+  const cats = DEFAULT_CATEGORIES.map((c, i) => ({ ...c, id: `c${i}` }));
+  const cid = (n) => cats.find((c) => c.name === n)?.id ?? null;
+  const rules = [
+    { place: normalizePlace("엄마"), kind: "income", category_id: cid("용돈") },
+    { place: normalizePlace("스타벅스"), kind: "expense", category_id: cid("카페") },
+    { place: normalizePlace("자유적금"), kind: "saving", category_id: cid("저축") },
+  ];
+  const go = (place, amount, tx_type = "") => classify({ place, amount, tx_type }, rules, cats);
+
+  // 부호가 맞으면 규칙 그대로
+  assert.deepEqual(go("엄마", 300000), { kind: "income", category_id: cid("용돈") });
+  assert.equal(go("스타벅스", -5000).kind, "expense");
+  // 어긋나면 규칙을 버리고 부호대로 본다 (분류도 함께 버린다)
+  assert.deepEqual(go("엄마", -50000), { kind: "expense", category_id: null });
+  assert.equal(go("스타벅스", 5000).kind, "income");
+  // 이체·저축은 양쪽 다 되므로 부호를 따지지 않는다
+  assert.equal(go("자유적금", -50000).kind, "saving");
+  assert.equal(go("자유적금", 50000).kind, "saving");
+});
+
+test("ruleFits: 지출·수입만 부호를 따진다", () => {
+  assert.equal(ruleFits({ kind: "income" }, 100), true);
+  assert.equal(ruleFits({ kind: "income" }, -100), false);
+  assert.equal(ruleFits({ kind: "expense" }, -100), true);
+  assert.equal(ruleFits({ kind: "expense" }, 100), false);
+  for (const k of ["transfer", "saving", "cancel"]) {
+    assert.equal(ruleFits({ kind: k }, 100), true);
+    assert.equal(ruleFits({ kind: k }, -100), true);
+  }
+});

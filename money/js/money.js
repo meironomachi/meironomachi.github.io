@@ -278,9 +278,23 @@ export const importKey = (accountId, t) => `${accountId}|${t.occurred_at}|${t.am
 export const normalizePlace = (s) => clean(s).toLowerCase().replace(/[\s()（）\-_.·]/g, "");
 
 /** 가져온 거래에 종류와 분류를 붙임: 내 규칙 → 거래구분 단서 → 기본 */
+/** 종류마다 정해진 부호. 지출은 나가고 수입은 들어온다.
+ *  이체·저축·취소는 양쪽 다 될 수 있어 여기 없다 */
+const KIND_SIGN = { expense: -1, income: 1 };
+
+/** 내 규칙이 이 거래에 쓸 수 있는가. 부호가 어긋나면 쓰지 않는다.
+ *
+ * '엄마' 에게서 용돈을 받아 수입 규칙이 생긴 뒤 내가 엄마에게 돈을 보내면,
+ * 곳 이름만 보던 예전 규칙은 그 -50,000원까지 수입으로 만들었다.
+ * 은행 파일을 불러올 때마다 수입 합계가 부풀던 까닭이다. */
+export const ruleFits = (rule, amount) => {
+  const want = KIND_SIGN[rule.kind];
+  return !want || Math.sign(amount) === want;
+};
+
 export function classify(t, rules, categories) {
   const rule = t.place && rules.find((r) => r.place === normalizePlace(t.place));
-  if (rule) return { kind: rule.kind, category_id: rule.category_id };
+  if (rule && ruleFits(rule, t.amount)) return { kind: rule.kind, category_id: rule.category_id };
   const byName = (name) => categories.find((c) => c.name === name)?.id ?? null;
   if (/적금|예금|저축|세이프박스|저금통/.test(`${t.tx_type} ${t.place}`)) return { kind: "saving", category_id: byName("저축") };
   if (t.amount > 0) return { kind: "income", category_id: /용돈/.test(t.place) ? byName("용돈") : /급여|월급/.test(`${t.tx_type} ${t.place}`) ? byName("급여") : null };
