@@ -379,23 +379,6 @@ export const INTEREST_WORDS = /이자/;
  * 이미 거래구분까지 보고 있어서, 붙일 때만 곳만 보면 앞뒤가 안 맞는다 */
 export const debtText = (t) => normalizePlace(`${t.place ?? ""} ${t.tx_type ?? ""} ${t.memo ?? ""}`);
 
-/** 서버에서 미리 거를 때 쓸 ilike 본.
- *
- * 화면 규칙(debtText)은 normalizePlace 로 띄어쓰기·점·가운뎃점·괄호를 지우고 보는데,
- * 서버의 ilike 는 글자를 그대로 본다. 적어 둔 말을 통째로 넘기면 은행이 '한국장학 재단'
- * 처럼 띄어 적어 둔 거래가 서버에서 걸러져, 화면이 받아들였을 상환이 아예 안 넘어온다.
- * 그래서 글자 사이마다 % 를 끼워 무엇이 끼어 있든 통과시킨다
- * ('한국장학재단' → '%한%국%장%학%재%단%'). 화면 규칙이 받아들일 거래를 빠짐없이 담는
- * 넉넉한 그물이고, 어느 것이 이 부채인지는 화면이 최종으로 가린다.
- *
- * 쉼표·퍼센트·별표는 PostgREST 의 or() 문법이나 ilike 를 깨뜨리므로 뺀다.
- * 두 글자가 안 되면 아무 데나 걸리므로 거르지 않는다(null).
- */
-export function debtLikePattern(match) {
-  const key = normalizePlace(match ?? "").replace(/[,%*]/g, "");
-  return key.length < 2 ? null : "%" + [...key].join("%") + "%";
-}
-
 /** 이 부채에 걸리는 거래인가. 들어온 돈·나간 돈 모두 같은 규칙으로 본다 */
 function debtHits(debt, txs, sign) {
   const out = new Set(debt.tx_out ?? []);

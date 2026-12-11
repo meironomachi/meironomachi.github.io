@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace,
-  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, debtLikePattern, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon, isReal, debtText,
+  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon, isReal, debtText,
 } from "../js/money.js";
 
 // 보내 주신 카카오뱅크 캡처와 같은 모양 (내용 칸은 예시)
@@ -648,31 +648,3 @@ test("부채 붙이기: 띄어쓰기와 점은 무시한다", () => {
   assert.equal(debtPayments(debt, [], txs).length, 1);
 });
 
-/* 서버 사전 거르기가 화면 규칙보다 빡빡하면, 화면이 받아들였을 상환이 아예 안 넘어와
-   첫 화면 '남은 빚'이 부채 탭보다 많게 나온다. 둘이 어긋나지 않는지 본다 */
-test("부채 사전 거르기: 화면이 받아들이는 거래는 서버도 빠짐없이 보낸다", () => {
-  const like = (pat, s) => new RegExp("^" + pat.split("%").map((p) =>
-    p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$", "i").test(s);
-  const match = "한국장학재단";
-  const pat = debtLikePattern(match);
-  const places = ["한국장학재단", "한국장학 재단", "한국 장학재단", "(주)한국장학재단",
-                  "한국장학·재단", "한국장학재단(이자)", "한국-장학-재단"];
-  for (const place of places) {
-    const client = debtText({ place }).includes(normalizePlace(match));
-    assert.equal(client, true, `화면은 받아야 함: ${place}`);
-    assert.equal(like(pat, place), true, `서버도 보내야 함: ${place}`);
-  }
-  // 넉넉한 그물이어도 아무거나 걸리지는 않는다
-  assert.equal(like(pat, "한국전력"), false);
-  assert.equal(like(pat, "스타벅스"), false);
-});
-
-test("부채 사전 거르기: 두 글자가 안 되면 거르지 않는다", () => {
-  assert.equal(debtLikePattern("김"), null);
-  assert.equal(debtLikePattern(" . "), null);
-  assert.equal(debtLikePattern(""), null);
-  assert.equal(debtLikePattern(null), null);
-  // 질의 문법을 깨뜨리는 글자는 빠진다
-  assert.equal(debtLikePattern("엄마, 100%").includes(","), false);
-  assert.equal(debtLikePattern("엄마, 100%").startsWith("%엄%마%1%0%0%"), true);
-});

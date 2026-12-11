@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612111650";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612111654";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
-  isReal, debtText, debtLikePattern, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
+  isReal, debtText, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612111650";
+} from "./money.js?v=202612111654";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -176,25 +176,17 @@ async function loadMonth(m) {
   return data.sort((a, b) => b.occurred_at.localeCompare(a.occurred_at));
 }
 
-/** 부채에 걸어 둔 곳으로 오간 거래만 받아 온다. 건 곳이 없으면 아무것도 안 받음 */
-async function loadDebtTxs(debts) {
-  const keys = (debts ?? []).map((d) => (d.match ?? "").trim()).filter(Boolean);
-  // 곳이 안 맞아도 손으로 골라 넣은 거래가 있다. 그것도 같이 받아 와야 한다
-  const picked = [...new Set((debts ?? []).flatMap((d) => d.tx_in ?? []))];
-  if (!keys.length && !picked.length) return [];
-  // 서버에서는 넓게 긁어 오고, 어느 거래가 이 부채인지는 화면 쪽 규칙(debtPayments)이
-  // 정한다. 서버가 화면보다 빡빡하면 화면이 받아들였을 거래가 아예 안 넘어오므로,
-  // debtLikePattern 이 글자 사이마다 % 를 끼워 띄어쓰기·점을 넘어서게 한다.
-  // 곳·거래구분·메모를 함께 본다 (화면 규칙도 셋을 함께 본다)
-  const parts = keys.flatMap((k) => {
-    const pat = debtLikePattern(k);
-    if (!pat) return [];
-    return [`place.ilike.${pat}`, `tx_type.ilike.${pat}`, `memo.ilike.${pat}`];
-  });
-  if (picked.length) parts.push(`id.in.(${picked.join(",")})`);
-  return selectAll(() => sb.from("money_transactions")
-    .select("id, occurred_at, amount, place, tx_type, memo, planned, kind").or(parts.join(",")));
-}
+/** 부채를 가릴 때 들여다볼 거래. 부채 탭과 첫 화면이 똑같은 것을 본다.
+ *
+ * 예전에는 첫 화면만 서버에서 곳 이름으로 미리 걸러 받았는데, 서버의 ilike 는
+ * 글자를 그대로 보고 화면 규칙(normalizePlace)은 띄어쓰기·점을 지우고 봐서
+ * 두 화면의 '남은 빚'이 서로 달랐다. 거르는 규칙을 두 벌 두는 한 또 어긋나므로,
+ * 거래는 통째로 받아 오고 어느 것이 이 부채인지는 화면 규칙 한 곳에서만 정한다.
+ * 부채에 쓰는 칸만 받아 와 가볍게 둔다.
+ */
+const debtTxColumns = "id, occurred_at, amount, place, tx_type, memo, planned, kind";
+const loadDebtTxs = () =>
+  selectAll(() => sb.from("money_transactions").select(debtTxColumns));
 
 /* ---------- 로그인 ---------- */
 function renderLogin() {
@@ -274,16 +266,18 @@ async function renderMonth(params) {
   document.title = `${monthLabel(m)} — $TDL`;
   app.innerHTML = shell("/", loading());
   bindShell();
-  const [txs, prev, dRes, pRes] = await Promise.all([
+  // 부채는 달과 상관없이 '지금 남은 것'이라, 이번 달을 볼 때만 보여 준다.
+  // 상환은 거래내역에서 저절로 붙으므로 그때는 거래를 통째로 받아 온다
+  // (이 달 거래만 보면 지난달까지 갚은 것이 빠진다). 부채 목록을 기다릴 일이
+  // 없으므로 나머지와 나란히 받고, 터져도 '남은 빚'만 비우고 화면은 그린다
+  const wantDebt = m === thisMonth();
+  const [txs, prev, dRes, pRes, debtTxs] = await Promise.all([
     loadMonth(m), loadMonth(shiftMonth(m, -1)),
     sb.from("money_debts").select("*").order("sort"),
     sb.from("money_debt_payments").select("*"),
+    wantDebt ? loadDebtTxs().catch(() => []) : [],
   ]);
-  // 부채는 달과 상관없이 '지금 남은 것'이라, 이번 달을 볼 때만 보여 준다.
-  // 상환은 거래내역에서 자동으로 붙으므로, 걸어 둔 곳의 거래만 따로 받아 온다
-  // (이 달 거래만 보면 지난달까지 갚은 것이 빠진다)
   const debts0 = dRes.data ?? [];
-  const debtTxs = await loadDebtTxs(debts0);
   const debt = debtTotal(debts0, pRes.data ?? [], kstDay(new Date().toISOString()), debtTxs);
   shown = txs;
   const s = monthSummary(txs), p = monthSummary(prev);
@@ -973,10 +967,9 @@ async function renderDebts() {
   const [d, p, all] = await Promise.all([
     sb.from("money_debts").select("*").order("sort").order("created_at"),
     sb.from("money_debt_payments").select("*").order("paid_on"),
-    // 후보를 찾으려면 거래를 두루 봐야 한다. 필요한 칸만 받는다.
+    // 후보를 찾으려면 거래를 두루 봐야 한다 (첫 화면과 같은 것을 본다).
     // 여기서 터지면 부채 화면이 통째로 안 그려지므로 빈 배열로 떨어뜨린다
-    selectAll(() => sb.from("money_transactions").select("id, occurred_at, amount, place, tx_type, memo, planned, kind"))
-      .catch(() => null),
+    loadDebtTxs().catch(() => null),
   ]);
   if (d.error || p.error) { fill('<div class="paper notice"><h2>부채 표가 아직 없어요</h2><p>money.sql의 부채 부분을 실행해 주세요.</p></div>'); return; }
   const debts = d.data ?? [], pays = p.data ?? [], txs = all ?? [];
@@ -1420,7 +1413,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612111650");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612111654");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
