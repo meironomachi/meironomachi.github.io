@@ -26,7 +26,9 @@ const tx = (date, amount, place, extra = {}) =>
 
 const TABLES = {
   money_accounts: [{ id: "a1", name: "카카오뱅크", bank: "kakao", opening_balance: 1_200_000, sort: 0, saving_match: null },
-                   { id: "a2", name: "현금", bank: "cash", opening_balance: 30_000, sort: 1, saving_match: null }],
+                   { id: "a2", name: "현금", bank: "cash", opening_balance: 30_000, sort: 1, saving_match: null },
+                   { id: "a3", name: "청년미래적금", bank: "hana", opening_balance: 3_000_000, sort: 2, saving_match: "청년미래적금" },
+                   { id: "a4", name: "전세 보증금", bank: "etc", opening_balance: 20_000_000, sort: 3, saving_match: null }],
   money_categories: [{ id: "c1", name: "식비", kind: "expense", color: "#e8590c", sort: 0 }],
   money_transactions: [
     tx(`${M}-02`, 2_400_000, "급여"),

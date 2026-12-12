@@ -67,13 +67,22 @@ function nextRecurring(rec, today, made) {
   return null;
 }
 
+/** 적금·예금·보증금처럼 '당장 쓸 돈'이 아닌 통장. $TDL 의 잣대에 보증금·청약을 더했다 */
+export const isSavingAcc = (a) =>
+  !!(a.saving_plan || a.saving_match || /적금|예금|저축|보증금|청약/.test(a.name ?? ""));
+
 /**
  * $TDL 자료를 하루얼마 모양으로 옮긴다. 네트워크를 쓰지 않는 순수 함수라 따로 검사한다.
  * @param {{accounts:any[],categories:any[],recurring:any[],txs:any[]}} raw
+ * @param {string[]|null} use 잔액에 넣을 계좌 id. null 이면 자동 (적금·보증금 통장은 뺌)
  */
-export function shape({ accounts, categories, recurring, txs }, today) {
-  // 잔액: 계좌마다 $TDL 의 셈을 그대로 쓴다 (예정·이월은 isReal 이 뺀다)
-  const balance = Math.round(accounts.reduce((s, a) => s + accountBalance(a, txs, categories), 0));
+export function shape({ accounts, categories, recurring, txs }, today, use = null) {
+  // 잔액: 계좌마다 $TDL 의 셈을 그대로 쓰고 (예정·이월은 isReal 이 뺀다),
+  // 그중 '당장 쓸 수 있는' 통장만 더한다
+  const counts = (a) => (Array.isArray(use) ? use.includes(String(a.id)) : !isSavingAcc(a));
+  const withBal = accounts.map((a) => ({ ...a, balance: Math.round(accountBalance(a, txs, categories)), counted: counts(a) }));
+  const balance = withBal.filter((a) => a.counted).reduce((s, a) => s + a.balance, 0);
+  const skipped = withBal.filter((a) => !a.counted).reduce((s, a) => s + a.balance, 0);
 
   // 예정 = 고정 수입·지출(매월) + 예정으로 적어 둔 거래(한 번)
   const scheduled = [];
@@ -105,11 +114,11 @@ export function shape({ accounts, categories, recurring, txs }, today) {
       memo: t.place || t.memo || "", created: Date.parse(t.occurred_at) || 0,
     }));
 
-  return { balance, scheduled, entries, accounts, categories };
+  return { balance, skipped, scheduled, entries, accounts: withBal, categories };
 }
 
 /** $TDL 에서 받아 와 하루얼마 모양으로 옮긴다 */
-export async function pull(today) {
+export async function pull(today, use = null) {
   const [accRes, catRes, recRes, txs] = await Promise.all([
     sb.from("money_accounts").select("*").order("sort"),
     sb.from("money_categories").select("*"),
@@ -118,7 +127,7 @@ export async function pull(today) {
       .select("id, account_id, occurred_at, amount, kind, place, memo, planned, balance_after, source, pair_id, category_id, carry_month, recurring_id, recurring_month")),
   ]);
   if (accRes.error || recRes.error) throw accRes.error || recRes.error;
-  return shape({ accounts: accRes.data ?? [], categories: catRes.data ?? [], recurring: recRes.data ?? [], txs }, today);
+  return shape({ accounts: accRes.data ?? [], categories: catRes.data ?? [], recurring: recRes.data ?? [], txs }, today, use);
 }
 
 /* ---------- 쓰기 ---------- */

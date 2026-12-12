@@ -18,6 +18,8 @@ export function defaultState() {
     period: { mode: "payday", incomeId: null, date: null },
     scheduled: [],
     entries: [],
+    // $TDL 연동 중 잔액에 넣을 계좌. null 이면 자동 (적금·예금·보증금 통장은 뺌)
+    useAccounts: null,
     theme: "auto",
   };
 }
@@ -36,6 +38,7 @@ export function normalize(o) {
     buffer: Math.max(0, int(o.buffer)),
     unit: [1, 10, 100, 1000].includes(int(o.unit)) ? int(o.unit) : 100,
     theme: ["auto", "light", "dark"].includes(o.theme) ? o.theme : "auto",
+    useAccounts: Array.isArray(o.useAccounts) ? o.useAccounts.slice(0, 50).map((x) => str(x, 64)) : null,
   };
   const p = o.period || {};
   s.period = {

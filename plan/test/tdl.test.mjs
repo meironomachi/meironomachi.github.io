@@ -2,7 +2,7 @@
 // 네트워크·브라우저가 필요한 부분(connect·pull·쓰기)은 plan/tools/preview.mjs 로 본다.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shape, fromTdl, TX, REC } from "../js/tdl.js";
+import { shape, fromTdl, isSavingAcc, TX, REC } from "../js/tdl.js";
 
 const T = "2026-12-13";
 const tx = (date, amount, place, extra = {}) =>
@@ -19,9 +19,51 @@ const base = () => ({
   txs: [tx("2026-12-03", -12_000, "김밥천국"), tx(T, -4_500, "스타벅스")],
 });
 
-test("잔액: 계좌 잔액을 모두 더한다", () => {
+test("잔액: 쓸 수 있는 계좌 잔액을 더한다", () => {
   const r = shape(base(), T);
   assert.equal(r.balance, 1_000_000 + 50_000 - 12_000 - 4_500);
+  assert.equal(r.skipped, 0);
+});
+
+test("잔액: 적금·예금·보증금 통장은 빼고 센다", () => {
+  const raw = base();
+  raw.accounts.push(
+    { id: "a3", name: "청년미래적금", opening_balance: 3_000_000, sort: 2 },
+    { id: "a4", name: "전세 보증금", opening_balance: 20_000_000, sort: 3 },
+    { id: "a5", name: "비상금", opening_balance: 500_000, saving_match: "비상금", sort: 4 },
+  );
+  const r = shape(raw, T);
+  assert.equal(r.balance, 1_000_000 + 50_000 - 12_000 - 4_500);
+  assert.equal(r.skipped, 3_000_000 + 20_000_000 + 500_000);
+  assert.deepEqual(r.accounts.filter((a) => !a.counted).map((a) => a.name),
+    ["청년미래적금", "전세 보증금", "비상금"]);
+});
+
+test("잔액: 직접 고른 계좌가 있으면 이름 규칙보다 그쪽을 따른다", () => {
+  const raw = base();
+  raw.accounts.push({ id: "a3", name: "청년미래적금", opening_balance: 3_000_000, sort: 2 });
+  // 적금은 넣고 현금은 뺀다 — 손으로 고른 대로
+  const r = shape(raw, T, ["a1", "a3"]);
+  assert.equal(r.balance, 1_000_000 - 12_000 - 4_500 + 3_000_000);
+  assert.equal(r.skipped, 50_000);
+});
+
+test("잔액: 뺀 통장의 지출도 내역에는 그대로 온다", () => {
+  const raw = base();
+  raw.accounts.push({ id: "a3", name: "청약저축", opening_balance: 1_000_000, sort: 2 });
+  raw.txs.push(tx("2026-12-11", -20_000, "청약 수수료", { account_id: "a3" }));
+  const r = shape(raw, T);
+  assert.ok(r.entries.some((e) => e.memo === "청약 수수료"));
+  assert.equal(r.balance, 1_000_000 + 50_000 - 12_000 - 4_500);
+});
+
+test("isSavingAcc: 이름이나 적금 설정으로 가린다", () => {
+  for (const name of ["청년미래적금", "주택청약", "전세 보증금", "정기예금", "저축통장"]) {
+    assert.equal(isSavingAcc({ name }), true, name);
+  }
+  assert.equal(isSavingAcc({ name: "카카오뱅크" }), false);
+  assert.equal(isSavingAcc({ name: "카카오뱅크", saving_match: "청년미래적금" }), true);
+  assert.equal(isSavingAcc({}), false);
 });
 
 test("내역: 실제로 오간 지출·수입만 오고, id 에 tx: 가 붙는다", () => {

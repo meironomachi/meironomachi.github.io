@@ -44,14 +44,14 @@ const ymLabel = (m) => `${m.slice(0, 4)}년 ${Number(m.slice(5))}월`;
 // 잔액·예정·내역은 $TDL 에서 다시 받아 온다.
 function persist() {
   if (!linked) return save(state);
-  const { buffer, unit, period, theme } = state;
-  return save({ ...load(), buffer, unit, period, theme });
+  const { buffer, unit, period, theme, useAccounts } = state;
+  return save({ ...load(), buffer, unit, period, theme, useAccounts });
 }
 
 /** 연동 중일 때 $TDL 자료를 다시 받아 화면 상태를 맞춘다 */
 async function refresh() {
-  remote = await TDL.pull(today());
   const local = load();
+  remote = await TDL.pull(today(), local.useAccounts);
   state = { ...local, balance: remote.balance, scheduled: remote.scheduled, entries: remote.entries,
     balanceSetAt: local.balanceSetAt || new Date().toISOString() };
 }
@@ -253,7 +253,7 @@ function viewHome() {
   <section class="card">
     <div class="section-head"><h3>이렇게 계산했어요</h3></div>
     <dl class="calc">
-      <div><dt>지금 잔액</dt><dd>${won(r.balance)} ${linked
+      <div><dt>지금 잔액 ${linked && skippedAccounts().length ? `<span class="muted small">(${skippedAccounts().map((a) => esc(a.name)).join(", ")} 뺌)</span>` : ""}</dt><dd>${won(r.balance)} ${linked
         ? `<a class="link" href="${MONEY}#/accounts">계좌 보기</a>`
         : `<button class="link" type="button" data-act="balance">고치기</button>`}</dd></div>
       ${r.todaySpent ? `<div><dt>+ 오늘 쓴 돈 <span class="muted small">(오늘 몫에서 따로 빼요)</span></dt><dd>${won(r.todaySpent)}</dd></div>` : ""}
@@ -452,6 +452,14 @@ function viewSettings() {
         <input type="date" id="f-date" value="${p.date || P.monthEnd(today())}" min="${today()}" aria-label="마지막 날">
       </div>
 
+      ${linked && accounts().length ? `
+      <h3>잔액에 넣을 계좌</h3>
+      <p class="hint">적금·예금·보증금처럼 당장 쓸 수 없는 통장은 빼 두세요. 뺀 통장의 돈은 하루 금액 계산에 들어가지 않아요.</p>
+      <ul class="acct-pick">${accounts().map((a) => `<li><label class="check">
+        <input type="checkbox" name="acct" value="${esc(a.id)}" ${a.counted ? "checked" : ""}>
+        <span class="acct-name">${esc(a.name)}</span><span class="acct-bal">${won(a.balance)}</span>
+      </label></li>`).join("")}</ul>` : ""}
+
       <h3>남겨둘 돈</h3>
       ${amountInput("f-buf", state.buffer ? state.buffer.toLocaleString("ko-KR") : "", "0")}
       <p class="hint">비상금처럼 쓰지 않을 돈이에요. 잔액이 이 아래로 내려가지 않게 계산해요.</p>
@@ -539,8 +547,12 @@ sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); 
 
 /* ---------- 연동 중 쓸 계좌 ---------- */
 const accounts = () => remote?.accounts ?? [];
+/** 돈이 실제로 오가는 통장 (적금·보증금은 빼고) */
+const spendAccounts = () => { const on = accounts().filter((a) => a.counted); return on.length ? on : accounts(); };
+/** 잔액에서 뺀 통장 (적금·보증금 등) */
+const skippedAccounts = () => accounts().filter((a) => !a.counted && a.balance);
 function currentAccount() {
-  const xs = accounts();
+  const xs = spendAccounts();
   let saved = null;
   try { saved = localStorage.getItem(ACCT_KEY); } catch { /* 저장 공간 막힘 */ }
   return xs.find((a) => String(a.id) === String(saved))?.id ?? xs[0]?.id ?? null;
@@ -549,7 +561,7 @@ function rememberAccount(id) {
   try { localStorage.setItem(ACCT_KEY, String(id)); } catch { /* 저장 공간 막힘 */ }
 }
 function accountField(id) {
-  const xs = accounts();
+  const xs = spendAccounts();
   if (!linked || xs.length < 2) return "";
   const cur = currentAccount();
   return `<label for="${id}">어느 계좌에서</label>
@@ -935,8 +947,9 @@ function bind(path) {
         s.period = { mode, incomeId: $("#f-income", sf).value || null, date: mode === "date" ? date : s.period.date };
         s.buffer = buf;
         s.unit = Number($("#f-unit", sf).value) || 100;
+        if (linked && accounts().length) s.useAccounts = $$('input[name="acct"]:checked', sf).map((c) => c.value);
         s.theme = $('input[name="theme"]:checked', sf)?.value || "auto";
-      }, "저장했어요");
+      }, "저장했어요", { tdl: linked ? async () => {} : null });
     });
   }
 }
