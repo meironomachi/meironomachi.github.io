@@ -5,9 +5,9 @@
 // 로그인돼 있지 않으면 지금까지처럼 이 브라우저(localStorage)에만 저장한다.
 //
 // 잔액 셈(거래 후 잔액 기반)처럼 미묘한 규칙은 베끼지 않고 money.js 를 그대로 쓴다.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../../money/js/config.js";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../../money/js/config.js?v=4";
 import { accountBalance, isReal, kstDay, kstMonth, shiftMonth, recurringActive, recurringDay }
-  from "../../money/js/money.js";
+  from "../../money/js/money.js?v=4";
 
 /** $TDL 에서 온 것임을 알리는 id 앞머리. 하루얼마가 혼자 만든 id 와 구별한다 */
 export const TX = "tx:";

@@ -1,7 +1,7 @@
 // 하루얼마 — 화면
-import * as P from "./plan.js";
-import { load, save, uid, exportJSON, importJSON, sampleState, defaultState } from "./store.js";
-import * as TDL from "./tdl.js";
+import * as P from "./plan.js?v=4";
+import { load, save, uid, exportJSON, importJSON, sampleState, defaultState } from "./store.js?v=4";
+import * as TDL from "./tdl.js?v=4";
 
 let state = load();
 let undoSnap = null;
@@ -17,6 +17,8 @@ const app = $("#app");
 const sheet = $("#sheet");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const won = P.won;
+/** 숫자가 아니면 NaN원 대신 가로줄. 모듈이 엇갈려 받아 온 자료가 비어도 티가 나게 */
+const money = (n) => (Number.isFinite(n) ? won(n) : "—");
 const signed = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + won(Math.abs(n));
 const WD = "일월화수목금토";
 const today = () => P.todayISO();
@@ -457,7 +459,7 @@ function viewSettings() {
       <p class="hint">적금·예금·보증금처럼 당장 쓸 수 없는 통장은 빼 두세요. 뺀 통장의 돈은 하루 금액 계산에 들어가지 않아요.</p>
       <ul class="acct-pick">${accounts().map((a) => `<li><label class="check">
         <input type="checkbox" name="acct" value="${esc(a.id)}" ${a.counted ? "checked" : ""}>
-        <span class="acct-name">${esc(a.name)}</span><span class="acct-bal">${won(a.balance)}</span>
+        <span class="acct-name">${esc(a.name)}</span><span class="acct-bal">${money(a.balance)}</span>
       </label></li>`).join("")}</ul>` : ""}
 
       <h3>남겨둘 돈</h3>

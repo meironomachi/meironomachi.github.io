@@ -1,5 +1,5 @@
 // 하루얼마 — 저장 (이 브라우저의 localStorage). 서버로 아무것도 보내지 않습니다.
-import { isISO, addDays, addMonths, todayISO } from "./plan.js";
+import { isISO, addDays, addMonths, todayISO } from "./plan.js?v=4";
 
 export const KEY = "haru-eolma:v1";
 
