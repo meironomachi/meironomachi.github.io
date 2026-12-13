@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정의 쓰기 퀴즈</title>
+<meta name="description" content="단어를 보고 정의를 직접 써 보면 의미 기준으로 채점해 주는 어휘 퀴즈. 나만의 단어장을 만들고, 틀린 단어를 더 자주 내는 간격 반복으로 복습합니다.">
+<meta name="theme-color" content="#5bcefa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235bcefa'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3E%E2%9C%8E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;
+--sky:#5bcefa;--pink:#f5a9b8;--skyD:#1e7fae;--pinkD:#c2577a;
+--bg:light-dark(#fff,#0f1a24);--ink:light-dark(#1b2633,#eef6fb);
+--band:light-dark(#e6f6fe,#13283a);--bandInk:var(--ink);--card:light-dark(#fff,#162433);--line:light-dark(#d4ebf6,#28425a);
+--soft:light-dark(#fdf1f4,#22283a);--mute:light-dark(#5b6b7a,#a9bccb);--hi:var(--pink);--ok:#1f8a5a;--mid:#b06d00;--bad:#c23b5a;
+--btn:light-dark(var(--skyD),var(--sky));--btnInk:light-dark(#fff,#0f1a24);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,.word{font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0}
+header{background:var(--band);color:var(--bandInk);padding:28px 16px 120px;position:relative}
+
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,48px)}
+header h1 span{color:light-dark(var(--pinkD),var(--pink))}
+header p{margin:6px 0 0;opacity:.85;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
+.stats b{font-weight:800;font-size:30px;display:block;line-height:1}
+.stats span{font-size:14px;opacity:.8}
+main{padding:0 16px 48px;margin-top:-96px;position:relative;z-index:1}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 32px light-dark(rgba(30,127,174,.14),rgba(0,0,0,.35))}
+.quiz{border-top:4px solid var(--sky)}
+.quiz .top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.word{font-size:clamp(40px,7vw,64px);margin:18px 0 6px;word-break:keep-all}
+.word mark{background:none;text-decoration:underline 8px var(--pink);text-underline-offset:2px;text-decoration-skip-ink:none;color:inherit;padding:0 4px}
+label{font-size:14px;color:var(--mute);display:block;margin:14px 0 6px}
+textarea,input{width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+button{font:inherit;font-weight:600;font-size:15px;line-height:1;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+button.main:hover:not(:disabled){box-shadow:0 0 0 3px var(--pink)}
+button:hover:not(:disabled):not(.main){border-color:var(--pink);background:var(--soft)}
+button:disabled{opacity:.5;cursor:default}
+.hint{font-size:13px;color:var(--mute)}
+.result{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.verdict{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.verdict b{font-weight:800;font-size:30px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;border-radius:5px;transition:width .5s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.ref{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:10px}
+.ref small{display:block;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:var(--soft);color:var(--ink);border:1px solid var(--pink);border-radius:999px;padding:3px 10px;font-size:14px}
+h2{font-size:28px;margin-bottom:4px}
+.list{list-style:none;margin:12px 0 0;padding:0;max-height:420px;overflow:auto}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.list strong{display:block}
+.list p{margin:0;font-size:14px;color:var(--mute)}
+.dots{display:flex;gap:3px;margin-top:4px}
+.dots i{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on:nth-child(odd){background:var(--sky)}.dots i.on:nth-child(even){background:var(--pink)}
+.list button{min-height:36px;padding:0 10px;font-size:13px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.empty{text-align:center;padding:30px 0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+footer{background:var(--band);color:var(--bandInk);padding:22px 16px;position:relative;font-size:14px}
+footer p{margin:0;opacity:.8}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>정의 <span>쓰기</span> 퀴즈</h1>
+  <p>단어를 보고 뜻을 내 말로 써 보세요. 표현이 달라도 의미가 맞으면 정답으로 채점합니다.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<main><div class="wrap grid">
+  <section class="card quiz" id="quiz" aria-live="polite"></section>
+
+  <aside class="card">
+    <h2>단어장</h2>
+    <div class="hint" id="mode">채점: 연결 확인 중…</div>
+    <form id="add">
+      <label for="nw">단어</label>
+      <input id="nw" autocomplete="off" required>
+      <label for="nd">기준 정의</label>
+      <textarea id="nd" required style="min-height:80px"></textarea>
+      <div class="row"><button class="main" type="submit">추가</button></div>
+    </form>
+    <details>
+      <summary>여러 개 한 번에 붙여 넣기</summary>
+      <label for="bulk">한 줄에 하나씩 <code>단어 : 정의</code> 형식으로 (탭으로 구분해도 됩니다)</label>
+      <textarea id="bulk" placeholder="관성 : 물체가 현재의 운동 상태를 유지하려는 성질"></textarea>
+      <div class="row"><button type="button" id="bulkBtn">모두 추가</button><span class="hint" id="bulkMsg"></span></div>
+    </details>
+    <ul class="list" id="list"></ul>
+  </aside>
+</div></main>
+<footer><div class="wrap"><p>정의 쓰기 퀴즈 · 단어장과 진도는 <b>이 브라우저</b>에 저장됩니다. 기록을 지우거나 다른 기기에서 열면 단어장이 따로 놉니다. · <a href="/">meiro.kr</a></p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5, GAP=[0,1,3,7,16];
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const SAMPLE=[
+ ['관성','물체가 외부의 힘을 받지 않는 한 현재의 운동 상태(정지 또는 등속 직선 운동)를 계속 유지하려는 성질'],
+ ['광합성','식물이 빛 에너지를 이용해 이산화탄소와 물로 포도당을 만들고 산소를 내보내는 과정'],
+ ['삼투','반투과성 막을 사이에 두고 용매가 농도가 낮은 쪽에서 높은 쪽으로 이동하는 현상'],
+ ['인플레이션','물가 수준이 전반적이고 지속적으로 오르는 현상으로, 같은 돈으로 살 수 있는 양이 줄어든다'],
+ ['은유','"A는 B이다"처럼 비교하는 말 없이 한 대상을 다른 대상에 빗대어 표현하는 수사법'],
+ ['기회비용','어떤 선택을 할 때 포기한 대안 가운데 가장 가치가 큰 것의 가치']
+];
+
+let items=[], sb=null, cur=null, graded=false, busy=false, sessionN=0;
+
+/* ---------- storage ---------- */
+const LK='defquiz-items-v1';
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(items))}catch(e){}};
+try{items=JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){items=[]}
+const persist=()=>saveLocal();
+const drop=()=>saveLocal();
+const newItem=(w,d)=>({id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),w,d,box:0,due:0,seen:0,ok:0});
+
+/* ---------- scheduling ---------- */
+function pick(){
+  if(!items.length)return null;
+  const t=today();
+  const pool=[...items].filter(i=>!cur||i.id!==cur.id||items.length===1);
+  pool.sort((a,b)=>((a.due>t)-(b.due>t))||(a.box-b.box)||(a.seen-b.seen)||Math.random()-.5);
+  return pool[0];
+}
+function schedule(it,verdict){
+  it.seen++;
+  if(verdict==='correct'){it.ok++;it.box=Math.min(4,it.box+1)}
+  else if(verdict==='wrong')it.box=0;
+  it.due=today()+GAP[it.box]*DAY;
+}
+
+/* ---------- grading ---------- */
+const STRIP=/(으로써|으로서|에서는|에게서|이라는|라는|으로|에서|에게|까지|부터|보다|처럼|이다|하는|하여|해서|하고|되는|된다|한다|은|는|이|가|을|를|의|에|와|과|도|로|만)$/;
+const toks=s=>[...new Set(s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).map(w=>w.replace(STRIP,'')).filter(w=>w.length>=2))];
+function localGrade(it,ans){
+  const ref=toks(it.d), a=ans.replace(/\s/g,'').toLowerCase();
+  const hit=ref.filter(k=>a.includes(k)), miss=ref.filter(k=>!a.includes(k));
+  const score=ref.length?Math.round(hit.length/ref.length*100):0;
+  const verdict=score>=60?'correct':score>=30?'partial':'wrong';
+  return {score,verdict,feedback:'기준 정의의 핵심어가 '+hit.length+'/'+ref.length+'개 들어 있습니다. (키워드 채점이라 표현이 다르면 점수가 낮게 나올 수 있어요.)',missing:miss.slice(0,6),local:true};
+}
+// 채점은 Supabase 엣지 함수(quiz-grade)가 한다. Anthropic API 키는 서버에만 있고
+// 이 페이지에는 드러나지 않는다. 로그인한 승인 회원만 쓸 수 있다.
+async function aiGrade(it,ans){
+  const {data,error}=await sb.functions.invoke('quiz-grade',{body:{word:it.w,ref:it.d,answer:ans}});
+  if(error||data?.error){
+    let msg=data?.error, status=error?.context?.status;
+    try{msg=msg??(await error.context.json()).error}catch(e){}
+    const err=new Error(msg||'채점하지 못했어요.');err.status=status;throw err;
+  }
+  const score=Math.max(0,Math.min(100,Math.round(Number(data.score)||0)));
+  const verdict=['correct','partial','wrong'].includes(data.verdict)?data.verdict:score>=80?'correct':score>=40?'partial':'wrong';
+  return {score,verdict,feedback:String(data.feedback||''),missing:Array.isArray(data.missing)?data.missing.map(String).slice(0,6):[]};
+}
+
+/* ---------- render ---------- */
+const V={correct:['정답','var(--ok)'],partial:['부분 정답','var(--mid)'],wrong:['다시 보기','var(--bad)']};
+function stats(){
+  const t=today(), due=items.filter(i=>i.due<=t).length, mastered=items.filter(i=>i.box>=3).length;
+  const seen=items.reduce((s,i)=>s+i.seen,0), ok=items.reduce((s,i)=>s+i.ok,0);
+  $('#stats').innerHTML=[[items.length,'단어'],[due,'오늘 복습'],[mastered,'숙달'],[seen?Math.round(ok/seen*100)+'%':'–','누적 정답률'],[sessionN,'이번에 푼 문제']]
+    .map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+}
+function list(){
+  $('#list').innerHTML=items.length?items.map(i=>`<li><div><strong>${esc(i.w)}</strong><p>${esc(i.d)}</p>
+    <div class="dots" title="숙달 단계 ${i.box}/4">${[1,2,3,4].map(n=>`<i class="${i.box>=n?'on':''}"></i>`).join('')}</div></div>
+    <button type="button" data-del="${esc(i.id)}" aria-label="${esc(i.w)} 삭제">삭제</button></li>`).join('')
+    :'<li class="empty" style="display:block">아직 단어가 없습니다.</li>';
+}
+function quiz(){
+  const q=$('#quiz');
+  if(!cur){
+    q.innerHTML=`<div class="empty"><p class="word" style="font-size:40px">단어장이 비어 있어요</p>
+      <p>오른쪽에서 단어와 정의를 추가하거나, 예시 단어로 바로 시작해 보세요.</p>
+      <div class="row" style="justify-content:center"><button class="main" id="seed">예시 단어 6개로 시작</button></div></div>`;
+    return;
+  }
+  const t=today();
+  q.innerHTML=`<div class="top"><span>숙달 ${cur.box}/4 · ${cur.seen?`${cur.seen}번 풀어 ${cur.ok}번 정답`:'처음 보는 단어'}</span><span>${cur.due>t?'복습 전 미리 풀기':'복습할 차례'}</span></div>
+    <p class="word"><mark>${esc(cur.w)}</mark></p>
+    <label for="ans">이 단어의 정의를 써 보세요</label>
+    <textarea id="ans" placeholder="내 말로 설명해도 됩니다"></textarea>
+    <div class="row"><button class="main" id="grade">채점하기</button><button id="skip">모르겠어요</button><span class="hint">Ctrl+Enter로 채점</span></div>
+    <div id="res"></div>`;
+  graded=false;
+  setTimeout(()=>$('#ans')?.focus({preventScroll:true}),0);
+}
+function showResult(r){
+  const [label,color]=V[r.verdict];
+  $('#res').innerHTML=`<div class="result">
+    <div class="verdict"><b style="color:${color}">${label}</b><span>${r.score}점${r.local?' · 키워드 채점':''}</span></div>
+    <div class="bar"><i style="width:0;background:${color}"></i></div>
+    <p style="margin:0">${esc(r.feedback)}</p>
+    ${r.missing.length?`<div class="hint" style="margin-top:10px">빠졌거나 고칠 부분</div><div class="chips">${r.missing.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
+    <div class="ref"><small>기준 정의</small>${esc(cur.d)}</div>
+    <div class="row"><button class="main" id="next">다음 단어</button><span class="hint">${r.verdict==='correct'?`${GAP[cur.box]}일 뒤 다시 나옵니다`:'곧 다시 나옵니다'}</span></div></div>`;
+  requestAnimationFrame(()=>{const i=$('#res .bar i');if(i){i.style.width=r.score+'%';if(r.verdict==='correct')i.style.background='var(--sky)'}});
+  $('#next').focus();
+}
+function all(){stats();list();quiz()}
+
+/* ---------- actions ---------- */
+async function grade(skip){
+  if(busy||graded||!cur)return;
+  const ans=skip?'':$('#ans').value.trim();
+  if(!skip&&!ans){$('#ans').focus();return}
+  busy=true;$('#grade').disabled=$('#skip').disabled=true;$('#ans').readOnly=true;
+  let r;
+  if(skip)r={score:0,verdict:'wrong',feedback:'괜찮아요. 기준 정의를 읽고 다음에 다시 도전해 보세요.',missing:[]};
+  else if(sb){
+    $('#res').innerHTML='<p class="hint result">Claude가 채점하는 중…</p>';
+    try{r=await aiGrade(cur,ans)}catch(e){
+      // 로그인이 풀렸거나 승인 회원이 아니면 다시 부르지 않는다
+      if(e.status===401||e.status===403){sb=null;mode()}
+      r=localGrade(cur,ans);
+      r.feedback=(e.message?e.message+' ':'')+'대신 키워드로 채점했습니다. '+r.feedback;
+    }
+  }else r=localGrade(cur,ans);
+  schedule(cur,r.verdict);sessionN++;graded=true;busy=false;
+  persist();stats();list();showResult(r);
+}
+function next(){cur=pick();quiz()}
+function addMany(pairs){
+  items.push(...pairs.map(([w,d])=>newItem(w,d)));saveLocal();
+  if(!cur){cur=pick();quiz()}
+  stats();list();
+}
+function mode(){
+  $('#mode').innerHTML=sb
+    ?'채점: Claude가 의미를 기준으로 채점합니다.'
+    :'채점: 키워드 일치 방식 · <a href="/saytqtul/#/auth">로그인</a>하면 Claude가 의미로 채점해요';
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='grade')grade(false);
+  else if(t.id==='skip')grade(true);
+  else if(t.id==='next')next();
+  else if(t.id==='seed')addMany(SAMPLE);
+  else if(t.id==='bulkBtn'){
+    const pairs=$('#bulk').value.split('\n').map(l=>{const m=l.match(/^\s*(.+?)\s*(?:\t|\s:\s|:|：| - )\s*(.+)$/);return m?[m[1].trim(),m[2].trim()]:null}).filter(Boolean);
+    $('#bulkMsg').textContent=pairs.length?pairs.length+'개 추가했습니다.':'형식에 맞는 줄이 없습니다.';
+    if(pairs.length){addMany(pairs);$('#bulk').value=''}
+  }
+  else if(t.dataset.del){
+    const id=t.dataset.del;items=items.filter(i=>i.id!==id);drop();
+    if(cur&&cur.id===id){cur=pick();quiz()}
+    stats();list();
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.id==='ans'){e.preventDefault();grade(false)}
+});
+$('#add').addEventListener('submit',e=>{
+  e.preventDefault();const w=$('#nw').value.trim(),d=$('#nd').value.trim();if(!w||!d)return;
+  addMany([[w,d]]);$('#nw').value='';$('#nd').value='';$('#nw').focus();
+});
+
+cur=pick();all();mode();
+
+/* ---------- 로그인 (meiro.kr 전체가 같은 계정을 씁니다) ---------- */
+const SUPABASE_URL='https://eonixnwmqpiktmcaeznf.supabase.co';
+// anon 키는 브라우저에 공개되는 키입니다. service_role 키는 절대 넣지 마세요.
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbml4bndtcXBpa3RtY2Flem5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MjU3OTMsImV4cCI6MjEwODMwMTc5M30.2N_5RvUGwQUrBYEwq2EvuAoYTqa8faA9bWf2ZdDmB2U';
+(async()=>{
+  // 로그인 흔적이 없으면 네트워크도 쓰지 않는다 (gate.js 와 같은 잣대)
+  const ref=new URL(SUPABASE_URL).hostname.split('.')[0];
+  let tok=null;try{tok=JSON.parse(localStorage.getItem('sb-'+ref+'-auth-token')||'null')}catch(e){}
+  if(!tok?.refresh_token)return;
+  try{
+    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
+    const c=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{flowType:'pkce',detectSessionInUrl:false,persistSession:true}});
+    const {data}=await c.auth.getSession();
+    if(data?.session?.user){sb=c;mode()}
+  }catch(e){/* 못 불러오면 키워드 채점 그대로 */}
+})();
+}
+</script>
+</body>
+</html>
