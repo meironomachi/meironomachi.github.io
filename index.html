@@ -127,25 +127,23 @@ main.wrap{padding-bottom:80px}
 .part-head h2{margin:0;font-size:25px;color:var(--g900)}
 .part-sub{color:var(--muted);font-size:14px;margin:6px 0 0}
 
-.repos{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
-.repos>li{aspect-ratio:1/1;display:flex;flex-direction:column;background:var(--card);
-  border:1px solid var(--line);border-top:5px solid var(--g600);border-radius:12px;transition:border-color .15s,box-shadow .15s;
-  scroll-margin-top:64px;min-width:0}
-.repos>li:hover{border-color:var(--g500);box-shadow:0 4px 14px rgba(0,49,176,.14)}
-a.repo{flex:1;display:flex;flex-direction:column;gap:8px;padding:22px 22px 12px;color:var(--ink);text-decoration:none;min-width:0}
-a:focus-visible{outline:3px solid var(--g500);outline-offset:2px}
-a.repo:focus-visible{outline-offset:-3px;border-radius:10px}
-.repo h3{margin:0;font-size:21px;color:var(--g800);line-height:1.35;text-wrap:balance}
-.repo p{margin:0;font-size:14.5px;color:var(--muted)}
-.repo .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.repo .chips span{background:var(--g50);border:1px solid var(--g200);border-radius:999px;padding:1px 10px;font-size:12.5px;color:var(--g800)}
-.repos .acts{display:flex;gap:8px;padding:0 22px 22px}
-.repos .acts a{flex:1;text-align:center;white-space:nowrap;text-decoration:none;font-weight:700;font-size:14.5px;
-  border-radius:8px;padding:8px 12px;border:1px solid var(--g600)}
-.repos .acts .read{color:var(--g700);background:var(--card);border-color:var(--g200)}
-.repos .acts .read:hover{background:var(--g50)}
-.repos .acts .solve{color:var(--on-accent);background:var(--g600)}
-.repos .acts .solve:hover{background:var(--g700)}
+/* LISTS: 휴대폰 홈 화면처럼 아이콘만. --c 는 사이트마다 다른 색 */
+.apps{list-style:none;margin:22px 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+.app{display:grid;justify-items:center;align-content:start;gap:8px;
+  padding:4px 2px;border-radius:14px;color:var(--ink);text-decoration:none;scroll-margin-top:64px}
+.app .icon{width:clamp(54px,15vw,62px);aspect-ratio:1;border-radius:26%;
+  display:grid;place-items:center;font-size:clamp(26px,7.5vw,30px);line-height:1;
+  background:color-mix(in srgb,var(--c) 16%,var(--card));
+  border:1px solid color-mix(in srgb,var(--c) 34%,transparent);
+  box-shadow:0 2px 6px rgba(0,0,0,.07);
+  transition:transform .13s ease,box-shadow .13s ease}
+.app:hover .icon,.app:focus-visible .icon{transform:translateY(-3px);
+  box-shadow:0 7px 18px color-mix(in srgb,var(--c) 34%,transparent)}
+.app .nm{font-size:12.5px;line-height:1.32;text-align:center;font-weight:600;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.app:hover .nm{color:var(--g700)}
+@media (prefers-reduced-motion: reduce){.app .icon{transition:none}.app:hover .icon{transform:none}}
 @media (max-width:680px){.hero h1{font-size:27px}}
 /* 한국 표준시 시계: 날짜는 작게, 시·분·초는 숫자마다 연한 회색 칸, 바뀔 때 페이드 */
 .kst{margin-top:44px;text-align:center}
@@ -202,8 +200,8 @@ a.repo:focus-visible{outline-offset:-3px;border-radius:10px}
 
   <section class="part" id="list">
     <div class="part-head"><h2>LISTS</h2></div>
-    <p class="part-sub">카드를 누르면 사이트로 이동합니다.</p>
-    <ul class="repos" id="repos"></ul>
+    <p class="part-sub">아이콘을 누르면 사이트로 이동합니다.</p>
+    <ul class="apps" id="apps"></ul>
   </section>
 
 </main>
@@ -212,106 +210,19 @@ a.repo:focus-visible{outline-offset:-3px;border-radius:10px}
 // 메인 페이지에 모을 때 항상 빼는 저장소 (사용자 요청)
 const EXCLUDE = ["deadlinekeeper"];
 
+// 아이콘 하나당 한 줄. name=앵커, nm=아이콘 아래 이름(짧게), title=눌러 보면 뜨는 설명, c=아이콘 색
 const REPOS = [
-  {
-    name: "saytqtul",
-    emoji: "📝",
-    title: "일기장",
-    desc: "로그인해서 쓰는 달력형 일기장. 날짜를 눌러 글을 쓰고, 지난 글을 고치고 댓글도 달 수 있어요.",
-    chips: ["달력에서 날짜 선택", "글 수정 · 댓글", "태그 관리"],
-    site: { label: "사이트 열기", href: "/saytqtul/" },
-    sub: null
-  },
-  {
-    name: "library",
-    emoji: "📚",
-    title: "MEIROBOOK",
-    desc: "다 읽은 책을 천천히 정리하고, 감상과 밑줄을 남겨 두는 서재.",
-    chips: ["표지 검색", "밀리의 서재 밑줄", "감상 질문 3가지"],
-    site: { label: "사이트 열기", href: "/library/" },
-    sub: null
-  },
-  {
-    name: "money",
-    emoji: "💵",
-    title: "$TDL",
-    desc: "수입과 지출, 예산을 한눈에 보는 가계부. 은행 거래내역 파일도 한 번에 가져와요.",
-    chips: ["이번 달 요약", "예산", "카카오뱅크 파일 가져오기"],
-    site: { label: "사이트 열기", href: "/money/" },
-    sub: null
-  },
-  {
-    name: "plan",
-    emoji: "₩",
-    title: "하루얼마",
-    desc: "지금 잔액과 들어올 돈·나갈 돈으로 오늘 쓸 수 있는 돈을 계산해요. 로그인하면 $TDL 가계부와 연동돼요.",
-    chips: ["오늘 쓸 수 있는 돈", "예상 잔액 그래프", "$TDL 연동"],
-    site: { label: "사이트 열기", href: "/plan/" },
-    sub: null
-  },
-  {
-    name: "define",
-    emoji: "✎",
-    title: "정의 쓰기 퀴즈",
-    desc: "단어를 보고 뜻을 내 말로 써 보면 의미가 맞는지 채점해 줘요. 틀린 단어는 곧 다시 나옵니다.",
-    chips: ["의미 기준 채점", "나만의 단어장", "간격 반복 복습"],
-    site: { label: "사이트 열기", href: "/define/" },
-    sub: null
-  },
-  {
-    name: "note",
-    emoji: "✍🏻",
-    title: "MEIRONOTE",
-    desc: "일기장 모양 그대로 글을 백업해 두는 곳. 폴더로 나누고, 자동 저장과 버전 기록으로 지난 글도 지켜요.",
-    chips: ["폴더", "자동 저장 · 버전 기록", "월간 글자 수"],
-    site: { label: "사이트 열기", href: "/note/" },
-    sub: null
-  },
-  {
-    name: "pay",
-    emoji: "💰",
-    title: "MEIROPAY",
-    desc: "큰 달력에 근무 시간을 적으면 이번 달 월급을 세전·세후로 계산해 줘요. 지난달과도 비교해요.",
-    chips: ["3.3% · 4대보험 · 세금 없음", "주휴·야간·연장수당", "전월 대비"],
-    site: { label: "사이트 열기", href: "/pay/" },
-    sub: null
-  },
-  {
-    name: "kctu2026",
-    emoji: "🗳️",
-    title: "2026 민주노총 직선 5기 선거",
-    desc: "후보조 네 팀의 표어와 대표 공약, 공약 묶음을 한 장씩 펼쳐 보는 비공식 선거 특보.",
-    chips: ["후보조 4팀", "대표 공약", "토론회 발언 비교"],
-    site: { label: "사이트 열기", href: "https://kctu2026.meiro.kr/" },
-    sub: null
-  },
-  {
-    name: "compass",
-    emoji: "🧭",
-    title: "테스트 모음",
-    desc: "풀어 보는 재미가 있는 것들. 정당·정책 스펙트럼, 추억의 노래 가사 퀴즈, 국어정서법 평가.",
-    chips: ["정당 스펙트럼", "노래 가사 퀴즈", "국어정서법"],
-    site: { label: "사이트 열기", href: "/compass/" },
-    sub: { label: "정당 스펙트럼", href: "/compass/spectrum/" }
-  },
-  {
-    name: "middle-korean",
-    emoji: "📜",
-    title: "중세 한국어 사전",
-    desc: "후기 중세국어(15~16세기)의 어휘와 조사·어미를 찾아보는 사전. 중세어로도 현대어로도 찾을 수 있어요.",
-    chips: ["표제어 969개", "조사·어미 표", "현대 한글로 변환"],
-    site: { label: "사이트 열기", href: "https://16s-kr.meiro.kr/" },
-    sub: null
-  },
-  {
-    name: "bioscience",
-    emoji: "🔬",
-    title: "생명과학의 세계 교안 요약",
-    desc: "2~12주차 교안을 정리한 사이트. 주차별 요약, 문제 풀기, A4 PDF를 한 곳에서 볼 수 있어요.",
-    chips: ["주차별 요약 11개", "주차당 60문제", "A4 PDF"],
-    site: { label: "사이트 열기", href: "/bioscience/" },
-    sub: { label: "문제 풀기", href: "/bioscience/quiz/" }
-  }
+  { name: "saytqtul",       emoji: "📝",  nm: "일기장",        c: "#d98324", href: "/saytqtul/",                 title: "일기장 — 달력에서 날짜를 눌러 쓰는 일기장" },
+  { name: "library",        emoji: "📚",  nm: "MEIROBOOK",     c: "#2f7d55", href: "/library/",                  title: "MEIROBOOK — 다 읽은 책의 감상과 밑줄을 모아 두는 서재" },
+  { name: "money",          emoji: "💵",  nm: "$TDL",          c: "#1f8a5a", href: "/money/",                    title: "$TDL — 수입·지출·예산을 한눈에 보는 가계부" },
+  { name: "plan",           emoji: "₩",   nm: "하루얼마",      c: "#0031b0", href: "/plan/",                     title: "하루얼마 — 오늘 쓸 수 있는 돈을 계산하는 소비 계획" },
+  { name: "define",         emoji: "✎",   nm: "정의 퀴즈",     c: "#2a9bc4", href: "/define/",                   title: "정의 쓰기 퀴즈 — 단어의 뜻을 내 말로 써 보는 어휘 퀴즈" },
+  { name: "note",           emoji: "✍🏻", nm: "MEIRONOTE",     c: "#7b5ea7", href: "/note/",                     title: "MEIRONOTE — 폴더와 버전 기록이 있는 글 백업" },
+  { name: "pay",            emoji: "💰",  nm: "MEIROPAY",      c: "#c08418", href: "/pay/",                      title: "MEIROPAY — 근무 시간으로 월급을 세전·세후로 계산" },
+  { name: "kctu2026",       emoji: "🗳️", nm: "민주노총 선거", c: "#e3001b", href: "https://kctu2026.meiro.kr/", title: "2026 민주노총 직선 5기 선거 — 비공식 선거 특보" },
+  { name: "compass",        emoji: "🧭",  nm: "테스트 모음",   c: "#1f6feb", href: "/compass/",                  title: "테스트 모음 — 정당 스펙트럼, 노래 가사 퀴즈, 국어정서법" },
+  { name: "middle-korean",  emoji: "📜",  nm: "중세 한국어",   c: "#8a6a3d", href: "https://16s-kr.meiro.kr/",   title: "중세 한국어 사전 — 후기 중세국어 어휘와 조사·어미" },
+  { name: "bioscience",     emoji: "🔬",  nm: "생명과학 교안", c: "#1f8a7a", href: "/bioscience/",               title: "생명과학의 세계 교안 요약 — 주차별 요약과 문제" },
 ].filter(r => !EXCLUDE.includes(r.name));
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -325,20 +236,15 @@ document.getElementById("theme").addEventListener("click", () => {
 
 // 이모지를 누르면 그 사이트로 바로 감 (예전에는 아래 카드로만 내려갔음)
 document.getElementById("nav").innerHTML =
-  REPOS.map(r => `<a class="emo" href="${r.site.href}" title="${esc(r.title)} 열기" aria-label="${esc(r.title)} 열기">${r.emoji}</a>`).join("");
+  REPOS.map(r => `<a class="emo" href="${r.href}" title="${esc(r.title)}" aria-label="${esc(r.nm)} 열기">${r.emoji}</a>`).join("");
 
 document.getElementById("meta").innerHTML = `<span>사이트 ${REPOS.length}개</span>`;
 
-document.getElementById("repos").innerHTML = REPOS.map(r => `
-  <li id="repo-${r.name}"><a class="repo" href="${r.site.href}">
-    <h3>${esc(r.title)}</h3>
-    <p>${esc(r.desc)}</p>
-    <div class="chips">${r.chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>
-  </a>
-  <div class="acts">
-    ${r.site ? `<a class="solve" href="${r.site.href}">${esc(r.site.label)}</a>` : ""}
-    ${r.sub ? `<a class="read" href="${r.sub.href}">${esc(r.sub.label)}</a>` : ""}
-  </div></li>`).join("");
+document.getElementById("apps").innerHTML = REPOS.map(r => `
+  <li id="repo-${r.name}"><a class="app" href="${r.href}" style="--c:${esc(r.c)}" title="${esc(r.title)}">
+    <span class="icon" aria-hidden="true">${r.emoji}</span>
+    <span class="nm">${esc(r.nm)}</span>
+  </a></li>`).join("");
 
 // 한국 표준시 시계 (기기 시계 기준). 숫자가 바뀌는 칸만 페이드로 바꿈
 (() => {
