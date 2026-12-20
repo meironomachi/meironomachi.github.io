@@ -143,6 +143,26 @@ main.wrap{padding-bottom:80px}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .app:hover .nm{color:var(--g700)}
 @media (prefers-reduced-motion: reduce){.app .icon{transition:none}.app:hover .icon{transform:none}}
+/* 로그인하지 않았을 때 LISTS 자리에 뜨는 로그인 창 (다른 사이트로 보내지 않고 여기서 바로 들어감) */
+.lock{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 20px;max-width:380px}
+.lock h3{margin:0;font-size:18px}
+.lock .lock-sub{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.lock form{display:grid;gap:12px;margin-top:18px}
+.lock .field{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.lock input{font:inherit;font-size:15px;padding:10px 12px;border-radius:9px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.lock input:focus-visible{outline:3px solid var(--g500);outline-offset:1px}
+.lock .lock-btn{font:inherit;font-weight:700;font-size:15px;padding:11px;border:0;border-radius:9px;
+  background:var(--g600);color:var(--on-accent);cursor:pointer;margin-top:2px}
+.lock .lock-btn:hover{background:var(--g700)}
+.lock .lock-btn:disabled{opacity:.5;cursor:default}
+.lock .lock-err{margin:12px 0 0;font-size:13.5px;color:#d4342c}
+.lock .lock-err:empty{display:none}
+.lock .lock-foot{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.lock .lock-foot+.lock-foot{margin-top:6px}
+.lock .lock-foot a{color:var(--g700);font-weight:600}
+.lock .lock-foot .dot{padding:0 6px;color:var(--line)}
 @media (max-width:680px){.hero h1{font-size:27px}}
 /* 한국 표준시 시계: 날짜는 작게, 시·분·초는 숫자마다 연한 회색 칸, 바뀔 때 페이드 */
 .kst{margin-top:44px;text-align:center}
@@ -199,7 +219,23 @@ main.wrap{padding-bottom:80px}
 
   <section class="part" id="list">
     <div class="part-head"><h2>LISTS</h2></div>
-    <p class="part-sub">아이콘을 누르면 사이트로 이동합니다.</p>
+    <p class="part-sub" id="list-sub">아이콘을 누르면 사이트로 이동합니다.</p>
+    <div class="lock" id="list-lock" hidden>
+      <h3>🔒 로그인</h3>
+      <p class="lock-sub">일기장·$TDL과 같은 계정으로 들어가요.</p>
+      <form id="lock-form">
+        <label class="field">이메일
+          <input id="lock-email" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false">
+        </label>
+        <label class="field">비밀번호
+          <input id="lock-pw" type="password" minlength="6" required autocomplete="current-password">
+        </label>
+        <button class="lock-btn" type="submit">로그인</button>
+      </form>
+      <p class="lock-err" id="lock-err" role="alert"></p>
+      <p class="lock-foot">계정이 없으면 <a href="/saytqtul/#/auth">일기장에서 가입</a>해 주세요.</p>
+      <p class="lock-foot"><a href="/saytqtul/#/find-id">아이디(이메일) 찾기</a><span class="dot" aria-hidden="true">·</span><a href="/saytqtul/#/forgot">비밀번호 찾기</a></p>
+    </div>
     <ul class="apps" id="apps"></ul>
   </section>
 
@@ -234,17 +270,74 @@ document.getElementById("theme").addEventListener("click", () => {
   try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
 });
 
-// 이모지를 누르면 그 사이트로 바로 감 (예전에는 아래 카드로만 내려갔음)
-document.getElementById("nav").innerHTML =
-  REPOS.map(r => `<a class="emo" href="${r.href}" title="${esc(r.title)}" aria-label="${esc(r.nm)} 열기">${r.emoji}</a>`).join("");
+// 로그인했을 때만 사이트 목록을 보여 줌. 판정은 저장된 로그인 기록으로 바로 해서 깜빡이지 않게 함
+const AUTH_KEY = "sb-eonixnwmqpiktmcaeznf-auth-token";
+const signedIn = () => {
+  try { const t = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); return !!(t && t.refresh_token); }
+  catch (e) { return false; }
+};
 
-document.getElementById("meta").innerHTML = `<span>사이트 ${REPOS.length}개</span>`;
+function drawList() {
+  const open = signedIn();
+  // 이모지를 누르면 그 사이트로 바로 감 (예전에는 아래 카드로만 내려갔음)
+  document.getElementById("nav").innerHTML = !open ? "" :
+    REPOS.map(r => `<a class="emo" href="${r.href}" title="${esc(r.title)}" aria-label="${esc(r.nm)} 열기">${r.emoji}</a>`).join("");
 
-document.getElementById("apps").innerHTML = REPOS.map(r => `
-  <li id="repo-${r.name}"><a class="app" href="${r.href}" style="--c:${esc(r.c)}" title="${esc(r.title)}">
-    <span class="icon" aria-hidden="true">${r.emoji}</span>
-    <span class="nm">${esc(r.nm)}</span>
-  </a></li>`).join("");
+  document.getElementById("meta").innerHTML = open
+    ? `<span>사이트 ${REPOS.length}개</span>` : `<span>로그인하면 목록이 열려요</span>`;
+
+  document.querySelector(".hero .solve").textContent = open ? "LISTS 보기 →" : "로그인하러 가기 →";
+  document.getElementById("list-sub").textContent = open
+    ? "아이콘을 누르면 사이트로 이동합니다." : "로그인하면 사이트 목록이 열립니다.";
+  document.getElementById("list-lock").hidden = open;
+
+  document.getElementById("apps").innerHTML = !open ? "" : REPOS.map(r => `
+    <li id="repo-${r.name}"><a class="app" href="${r.href}" style="--c:${esc(r.c)}" title="${esc(r.title)}">
+      <span class="icon" aria-hidden="true">${r.emoji}</span>
+      <span class="nm">${esc(r.nm)}</span>
+    </a></li>`).join("");
+}
+drawList();
+
+// 로그인 창. 다른 사이트로 보내지 않고 이 쪽에서 바로 들어감 (연결은 TODAY 칸이 만든 것을 같이 씀)
+(() => {
+  const form = document.getElementById("lock-form");
+  const err = document.getElementById("lock-err");
+  const btn = form.querySelector(".lock-btn");
+  const client = async () => {
+    if (window.__meiroSb) return window.__meiroSb;
+    const got = await new Promise(res => {
+      const t = setTimeout(() => res(null), 6000);
+      addEventListener("meiro-sb", () => { clearTimeout(t); res(window.__meiroSb); }, { once: true });
+    });
+    if (got) return got;
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm");
+    window.__meiroSb = createClient(
+      "https://eonixnwmqpiktmcaeznf.supabase.co",
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbml4bndtcXBpa3RtY2Flem5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MjU3OTMsImV4cCI6MjEwODMwMTc5M30.2N_5RvUGwQUrBYEwq2EvuAoYTqa8faA9bWf2ZdDmB2U",
+      { auth: { persistSession: true, flowType: "pkce" } });
+    dispatchEvent(new Event("meiro-sb"));
+    return window.__meiroSb;
+  };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.textContent = "";
+    btn.disabled = true; btn.textContent = "들어가는 중…";
+    try {
+      const sb = await client();
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById("lock-email").value.trim(),
+        password: document.getElementById("lock-pw").value,
+      });
+      if (error) throw error;
+      location.reload(); // 목록과 TODAY 칸을 로그인한 상태로 다시 그림
+      return;
+    } catch (e2) {
+      err.textContent = "로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.";
+    }
+    btn.disabled = false; btn.textContent = "로그인";
+  });
+})();
 
 // 한국 표준시 시계 (기기 시계 기준). 숫자가 바뀌는 칸만 페이드로 바꿈
 (() => {
@@ -275,7 +368,7 @@ document.getElementById("apps").innerHTML = REPOS.map(r => `
 })();
 </script>
 
-<script type="module" src="/today.js?v=1"></script>
+<script type="module" src="/today.js?v=2"></script>
 <script type="module" src="/feedback.js?v=1"></script>
 </body>
 </html>
