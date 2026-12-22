@@ -1,4 +1,5 @@
 import { NODES, ROWS, EDGES, SOFT, SOURCES, CAVEAT, REGIONS } from "./data.js?v=3";
+import { initTheme } from "../../meiro.js?v=1";
 
 const app = document.getElementById("app");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -6,16 +7,7 @@ const byId = (id) => NODES.find((n) => n.id === id);
 const byRegion = (id) => REGIONS.find((r) => r.id === id);
 const colorOf = (n) => `var(--${n.side === "both" ? "both" : n.side})`;
 
-/* 테마 (meiro.kr 공통 키를 같이 씀) */
-(() => {
-  const btn = document.getElementById("theme");
-  btn.onclick = () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
-    try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
-  };
-})();
+initTheme(); // 밝기 단추는 /meiro.js 가 맡음 ([data-act="theme"])
 
 /* ---------- 계보도 ---------- */
 function nodeCard(n) {

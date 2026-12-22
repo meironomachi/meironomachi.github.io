@@ -66,7 +66,7 @@ footer p{margin:0 0 6px}
 </style>
 </head>
 <body>
-<button class="theme" id="theme" type="button" aria-label="밝기 바꾸기">◐</button>
+<button class="theme" id="theme" data-act="theme" type="button" aria-label="라이트/다크 모드 바꾸기" title="라이트/다크 모드 바꾸기">◐</button>
 
 <div class="wrap">
   <header>
@@ -106,18 +106,11 @@ footer p{margin:0 0 6px}
 </div>
 
 <script>
-// 밝기는 메인 홈페이지와 같은 칸을 쓴다
+// 저장된 밝기를 그리기 전에 미리 입힘 (바깥 파일로 빼면 한 번 깜빡여서 여기 둠)
 (function () {
-  var root = document.documentElement;
-  try { var v = localStorage.getItem("meiro-theme"); if (v) root.dataset.theme = v; } catch (e) {}
-  document.getElementById("theme").addEventListener("click", function () {
-    var dark = root.dataset.theme
-      ? root.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
-    try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch (e) {}
-  });
+  try { var v = localStorage.getItem("meiro-theme"); if (v) document.documentElement.dataset.theme = v; } catch (e) {}
 })();
 </script>
+<script type="module">import { initTheme } from "/meiro.js?v=1"; initTheme();</script>
 </body>
 </html>

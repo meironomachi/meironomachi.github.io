@@ -4,11 +4,9 @@ import { monthSummary as moneyMonth, won } from "/money/js/money.js";
 import { monthSummary as payMonth } from "/pay/js/pay.js";
 import * as tm from "/todomate.js";
 
-const SUPABASE_URL = "https://eonixnwmqpiktmcaeznf.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbml4bndtcXBpa3RtY2Flem5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MjU3OTMsImV4cCI6MjEwODMwMTc5M30.2N_5RvUGwQUrBYEwq2EvuAoYTqa8faA9bWf2ZdDmB2U";
+import { esc, client as newClient } from "./meiro.js?v=1";
 
 const box = document.getElementById("today");
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pad = (n) => String(n).padStart(2, "0");
 const kst = (d = new Date()) => { const k = new Date(d.getTime() + 9 * 3600000); return `${k.getUTCFullYear()}-${pad(k.getUTCMonth() + 1)}-${pad(k.getUTCDate())}`; };
 const kstDayOf = (iso) => kst(new Date(iso));
@@ -17,11 +15,7 @@ const dot = (s) => s.replaceAll("-", ".");
 
 async function client() {
   if (window.__TODAY_TEST_CLIENT__) return window.__TODAY_TEST_CLIENT__;
-  if (window.__meiroSb) return window.__meiroSb;
-  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm");
-  window.__meiroSb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, flowType: "pkce" } });
-  dispatchEvent(new Event("meiro-sb")); // 아래 FEEDBACK 칸도 같은 연결을 씀
-  return window.__meiroSb;
+  return newClient(); // 아래 FEEDBACK 칸도 같은 연결을 씀
 }
 
 // 1,000줄씩 끝까지 읽음

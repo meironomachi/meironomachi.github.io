@@ -5,9 +5,9 @@
 // 로그인돼 있지 않으면 지금까지처럼 이 브라우저(localStorage)에만 저장한다.
 //
 // 잔액 셈(거래 후 잔액 기반)처럼 미묘한 규칙은 베끼지 않고 money.js 를 그대로 쓴다.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../../money/js/config.js?v=4";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, signedIn } from "../../meiro.js?v=1";
 import { accountBalance, isReal, kstDay, kstMonth, shiftMonth, recurringActive, recurringDay }
-  from "../../money/js/money.js?v=4";
+  from "../../money/js/money.js?v=202612221618";
 
 /** $TDL 에서 온 것임을 알리는 id 앞머리. 하루얼마가 혼자 만든 id 와 구별한다 */
 export const TX = "tx:";
@@ -15,16 +15,8 @@ export const REC = "rec:";
 export const fromTdl = (id) => String(id ?? "").startsWith(TX) || String(id ?? "").startsWith(REC);
 const txId = (id) => String(id).slice(TX.length);
 
-const REF = new URL(SUPABASE_URL).hostname.split(".")[0];
-const AUTH_KEY = `sb-${REF}-auth-token`;
-
-/** 로그인 흔적이 있나. 네트워크를 쓰지 않고 먼저 본다 (gate.js 와 같은 잣대) */
-export function hasSession() {
-  try {
-    const s = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
-    return !!(s && s.refresh_token);
-  } catch { return false; }
-}
+/** 로그인 흔적이 있나. 네트워크를 쓰지 않고 먼저 본다 */
+export const hasSession = signedIn;
 
 let sb = null;
 let user = null;

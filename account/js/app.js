@@ -1,4 +1,5 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202610241614";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612221618";
+import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 // meiro.kr의 로그인하는 사이트(일기장, MEIROBOOK, $TDL, MEIRONOTE, MEIROPAY)가 함께 쓰는 회원 관리
 const PHOTO_BUCKET = "diary-photos";
@@ -60,14 +61,8 @@ const go = (hash, replace = false) => {
 };
 
 /* ---------- 테마 (meiro.kr 공통) ---------- */
-const themeButton = (extra = "") => `<button class="btn ghost sm theme-btn ${extra}" type="button" data-act="theme" aria-label="라이트/다크 모드 바꾸기" title="라이트/다크 모드 바꾸기"><span class="moon">${icon("moon")}</span><span class="sun">${icon("sun")}</span></button>`;
-document.addEventListener("click", (e) => {
-  if (!e.target.closest('[data-act="theme"]')) return;
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem("meiro-theme", root.dataset.theme); } catch { /* 테마 기억은 선택 사항 */ }
-});
+const themeButton = (extra = "") => `<button class="btn ghost sm theme-btn ${extra}" type="button" data-act="theme" aria-label="${THEME_LABEL}" title="${THEME_LABEL}"><span class="moon">${icon("moon")}</span><span class="sun">${icon("sun")}</span></button>`;
+initTheme(); // 밝기 단추는 /meiro.js 가 맡음 ([data-act="theme"])
 
 /* ---------- 공통 틀 ---------- */
 function shell(current, inner, counts = {}) {
@@ -395,8 +390,7 @@ async function start() {
     app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주세요.</p></div></main>';
     return;
   }
-  sb = window.__ACCOUNT_TEST_CLIENT__ ?? (await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm"))
-    .createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true } });
+  sb = await meiroClient(window.__ACCOUNT_TEST_CLIENT__);
   const { data } = await sb.auth.getSession();
   state.user = data.session?.user ?? null;
   // 이메일 변경 확인 메일의 링크로 돌아온 경우

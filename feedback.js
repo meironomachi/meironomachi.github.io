@@ -1,10 +1,7 @@
 // meiro.kr 공통 FEEDBACK: 페이지 맨 아래에 붙는 의견 보내기 칸
 // 로그인했으면 설정된 닉네임으로(서버가 정함), 아니면 닉네임을 적어서 보냄. 관리자는 회원 관리 → 피드백에서 읽음.
 // 사이트가 만든 Supabase 연결(window.__meiroSb)이 있으면 그걸 쓰고, 없으면(메인 페이지) 직접 연결함.
-const SUPABASE_URL = "https://eonixnwmqpiktmcaeznf.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbml4bndtcXBpa3RtY2Flem5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MjU3OTMsImV4cCI6MjEwODMwMTc5M30.2N_5RvUGwQUrBYEwq2EvuAoYTqa8faA9bWf2ZdDmB2U";
-
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+import { esc, sharedClient, client as newClient } from "./meiro.js?v=1";
 
 const css = `
 .meiro-fb{max-width:960px;margin:56px auto 0;padding:32px max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left));
@@ -31,16 +28,8 @@ const css = `
 async function client() {
   if (window.__meiroSb) return window.__meiroSb;
   // 사이트 앱이 있는 페이지(또는 data-meiro-sb-wait 표시가 있는 페이지)는 그 연결을 잠깐 기다림 (같은 로그인을 두 번 관리하지 않게)
-  if (document.getElementById("app") || document.querySelector("[data-meiro-sb-wait]")) {
-    const got = await new Promise((res) => {
-      const t = setTimeout(() => res(null), 6000);
-      addEventListener("meiro-sb", () => { clearTimeout(t); res(window.__meiroSb); }, { once: true });
-    });
-    if (got) return got;
-  }
-  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm");
-  window.__meiroSb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, flowType: "pkce" } });
-  return window.__meiroSb;
+  if (document.getElementById("app") || document.querySelector("[data-meiro-sb-wait]")) return sharedClient();
+  return newClient();
 }
 
 async function mount() {

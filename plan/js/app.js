@@ -1,7 +1,7 @@
 // 하루얼마 — 화면
-import * as P from "./plan.js?v=4";
-import { load, save, uid, exportJSON, importJSON, sampleState, defaultState } from "./store.js?v=4";
-import * as TDL from "./tdl.js?v=4";
+import * as P from "./plan.js?v=6";
+import { load, save, uid, exportJSON, importJSON, sampleState, defaultState } from "./store.js?v=6";
+import * as TDL from "./tdl.js?v=6";
 
 let state = load();
 let undoSnap = null;
