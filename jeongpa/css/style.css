@@ -147,3 +147,16 @@ footer { border-top: 1px solid var(--border); margin-top: 20px; padding: 22px 0 
   .near { grid-template-columns: 1fr; }
   .near a.next { text-align: left; }
 }
+
+/* ---- 지역연합 ---- */
+.regions .lead { margin: 0 0 14px; font-size: 14px; color: var(--muted-fg); }
+.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.rcard { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: inherit;
+  background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--border);
+  border-radius: 12px; padding: 12px 14px; transition: transform .12s, border-color .12s; }
+.rcard:hover, .rcard:focus-visible { transform: translateY(-2px); border-color: var(--mc); outline: none; }
+.rcard.big { border-left-color: var(--mc); }
+.rcard b { font-size: 15.5px; }
+.rcard .area { font-size: 12px; color: var(--muted-fg); }
+.rcard .one { margin-top: 5px; font-size: 13px; }
+.back { display: flex; gap: 8px; flex-wrap: wrap; }
