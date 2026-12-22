@@ -424,7 +424,7 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!svg
     svg.querySelectorAll(`.ln path[data-l="${i}"]`).forEach(p=>p.classList.add('on'));
     pts=[...svg.querySelectorAll('.st circle')].filter(c=>c.dataset.l.split(' ').includes(i));
     pts.forEach(c=>c.classList.add('on'));const set=new Set(pts.map(c=>c.dataset.n));
-    svg.querySelectorAll('.lbl text').forEach(t=>{if(set.has(t.textContent))t.classList.add('on')});
+    svg.querySelectorAll('.lbl text').forEach(t=>{if(set.has(t.dataset.n||t.textContent))t.classList.add('on')});
   }else{const g=svg.querySelector(`.pl g[data-p="${b.dataset.k}"]`);if(g){g.classList.add('on');pts=[...g.querySelectorAll('circle')];
     g.querySelectorAll('path').forEach(p=>{const L=p.getTotalLength();for(let t=0;t<=1;t+=.25){const q=p.getPointAtLength(L*t);pts.push({getAttribute:a=>a==='cx'?q.x:q.y})}})}}
   if(!pts.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pts.forEach(c=>{const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
@@ -452,7 +452,11 @@ const subOf=(name,g)=>{const m=SUB[name];if(!m)return'';return [...new Set(g.fil
 let RETRO=false;const RED1='#D6282F',KUKC='#0052A4';
 // 레트로 노선도: 1호선 서울~청량리는 옛 빨간색, 일산선·과천선·안산선은 국철(1호선) 색
 const RSEG=[['0','서울','청량리',RED1],['2','지축','대화',KUKC],['3','남태령','오이도',KUKC]];
-function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);
+// 그 역을 지나는 노선 가운데 옛 이름이 적힌 것을 먼저 쓴다 (노선별 이름이 더 예전 것)
+const mapOld=(n)=>{for(const s of (SIGNS&&SIGNS[n])||[]){if(s.plan)continue;const o=OLDN[s.l+'|'+n];if(o)return o[0]}return OLDN[n]?OLDN[n][0]:n};
+function retroNames(on){if(!svg||!SIGNS)return;
+  svg.querySelectorAll('.lbl text').forEach(t=>{if(!t.dataset.n)t.dataset.n=t.textContent;t.textContent=on?mapOld(t.dataset.n):t.dataset.n})}
+function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);retroNames(RETRO);
   if(!RETRO||svg.dataset.rtDone)return;svg.dataset.rtDone='1';
   const pos=n=>{const c=svg.querySelector(`.st circle[data-n="${CSS.escape(n)}"]`);return c?[+c.getAttribute('cx'),+c.getAttribute('cy')]:null};
   const samp=p=>{if(p._s)return p._s;const L=p.getTotalLength(),st=6,n=Math.ceil(L/st)+1,a=new Float32Array(n*3);for(let k=0;k<n;k++){const t=Math.min(k*st,L),q=p.getPointAtLength(t);a[k*3]=q.x;a[k*3+1]=q.y;a[k*3+2]=t}return p._s={a,n,L}};
