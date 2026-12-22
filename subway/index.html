@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수도권 전철 노선도 최종</title>
+<meta name="claude:search" content="수도권 전철 25개 노선과 659개 역을 모두 담은 노선도. 실제 지형을 따른 버전과 2호선을 둥근 사각형으로 두고 선을 곧게 편 도식 버전을 오가며 볼 수 있고, 역을 검색하면 운영사별 서체로 만든 역명판이 나온다. 공사 중인 개통 예정 노선을 점선으로 겹쳐 볼 수 있고, 급행 버튼으로 노선별 급행 정차역만 골라 볼 수 있다. 서울 지하철 노선도, 역명판.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:SeoulNamsan;src:url(fonts/SeoulNamsan-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:SeoulNamsan;src:url(fonts/SeoulNamsan-ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:KorailNew;src:url(fonts/Korail-300.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:KorailNew;src:url(fonts/Korail.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:KorailNew;src:url(fonts/Korail-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:JihacheolR;src:url(fonts/JihacheolFull.woff2) format('woff2');font-display:swap}
+@font-face{font-family:KorailOld;src:url(fonts/KorailOld.woff2) format('woff2');font-display:swap}
+@font-face{font-family:DXGothic30;src:url(fonts/DXGothic30.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Jihacheol;src:url(fonts/Jihacheol.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light dark;--paper:light-dark(#fbf8f1,#16181b);--ink:light-dark(#1d1d1b,#ece9e2);--mute:light-dark(#6d6a63,#9a978f);--river:light-dark(#d7e7ef,#1d3340);--bar:light-dark(rgba(251,248,241,.94),rgba(22,24,27,.94));--line:light-dark(#e3ded3,#2b2e33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--ui);overflow:hidden}
+button,input{font:inherit;color:var(--ink)}
+button{min-height:40px;padding:0 13px;border:1px solid var(--line);background:var(--paper);border-radius:20px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid #00A84D;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;inset:0 0 auto 0;z-index:3;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;background:var(--bar);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+h1{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h1 small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:3px}
+.tools{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px}
+input{height:40px;width:140px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--paper);font-size:16px}
+#err{position:fixed;top:118px;left:14px;z-index:4;color:#c0392b;font-size:13px}
+@media(max-width:600px){#zin,#zout{display:none}h1 small{display:none}input{width:120px}.tools{margin-inline-start:0}header button{padding:0 11px}}
+</style>
+<header>
+<h1>수도권 전철 노선도<small id="sub">25개 노선 · 659개 역</small></h1>
+<div class="tools">
+<input id="q" list="names" placeholder="역 찾기" aria-label="역 이름 검색" autocomplete="off"><datalist id="names"></datalist>
+<div class="seg" role="group" aria-label="지도 형태"><button id="mSchem" aria-pressed="true">도식</button><button id="mGeo" aria-pressed="false">지형</button></div>
+<button id="plan" aria-pressed="false">개통 예정 노선</button>
+<button id="xpBtn" aria-pressed="false">급행</button>
+<button id="opBtn" aria-pressed="false">운영사</button>
+<button id="ttBtn" aria-pressed="true">첫막차</button><button id="rtBtn" aria-pressed="false" title="옛 역명판 보기">레트로</button><button id="all">전체</button>
+<button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button>
+</div>
+<div id="xleg" hidden><div class="xchips"></div><div class="xinfo"></div></div>
+</header>
+<div id="err" role="status"></div>
+
+<style>
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage svg{width:100%;height:100%;display:block}
+#stage .sb{fill:none;stroke:#8f8a80;stroke-width:2.2;stroke-dasharray:10 6 2 6;stroke-linejoin:round;opacity:.75}
+#stage.dim .sb{opacity:.3}
+#stage .rv{fill:none;stroke:var(--river);stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
+#stage .ln path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+#stage .tl line{stroke:var(--ink);stroke-width:10;stroke-linecap:round;opacity:.18}
+#stage .st circle{fill:var(--paper);stroke-width:2.4;cursor:pointer;transition:opacity .2s}
+#stage .st circle.x{stroke:var(--ink)}
+#stage text{paint-order:stroke;stroke:var(--paper);stroke-linejoin:round;pointer-events:none}
+#stage .r{font-size:10.5px;font-weight:500;fill:var(--mute);stroke-width:3px}
+#stage .i{font-size:12.5px;font-weight:600;fill:var(--ink);stroke-width:3.5px}
+#stage .pl{display:none}
+#stage.planon .pl{display:inline}
+#stage .pl path{fill:none;stroke-width:6;stroke-dasharray:10 7;stroke-linecap:round;stroke-linejoin:round}
+#stage .pl circle{fill:var(--paper);stroke-width:2.4;cursor:pointer}
+#stage .pl text{font-size:10.5px;fill:var(--ink);font-style:italic;stroke-width:3px}
+#stage.hl .ln path:not(.on),#stage.hl .pl g:not(.on){opacity:.1}
+#stage.hl .st circle:not(.on){opacity:.25}
+#stage.hl .lbl text:not(.on){opacity:.25}
+.ping{fill:none;stroke:#D4003B;stroke-width:3;animation:ping 1.4s ease-out 3}
+@keyframes ping{from{r:6;opacity:1}to{r:40;opacity:0}}
+#loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+</style>
+<div id="stage" aria-label="노선도. 끌어서 이동하고 두 손가락이나 휠로 확대합니다. 역을 누르면 역명판이 나옵니다."><div id="loading">노선도를 펼치는 중…</div></div>
+
+<style>
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(8px);padding:12px 0 14px;transform:translateY(110%);transition:transform .25s}
+#sheet.open{transform:none}
+#sheet .top{display:flex;align-items:center;gap:8px;padding:0 16px 10px}
+#sheet .top b{font-size:15px;font-weight:600}
+#sheet .top span{font-size:12px;color:var(--mute)}
+#sheet .top button{margin-inline-start:auto;min-height:36px}
+.signs{display:flex;gap:12px;overflow-x:auto;padding:4px 16px 6px;scroll-snap-type:x mandatory}
+.sign{flex:none;width:min(330px,82vw);scroll-snap-align:start;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.12);color:#111;position:relative}
+.sign .tag{position:absolute;top:8px;right:8px;font:600 11px/1 var(--ui);background:#111;color:#fff;padding:4px 7px;border-radius:10px}
+.sign .nb{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.sign .nb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sign .nb span:last-child{text-align:right}
+
+.sm{background:#fff;font-family:SeoulNamsan,var(--ui)}
+.sm .main{display:flex;align-items:center;justify-content:center;gap:12px;padding:22px 16px 18px}
+.sm .no{width:42px;height:42px;border-radius:50%;border:4px solid var(--c);display:grid;place-items:center;font-size:15px;font-weight:800;flex:none}
+.sm .nm{font-size:36px;font-weight:800;letter-spacing:-.01em;line-height:1}
+.sm .nb{background:var(--c);color:var(--t);padding:9px 14px;font-weight:500}
+
+.kr{background:#f4f6f8;font-family:KorailNew,var(--ui)}
+.kr .stripe{height:9px;background:var(--c)}
+.kr .main{display:flex;align-items:center;gap:10px;padding:18px 16px 12px}
+.kr .badge{background:var(--c);color:var(--t);border-radius:4px;padding:4px 8px;font-size:13px;flex:none}
+.kr .nm{font-size:34px;font-weight:600;line-height:1;color:#0b2a4a}
+.kr .nb{font-weight:600}
+.kr .nb{padding:10px 16px 14px;color:#38475a;border-top:1px solid #dfe4ea}
+
+.ic{background:#fff;font-family:"Gothic A1",var(--ui);display:grid;grid-template-columns:62px 1fr}
+.ic .side{background:var(--c);color:var(--t);display:grid;place-items:center;font-weight:800;font-size:13px;text-align:center;padding:6px;line-height:1.2}
+.ic .main{padding:16px 14px 6px}
+.ic .nm{font-size:32px;font-weight:900;letter-spacing:-.02em;line-height:1}
+.ic .nb{grid-column:2;padding:8px 14px 14px;color:#444;font-weight:700;font-size:13px}
+
+.sbd{background:#fff;font-family:var(--ui);border:3px solid var(--c);border-radius:8px}
+.sbd .main{display:flex;align-items:center;gap:10px;padding:18px 16px 10px}
+.sbd .dx{background:var(--c);color:var(--t);font:700 13px/1 var(--ui);padding:6px 8px;border-radius:3px;flex:none}
+.sbd .nm{font-family:Jihacheol,"Gothic A1",sans-serif;font-weight:400;font-size:36px;line-height:1}
+.sbd .nb{padding:8px 16px 14px;color:#333;font-weight:600;border-top:2px solid var(--c)}
+.etc{background:#fff;font-family:var(--ui);border-top:8px solid var(--c)}
+.etc .main{padding:16px 16px 8px}
+.etc .ln{font-size:12px;color:#555}
+.etc .nm{font-size:32px;font-weight:700;line-height:1.1}
+.etc .nb{padding:8px 16px 14px;color:#444;font-weight:600}
+.etc.plan{border-top-style:dashed;background:#fdfdfb}
+.sign.multi{width:max-content;min-width:min(360px,86vw)}
+.sm.multi .main{gap:14px}.sm .nos{display:flex;gap:6px;flex:none}
+.sm.multi .no{width:40px;height:40px;font-size:14px}
+.sm.multi .nb{background:var(--c);color:var(--t);padding:8px 14px}
+.sm.multi .nb+.nb{border-top:2px solid #fff}
+.kr .badges{display:flex;flex-direction:column;gap:4px;flex:none}
+.kr .row,.ic .row{display:flex;align-items:center;border-top:1px solid #dfe4ea}
+.kr .row i,.ic .row i{width:6px;align-self:stretch;flex:none}
+.kr.multi .nb,.ic.multi .nb{flex:1;border-top:0;padding:9px 14px;color:#38475a}
+.ic.multi{display:grid;grid-template-columns:62px 1fr}
+.ic .side.multi{display:flex;flex-direction:column;padding:0}
+.ic .side.multi div{flex:1;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.2;padding:6px}
+.ic .rows{grid-column:1/3}
+.nmw{display:flex;flex-direction:column;gap:4px;min-width:0}
+.nmw .en{font:500 13px/1.1 var(--ui);color:#5b6470;letter-spacing:0}
+.sm .nmw{align-items:flex-start}
+.ic .side small{display:block;font-size:11px;font-weight:700;margin-top:3px;opacity:.9}
+
+.sign.ls{background:#fff;border:3px solid var(--c);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sign.ls .stripe{display:none}
+.sign.ls .main{background:var(--mb,var(--c));color:var(--mt,var(--t));justify-content:flex-start;padding:18px 16px 16px}
+.sign.ls .nm{color:inherit}
+.sign.ls .nmw .en{color:inherit;opacity:.82}
+.sign.ls.multi .main{padding-right:30%}
+.sign.ls .no{background:#fff;color:#111;border:0;box-shadow:none;width:auto;min-width:40px;height:40px;padding:0 8px;border-radius:20px;display:flex;align-items:center;justify-content:center;line-height:1;padding-top:1px;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.sign.ls .no{color:#111;font-weight:800}
+.sign.ls .badge{background:#fff;color:var(--c);font-weight:700}
+.sign.ls .no.ring,.sign.ls .badge.ring{box-shadow:inset 0 0 0 3px var(--c)}
+.sign.ls .badge{padding:6px 9px;min-width:44px;box-sizing:border-box}
+.sign.ls .badge{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.sign.ls .nb{background:#fff;color:#222;border-top:0;padding:10px 14px;font-weight:600}
+.sign.ls .nb .ar{color:var(--c);font-weight:400}
+.sign .nb .ar{font-weight:inherit}
+.signs{align-items:flex-start}
+.sign{width:max-content;min-width:min(330px,82vw);max-width:none}
+.sign>:not(.main):not(.tag):not(.stripe):not(.rmid):not(.rtop){width:0;min-width:100%;box-sizing:border-box}
+.nm{white-space:nowrap}
+/* ---- retro signs ---- */
+#stage.rt text{font-family:DXGothic30,sans-serif;font-weight:400}
+#stage .rto{pointer-events:none}
+#stage:not(.rt) .rto{display:none}
+#stage.rt .st circle.rc0{stroke:#D6282F}
+#stage.rt .st circle.rc1,#stage.rt .st circle.rc2{stroke:#0052A4}
+.sign.rsm{background:#fff;color:#111;border:1px solid #cfcfcf;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.14);font-family:JihacheolR,Jihacheol,sans-serif;overflow:hidden}
+.sign.rsm .rtop{display:flex;align-items:center;gap:14px;padding:16px 18px 12px}
+.sign.rsm .rno{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c);color:var(--t);display:flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:-.03em}
+.sign.rsm .rno.long{width:auto;min-width:46px;padding:0 8px;border-radius:23px;box-sizing:border-box}
+.rnmw{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.sign.rsm .rnm{font-size:40px;white-space:nowrap;letter-spacing:.02em}
+.rnmw .rsub{font-size:16px;white-space:nowrap;margin-top:2px}
+.rnmw .rhj{font:600 14px/1.2 "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;white-space:nowrap;margin-top:3px;opacity:.85}
+.rnmw .ren{font-size:14px;margin-top:2px}
+.sign.rsm .rbar{display:flex;justify-content:space-between;gap:12px;background:var(--c);color:var(--t);padding:9px 14px;font-size:17px}
+.sign.rsm .rbar .go,.sign.rkr .go{all:unset;cursor:pointer}
+.sign.rsm .rbar .go:active,.sign.rkr .go:active{opacity:.6}
+.sign.rkr .rnb .go{display:flex;flex-direction:column;align-items:inherit;gap:1px}
+.sign.rkr .rnb>div{align-items:flex-start}
+.owr{font-size:12px;font-weight:600;line-height:1.4;padding:7px 12px 2px;color:var(--c)}
+.sign .row>.owr{flex:1 0 100%;padding-left:20px}
+.sign.rkr{background:#1b1b1d;color:#fff;font-family:KorailOld,KorailNew,sans-serif;border-radius:3px;border-right:7px solid #1f9c86;box-shadow:0 6px 16px rgba(0,0,0,.25);overflow:hidden}
+.sign.rkr .rlogo{padding:9px 14px 3px;font:italic 800 13px/1 Arial,Helvetica,sans-serif;letter-spacing:.02em}
+.sign.rkr .rlogo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sign.rkr .rln{font:400 13px/1 KorailOld,KorailNew,sans-serif;font-style:normal;letter-spacing:.08em;background:var(--c);color:var(--t);padding:4px 8px 3px;border-radius:3px}
+.sign.rkr .rlogo i{display:inline-block;width:.72em;height:.72em;border:2.5px solid #fff;border-radius:50%;vertical-align:-.04em;margin:0 .03em;box-sizing:border-box}
+.sign.rkr .rule{height:3px;margin:3px 14px 6px}
+.sign.rkr .rule.o{background:#e8792b;width:58%;margin-left:auto;margin-right:auto}
+.sign.rkr .rule.b{background:#2a78d6;margin:7px 0 0}
+.sign.rkr .rmid{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 14px 0}
+.sign.rkr .rnm{font-size:var(--fs,30px);letter-spacing:var(--ls,.42em);margin-right:calc(-1 * var(--ls,.42em));white-space:nowrap;line-height:1.05}
+.sign.rkr .rhj{font:500 14px/1.2 "Noto Serif CJK KR","Apple SD Gothic Neo",serif;letter-spacing:var(--hs,.9em);margin-right:calc(-1 * var(--hs,.9em));margin-top:3px;white-space:nowrap}
+.sign.rkr .ren{font:700 13px/1.2 Arial,Helvetica,sans-serif;margin-top:3px}
+.sign.rkr .rsub{font-size:13px;margin-top:2px;opacity:.85;white-space:nowrap}
+.sign.rkr .rnb{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.sign.rkr .rnb>div{padding:6px 12px 8px;display:flex;flex-direction:column;gap:2px}
+.sign.rkr .rnb>div+div{border-left:4px solid #2a78d6;align-items:flex-end;text-align:right}
+.sign.rkr .rnb .n{font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.sign.rkr .rnb .h{font:500 10.5px/1.2 "Noto Serif CJK KR",serif;letter-spacing:.2em;white-space:nowrap}
+.sign.rkr .rnb .e{font:700 10px/1.2 Arial,Helvetica,sans-serif}
+.sign.rkr .rnb .a{font:700 16px/1 Arial,sans-serif;margin-top:2px}
+.sign.rkr .rnb .one{margin-bottom:4px}
+.sign.rkr .xpr,.sign.rkr .tt{background:#26262a;color:#eee;border-top:1px solid #3a3a3e}
+.sign.rkr .tt .ttd button{background:#2f2f34;color:#ddd;border-color:#555}
+.sign.rkr .tt .ttd button[aria-pressed=true]{background:#eee;color:#111}
+.sign.rsm .xpr,.sign.rsm .tt{font-family:var(--ui)}
+.nmw .sub{white-space:nowrap;font-size:16px;font-weight:600;line-height:1.15;margin-top:-1px}
+.sign.ls .nmw .sub{color:inherit}
+.nmw .hj{white-space:nowrap}
+.nmw .hj{font-size:13px;font-weight:500;line-height:1.15;letter-spacing:.02em;color:#5b6470}
+.sign.ls .nmw .hj{color:inherit;opacity:.82}
+.sign.ls.multi .main{padding-right:var(--pr,112px)}
+.nb .go{all:unset;cursor:pointer;border-radius:4px;padding:1px 3px;margin:-1px -3px}
+.nb .go:hover,.nb .go:focus-visible{background:rgba(0,0,0,.07);outline:none}
+.nb .go:active{background:rgba(0,0,0,.14)}
+.sign.gg{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;border:3px solid var(--c);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sign.gg .main{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-top:10px solid var(--c)}
+.sign.gg .ggno{font-weight:800;background:var(--c);color:#fff;font-size:17px;min-width:44px;height:40px;padding:0 9px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none}
+.sign.gg .nm{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1;color:#111}
+.sign.gg .nmw .en{font-weight:500;letter-spacing:0}
+.sign.gg .nb{background:#fff;color:#111;border-top:1px solid #e2e2e2;padding:10px 14px;font-weight:600}
+.sign.gg .nb .ar{color:var(--c)}
+body.nott .tt{display:none}
+.sign.ls>.nb{border-bottom:1px solid #e6e6e6}
+.sign.ls .row{display:flex;align-items:center;border-top:1px solid #e6e6e6}
+.sign.ls .row:first-of-type{border-top:0}
+.sign.ls .row i{width:6px;align-self:stretch;flex:none}
+.sign.ls .row .nb{flex:1;background:#fff;color:#222}
+.sign.ls .xpr,.sign.ls .tt{background:#fff}
+.legendop{padding:6px 16px 0;font-size:11.5px;color:var(--mute)}
+</style>
+<section id="sheet" aria-live="polite" aria-label="역명판">
+<div class="top"><b id="sname"></b><span id="sinfo"></span><button id="sclose">닫기</button></div>
+<div class="signs" id="signs"></div>
+<div class="legendop">서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·GTX-A·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</div>
+</section>
+
+<style>
+#xleg{flex:1 0 100%;min-width:0}
+#xleg .xchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#xleg .xchips::-webkit-scrollbar{display:none}
+#xleg .xc{flex:none;display:flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
+#xleg .xc i{width:16px;height:4px;border-radius:2px;background:var(--c)}
+#xleg .xc[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--t)}
+#xleg .xc[aria-pressed=true] i{background:currentColor}
+#xleg .xinfo{max-height:84px;overflow-y:auto;font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.45}
+#xleg .xinfo:empty{display:none}
+#xleg .xinfo b{color:var(--ink);font-weight:600}
+#stage .xcap{display:none}
+#stage.xpall .xcap{display:inline}
+#stage .xcap path{fill:none;stroke-linecap:round}
+#stage .xcap .co{stroke:#2b2b2b;stroke-width:10}
+#stage .xcap .ci{stroke:#fff;stroke-width:6.6}
+#stage.xpall .xov.xb{display:none}
+#stage.xpall.xpB .xov.xb{display:inline}
+#xleg .xc:disabled{opacity:1;cursor:default}
+#xleg .xc.sel{border-style:dashed}
+#stage .ov>g{display:none}
+#stage .ov path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#stage .xov path{stroke-width:4}
+#stage.xpone .xov.on path{stroke-width:6}
+#stage.xpone .xov.on circle{r:4.6px}
+#stage .xov circle{stroke:#fff;stroke-width:1.3}
+#stage .oov circle{fill:var(--paper);stroke-width:2.4}
+#stage.dim .ln path,#stage.dim .pl{opacity:.13}
+#stage.dim .tl line{opacity:.1}
+#stage.dim .st circle{opacity:.18}
+#stage.dim .lbl text{opacity:.35}
+#stage.xpall .xov{display:inline}
+#stage.xpone .xov{display:none}
+#stage.xpone .xov.on{display:inline}
+#stage.opv .oov.on{display:inline}
+.xbtn .sw{display:inline-block;width:14px;height:4px;border-radius:2px;background:var(--c);vertical-align:middle;margin-inline-end:8px}
+#stage.xp .ln path:not(.on){opacity:.07}
+#stage.xp .tl line,#stage.xp .pl{opacity:.05}
+#stage.xp .st circle:not(.xs):not(.xl){opacity:.12}
+#stage.xp .st circle.xl{opacity:.45}
+#stage.xp .st circle.xs{stroke:var(--ink);stroke-width:4;r:11px;opacity:1}
+#stage.xp .lbl text:not(.xs){opacity:.12}
+#stage.xp .lbl text.xs{font-size:22px;font-weight:700;fill:var(--ink);opacity:1;stroke-width:5px}
+#xsheet{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:62vh;display:flex;flex-direction:column;background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .25s}
+#xsheet.open{transform:none}
+#xsheet .top{display:flex;align-items:center;gap:8px;padding:12px 16px 8px}
+#xsheet .top b{font-size:15px;font-weight:600}
+#xsheet .top button{margin-inline-start:auto;min-height:36px}
+#xlist{overflow-y:auto;padding:0 16px 16px}
+.xg{margin:8px 0 4px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.xg i{width:16px;height:6px;border-radius:3px;background:var(--c)}
+.xbtn{display:block;width:100%;text-align:left;border-radius:10px;margin:4px 0;padding:8px 12px;min-height:44px;white-space:normal}
+.xbtn small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.xbtn[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--t)}
+.xbtn[aria-pressed=true] small{color:inherit;opacity:.85}
+#xstops{display:none;padding:0 16px 16px;overflow-y:auto}
+#xsheet.sel #xstops{display:block}#xsheet.sel #xlist{display:none}
+.xrow{display:flex;flex-wrap:wrap;gap:4px 0;font-size:14px;line-height:1.6}
+.xrow span{white-space:nowrap}
+.xrow span.m{font-weight:700}
+.xrow span.a{color:var(--mute);font-size:13px}
+.xrow span+span::before{content:"›";margin:0 6px;color:var(--mute);font-weight:400}
+.xdesc{font-size:12.5px;color:var(--mute);margin:2px 0 10px}
+</style>
+<section id="osheet" class="xsh" aria-label="운영사">
+<div class="top"><b id="otitle">운영사</b><button id="oback" style="display:none">목록</button><button id="oclose">닫기</button></div>
+<div id="olist"></div>
+<div id="ostops"></div>
+</section>
+<style>
+#osheet{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:62vh;display:flex;flex-direction:column;background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .25s}
+#osheet.open{transform:none}
+#osheet .top{display:flex;align-items:center;gap:8px;padding:12px 16px 8px}
+#osheet .top b{font-size:15px;font-weight:600}
+#osheet .top button{margin-inline-start:auto;min-height:36px}
+#olist,#ostops{overflow-y:auto;padding:0 16px 16px}
+#ostops{display:none}#osheet.sel #ostops{display:block}#osheet.sel #olist{display:none}
+.obtn{display:block;width:100%;text-align:left;border-radius:10px;margin:4px 0;padding:8px 12px;min-height:44px;white-space:normal}
+.obtn small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.olines{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.olines i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c)}
+.oitem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.oitem i{flex:none;width:6px;height:22px;border-radius:3px;background:var(--c)}
+.tt{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 12px 10px;font-size:12.5px;align-items:center}
+.tt .ttr{grid-column:1;display:grid;grid-template-columns:2.8em 1fr;align-items:baseline}
+.tt .tts{display:flex;flex-wrap:wrap;gap:2px 12px}
+.tt .ttr em{font-style:normal;font-weight:700;opacity:.7;min-width:2.4em}
+.tt .ttr b{font-variant-numeric:tabular-nums;font-weight:700}
+.tt .ttd{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:3px}
+.tt .ttd button{min-height:24px;padding:1px 8px;font-size:11.5px;border-radius:999px}
+.tt .ttd button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sign .row>.tt{flex:1 0 100%;padding-left:20px}
+.sign .row{flex-wrap:wrap}.sign .row>.nb{flex:1 1 calc(100% - 12px)}.sign .row>.xpr{flex:1 0 100%;padding-left:20px}
+.xpr{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 12px 8px;font-size:12px}
+.xpr b{font-weight:700;margin-inline-end:2px;opacity:.75}
+.xpr span{border-radius:999px;padding:2px 8px;background:var(--c);color:var(--t);line-height:1.3}
+</style>
+<style>
+footer{position:fixed;inset:auto 0 0 0;z-index:3;background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px 0 8px;font-size:13px}
+.chip i{width:18px;height:6px;border-radius:3px;background:var(--c)}
+.chip.p i{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--t)}
+.chip[aria-pressed=true] i{background:var(--t)}
+.chip small{opacity:.7;font-size:11px}
+.note{padding:0 14px 10px;font-size:12px;color:var(--mute)}
+.note a{color:inherit}
+</style>
+<footer>
+<div class="chips" id="chips" role="group" aria-label="노선 강조"></div>
+<div class="note">역 데이터: <a href="https://github.com/minseok852/subway-etl">subway-etl</a>(공공데이터 기반, MIT) · 한강·개통 예정 노선 위치는 근사치</div>
+</footer>
+
+<script>
+{
+const stage=document.getElementById('stage'),chips=document.getElementById('chips'),err=document.getElementById('err');
+let META,SIGNS,svg,vb,full,mode='schem',planOn=false,active=null;const cache={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+function fitTo(cx,cy,w){const r=stage.clientHeight/stage.clientWidth;vb={x:cx-w/2,y:cy-w*r/2,w,h:w*r};setVB()}
+function zoomAt(f,px,py){const rect=stage.getBoundingClientRect();const fx=(px-rect.left)/rect.width,fy=(py-rect.top)/rect.height;const nw=Math.min(Math.max(vb.w*f,120),full.w*1.6);const k=nw/vb.w;vb.x+=(vb.w-nw)*fx;vb.y+=(vb.h-vb.h*k)*fy;vb.w=nw;vb.h*=k;setVB()}
+const home=()=>fitTo(-20,40,Math.max(760,Math.min(1100,stage.clientWidth*1.3)));
+const RLN={'1호선':'국철/1호선','3호선':'3호선/국철(일산선)','4호선':'4호선/국철(과천·안산선)'};
+function renderChips(){
+  const L=META.lines.map(([n,c],i)=>`<button class="chip" style="--c:${c};--t:${ink(c)}" data-i="${i}" aria-pressed="false"><i></i>${esc(RETRO&&RLN[n]||n)}</button>`);
+  const P=planOn?META.planned.map(([k,n,c,w])=>`<button class="chip p" style="--c:${c};--t:${ink(c)}" data-k="${k}" aria-pressed="false"><i></i>${esc(n)} <small>${esc(w)}</small></button>`):[];
+  chips.innerHTML=P.concat(L).join('');active=null;stage.classList.remove('hl');
+}
+async function load(m){
+  if(!cache[m]){const r=await fetch(m+'.svg');if(!r.ok)throw new Error(r.status);cache[m]=await r.text()}
+  const keep=svg&&vb?{cx:vb.x+vb.w/2,cy:vb.y+vb.h/2,w:vb.w}:null;
+  stage.innerHTML=cache[m];svg=stage.querySelector('svg');svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  const [x,y,w,h]=svg.getAttribute('viewBox').split(' ').map(Number);full={x,y,w,h};
+  keep?fitTo(keep.cx,keep.cy,keep.w):home();
+  stage.classList.toggle('planon',planOn);
+  if(typeof retroMap==='function')retroMap();
+}
+Promise.all([fetch('meta.json').then(r=>r.json()),fetch('signs.json').then(r=>r.json())]).then(([m,s])=>{
+  META=m;SIGNS=s;renderChips();
+  const names=Object.keys(SIGNS).sort((a,b)=>a.localeCompare(b,'ko'));
+  document.getElementById('names').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+  return load(mode);
+}).catch(()=>{stage.innerHTML='<div id="loading">노선도를 불러오지 못했어요. 새로고침해 주세요.</div>'});
+
+const ptrs=new Map();let last=null,pinch=null,moved=0;
+stage.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});last={x:e.clientX,y:e.clientY};pinch=null;moved=0});
+stage.addEventListener('pointermove',e=>{
+  if(!svg||!ptrs.has(e.pointerId))return;
+  if(ptrs.size===1&&moved<6){moved+=Math.abs(e.clientX-last.x)+Math.abs(e.clientY-last.y);if(moved>=6)stage.setPointerCapture(e.pointerId)}
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const rect=stage.getBoundingClientRect();
+  if(ptrs.size===2){moved=99;const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    if(pinch){zoomAt(pinch.d/d,mx,my);const s=vb.w/rect.width;vb.x-=(mx-pinch.mx)*s;vb.y-=(my-pinch.my)*s;setVB()}pinch={d,mx,my};return}
+  if(last){const s=vb.w/rect.width;vb.x-=(e.clientX-last.x)*s;vb.y-=(e.clientY-last.y)*s;setVB();last={x:e.clientX,y:e.clientY}}});
+const up=e=>{ptrs.delete(e.pointerId);pinch=null;const p=[...ptrs.values()][0];last=p?{x:p.x,y:p.y}:null};
+stage.addEventListener('pointerup',e=>{const t=e.target;if(moved<6&&t.tagName==='circle'&&t.dataset.n){showSign(t.dataset.n,t.dataset.pl);ping(+t.getAttribute('cx'),+t.getAttribute('cy'))}up(e)});
+stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoomAt(Math.exp(e.deltaY*0.0015),e.clientX,e.clientY)},{passive:false});
+const mid=()=>{const r=stage.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+document.getElementById('zin').onclick=()=>svg&&zoomAt(0.7,...mid());
+document.getElementById('zout').onclick=()=>svg&&zoomAt(1.43,...mid());
+
+document.getElementById('all').onclick=()=>{if(!svg)return;const r=stage.clientHeight/stage.clientWidth;fitTo(full.x+full.w/2,full.y+full.h/2+20,Math.max(full.w,full.h/r)*1.02)};
+const mS=document.getElementById('mSchem'),mG=document.getElementById('mGeo');
+function setMode(m){if(m===mode||!META)return;mode=m;mS.setAttribute('aria-pressed',m==='schem');mG.setAttribute('aria-pressed',m==='geo');const keepSel=null;load(m).then(()=>{renderChips();if(xpSel!==null)applyXP(xpSel);if(typeof opSel!=='undefined'&&opSel!==null)applyOP(opSel)}).catch(()=>{err.textContent='지도를 바꾸지 못했어요'})}
+mS.onclick=()=>setMode('schem');mG.onclick=()=>setMode('geo');
+const planBtn=document.getElementById('plan');
+function setPlan(on){planOn=on;planBtn.setAttribute('aria-pressed',on);stage.classList.toggle('planon',on);if(META)renderChips()}
+planBtn.onclick=()=>setPlan(!planOn);
+
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!svg)return;const id=b.dataset.i??('p:'+b.dataset.k);
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b&&active!==id?'true':'false'));
+  svg.querySelectorAll('.on').forEach(el=>el.classList.remove('on'));
+  if(active===id){active=null;stage.classList.remove('hl');return}
+  active=id;stage.classList.add('hl');let pts=[];
+  if(b.dataset.i!==undefined){const i=b.dataset.i;
+    svg.querySelectorAll(`.ln path[data-l="${i}"]`).forEach(p=>p.classList.add('on'));
+    pts=[...svg.querySelectorAll('.st circle')].filter(c=>c.dataset.l.split(' ').includes(i));
+    pts.forEach(c=>c.classList.add('on'));const set=new Set(pts.map(c=>c.dataset.n));
+    svg.querySelectorAll('.lbl text').forEach(t=>{if(set.has(t.textContent))t.classList.add('on')});
+  }else{const g=svg.querySelector(`.pl g[data-p="${b.dataset.k}"]`);if(g){g.classList.add('on');pts=[...g.querySelectorAll('circle')];
+    g.querySelectorAll('path').forEach(p=>{const L=p.getTotalLength();for(let t=0;t<=1;t+=.25){const q=p.getPointAtLength(L*t);pts.push({getAttribute:a=>a==='cx'?q.x:q.y})}})}}
+  if(!pts.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pts.forEach(c=>{const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
+  const r=stage.clientHeight/stage.clientWidth;fitTo((x0+x1)/2,(y0+y1)/2+20,Math.max(x1-x0,(y1-y0)/r)*1.25+120)});
+
+const sheet=document.getElementById('sheet'),signsEl=document.getElementById('signs');
+const goB=a=>a.map(n=>`<button class="go" data-go="${esc(n)}" aria-label="${esc(n)}역으로 이동">${esc(n)}</button>`).join(' · ');
+const nb=(a,b)=>`<div class="nb"><span>${a.length?'<b class="ar">◀</b> '+goB(a):''}</span><span>${b.length?goB(b)+' <b class="ar">▶</b>':''}</span></div>`;
+const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return (0.2126*L(r)+0.7152*L(g)+0.0722*L(b))>0.36?'#1d1d1b':'#fff'};
+function signHTML(name,s){
+  if(RETRO&&!s.plan&&s.op==='sm'&&s.l!=='9호선')return retroSM(name,s);
+  if(RETRO&&!s.plan&&s.op==='kr'&&s.l==='3호선'&&!KR_NEW.has(name))return retroSM(name,s);
+  if(RETRO&&!s.plan&&s.op==='kr'&&!KR_NEW.has(name))return retroKR(name,s);
+  const tag=s.plan?`<span class="tag">개통 예정 ${esc(s.plan)}</span>`:'';const c=`style="--c:${s.c};--t:${ink(s.c)}"`;
+  if(s.l==='김포골드라인'||(s.l==='공항철도'&&!s.plan))return `<div class="sign gg" ${c}>${tag}<div class="main"><span class="ggno">${esc(s.no||'G')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
+  if(s.op==='sm'||s.op==='slm'||s.op==='ic'||(s.l==='우이신설선'&&!s.plan))return `<div class="sign sm ls" ${c}>${tag}<div class="main">${s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no">${esc(s.l.replace(/호선.*/,''))}</span>`}${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
+  if(s.op==='kr'||s.op==='gtx'||s.op==='shr')return `<div class="sign kr ls${s.op!=='kr'?' '+s.op:''}" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${esc(s.no||s.l)}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
+  if(s.op==='sbd')return `<div class="sign sbd" ${c}>${tag}<div class="main"><span class="dx">${esc(s.no||'DX')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
+  if(s.op==='ic')return `<div class="sign ic" ${c}>${tag}<div class="side">${esc(s.l.replace('인천 ','인천<br>'))}${s.no?'<small>'+esc(s.no)+'</small>':''}</div><div class="main">${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`.replace(esc(s.l.replace('인천 ','인천<br>')),s.l.replace('인천 ','인천<br>'));
+  return `<div class="sign etc${s.plan?' plan':''}" ${c}>${tag}<div class="main"><div class="ln">${esc(s.l)}${s.no?' · '+esc(s.no):''}</div>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
+}
+let HJ={};fetch('hanja.json').then(r=>r.json()).then(d=>{HJ=d;if(curName&&sheet.classList.contains('open')){const sl=signsEl.scrollLeft;showSign(curName,curPlan);signsEl.scrollLeft=sl}}).catch(()=>{});
+let SUB={};fetch('subname.json').then(r=>r.json()).then(d=>{SUB=d;if(curName&&sheet.classList.contains('open')){const sl=signsEl.scrollLeft;showSign(curName,curPlan);signsEl.scrollLeft=sl}}).catch(()=>{});
+const subOf=(name,g)=>{const m=SUB[name];if(!m)return'';return [...new Set(g.filter(s=>!s.plan).map(s=>m[s.l]).filter(Boolean).flatMap(x=>x.split(' · ')))].join(' · ')};
+let RETRO=false;const RED1='#D6282F',KUKC='#0052A4';
+// 레트로 노선도: 1호선 서울~청량리는 옛 빨간색, 일산선·과천선·안산선은 국철(1호선) 색
+const RSEG=[['0','서울','청량리',RED1],['2','지축','대화',KUKC],['3','남태령','오이도',KUKC]];
+function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);
+  if(!RETRO||svg.dataset.rtDone)return;svg.dataset.rtDone='1';
+  const pos=n=>{const c=svg.querySelector(`.st circle[data-n="${CSS.escape(n)}"]`);return c?[+c.getAttribute('cx'),+c.getAttribute('cy')]:null};
+  const samp=p=>{if(p._s)return p._s;const L=p.getTotalLength(),st=6,n=Math.ceil(L/st)+1,a=new Float32Array(n*3);for(let k=0;k<n;k++){const t=Math.min(k*st,L),q=p.getPointAtLength(t);a[k*3]=q.x;a[k*3+1]=q.y;a[k*3+2]=t}return p._s={a,n,L}};
+  const near=(s,x,y,lo=-1,hi=1e18)=>{let bd=1e18,bt=0;for(let k=0;k<s.n;k++){const t=s.a[k*3+2];if(t<lo||t>hi)continue;const dx=s.a[k*3]-x,dy=s.a[k*3+1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;bt=t}}return[bd,bt]};
+  const circles=[...svg.querySelectorAll('.st circle')];
+  RSEG.forEach(([l,A,B,col],si)=>{const pa=pos(A),pb=pos(B);if(!pa||!pb)return;let best=null;
+    svg.querySelectorAll(`.ln path[data-l="${l}"]`).forEach(p=>{const s=samp(p);const [da,ta]=near(s,...pa),[db,tb]=near(s,...pb);const sc=da+db;if(!best||sc<best.sc)best={p,s,sc,a:Math.min(ta,tb),b:Math.max(ta,tb)}});
+    if(!best||best.sc>400)return;const o=best.p.cloneNode();o.classList.add('rto');o.setAttribute('stroke',col);o.style.stroke=col;
+    o.setAttribute('stroke-dasharray',`${best.b-best.a} ${best.s.L*2}`);o.setAttribute('stroke-dashoffset',`${-best.a}`);o.style.strokeLinecap='butt';best.p.after(o);
+    circles.forEach(c=>{if(c.dataset.l!==l)return;const [d]=near(best.s,+c.getAttribute('cx'),+c.getAttribute('cy'),best.a-6,best.b+6);if(d<100){c.classList.add('rc'+si)}})});
+}
+
+// 광역전철·지하철 영업을 처음 시작할 때의 역명 (현재 이름 → [그때 이름, 영문, 한자]; '노선|역'은 그 노선만)
+const OLDN={'2호선|동대문역사문화공원':['서울운동장','Seoul Stadium','서울運動場'],'동대문역사문화공원':['동대문운동장','Dongdaemun Stadium','東大門運動場'],'2호선|건대입구':['화양','Hwayang','華陽'],'경복궁':['중앙청','Jungangcheong','中央廳'],'남부터미널':['화물터미널','Hwamul Terminal','貨物터미널'],'용답':['기지','Giji','基地'],'잠실나루':['성내','Seongnae','城內'],'잠실새내':['신천','Sincheon','新川'],'구로디지털단지':['구로공단','Guro Industrial Complex','九老工團'],'가산디지털단지':['가리봉','Garibong','加里峰'],'4호선|이수':['총신대입구','Chongshin Univ.','總神大入口'],'미아사거리':['미아삼거리','Miasamgeori','彌阿三거리'],'불암산':['당고개','Danggogae','堂고개'],'개롱':['개농','Gaenong',''],'6호선|디지털미디어시티':['수색','Susaek','水色'],'월드컵경기장':['성산','Seongsan','城山'],'광명사거리':['광명','Gwangmyeong','光明'],'자양':['뚝섬유원지','Ttukseom Resort','뚝섬遊園地'],'산성':['남한산성','Namhansanseong','南漢山城'],'남한산성입구':['단대','Dandae','丹大'],'1호선|시청':['시청앞','City Hall','市廳앞'],'5호선|청구':['광희문','Gwanghuimun','光熙門'],'4호선|한성대입구':['삼선교','Samseongyo','三仙橋'],'가능':['의정부북부','Uijeongbu Bukbu','議政府北部'],'금천구청':['시흥','Siheung','始興'],'의왕':['부곡','Bugok','富谷'],'성균관대':['율전','Yuljeon','栗田'],'광운대':['성북','Seongbuk','城北'],'외대앞':['휘경','Hwigyeong','徽慶'],'1호선|부천':['소사','Sosa','素砂'],'평택지제':['지제','Jije','芝制'],'한국항공대':['화전','Hwajeon','花田'],'4호선|초지':['공단','Gongdan','工團'],'평촌':['벌말','Beolmal',''],'경마공원':['경마장','Racecourse','競馬場'],'정부과천청사':['제2종합청사','Government Complex 2','第2綜合廳舍'],'수내':['초림','Chorim','草林'],'정자':['백궁','Baekgung','白宮'],'가천대':['경원대','Kyungwon Univ.','慶園大']};
+const oXp=s=>xpRow(s).replace(/([가-힣0-9]+)행/g,(m,n)=>oName(n,s.l)+'행');
+const old=(n,l)=>OLDN[l+'|'+n]||OLDN[n]||null;
+const oName=(n,l)=>{const o=old(n,l);return o?o[0]:n};
+const oHJ=(n,l)=>{const o=old(n,l);return o?o[2]:(HJ[n]||'')};
+const oEN=(n,l,en)=>{const o=old(n,l);return o?o[1]:en};
+const enOf=(n,l)=>{const a=SIGNS[n]||[];const x=a.find(s=>s.l===l&&s.en)||a.find(s=>s.en);return x?x.en:''};
+// 레트로용 옛 부역명: 개업 때 붙어 있었거나 2005년 전에 처음 붙은 것(서울교통공사 역명 변경 이력 기준). '노선|역'은 그 노선만
+const RSUB={"2호선|구의": "광진구청", "강변": "동서울터미널", "2호선|잠실": "송파구청", "8호선|잠실": "송파구청", "삼성": "무역센터", "교대": "법원·검찰청", "서울대입구": "관악구청", "2호선|대림": "구로구청", "충정로": "경기대입구", "3호선|양재": "서초구청", "회현": "남대문시장", "4호선|이수": "이수", "한성대입구": "한성대입구", "신정": "은행정", "올림픽공원": "한국체육대학", "오목교": "목동운동장앞", "서대문": "강북삼성병원", "광화문": "세종문화회관", "5호선|종로3가": "탑골공원", "5호선|군자": "능동", "아차산": "어린이대공원후문", "광나루": "장신대", "5호선|천호": "풍납토성", "굽은다리": "강동구민회관앞", "6호선|효창공원앞": "용산구청", "새절": "신사", "증산": "명지대앞", "광흥창": "서강", "대흥": "서강대앞", "안암": "고대병원앞", "고려대": "종암", "월곡": "동덕여대", "상월곡": "한국과학기술연구원", "화랑대": "서울여대입구", "공릉": "서울산업대입구", "남성": "총신대입구", "상도": "중앙대앞", "어린이대공원": "세종대", "숭실대입구": "살피재", "몽촌토성": "평화의문", "죽전": "단국대학"};
+const rSub=(name,s)=>RSUB[s.l+'|'+name]||RSUB[name]||'';
+const retroSM=(name,s0)=>{const s=s0.l==='1호선'?{...s0,c:RED1}:s0;const sub=rSub(name,s);const no=s.no||s.l.replace(/호선.*/,'');const go=a=>a.map(n=>`<button class="go" data-go="${esc(n)}">${esc(oName(n,s.l))}</button>`).join(' · ');const on=oName(name,s.l),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);
+  return `<div class="sign rsm" style="--c:${s.c};--t:${ink(s.c)}"><div class="rtop"><span class="rno${no.length>3?' long':''}">${esc(no)}</span><span class="rnmw"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</span></div><div class="rbar"><span>${s.prev.length?'◀ '+go(s.prev):''}</span><span>${s.next.length?go(s.next)+' ▶':''}</span></div>${oXp(s)}</div>`};
+// 철도청(2004년까지) 양식 역명판을 단 적이 없는 코레일 역: 레트로에서도 지금 역명판
+const KR_NEW=new Set('녹양 양주 덕계 지행 동두천중앙 보산 동두천 청산 세마 오산대 진위 송탄 평택지제 두정 봉명 쌍용 아산 탕정 배방 서동탄 도화 원흥 수리산 홍대입구 서강대 공덕 효창공원앞 디지털미디어시티 곡산 야당 운정 금릉 운천 풍산 중랑 양원 양정 도심 운길산 오빈 상봉 신내 별내 평내호평 천마산 굴봉산 판교 삼동 경기광주 초월 곤지암 신둔도예촌 이천 부발 세종대왕릉 여주 성남 서울숲 압구정로데오 강남구청 선정릉 죽전 보정 구성 신갈 기흥 상갈 청명 영통 망포 매탄권선 수원시청 매교 고색 오목천 어천 야목 사리 달월 월곶 소래포구 인천논현 호구포 남동인더스파크 원인재 연수 송도 인하대 숭의 신포'.split(' '));
+// 코레일이 운영하는 1호선 구간, 일산선(3호선), 과천선·안산선(4호선)은 레트로에서 '국철'로 표기
+const KUK=new Set(['1호선','3호선','4호선']);
+const retroKR=(name,s)=>{const sub=rSub(name,s);const on=oName(name,s.l),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);const L_=[...on].length;const sp=L_<=2?['30px','.42em','.9em']:L_==3?['30px','.3em','.7em']:L_==4?['28px','.16em','.4em']:L_<=6?['26px','.06em','.18em']:['23px','0em','.05em'];const side=(a,arr)=>a.length?a.map((n,i)=>`<button class="go${a.length>1&&i<a.length-1?' one':''}" data-go="${esc(n)}"><span class="n">${esc(oName(n,s.l))}</span>${oHJ(n,s.l)?`<span class="h">${esc(oHJ(n,s.l))}</span>`:''}<span class="e">${esc(oEN(n,s.l,enOf(n,s.l)))}</span></button>`).join('')+`<span class="a">${arr}</span>`:'';
+  const L=side(s.prev,'←'),Rr=side(s.next,'→');
+  return `<div class="sign rkr" style="--fs:${sp[0]};--ls:${sp[1]};--hs:${sp[2]}"><div class="rlogo"><span>K<i></i>RAIL</span><span class="rln" style="--c:${KUK.has(s.l)?KUKC:s.c};--t:${ink(KUK.has(s.l)?KUKC:s.c)}">${esc(KUK.has(s.l)?'국철':s.l)}</span></div><div class="rule o"></div><div class="rmid"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</div><div class="rule b"></div><div class="rnb"><div>${L}</div><div>${Rr}</div></div>${oXp(s)}</div>`};
+const nmB=(name,en,sub)=>`<span class="nmw"><span class="nm">${esc(name)}</span>${sub?`<span class="sub">(${esc(sub)})</span>`:''}${en?`<span class="en">${esc(en)}</span>`:''}${HJ[name]?`<span class="hj" lang="ko-Hani">${esc(HJ[name])}</span>`:''}</span>`;
+(()=>{try{RETRO=localStorage.getItem('retroOn')==='1'}catch(e){}const b=document.getElementById('rtBtn');b.setAttribute('aria-pressed',RETRO);b.onclick=()=>{RETRO=!RETRO;b.setAttribute('aria-pressed',RETRO);if(META)renderChips();retroMap();try{localStorage.setItem('retroOn',RETRO?'1':'0')}catch(e){}if(curName&&sheet.classList.contains('open'))showSign(curName,curPlan)}})();
+(()=>{let on=true;try{on=localStorage.getItem('ttOn')!=='0'}catch(e){}document.body.classList.toggle('nott',!on);const b=document.getElementById('ttBtn');b.setAttribute('aria-pressed',on);b.onclick=()=>{on=!on;document.body.classList.toggle('nott',!on);b.setAttribute('aria-pressed',on);try{localStorage.setItem('ttOn',on?'1':'0')}catch(e){}}})();
+let TT={},curName='',TTDAY=([0,6].includes(new Date().getDay())?'hol':'wk');
+fetch('tt.json').then(r=>r.json()).then(d=>{TT=d}).catch(()=>{});
+const ttRow=(s)=>{if(s.plan)return'';const t=TT[curName]&&TT[curName][s.l];if(!t)return'';const D=t[TTDAY]||t.wk||t.hol;if(!D)return'';
+  const dirs=['up','dn','in','out'].filter(k=>D[k]);const f=i=>dirs.map(k=>{const L=D[k][i][1];return `<span>${esc(L)}${/순환$/.test(L)?'':'행'} <b>${D[k][i][0]}</b></span>`}).join('');
+  return `<div class="tt"><div class="ttr"><em>첫차</em><div class="tts">${f(0)}</div></div><div class="ttr"><em>막차</em><div class="tts">${f(1)}</div></div><div class="ttd"><button data-d="wk" aria-pressed="${TTDAY==='wk'}">평일</button><button data-d="hol" aria-pressed="${TTDAY==='hol'}">휴일</button></div></div>`};
+const xpRow=(s)=>xpRow0(s)+ttRow(s);
+const xpRow0=(s)=>{if(!s.xp||!s.xp.length)return'';let L=s.xp.map(x=>{const q=(typeof XP!=='undefined'&&XP.find(e=>e.name===x));return{n:x,c:q&&q.xc||s.c}});
+  if(s.l==='1호선'){const B=L.filter(x=>/\(B\)/.test(x.n)),O=L.filter(x=>!/\(B\)/.test(x.n));L=[];if(O.length)L.push({n:'급행 정차',c:s.c});B.forEach(x=>L.push({n:'경부 출퇴근 급행 (B)',c:x.c}))}
+  return `<div class="xpr">${s.l==='1호선'?'':'<b>급행</b>'}${L.map(x=>`<span style="--c:${x.c};--t:${ink(x.c)}">${esc(x.n)}</span>`).join('')}</div>`};
+const nbRow0=(s)=>`<div class="nb" style="--c:${s.c};--t:${ink(s.c)}"><span>${s.prev.length?'<b class="ar">◀</b> '+goB(s.prev):''}</span><span>${s.next.length?goB(s.next)+' <b class="ar">▶</b>':''}</span></div>`;
+const nbRow=(s)=>nbRow0(s)+xpRow(s);
+function mergedHTML(name,g){
+  const op=g[0].op;
+  const n=Math.min(g.length,4),W=n==2?118:n==3?150:176,step=W/(n-1);const st=g.map((s,i)=>i==0?'0px':`calc(100% - ${Math.round(W-(i-1)*step)}px)`);st.push('100%');const mb=`linear-gradient(112deg,${g.map((s,i)=>`${s.c} ${st[i]} ${st[i+1]}`).join(',')})`;const mt=ink(g[0].c);const mv=`style="--c:${g[0].c};--mb:${mb};--mt:${mt};--pr:${W+26}px"`;
+  if(op==='sm'||op==='ic'){const badges=g.map(s=>`<span class="no${s.c!==g[0].c?' ring':''}" style="--c:${s.c}">${esc(s.no||s.l.replace(/호선.*/,''))}</span>`).join('');
+    return `<div class="sign sm ls multi" ${mv}><div class="main"><span class="nos">${badges}</span>${nmB(name,(g.find(x=>x.en)||{}).en,subOf(name,g))}</div>${g.map(s=>`<div class="row"><i style="background:${s.c}"></i>${nbRow(s)}</div>`).join('')}</div>`}
+  if(op==='kr'){const stripe=`linear-gradient(90deg,${g.map((s,i)=>`${s.c} ${i*100/g.length}% ${(i+1)*100/g.length}%`).join(',')})`;
+    const badges=g.map(s=>`<span class="badge${s.c!==g[0].c?' ring':''}" style="--c:${s.c};--t:${ink(s.c)}">${esc(s.no||s.l)}</span>`).join('');
+    return `<div class="sign kr ls multi" ${mv}><div class="main"><span class="badges">${badges}</span>${nmB(name,(g.find(x=>x.en)||{}).en,subOf(name,g))}</div>${g.map(s=>`<div class="row"><i style="background:${s.c}"></i>${nbRow(s)}</div>`).join('')}</div>`}
+  if(op==='ic'){const side=g.map(s=>`<div style="background:${s.c};color:${ink(s.c)}">${s.l.replace('인천 ','인천<br>')}${s.no?'<small>'+esc(s.no)+'</small>':''}</div>`).join('');
+    return `<div class="sign ic multi"><div class="side multi">${side}</div><div class="main">${nmB(name,(g.find(x=>x.en)||{}).en,subOf(name,g))}</div><div class="rows">${g.map(s=>`<div class="row"><i style="background:${s.c}"></i>${nbRow(s)}</div>`).join('')}</div></div>`}
+  return g.map(s=>signHTML(name,s)).join('');
+}
+let curPlan;
+function showSign(name,plKey){curName=name;curPlan=plKey;
+  let list=SIGNS[name]||[];if(plKey)list=list.filter(s=>s.k===plKey);
+  if(!planOn)list=list.filter(s=>!s.plan).length?list.filter(s=>!s.plan):list;
+  document.getElementById('sname').textContent=name.endsWith('정거장')?name:name+'역';
+  const ops=new Set(list.filter(s=>!s.plan).map(s=>s.l));
+  document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:'개통 예정';
+  const groups=[];const byOp={};
+  for(const s of list){if(!s.plan&&(RETRO?(KR_NEW.has(name)?['ic','kr']:['ic']):['sm','kr','ic']).includes(s.op)){if(!byOp[s.op]){byOp[s.op]=[];groups.push(byOp[s.op])}byOp[s.op].push(s)}else groups.push([s])}
+  signsEl.innerHTML=groups.map(g=>g.length>1?mergedHTML(name,g):signHTML(name,g[0])).join('');signsEl.scrollLeft=0;sheet.classList.add('open');
+}
+document.getElementById('sclose').onclick=()=>sheet.classList.remove('open');
+function ping(x,y){svg.querySelectorAll('.ping').forEach(p=>p.remove());const p=document.createElementNS('http://www.w3.org/2000/svg','circle');p.setAttribute('class','ping');p.setAttribute('cx',x);p.setAttribute('cy',y);p.setAttribute('r',6);svg.appendChild(p)}
+const q=document.getElementById('q');
+function find(){if(!svg||!SIGNS)return;const v=q.value.trim().replace(/역$/,'');if(!v){err.textContent='';return}
+  let name=SIGNS[v]?v:Object.keys(SIGNS).find(n=>n.startsWith(v));
+  if(!name){err.textContent=`'${v}' 역을 찾지 못했어요`;return}err.textContent='';
+  if(SIGNS[name].every(s=>s.plan)&&!planOn)setPlan(true);
+  const sel=`circle[data-n="${CSS.escape(name)}"]`;const c=svg.querySelector('.st '+sel)||svg.querySelector('.pl '+sel);
+  showSign(name,c&&c.dataset.pl);
+  if(c){const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');const r=stage.clientHeight/stage.clientWidth;fitTo(x,y+130*(420/stage.clientWidth),420);ping(x,y)}}
+function goTo(name,from){if(!SIGNS[name])return;
+  if(SIGNS[name].every(s=>s.plan)&&!planOn)setPlan(true);
+  const sel=`circle[data-n="${CSS.escape(name)}"]`;const c=svg.querySelector('.st '+sel)||svg.querySelector('.pl '+sel);
+  showSign(name,c&&c.dataset.pl);
+  if(from){const t=[...signsEl.querySelectorAll('.sign')].find(el=>el.querySelector(`.go[data-go="${CSS.escape(from)}"]`));if(t)signsEl.scrollLeft=Math.max(0,t.offsetLeft-signsEl.offsetLeft-16)}
+  if(c){const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');fitTo(x,y+130*(420/stage.clientWidth),420);ping(x,y)}}
+signsEl.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;e.preventDefault();goTo(b.dataset.go,curName)});
+q.addEventListener('change',find);q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();find();q.blur()}});
+q.addEventListener('input',()=>{err.textContent=''});
+
+document.addEventListener('click',e=>{const b=e.target.closest('.tt .ttd button');if(!b)return;e.stopPropagation();TTDAY=b.dataset.d;const sl=signsEl.scrollLeft;showSign(curName,curPlan);signsEl.scrollLeft=sl},true);
+let XP=[],xpSel=null;
+fetch('express.json').then(r=>r.json()).then(d=>{XP=d;renderXList()}).catch(()=>{});
+const xBtn=document.getElementById('xpBtn');
+const xleg=document.getElementById('xleg'),xchips=xleg.querySelector('.xchips'),xinfo=xleg.querySelector('.xinfo');
+function renderXList(){xchips.innerHTML=XP.map((x,i)=>{const b=/\(B\)/.test(x.name);return `<button class="xc${b?' sel':''}" data-x="${i}" style="--c:${x.xc||x.c};--t:${ink(x.xc||x.c)}" aria-pressed="false"${b?'':' disabled'}><i></i>${esc(x.name)}</button>`}).join('')}
+function bboxFit(els){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;els.forEach(e=>{const b=e.getBBox();if(!b.width&&!b.height)return;x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
+  if(x0>x1)return;const W=stage.clientWidth,H=stage.clientHeight;const top=document.querySelector('header').getBoundingClientRect().bottom;
+  let bot=H;const sh=[...document.querySelectorAll('#osheet.open,#sheet.open,.sheet.open')].map(e=>e.getBoundingClientRect().top);const ft=document.querySelector('footer');if(ft)sh.push(ft.getBoundingClientRect().top);if(sh.length)bot=Math.min(...sh);
+  const band=Math.max(120,bot-top);const s=Math.max((x1-x0)/(W*0.88),(y1-y0)/(band*0.88));const w=s*W;const cy=(y0+y1)/2+(H/2-(top+bot)/2)*s;fitTo((x0+x1)/2,cy,w)}
+function xpOn(){stage.classList.add('dim','xpall')}
+function fitAllXP(){if(svg)bboxFit([...svg.querySelectorAll('.xov:not(.xb)')])}
+function xpOff(){stage.classList.remove('xpall','xpone');if(!stage.classList.contains('opv'))stage.classList.remove('dim')}
+function clearXP(){xpSel=null;stage.classList.remove('xpone','xpB');xchips.querySelectorAll('.xc').forEach(b=>b.setAttribute('aria-pressed','false'));xinfo.innerHTML=''}
+function applyXP(i){if(!svg)return;const x=XP[i];xpSel=i;xpOn();stage.classList.add('xpB');
+  xchips.querySelectorAll('.xc').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.x===i)));
+  const major=new Set(x.major);
+  xinfo.innerHTML=`${esc(x.line)}${x.desc?' · '+esc(x.desc):''} · 정차역 ${x.stops.length}개<br>${x.stops.map(s=>major.has(s)?`<b>${esc(s)}</b>`:esc(s)).join(' · ')}`;
+  const g=svg.querySelector(`.xov[data-x="${i}"]`);if(g)bboxFit([g])}
+function xpShow(open){xleg.hidden=!open;xBtn.setAttribute('aria-pressed',open);
+  if(open){if(typeof osheet!=='undefined'){osheet.classList.remove('open');oBtn.setAttribute('aria-pressed','false');clearOP()}xpOn();fitAllXP()}else{clearXP();xpOff()}sheet.classList.remove('open')}
+xBtn.onclick=()=>xpShow(xleg.hidden);
+xchips.addEventListener('click',e=>{const b=e.target.closest('.xc');if(!b||b.disabled)return;const i=+b.dataset.x;if(xpSel===i){clearXP();fitAllXP()}else applyXP(i)});
+let OPS=[],opSel=null;
+fetch('ops.json').then(r=>r.json()).then(d=>{OPS=d;renderOList()}).catch(()=>{});
+const osheet=document.getElementById('osheet'),olist=document.getElementById('olist'),ostops=document.getElementById('ostops'),oBtn=document.getElementById('opBtn');
+function renderOList(){olist.innerHTML=OPS.map((o,i)=>`<button class="obtn" data-o="${i}">${esc(o.name)}${o.note?`<small>${esc(o.note)}</small>`:''}<span class="olines">${o.items.map(it=>`<i style="--c:${it.c}" title="${esc(it.l)}"></i>`).join('')}</span></button>`).join('')}
+function clearOP(){opSel=null;stage.classList.remove('opv');if(!stage.classList.contains('xpall'))stage.classList.remove('dim');if(svg)svg.querySelectorAll('.oov.on').forEach(e=>e.classList.remove('on'));osheet.classList.remove('sel');document.getElementById('oback').style.display='none';document.getElementById('otitle').textContent='운영사'}
+function applyOP(i){if(!svg)return;const o=OPS[i];opSel=i;stage.classList.remove('hl');stage.classList.add('dim','opv');
+  svg.querySelectorAll('.oov.on').forEach(e=>e.classList.remove('on'));const g=svg.querySelector(`.oov[data-o="${i}"]`);if(g)g.classList.add('on');
+  ostops.innerHTML=(o.note?`<div class="xdesc">${esc(o.note)}</div>`:'')+o.items.map(it=>`<div class="oitem" style="--c:${it.c}"><i></i><span>${esc(it.t)}</span></div>`).join('')+`<div class="xdesc" style="margin-top:8px">역 ${o.n}개</div>`;
+  osheet.classList.add('sel');document.getElementById('otitle').textContent=o.name;document.getElementById('oback').style.display='';
+  if(g)bboxFit([g])}
+oBtn.onclick=()=>{const open=!osheet.classList.contains('open');osheet.classList.toggle('open',open);oBtn.setAttribute('aria-pressed',open);if(open){if(!xleg.hidden){xleg.hidden=true;xBtn.setAttribute('aria-pressed','false');clearXP();xpOff()}}else clearOP();sheet.classList.remove('open')};
+document.getElementById('oclose').onclick=()=>{osheet.classList.remove('open');oBtn.setAttribute('aria-pressed','false');clearOP()};
+document.getElementById('oback').onclick=()=>clearOP();
+olist.addEventListener('click',e=>{const b=e.target.closest('.obtn');if(b)applyOP(+b.dataset.o)});
+addEventListener('resize',()=>{if(!svg)return;const r=stage.clientHeight/stage.clientWidth;vb.h=vb.w*r;setVB()});
+}
+</script>
+</body>
+</html>
