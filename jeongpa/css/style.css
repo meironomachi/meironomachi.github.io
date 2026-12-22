@@ -60,29 +60,31 @@ header.hero p { margin: 10px 0 0; color: var(--muted-fg); font-size: 16px; max-w
 .bandhead { display: flex; align-items: baseline; gap: 10px; padding: 16px 0 8px; }
 .bandhead b { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--primary); }
 .bandhead span { font-size: 13px; color: var(--muted-fg); }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.row.one { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin: 0 auto; }
+.row { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 12px; align-items: start; }
+
+/* 칸이 좁으면 계보도만 옆으로 밀어서 본다 */
+.treescroll { overflow-x: auto; overflow-y: hidden; margin: 0 -2px; padding: 0 2px;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.treescroll .tree { min-width: 740px; }
+.hint { margin: 10px 0 0; font-size: 13px; color: var(--muted-fg); }
+@media (min-width: 800px) { .hint { display: none; } }
 
 .node { display: block; text-align: left; width: 100%; font: inherit; color: inherit; cursor: pointer;
   background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--c, var(--border));
   border-radius: var(--radius); padding: 14px 16px; text-decoration: none; transition: transform .12s, box-shadow .12s; }
 .node:hover, .node:focus-visible { transform: translateY(-2px); border-color: var(--c);
   box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--c) 70%, transparent); outline: none; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .02em;
+  color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
+  border-radius: 999px; padding: 2px 8px; margin: 0 0 7px; }
 .node h3 { margin: 0; font-size: 19px; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
 .node h3 small { font-size: 12.5px; font-weight: 600; color: var(--c); letter-spacing: 0; }
 .node .sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted-fg); }
-.node .one { margin: 9px 0 0; font-size: 14px; }
+.node .when { margin: 2px 0 0; font-size: 12px; color: var(--muted-fg); font-variant-numeric: tabular-nums; }
+.node .one { margin: 9px 0 0; font-size: 13.5px; }
 .node .go { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: var(--c); }
 
 /* 줄과 줄을 잇는 선 */
-.link { height: 26px; display: grid; grid-template-columns: 1fr 1fr; }
-.link i { display: block; border-top: 0; }
-.link .l, .link .r { position: relative; }
-.link .l::before, .link .r::before { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--border); }
-.link .l::before { left: 25%; }
-.link .r::before { left: 75%; }
-.link.merge .l::before, .link.merge .r::before { bottom: 50%; }
-.link.merge::after { content: ""; position: absolute; }
 .linkbox { position: relative; height: 30px; }
 .linkbox svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .linkbox path { fill: none; stroke: var(--border); stroke-width: 2; }
@@ -110,6 +112,7 @@ header.hero p { margin: 10px 0 0; color: var(--muted-fg); font-size: 16px; max-w
 .detail { padding: 10px 0 40px; }
 .detail .back { margin: 10px 0 18px; }
 .dhead { border-left: 5px solid var(--c); padding: 2px 0 2px 16px; }
+.dhead .tag { margin: 0 0 8px; }
 .dhead h1 { margin: 0; font-size: clamp(27px, 7vw, 40px); letter-spacing: -.02em; line-height: 1.15;
   display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .dhead h1 small { font-size: 15px; font-weight: 600; color: var(--c); letter-spacing: 0; }
