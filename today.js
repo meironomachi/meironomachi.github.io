@@ -147,7 +147,7 @@ async function draw() {
   try { sb = await client(); session = (await sb.auth.getSession()).data.session; } catch { /* 연결 실패 → 할 일만 */ }
   box.querySelector(".tgrid").innerHTML = session
     ? '<p class="tmuted">불러오는 중…</p>'
-    : `${todoCard()}<article class="tcard"><h3><span>🔒 로그인</span></h3><p class="tmuted">로그인하면 오늘 쓴 돈, 근무, 일기를 여기서 한눈에 볼 수 있어요.</p><p><a href="#list">로그인하러 가기 →</a></p></article>`;
+    : `${todoCard()}<article class="tcard"><h3><span>🔒 로그인</span></h3><p class="tmuted">로그인하면 오늘 쓴 돈, 근무, 일기를 여기서 한눈에 볼 수 있어요.</p></article>`;
   if (session) {
     const parts = await Promise.all([
       moneyCard(sb, today).catch(() => failed("💵", "돈", "/money/")),

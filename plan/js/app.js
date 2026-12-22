@@ -136,7 +136,7 @@ function render() {
     : viewHome();
   app.innerHTML = `
     <header class="top">
-      <a class="brand" href="#/"><b aria-hidden="true">₩</b>하루얼마</a>
+      <span class="lead"><a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a><a class="brand" href="#/"><b aria-hidden="true">₩</b>하루얼마</a></span>
       ${setup ? "" : linked
         ? `<a class="btn ghost sm" href="${MONEY}#/accounts">잔액 ${won(state.balance)}</a>`
         : `<button class="btn ghost sm" type="button" data-act="balance">잔액 ${won(state.balance)}</button>`}

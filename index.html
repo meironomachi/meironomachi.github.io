@@ -14,7 +14,7 @@
   // 저장된 화면 테마(meiro.kr 전체 공통)를 먼저 적용해서 깜빡이지 않게 함
   try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* Layout: bioscience 메인과 같은 틀. 상단 바로가기 바 + 초록 히어로 + 저장소 카드 목록(왼쪽 내용 | 오른쪽 버튼) + 최근 커밋 */
 :root{
@@ -45,7 +45,7 @@ body{margin:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);color:var(--ink);
-  font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   font-size:16px;line-height:1.72;word-break:keep-all;}
 .gut{padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
 .wrap{max-width:920px;margin:0 auto}
@@ -154,6 +154,23 @@ main.wrap{padding-bottom:80px}
 .app.off .nm{color:var(--muted);font-weight:500}
 .app.off:hover .icon,.app.off:focus-visible .icon{filter:grayscale(.45);opacity:1}
 @media (prefers-reduced-motion: reduce){.app .icon{transition:none}.app:hover .icon{transform:none}}
+/* 아이콘 묶음 */
+.grp{margin-top:20px}
+.grp:first-child{margin-top:14px}
+.grp h3{margin:0 0 2px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.grp .apps{margin-top:10px}
+/* 로그인해야 열리는 아이콘 */
+.app .icon{position:relative}
+.app .pin{position:absolute;right:-3px;bottom:-3px;font-size:15px;line-height:1;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.app.locked .icon{opacity:.55}
+.app.locked .nm{color:var(--muted)}
+.app.locked:hover .icon{opacity:.8}
+/* 히어로의 가입 단추 */
+.hero .cta .join{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.hero .cta .join:hover{background:rgba(255,255,255,.14)}
+.lock-foot a.strong{font-weight:700}
+
 /* 로그인하지 않았을 때 LISTS 자리에 뜨는 로그인 창 (다른 사이트로 보내지 않고 여기서 바로 들어감) */
 .lock{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;
   padding:22px 20px;max-width:380px}
@@ -176,15 +193,15 @@ main.wrap{padding-bottom:80px}
 .lock .lock-foot .dot{padding:0 6px;color:var(--line)}
 @media (max-width:680px){.hero h1{font-size:27px}}
 /* 한국 표준시 시계: 날짜는 작게, 시·분·초는 숫자마다 연한 회색 칸, 바뀔 때 페이드 */
-.kst{margin-top:44px;text-align:center}
+.kst{margin-top:30px;text-align:center}
 .kst .date{margin:0;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .kst .digits{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px}
-.kst .dg{position:relative;width:clamp(40px,11vw,68px);height:clamp(56px,15vw,92px);border-radius:10px;background:var(--tile);overflow:hidden;
-  font-size:clamp(34px,10vw,60px);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.kst .dg{position:relative;width:clamp(27px,7vw,40px);height:clamp(38px,9.5vw,54px);border-radius:8px;background:var(--tile);overflow:hidden;
+  font-size:clamp(22px,6vw,34px);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .kst .dg span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
 .kst .dg span.out{opacity:0}
 .kst .dg span.in{opacity:0}
-.kst .colon{font-size:clamp(28px,8vw,48px);font-weight:700;color:var(--muted);padding:0 2px;line-height:1}
+.kst .colon{font-size:clamp(18px,5vw,28px);font-weight:700;color:var(--muted);padding:0 2px;line-height:1}
 .kst .pair{display:flex;gap:6px}
 .kst .src{margin:10px 0 0;font-size:12px;color:var(--muted);letter-spacing:.04em}
 @media (max-width:400px){.kst .digits,.kst .pair{gap:4px}}
@@ -220,7 +237,8 @@ main.wrap{padding-bottom:80px}
     <button class="hero-pen" id="hero-pen" type="button" hidden aria-label="소개 문장 고치기" title="소개 문장 고치기">✎ 고치기</button>
     <div class="meta" id="meta"></div>
     <div class="cta">
-      <a class="solve" href="#list">LISTS 보기 →</a>
+      <a class="solve" href="#list-lock">LISTS 보기 →</a>
+      <a class="join" id="hero-join" href="/saytqtul/#/auth" hidden>가입하기</a>
     </div>
   </div>
 </header>
@@ -241,9 +259,10 @@ main.wrap{padding-bottom:80px}
   <section class="part" id="list">
     <div class="part-head"><h2>LISTS</h2></div>
     <p class="part-sub" id="list-sub">아이콘을 누르면 사이트로 이동합니다.</p>
+    <div id="apps"></div>
     <div class="lock" id="list-lock" hidden>
       <h3>🔒 로그인</h3>
-      <p class="lock-sub">일기장·$TDL과 같은 계정으로 들어가요.</p>
+      <p class="lock-sub">메이로의 모든 사이트가 이 계정 하나를 같이 씁니다.</p>
       <form id="lock-form">
         <label class="field">이메일
           <input id="lock-email" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false">
@@ -254,10 +273,10 @@ main.wrap{padding-bottom:80px}
         <button class="lock-btn" type="submit">로그인</button>
       </form>
       <p class="lock-err" id="lock-err" role="alert"></p>
-      <p class="lock-foot">계정이 없으면 <a href="/saytqtul/#/auth">일기장에서 가입</a>해 주세요.</p>
+      <p class="lock-foot">처음이신가요? <a class="strong" href="/saytqtul/#/auth">가입하기</a></p>
       <p class="lock-foot"><a href="/saytqtul/#/find-id">아이디(이메일) 찾기</a><span class="dot" aria-hidden="true">·</span><a href="/saytqtul/#/forgot">비밀번호 찾기</a></p>
     </div>
-    <ul class="apps" id="apps"></ul>
+
   </section>
 
 </main>
@@ -268,21 +287,26 @@ const EXCLUDE = ["deadlinekeeper"];
 
 // 아이콘 하나당 한 줄. name=앵커, nm=아이콘 아래 이름(짧게), title=눌러 보면 뜨는 설명, c=아이콘 색
 const REPOS = [
-  { name: "saytqtul",       emoji: "📝",  nm: "일기장",        c: "#d98324", href: "/saytqtul/",                 title: "일기장 — 달력에서 날짜를 눌러 쓰는 일기장" },
-  { name: "library",        emoji: "📚",  nm: "MEIROBOOK",     c: "#2f7d55", href: "/library/",                  title: "MEIROBOOK — 다 읽은 책의 감상과 밑줄을 모아 두는 서재" },
-  { name: "money",          emoji: "💵",  nm: "$TDL",          c: "#1f8a5a", href: "/money/",                    title: "$TDL — 수입·지출·예산을 한눈에 보는 가계부" },
-  { name: "plan",           emoji: "₩",   nm: "하루얼마",      c: "#0031b0", href: "/plan/",                     title: "하루얼마 — 오늘 쓸 수 있는 돈을 계산하는 소비 계획" },
-  { name: "define",         emoji: "✎",   nm: "정의 퀴즈",     c: "#2a9bc4", href: "/define/",                   title: "정의 쓰기 퀴즈 — 단어의 뜻을 내 말로 써 보는 어휘 퀴즈" },
-  { name: "note",           emoji: "✍🏻", nm: "MEIRONOTE",     c: "#7b5ea7", href: "/note/",                     title: "MEIRONOTE — 폴더와 버전 기록이 있는 글 백업" },
-  { name: "pay",            emoji: "💰",  nm: "MEIROPAY",      c: "#c08418", href: "/pay/",                      title: "MEIROPAY — 근무 시간으로 월급을 세전·세후로 계산" },
-  { name: "kctu2026",       emoji: "🗳️", nm: "민주노총 선거", c: "#e3001b", href: "https://kctu2026.meiro.kr/", title: "2026 민주노총 직선 5기 선거 — 비공식 선거 특보" },
-  { name: "saju",           emoji: "☯",   nm: "만세력",        c: "#8c2f28", href: "http://fortune.meiro.kr/",   title: "만세력 — 사주팔자와 궁합, 일진 달력, 띠별 운세, 양력↔음력" },
-  { name: "compass",        emoji: "🧭",  nm: "테스트 모음",   c: "#1f6feb", href: "/compass/",                  title: "테스트 모음 — 정당 스펙트럼, 노래 가사 퀴즈, 국어정서법" },
-  { name: "subway",         emoji: "🚇",  nm: "전철 노선도",   c: "#00a84d", href: "/subway/",                   title: "수도권 전철 노선도 — 25개 노선 659개 역, 운영사별 역명판과 첫막차" },
-  { name: "middle-korean",  emoji: "📜",  nm: "중세 한국어",   c: "#8a6a3d", href: "https://16s-kr.meiro.kr/",   title: "중세 한국어 사전 — 후기 중세국어 어휘와 조사·어미" },
-  { name: "bioscience",     emoji: "🔬",  nm: "생명과학 교안", c: "#8b9098", href: "/bioscience/", off: true,    title: "생명과학의 세계 교안 요약 — 주차별 요약과 문제 (이제 쓰지 않는 사이트)" },
-  { name: "jeongpa",        emoji: "🪧",  nm: "학생운동 계보", c: "#8a3b3b", href: "/jeongpa/",                  title: "학생운동 정파 계보 — 무림·학림에서 자민투·민민투, NL·PD까지" },
-  { name: "account",        emoji: "👤",  nm: "회원 관리",     c: "#5a6270", href: "/account/",                  title: "회원 관리 — 내 계정과 가입 승인, 받은 의견" },
+  // g = 아이콘을 묶는 이름, pub = 로그인 없이 볼 수 있는 곳
+  { name: "saytqtul",       emoji: "📓",  nm: "일기장",        c: "#c4762a", href: "/saytqtul/",                 g: "글",       title: "일기장 — 하루를 적고 모아 보는 곳" },
+  { name: "note",           emoji: "✍🏻", nm: "MEIRONOTE",     c: "#7b5ea7", href: "/note/",                     g: "글",       title: "MEIRONOTE — 폴더와 버전 기록이 있는 글 백업" },
+  { name: "library",        emoji: "📚",  nm: "MEIROBOOK",     c: "#2f7d4f", href: "/library/",                  g: "글",       title: "MEIROBOOK — 읽은 책과 독서 기록" },
+
+  { name: "money",          emoji: "💵",  nm: "$TDL",          c: "#1f8a4c", href: "/money/",                    g: "돈",       title: "$TDL — 수입·지출·부채를 적는 가계부" },
+  { name: "plan",           emoji: "₩",   nm: "하루얼마",      c: "#0031b0", href: "/plan/",                     g: "돈",       title: "하루얼마 — 오늘 쓸 수 있는 돈을 계산하는 소비 계획" },
+  { name: "pay",            emoji: "💰",  nm: "MEIROPAY",      c: "#c08418", href: "/pay/",                      g: "돈",       title: "MEIROPAY — 근무 시간으로 월급을 세전·세후로 계산" },
+
+  { name: "compass",        emoji: "🧭",  nm: "테스트 모음",   c: "#1f6feb", href: "/compass/",                  g: "놀이",     pub: true, title: "테스트 모음 — 정당 스펙트럼, 노래 가사 퀴즈, 국어정서법" },
+  { name: "define",         emoji: "✎",   nm: "정의 퀴즈",     c: "#2a9bc4", href: "/define/",                   g: "놀이",     title: "정의 쓰기 퀴즈 — 단어의 뜻을 내 말로 써 보는 어휘 퀴즈" },
+
+  { name: "subway",         emoji: "🚇",  nm: "전철 노선도",   c: "#00a84d", href: "/subway/",                   g: "찾아보기", pub: true, title: "수도권 전철 노선도 — 25개 노선 659개 역, 운영사별 역명판과 첫막차" },
+  { name: "middle-korean",  emoji: "📜",  nm: "중세 한국어",   c: "#8a6a3d", href: "https://16s-kr.meiro.kr/",   g: "찾아보기", pub: true, title: "중세 한국어 사전 — 후기 중세국어 어휘와 조사·어미" },
+  { name: "saju",           emoji: "☯",   nm: "만세력",        c: "#8c2f28", href: "http://fortune.meiro.kr/",   g: "찾아보기", pub: true, title: "만세력 — 사주팔자와 궁합, 일진 달력, 띠별 운세, 양력↔음력" },
+  { name: "jeongpa",        emoji: "🪧",  nm: "학생운동 계보", c: "#8a3b3b", href: "/jeongpa/",                  g: "찾아보기", pub: true, title: "학생운동 정파 계보 — 무림·학림에서 자민투·민민투, NL·PD까지" },
+  { name: "kctu2026",       emoji: "🗳️", nm: "민주노총 선거", c: "#e3001b", href: "https://kctu2026.meiro.kr/", g: "찾아보기", pub: true, title: "2026 민주노총 직선 5기 선거 — 비공식 선거 특보" },
+  { name: "bioscience",     emoji: "🔬",  nm: "생명과학 교안", c: "#8b9098", href: "/bioscience/", off: true,    g: "찾아보기", pub: true, title: "생명과학의 세계 교안 요약 — 주차별 요약과 문제 (이제 쓰지 않는 사이트)" },
+
+  { name: "account",        emoji: "👤",  nm: "회원 관리",     c: "#5a6270", href: "/account/",                  g: "계정",     title: "회원 관리 — 내 계정과 가입 승인, 받은 의견" },
 ].filter(r => !EXCLUDE.includes(r.name));
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -301,21 +325,52 @@ const signedIn = () => {
   catch (e) { return false; }
 };
 
+const GROUPS = ["글", "돈", "놀이", "찾아보기", "계정"];
+
+/** 잠긴 아이콘을 눌렀을 때: 다른 데로 보내지 않고 바로 이 자리의 로그인 칸으로 */
+function toLogin(e) {
+  if (e) e.preventDefault();
+  const box = document.getElementById("list-lock");
+  if (!box || box.hidden) return;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+  const el = document.getElementById("lock-email");
+  if (el) setTimeout(() => el.focus({ preventScroll: true }), 320);
+}
+
 function drawList() {
   const open = signedIn();
-  document.getElementById("meta").innerHTML = open
-    ? `<span>사이트 ${REPOS.length}개</span>` : `<span>로그인하면 목록이 열려요</span>`;
+  const shut = REPOS.filter(r => !r.pub).length;
 
-  document.querySelector(".hero .solve").textContent = open ? "LISTS 보기 →" : "로그인하러 가기 →";
+  document.getElementById("meta").innerHTML = open
+    ? `<span>사이트 ${REPOS.length}개</span>`
+    : `<span>${REPOS.length}개 가운데 ${REPOS.length - shut}개는 로그인 없이 바로 볼 수 있어요</span>`;
+
+  const cta = document.querySelector(".hero .solve");
+  cta.textContent = open ? "LISTS 보기 →" : "로그인하기 →";
+  cta.onclick = open ? null : toLogin;
+  document.getElementById("hero-join").hidden = open;
+
   document.getElementById("list-sub").textContent = open
-    ? "아이콘을 누르면 사이트로 이동합니다." : "로그인하면 사이트 목록이 열립니다.";
+    ? "아이콘을 누르면 사이트로 이동합니다."
+    : "자물쇠가 없는 것은 로그인 없이 바로 볼 수 있어요.";
   document.getElementById("list-lock").hidden = open;
 
-  document.getElementById("apps").innerHTML = !open ? "" : REPOS.map(r => `
-    <li id="repo-${r.name}"><a class="app${r.off ? " off" : ""}" href="${r.href}" style="--c:${esc(r.c)}" title="${esc(r.title)}">
-      <span class="icon" aria-hidden="true">${r.emoji}</span>
+  const card = (r) => {
+    const lock = !open && !r.pub;
+    return `<li id="repo-${r.name}"><a class="app${r.off ? " off" : ""}${lock ? " locked" : ""}"
+      href="${lock ? "#list-lock" : r.href}" style="--c:${esc(r.c)}" title="${esc(r.title)}${lock ? " (로그인이 필요해요)" : ""}">
+      <span class="icon" aria-hidden="true">${r.emoji}${lock ? '<span class="pin">🔒</span>' : ""}</span>
       <span class="nm">${esc(r.nm)}</span>
-    </a></li>`).join("");
+    </a></li>`;
+  };
+
+  document.getElementById("apps").innerHTML = GROUPS.map(g => {
+    const here = REPOS.filter(r => r.g === g);
+    if (!here.length) return "";
+    return `<section class="grp"><h3>${esc(g)}</h3><ul class="apps">${here.map(card).join("")}</ul></section>`;
+  }).join("");
+
+  if (!open) document.querySelectorAll(".app.locked").forEach(a => { a.onclick = toLogin; });
 }
 drawList();
 
@@ -435,7 +490,7 @@ const meiroClient = async () => {
 })();
 </script>
 
-<script type="module" src="/today.js?v=2"></script>
+<script type="module" src="/today.js?v=3"></script>
 <script type="module" src="/feedback.js?v=1"></script>
 </body>
 </html>
