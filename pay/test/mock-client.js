@@ -12,6 +12,10 @@ const db = {
     { id: "event", user_id: uid, name: "행사 스태프", color: "#9c36b5", pay_kind: "daily", wage: 150000, tax_type: "insured", weekly: false, extra: false, sort: 3, created_at: "4" },
   ],
   pay_months: empty ? [] : [{ id: "m1", user_id: uid, place_id: "cafe", month: "2026-08", gross: 480000, net: 464160, memo: "8월 명세서" }],
+  pay_bonuses: empty ? [] : [
+    { id: "b1", user_id: uid, place_id: "tutor", name: "원장님 보너스", amount: 50000, from_month: "2026-10", to_month: null, every_month: true, memo: "" },
+    { id: "b2", user_id: uid, place_id: "cafe", name: "명절 떡값", amount: 100000, from_month: "2026-10", to_month: null, every_month: false, memo: "추석" },
+  ],
   pay_shifts: empty ? [] : [
     ...["2026-10-05", "2026-10-06", "2026-10-07", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22"].map((d) => sh(d, "cafe", "10:00", "15:30", 30)),
     sh("2026-10-10", "pub", "18:00", "02:00", 60), sh("2026-10-17", "pub", "18:00", "02:00", 60), sh("2026-10-24", "pub", "17:00", "03:00", 60, { memo: "축제" }),
@@ -22,9 +26,10 @@ const db = {
   ],
 };
 class Query {
-  constructor(t) { this.t = t; this.f = []; this.op = "select"; this.one = false; this.sorts = []; }
+  constructor(t) { this.t = t; this.f = []; this.ins = []; this.op = "select"; this.one = false; this.sorts = []; }
   select() { return this; }
   eq(k, v) { this.f.push([k, v]); return this; }
+  in(k, vs) { this.ins.push([k, new Set(vs.map(String))]); return this; }
   order(k) { this.sorts.push(k); return this; }
   insert(r) { this.op = "insert"; this.rows = Array.isArray(r) ? r : [r]; return this; }
   update(p) { this.op = "update"; this.patch = p; return this; }
@@ -32,7 +37,7 @@ class Query {
   maybeSingle() { this.one = true; return this; }
   run() {
     const all = db[this.t] ?? (db[this.t] = []);
-    const m = (r) => this.f.every(([k, v]) => String(r[k]) === String(v));
+    const m = (r) => this.f.every(([k, v]) => String(r[k]) === String(v)) && this.ins.every(([k, set]) => set.has(String(r[k])));
     let out;
     if (this.op === "insert") { out = this.rows.map((r) => ({ id: rid(), user_id: uid, created_at: String(Date.now()), ...r })); all.push(...out); }
     else if (this.op === "update") { out = all.filter(m); out.forEach((r) => Object.assign(r, this.patch)); }

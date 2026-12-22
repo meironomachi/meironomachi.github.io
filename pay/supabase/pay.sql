@@ -88,3 +88,30 @@ DO $$ BEGIN
         AND EXISTS (SELECT 1 FROM public.pay_places p WHERE p.id = place_id AND p.user_id = auth.uid()));
   END IF;
 END $$;
+
+-- 보너스·수당: 시급 계산과 별개로 그달 세전에 더하는 돈 (한 번만, 또는 매달 반복)
+CREATE TABLE IF NOT EXISTS public.pay_bonuses (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL DEFAULT auth.uid() REFERENCES auth.users(id) ON DELETE CASCADE,
+  place_id uuid NOT NULL REFERENCES public.pay_places(id) ON DELETE CASCADE,
+  name text NOT NULL DEFAULT '보너스' CHECK (length(trim(name)) > 0),
+  amount integer NOT NULL CHECK (amount > 0),
+  from_month text NOT NULL CHECK (from_month ~ '^\d{4}-(0[1-9]|1[0-2])$'),
+  to_month text CHECK (to_month IS NULL OR to_month ~ '^\d{4}-(0[1-9]|1[0-2])$'),
+  every_month boolean NOT NULL DEFAULT true, -- false면 from_month 그 달만
+  memo text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (to_month IS NULL OR to_month >= from_month)
+);
+CREATE INDEX IF NOT EXISTS pay_bonuses_user ON public.pay_bonuses (user_id, place_id);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.pay_bonuses TO authenticated;
+GRANT ALL ON public.pay_bonuses TO service_role;
+ALTER TABLE public.pay_bonuses ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'pay_bonuses' AND policyname = 'own rows') THEN
+    CREATE POLICY "own rows" ON public.pay_bonuses FOR ALL TO authenticated
+      USING (auth.uid() = user_id AND public.is_approved(auth.uid()))
+      WITH CHECK (auth.uid() = user_id AND public.is_approved(auth.uid())
+        AND EXISTS (SELECT 1 FROM public.pay_places p WHERE p.id = place_id AND p.user_id = auth.uid()));
+  END IF;
+END $$;

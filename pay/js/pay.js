@@ -167,9 +167,10 @@ export function deductions(gross, taxType, rates = RATES) {
 /**
  * 일용직 세금: 하루마다 (일당 − 15만 원) × 6% × (1 − 55%) = 일용근로소득세, 1,000원 미만이면 안 뗌(소액부징수).
  * 지방소득세는 그 10%, 고용보험은 한 달 일당 합의 0.9%.
+ * extra(보너스)는 하루 단위가 아니라서 일용근로소득세에는 안 넣고, 고용보험 기준 금액에만 더함.
  */
-export function dailyDeductions(amounts, taxType, rates = RATES) {
-  const gross = amounts.reduce((t, a) => t + a, 0);
+export function dailyDeductions(amounts, taxType, rates = RATES, extra = 0) {
+  const gross = amounts.reduce((t, a) => t + a, 0) + extra;
   if (taxType !== "insured") return deductions(gross, taxType, rates);
   let income = 0, local = 0;
   for (const a of amounts) {
@@ -184,22 +185,55 @@ export function dailyDeductions(amounts, taxType, rates = RATES) {
   return { items, total: items.reduce((t, x) => t + x.amount, 0) };
 }
 
+/**
+ * 기간·요일로 지울 근무 고르기. dows가 비어 있으면 모든 요일.
+ */
+export function weeklyPick(shifts, placeId, from, to, dows = null) {
+  if (!isDay(from) || !isDay(to) || from > to) return [];
+  const set = Array.isArray(dows) && dows.length ? new Set(dows.map(Number)) : null;
+  return shifts.filter((s) => s.place_id === placeId && isDay(s.work_date)
+    && s.work_date >= from && s.work_date <= to && (!set || set.has(dow(s.work_date))));
+}
+
+/* ---------- 보너스 ---------- */
+/**
+ * 그 곳의 그달 보너스들. every_month면 from_month부터 to_month(없으면 계속)까지 매달,
+ * 아니면 from_month 그 달에만 들어감.
+ */
+export function bonusesIn(bonuses, placeId, month) {
+  if (!Array.isArray(bonuses) || !isMonth(month)) return [];
+  return bonuses.filter((b) => b.place_id === placeId && isMonth(b.from_month) && month >= b.from_month
+    && (b.every_month === false ? month === b.from_month : !b.to_month || month <= b.to_month));
+}
+export const bonusTotal = (list) => list.reduce((t, b) => t + (Number(b.amount) || 0), 0);
+
+/** 보너스 한 줄을 사람이 읽는 말로 */
+export function bonusWhen(b) {
+  const m = (x) => `${Number(x.slice(0, 4))}년 ${Number(x.slice(5))}월`;
+  if (b.every_month === false) return `${m(b.from_month)}만`;
+  return b.to_month ? `${m(b.from_month)}부터 ${m(b.to_month)}까지 매달` : `${m(b.from_month)}부터 매달`;
+}
+
 /* ---------- 한 달 합계 ---------- */
 /**
  * month의 근무를 일하는 곳별로 모아 세전·공제·세후 계산. shifts는 앞뒤 주까지 넉넉히 넘겨야 주휴수당이 맞음.
  * manual: 직접 적은 그달 급여 { place_id, month, gross, net(없으면 세금 방식대로 계산), memo }. 있으면 그 곳의 계산 대신 씀.
+ * bonuses: 보너스. 세전에 더하고 세금도 같이 매김. 직접 적은 달에는 그 금액이 이미 보너스를 품고 있다고 보고 더하지 않음.
  */
-export function monthSummary(shifts, places, month, manual = []) {
+export function monthSummary(shifts, places, month, manual = [], bonuses = []) {
   const inMonth = (d) => d.startsWith(`${month}-`);
   const byPlace = places.map((place) => {
     const mine = shifts.filter((s) => s.place_id === place.id && inMonth(s.work_date));
     const pays = mine.map((s) => shiftPay(s, place));
     const weekly = weeklyAllowances(shifts, place).filter((w) => inMonth(w.sunday));
     const sum = (k) => pays.reduce((t, p) => t + p[k], 0);
+    const bonusList = bonusesIn(bonuses, place.id, month);
+    const bonus = bonusTotal(bonusList);
     const info = {
       place, days: new Set(mine.map((s) => s.work_date)).size, shifts: mine.length,
       minutes: sum("work"), night: sum("night"), base: sum("base"), overtime: sum("overtime"), nightPay: sum("nightPay"),
       weekly: weekly.reduce((t, w) => t + w.amount, 0), weeks: weekly,
+      bonusList, bonus,
     };
     const m = manual.find((x) => x.place_id === place.id && x.month === month);
     if (m) {
@@ -207,12 +241,12 @@ export function monthSummary(shifts, places, month, manual = []) {
       const ded = m.net !== null && m.net !== undefined && m.net !== ""
         ? { items: [{ name: "떼는 돈 (직접 적음)", amount: gross - Number(m.net) }], total: gross - Number(m.net) }
         : deductions(gross, place.tax_type);
-      return { ...info, manual: m, gross, deductions: ded.items, deducted: ded.total, net: gross - ded.total };
+      return { ...info, manual: m, bonus: 0, gross, deductions: ded.items, deducted: ded.total, net: gross - ded.total };
     }
-    const gross = sum("total") + info.weekly;
-    const ded = isDaily(place) ? dailyDeductions(pays.map((p) => p.total), place.tax_type) : deductions(gross, place.tax_type);
+    const gross = sum("total") + info.weekly + bonus;
+    const ded = isDaily(place) ? dailyDeductions(pays.map((p) => p.total), place.tax_type, RATES, bonus) : deductions(gross, place.tax_type);
     return { ...info, gross, deductions: ded.items, deducted: ded.total, net: gross - ded.total };
-  }).filter((x) => x.shifts || x.weekly || x.manual);
+  }).filter((x) => x.shifts || x.weekly || x.manual || x.bonus);
   const total = (k) => byPlace.reduce((t, x) => t + x[k], 0);
   const gross = total("gross"), deducted = total("deducted");
   return { month, byPlace, minutes: total("minutes"), gross, deducted, net: gross - deducted, rate: gross ? deducted / gross * 100 : 0 };

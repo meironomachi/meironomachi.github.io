@@ -1,7 +1,7 @@
 // 실행: node --test test/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shiftMinutes, shiftPay, weeklyAllowances, deductions, incomeTaxMonthly, monthSummary, compare, monthCells, weekStart, dayTotals, hoursText } from "../js/pay.js";
+import { shiftMinutes, shiftPay, weeklyAllowances, deductions, incomeTaxMonthly, monthSummary, compare, monthCells, weekStart, dayTotals, hoursText, bonusesIn, bonusWhen } from "../js/pay.js";
 
 const cafe = { id: "c", wage: 10320, tax_type: "biz33", weekly: true, extra: false };
 const pub = { id: "p", wage: 12000, tax_type: "insured", weekly: false, extra: true, night: true };
@@ -147,4 +147,61 @@ test("반복 근무: 매주 일 12~20, 수 17~22:30, 이미 있는 날은 건너
   assert.deepEqual(skipped, ["2026-11-04"]);
   assert.deepEqual([add[1].start_time, add[1].end_time, add[2].end_time], ["12:00", "20:00", "22:30"]);
   assert.equal(weeklyPlan(rows, "2026-11-30", "2026-11-01", [], "c").add.length, 0); // 거꾸로 된 기간
+});
+
+/* ---------- 보너스 ---------- */
+const BONUS = [
+  { id: "b1", place_id: "c", name: "원장님 보너스", amount: 50000, from_month: "2027-01", to_month: null, every_month: true, memo: "" },
+  { id: "b2", place_id: "c", name: "명절 떡값", amount: 100000, from_month: "2026-09", to_month: null, every_month: false, memo: "" },
+  { id: "b3", place_id: "p", name: "자격증 수당", amount: 30000, from_month: "2026-08", to_month: "2026-10", every_month: true, memo: "" },
+];
+
+test("보너스: 매달 반복, 그 달만, 끝 달", () => {
+  // 매달: 시작 달 전에는 없고, 시작 달부터 끝없이
+  assert.deepEqual(bonusesIn(BONUS, "c", "2026-12").map((b) => b.id), []);
+  assert.deepEqual(bonusesIn(BONUS, "c", "2027-01").map((b) => b.id), ["b1"]);
+  assert.deepEqual(bonusesIn(BONUS, "c", "2030-07").map((b) => b.id), ["b1"]);
+  // 그 달만
+  assert.deepEqual(bonusesIn(BONUS, "c", "2026-09").map((b) => b.id), ["b2"]);
+  assert.deepEqual(bonusesIn(BONUS, "c", "2026-10").map((b) => b.id), []);
+  // 끝 달이 있는 반복
+  assert.deepEqual(bonusesIn(BONUS, "p", "2026-08").map((b) => b.id), ["b3"]);
+  assert.deepEqual(bonusesIn(BONUS, "p", "2026-10").map((b) => b.id), ["b3"]);
+  assert.deepEqual(bonusesIn(BONUS, "p", "2026-11").map((b) => b.id), []);
+  // 다른 곳의 보너스는 안 섞임
+  assert.deepEqual(bonusesIn(BONUS, "p", "2027-01"), []);
+  assert.equal(bonusWhen(BONUS[0]), "2027년 1월부터 매달");
+  assert.equal(bonusWhen(BONUS[1]), "2026년 9월만");
+  assert.equal(bonusWhen(BONUS[2]), "2026년 8월부터 2026년 10월까지 매달");
+});
+
+test("보너스: 세전에 더하고 세금도 같이 매김", () => {
+  const shifts = [s("2027-01-05", "09:00", "14:00"), s("2027-01-06", "09:00", "14:00")];
+  const without = monthSummary(shifts, [cafe], "2027-01", [], []);
+  const withB = monthSummary(shifts, [cafe], "2027-01", [], BONUS);
+  assert.equal(withB.gross - without.gross, 50000);
+  assert.equal(withB.byPlace[0].bonus, 50000);
+  // 3.3%라서 보너스에도 3.3%가 붙음
+  assert.equal(withB.deducted - without.deducted, Math.floor(50000 * 0.03 / 10) * 10 + Math.floor(50000 * 0.003 / 10) * 10);
+
+  // 근무가 하나도 없어도 보너스만으로 그 곳이 나옴
+  const only = monthSummary([], [cafe], "2027-02", [], BONUS);
+  assert.equal(only.byPlace.length, 1);
+  assert.equal(only.gross, 50000);
+
+  // 직접 적은 달에는 보너스를 따로 더하지 않음 (명세서 금액에 이미 들어 있다고 봄)
+  const manual = [{ place_id: "c", month: "2027-01", gross: 900000, net: 870000, memo: "" }];
+  const m = monthSummary(shifts, [cafe], "2027-01", manual, BONUS);
+  assert.equal(m.gross, 900000);
+  assert.equal(m.byPlace[0].bonus, 0);
+  assert.equal(m.byPlace[0].bonusList.length, 1); // 화면에는 보여 주되 금액은 안 더함
+});
+
+test("보너스: 일용직은 일용근로소득세 말고 고용보험에만 들어감", async () => {
+  const { dailyDeductions } = await import("../js/pay.js");
+  const base = dailyDeductions([200000, 200000], "insured");
+  const plus = dailyDeductions([200000, 200000], "insured", undefined, 50000);
+  const tax = (n) => base.items.find((x) => x.name === n).amount;
+  assert.equal(plus.items.find((x) => x.name === "일용근로소득세").amount, tax("일용근로소득세"));
+  assert.equal(plus.items.find((x) => /고용보험/.test(x.name)).amount, Math.floor(450000 * 0.009 / 10) * 10);
 });

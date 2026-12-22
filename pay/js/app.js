@@ -1,12 +1,12 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202610290727";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612221323";
 import {
   MIN_WAGE_2026, RATES, TAX_TYPES, DAILY_TAX_TYPES, taxName, taxTypesOf, isDaily, NO_TIME, hasTime, won, hoursText, hoursShort, isDay, isMonth, shiftMonth, monthCells, dow,
-  shiftPay, monthSummary, compare, dayTotals, weeklyPlan, addDays,
-} from "./pay.js?v=202610290727";
+  shiftPay, monthSummary, compare, dayTotals, weeklyPlan, weeklyPick, addDays, bonusWhen,
+} from "./pay.js?v=202612221323";
 
 const app = document.getElementById("app");
 let sb = null;
-const state = { user: null, profile: null, places: [], shifts: [], months: [] };
+const state = { user: null, profile: null, places: [], shifts: [], months: [], bonuses: [] };
 const COLORS = ["#0031b0", "#2f9e44", "#e8590c", "#9c36b5", "#c2255c", "#1098ad", "#5f3dc4", "#868e96"];
 
 /* ---------- 도우미 ---------- */
@@ -87,15 +87,17 @@ const waiting = () => `<div class="paper notice"><h2>승인을 기다리고 있�
 
 /* ---------- 데이터 ---------- */
 async function loadAll() {
-  const [p, s, m] = await Promise.all([
+  const [p, s, m, b] = await Promise.all([
     sb.from("pay_places").select("*").order("sort").order("created_at"),
     sb.from("pay_shifts").select("*").order("work_date").order("start_time"),
     sb.from("pay_months").select("*"),
+    sb.from("pay_bonuses").select("*").order("from_month"),
   ]);
   if (p.error || s.error) throw p.error ?? s.error;
   state.places = (p.data ?? []).map((x) => ({ ...x, color: safeColor(x.color) }));
   state.shifts = s.data ?? [];
   state.months = m.error ? [] : m.data ?? [];
+  state.bonuses = b.error ? [] : b.data ?? []; // 표를 아직 안 만들었으면 보너스 없이 그냥 씀
 }
 
 /* ---------- 로그인 (일기장과 같은 계정) ---------- */
@@ -155,7 +157,7 @@ function renderCalendar(params) {
         <h2>${monthName(month)}</h2>
         <a class="btn ghost sm" href="#/?month=${shiftMonth(month, 1)}" aria-label="다음 달">${icon("right")}</a>
         <span class="head-tools">${month !== today.slice(0, 7) ? `<a class="btn outline sm" href="#/">이번 달</a>` : ""}
-          <button class="btn primary sm" type="button" id="bulk-btn">반복 근무 추가</button></span>
+          <button class="btn primary sm" type="button" id="bulk-btn">반복 근무</button></span>
       </div>
       <div class="cal-grid">${DOW.map((d, i) => `<span class="dow ${i === 0 ? "sun" : i === 6 ? "sat" : ""}">${d}</span>`).join("")}
         ${monthCells(month).map((d) => {
@@ -185,8 +187,8 @@ const delta = (v, unit = "%") => {
 };
 
 function drawSummary(month) {
-  const cur = monthSummary(state.shifts, state.places, month, state.months);
-  const prev = monthSummary(state.shifts, state.places, shiftMonth(month, -1), state.months);
+  const cur = monthSummary(state.shifts, state.places, month, state.months, state.bonuses);
+  const prev = monthSummary(state.shifts, state.places, shiftMonth(month, -1), state.months, state.bonuses);
   const cmp = compare(cur, prev);
   const max = Math.max(cur.gross, prev.gross, 1);
   const bar = (label, g, n) => `<div class="cmp-row"><span class="cmp-label">${label}</span>
@@ -213,18 +215,22 @@ function drawSummary(month) {
         ${bar(`${Number(shiftMonth(month, -1).slice(5))}월`, prev.gross, prev.net)}
         <p class="legend"><span class="sw gross"></span>세전 <span class="sw net"></span>세후</p>
       </div>
-      <button class="btn outline sm manual-btn" type="button" data-manual="">${cur.byPlace.length ? "이 달 급여 직접 적기" : "근무 기록이 없는 달이에요 · 급여 직접 적기"}</button>
+      <div class="sum-btns">
+        <button class="btn outline sm" type="button" data-bonus="">보너스 추가</button>
+        <button class="btn outline sm" type="button" data-manual="">${cur.byPlace.length ? "급여 직접 적기" : "근무 기록 없음 · 급여 직접 적기"}</button>
+      </div>
     </section>
     ${cur.byPlace.map((x) => `<section class="paper place-card" style="--c:${x.place.color}">
       <div class="pc-head"><h3><i></i>${esc(x.place.name)}</h3><span class="tax-badge">${taxName(x.place.tax_type, x.place)}</span></div>
-      ${x.manual ? `<p class="manual-note">직접 적은 금액${x.manual.memo ? ` · ${esc(x.manual.memo)}` : ""}${x.shifts ? ` <span class="muted">(근무 ${x.shifts}번 기록은 계산에 안 씀)</span>` : ""}
+      ${x.manual ? `<p class="manual-note">직접 적은 금액${x.manual.memo ? ` · ${esc(x.manual.memo)}` : ""}${x.shifts ? ` <span class="muted">(근무 ${x.shifts}번 기록은 계산에 안 씀)</span>` : ""}${x.bonusList.length ? ' <span class="muted">(보너스도 이 금액에 들어 있다고 보고 따로 더하지 않아요)</span>' : ""}
         <button class="btn ghost sm" type="button" data-manual="${x.place.id}">고치기</button></p>`
-        : `<p class="muted small" style="margin:2px 0 10px">${x.days}일${x.minutes ? ` · ${hoursText(x.minutes)}` : ""}${x.night ? ` · 야간 ${hoursText(x.night)}` : ""}</p>`}
+        : `<p class="muted small" style="margin:2px 0 10px">${x.shifts ? `${x.days}일${x.minutes ? ` · ${hoursText(x.minutes)}` : ""}${x.night ? ` · 야간 ${hoursText(x.night)}` : ""}` : "근무 기록 없이 보너스만 있는 달이에요"}</p>`}
       <dl class="lines">
-        ${x.manual ? "" : `<div><dt>${isDaily(x.place) ? `일당 <small>(${x.shifts}일)</small>` : "기본급"}</dt><dd>${won(x.base)}</dd></div>`}
+        ${x.manual || (!x.shifts && !x.base) ? "" : `<div><dt>${isDaily(x.place) ? `일당 <small>(${x.shifts}일)</small>` : "기본급"}</dt><dd>${won(x.base)}</dd></div>`}
         ${x.weekly && !x.manual ? `<div><dt>주휴수당 <small>(${x.weeks.length}주)</small></dt><dd>${won(x.weekly)}</dd></div>` : ""}
         ${x.overtime && !x.manual ? `<div><dt>연장수당 (0.5배)</dt><dd>${won(x.overtime)}</dd></div>` : ""}
         ${x.nightPay && !x.manual ? `<div><dt>야간수당 (0.5배)</dt><dd>${won(x.nightPay)}</dd></div>` : ""}
+        ${x.bonusList.map((b) => `<div class="bonus-line"><dt><button class="linky" type="button" data-bonus="${b.id}" title="보너스 고치기">${esc(b.name)}</button> <small>${esc(bonusWhen(b))}${b.memo ? ` · ${esc(b.memo)}` : ""}</small></dt><dd>${x.manual ? `<s>${won(b.amount)}</s>` : won(b.amount)}</dd></div>`).join("")}
         <div class="strong"><dt>세전</dt><dd>${won(x.gross)}</dd></div>
         ${x.deductions.map((d) => `<div class="minus"><dt>${esc(d.name)}</dt><dd>− ${won(d.amount)}</dd></div>`).join("")}
         <div class="strong net"><dt>세후</dt><dd>${won(x.net)}</dd></div>
@@ -234,6 +240,7 @@ function drawSummary(month) {
     ${cur.byPlace.some((x) => x.place.tax_type === "insured" && !isDaily(x.place)) ? `<p class="fine">4대보험은 ${RATES.year}년 근로자 부담 요율로, 근로소득세는 간이세액표 공식(본인 1명)으로 계산한 근사치예요. 실제 급여명세서와 몇백 원~몇천 원 다를 수 있어요.</p>` : ""}
     <p class="fine">주휴수당은 월~일 한 주에 15시간 이상 일했을 때, 그 주의 일요일이 있는 달에 넣어요.</p>`;
   $$("[data-manual]").forEach((b) => b.onclick = () => monthDialog(month, b.dataset.manual || null));
+  $$("[data-bonus]").forEach((b) => b.onclick = () => bonusDialog(month, b.dataset.bonus || null));
 }
 
 /* ---------- 그달 급여 직접 적기 (근무 기록이 없는 달 등) ---------- */
@@ -279,6 +286,71 @@ function monthDialog(month, placeId) {
   };
   dlg.addEventListener("close", () => dlg.remove());
   draw(pick);
+  dlg.showModal();
+}
+
+/* ---------- 보너스 (시급 계산과 별개로 그달 세전에 더하는 돈) ---------- */
+function bonusDialog(month, bonusId = null) {
+  const b = bonusId ? state.bonuses.find((x) => x.id === bonusId) : null;
+  const dlg = document.createElement("dialog");
+  document.body.append(dlg);
+  const draw = (id) => {
+    const p = placeOf(id) ?? state.places[0];
+    const every = b ? b.every_month !== false : true;
+    dlg.innerHTML = `<form method="dialog" class="place-form">
+      <h2>${b ? "보너스 고치기" : "보너스 추가"}</h2>
+      <p class="muted small" style="margin:0">근무 시간과 상관없이 그달 세전에 더하는 돈이에요. 세금도 같이 매겨요. 매달 받는 보너스면 한 번만 적어 두면 돼요.</p>
+      <div class="place-pick" role="radiogroup" aria-label="일하는 곳">${state.places.map((x) => `<label style="--c:${x.color}"><input type="radio" name="place" value="${x.id}" ${x.id === p.id ? "checked" : ""}><span><i></i>${esc(x.name)}</span></label>`).join("")}</div>
+      <div class="time-row two">
+        <label class="field">이름<input class="input" name="name" maxlength="20" required value="${esc(b?.name ?? "보너스")}" placeholder="보너스"></label>
+        <label class="field"><span>금액 <span class="muted">(세전)</span></span><input class="input" name="amount" required inputmode="numeric" value="${b ? b.amount.toLocaleString("ko-KR") : ""}" placeholder="50,000"></label>
+      </div>
+      <div class="seg-row" role="radiogroup" aria-label="언제 받나요">
+        <label><input type="radio" name="every" value="1" ${every ? "checked" : ""}><span>매달</span></label>
+        <label><input type="radio" name="every" value="0" ${every ? "" : "checked"}><span>이 달만</span></label>
+      </div>
+      <div class="time-row two">
+        <label class="field">${every ? "시작 달" : "받는 달"}<input class="input" type="month" name="from" required value="${esc(b?.from_month ?? month)}"></label>
+        <label class="field" id="to-field" ${every ? "" : "hidden"}><span>끝 달 <span class="muted">(비우면 계속)</span></span><input class="input" type="month" name="to" value="${esc(b?.to_month ?? "")}"></label>
+      </div>
+      <label class="field">메모<input class="input" name="memo" maxlength="80" value="${esc(b?.memo ?? "")}" placeholder="선택"></label>
+      <div class="actions">${b ? '<button class="btn ghost danger" type="button" id="del-bonus">지우기</button><span class="spacer"></span>' : ""}<button class="btn ghost" type="button" value="cancel">취소</button><button class="btn primary" type="submit">저장</button></div>
+    </form>`;
+    const f = $("form", dlg);
+    $$('input[name="place"]', f).forEach((r) => r.onchange = () => draw(r.value));
+    $$('input[name="every"]', f).forEach((r) => r.onchange = () => {
+      const on = f.every.value === "1";
+      $("#to-field", dlg).hidden = !on;
+      $("#to-field", dlg).previousElementSibling.firstChild.textContent = on ? "시작 달" : "받는 달";
+      if (!on) f.to.value = "";
+    });
+    f.amount.addEventListener("blur", () => { f.amount.value = f.amount.value.trim() === "" ? "" : num(f.amount.value).toLocaleString("ko-KR"); });
+    $("button[value=cancel]", dlg).onclick = () => dlg.close();
+    $("#del-bonus", dlg)?.addEventListener("click", async () => {
+      if (!confirm(`'${b.name}' 보너스를 지울까요? 이 보너스가 들어가던 달에서 모두 빠져요.`)) return;
+      const res = await sb.from("pay_bonuses").delete().eq("id", b.id);
+      if (res.error) { toast("지우지 못했어요.", "error"); return; }
+      await loadAll(); dlg.close(); toast("지웠어요"); drawSummary(month);
+    });
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const amount = num(f.amount.value);
+      const everyOn = f.every.value === "1";
+      const to = everyOn && f.to.value ? f.to.value : null;
+      if (!amount) { toast("금액을 적어 주세요.", "error"); return; }
+      if (!isMonth(f.from.value)) { toast("달을 골라 주세요.", "error"); return; }
+      if (to && to < f.from.value) { toast("끝 달이 시작 달보다 이르네요.", "error"); return; }
+      const row = {
+        place_id: f.place.value, name: f.name.value.trim() || "보너스", amount,
+        from_month: f.from.value, to_month: to, every_month: everyOn, memo: f.memo.value.trim(),
+      };
+      const res = b ? await sb.from("pay_bonuses").update(row).eq("id", b.id) : await sb.from("pay_bonuses").insert(row);
+      if (res.error) { toast(/pay_bonuses/.test(res.error.message ?? "") ? "보너스 표가 아직 없어요. supabase/pay.sql을 한 번 실행해 주세요." : "저장하지 못했어요.", "error"); return; }
+      await loadAll(); dlg.close(); toast("저장했어요"); drawSummary(month);
+    };
+  };
+  dlg.addEventListener("close", () => dlg.remove());
+  draw(b?.place_id ?? state.places[0]?.id);
   dlg.showModal();
 }
 
@@ -406,13 +478,75 @@ function bulkDialog(month) {
   let placeId = (placeOf(state.shifts.at(-1)?.place_id) ?? state.places[0]).id;
   let rows = loadPattern(placeId);
   let from = today.slice(0, 7) === month ? today : `${month}-01`, to = lastDay;
+  let mode = "add";                      // add = 한 번에 넣기, del = 한 번에 지우기
+  let delDows = [0, 1, 2, 3, 4, 5, 6];   // 지울 때 고른 요일
   const dlg = document.createElement("dialog");
   dlg.className = "day-dlg";
   document.body.append(dlg);
+  const modeTabs = () => `<div class="seg-row" role="radiogroup" aria-label="무엇을 할까요">
+    <label><input type="radio" name="mode" value="add" ${mode === "add" ? "checked" : ""}><span>한 번에 넣기</span></label>
+    <label><input type="radio" name="mode" value="del" ${mode === "del" ? "checked" : ""}><span>한 번에 지우기</span></label>
+  </div>`;
+  const bindTabs = () => $$('input[name="mode"]', dlg).forEach((r) => r.onchange = () => { mode = r.value; draw(); });
+  // 한 번에 지우기: 일하는 곳 + 기간 + 요일로 고른 근무를 한꺼번에
+  const drawDel = (p) => {
+    dlg.innerHTML = `<form method="dialog" class="shift-form bulk-form">
+      <h2>반복 근무</h2>
+      ${modeTabs()}
+      <p class="muted small" style="margin:-6px 0 0">고른 기간 안에서 그 일하는 곳의 근무를 한 번에 지워요. 요일을 꺼 두면 그 요일은 남겨 둬요. 지운 건 되돌릴 수 없어요.</p>
+      <div class="place-pick" role="radiogroup" aria-label="일하는 곳">${state.places.map((x) => `<label style="--c:${x.color}"><input type="radio" name="place" value="${x.id}" ${x.id === placeId ? "checked" : ""}><span><i></i>${esc(x.name)}</span></label>`).join("")}</div>
+      <div class="time-row two">
+        <label class="field">시작 날짜<input class="input" type="date" name="from" required value="${from}"></label>
+        <label class="field">끝 날짜<input class="input" type="date" name="to" required value="${to}"></label>
+      </div>
+      <div class="dow-pick" role="group" aria-label="지울 요일">${DOW.map((d, k) => `<label><input type="checkbox" name="dow" value="${k}" ${delDows.includes(k) ? "checked" : ""}><span class="${k === 0 ? "sun" : k === 6 ? "sat" : ""}">${d}</span></label>`).join("")}</div>
+      <p class="preview" id="bulk-preview"></p>
+      <div class="actions"><button class="btn ghost" type="button" value="cancel">취소</button><button class="btn primary danger" type="submit" id="bulk-del">지우기</button></div>
+    </form>`;
+    const f = $("form", dlg);
+    const read = () => {
+      from = f.from.value; to = f.to.value;
+      delDows = $$('input[name="dow"]:checked', f).map((c) => Number(c.value));
+    };
+    const picked = () => weeklyPick(state.shifts, placeId, from, to, delDows);
+    const preview = () => {
+      read();
+      const hit = picked();
+      const total = hit.reduce((t, x) => t + shiftPay(x, p).total, 0);
+      const days = hit.map((x) => `${Number(x.work_date.slice(5, 7))}.${Number(x.work_date.slice(8))}(${DOW[dow(x.work_date)]})`);
+      $("#bulk-preview", dlg).innerHTML = from > to ? "끝 날짜가 시작 날짜보다 앞이에요."
+        : !delDows.length ? "지울 요일을 하나 이상 골라 주세요."
+        : !hit.length ? `<span class="muted">이 기간에 ${esc(p.name)} 근무가 없어요.</span>`
+        : `<b>${hit.length}번</b>이 사라져요 · 세전 약 ${won(total)} <span class="muted">(주휴수당 빼고)</span><br><span class="muted small">${days.join(", ")}</span>`;
+      $("#bulk-del", dlg).disabled = from > to || !delDows.length || !hit.length;
+    };
+    bindTabs();
+    $$('input[name="place"]', f).forEach((r) => r.onchange = () => { read(); placeId = r.value; draw(); });
+    f.addEventListener("input", preview);
+    $("button[value=cancel]", f).onclick = () => dlg.close();
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      read();
+      const hit = picked();
+      if (!hit.length) return;
+      if (!confirm(`${p.name} 근무 ${hit.length}번을 지울까요? 되돌릴 수 없어요.`)) return;
+      $("#bulk-del", dlg).disabled = true;
+      const res = await sb.from("pay_shifts").delete().in("id", hit.map((x) => x.id));
+      if (res.error) { $("#bulk-del", dlg).disabled = false; toast("지우지 못했어요.", "error"); return; }
+      await loadAll();
+      dlg.close();
+      toast(`근무 ${hit.length}번을 지웠어요`);
+      go(`#/?month=${month}`, true);
+    };
+    preview();
+  };
+
   const draw = () => {
     const p = placeOf(placeId);
+    if (mode === "del") { drawDel(p); return; }
     dlg.innerHTML = `<form method="dialog" class="shift-form bulk-form">
-      <h2>반복 근무 추가</h2>
+      <h2>반복 근무</h2>
+      ${modeTabs()}
       <p class="muted small" style="margin:-6px 0 0">요일마다 시간을 정하면 고른 기간에 한 번에 넣어요. 이미 같은 날·같은 시작 시각 근무가 있으면 건너뛰어요.</p>
       <div class="place-pick" role="radiogroup" aria-label="일하는 곳">${state.places.map((x) => `<label style="--c:${x.color}"><input type="radio" name="place" value="${x.id}" ${x.id === placeId ? "checked" : ""}><span><i></i>${esc(x.name)}</span></label>`).join("")}</div>
       <div class="bulk-rows">${rows.map((r, i) => `<div class="bulk-row" data-i="${i}">
@@ -446,6 +580,7 @@ function bulkDialog(month) {
         : `<b>${plan.add.length}번</b> 추가돼요 · 세전 약 ${won(total)} <span class="muted">(주휴수당 빼고)</span>${plan.skipped.length ? ` <span class="muted">(이미 있는 ${plan.skipped.length}번은 건너뜀)</span>` : ""}${days.length ? `<br><span class="muted small">${days.join(", ")}</span>` : ""}`;
       $("#bulk-save", dlg).disabled = bad || !plan.add.length;
     };
+    bindTabs();
     $$('input[name="place"]', f).forEach((r) => r.onchange = () => { read(); placeId = r.value; rows = loadPattern(placeId); draw(); });
     $$(".del-row", f).forEach((b) => b.onclick = () => { read(); rows.splice(Number(b.closest(".bulk-row").dataset.i), 1); draw(); });
     $("#add-row", f).onclick = () => { read(); const last = rows.at(-1); rows.push({ ...last, dow: (Number(last.dow) + 1) % 7 }); draw(); };
