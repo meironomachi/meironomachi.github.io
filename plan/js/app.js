@@ -65,7 +65,7 @@ async function refresh() {
 function commit(fn, msg, { undo = false, tdl = null } = {}) {
   const before = JSON.stringify(state);
   fn(state);
-  if (!persist()) toast("저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.");
+  if (!persist()) toast("저장하지 못했습니다. 브라우저 저장 공간을 확인해 주십시오.");
   const canUndo = undo && !(linked && tdl);
   undoSnap = canUndo ? before : null;
   render();
@@ -97,7 +97,7 @@ function toast(msg, withUndo = false) {
     save(state);
     render();
     el.remove();
-    toast("되돌렸어요");
+    toast("되돌렸습니다");
   });
   setTimeout(() => el.classList.add("out"), withUndo ? 5000 : 2600);
   setTimeout(() => el.remove(), withUndo ? 5400 : 3000);
@@ -141,7 +141,7 @@ function render() {
         ? `<a class="btn ghost sm" href="${MONEY}#/accounts">잔액 ${won(state.balance)}</a>`
         : `<button class="btn ghost sm" type="button" data-act="balance">잔액 ${won(state.balance)}</button>`}
     </header>
-    <main class="wrap">${linked ? `<p class="linked-bar">$TDL 가계부와 연동 중 · 잔액과 내역은 <a href="${MONEY}">가계부</a>에서 가져와요</p>` : ""}${view}</main>
+    <main class="wrap">${linked ? `<p class="linked-bar">$TDL 가계부와 연동 중 · 잔액과 내역은 <a href="${MONEY}">가계부</a>에서 가져옵니다</p>` : ""}${view}</main>
     ${setup ? "" : `<button class="fab" type="button" data-act="add-spend" aria-label="지출 적기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}
     <nav class="tabbar" aria-label="메뉴">
       ${TABS.map(([h, label, icon]) => `<a href="#${h}" class="${path === h ? "on" : ""}" ${path === h ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span></a>`).join("")}
@@ -155,14 +155,14 @@ function viewSetup() {
   const pay = P.addMonths(t.slice(0, 8) + "25", t.slice(8) >= "25" ? 1 : 0, 25);
   return `
   <section class="card intro">
-    <h1>하루에 얼마 써도 될까요?</h1>
-    <p class="muted">지금 잔액과 앞으로 들어오고 나갈 돈을 적으면, 다음 수입이 들어오기 전까지 <b>매일 쓸 수 있는 돈</b>을 계산해 드려요. 적은 내용은 이 브라우저에만 저장돼요.</p>
+    <h1>하루에 얼마 써도 됩니까?</h1>
+    <p class="muted">지금 잔액과 앞으로 들어오고 나갈 돈을 적으면, 다음 수입이 들어오기 전까지 <b>매일 쓸 수 있는 돈</b>을 계산해 드립니다. 적은 내용은 이 브라우저에만 저장됩니다.</p>
   </section>
   <form class="card form setup" id="setup-form" novalidate>
     <div class="step"><span class="num">1</span><div>
       <label for="s-bal">지금 통장 잔액</label>
       ${amountInput("s-bal", "", "예: 820,000 또는 82만", true)}
-      <p class="hint">생활비로 쓰는 통장들의 잔액을 합쳐서 적어 주세요.</p>
+      <p class="hint">생활비로 쓰는 통장들의 잔액을 합쳐서 적어 주십시오.</p>
     </div></div>
     <div class="step"><span class="num">2</span><div>
       <label>다음에 들어올 돈 <span class="opt">선택</span></label>
@@ -171,18 +171,18 @@ function viewSetup() {
         ${amountInput("s-inc", "", "금액")}
         <input id="s-inc-date" type="date" value="${pay}" aria-label="날짜">
       </div>
-      <label class="check"><input type="checkbox" id="s-inc-rep" checked> 매달 같은 날 들어와요</label>
+      <label class="check"><input type="checkbox" id="s-inc-rep" checked> 매달 같은 날 들어옵니다</label>
     </div></div>
     <div class="step"><span class="num">3</span><div>
       <label>그 전에 꼭 나갈 돈 <span class="opt">선택</span></label>
       <div id="s-outs"></div>
       <button type="button" class="btn ghost sm" data-act="setup-add-out">+ 한 줄 더</button>
-      <p class="hint">카드값, 월세, 통신비, 적금처럼 날짜가 정해진 돈이에요.</p>
+      <p class="hint">카드값, 월세, 통신비, 적금처럼 날짜가 정해진 돈입니다.</p>
     </div></div>
     <div class="step"><span class="num">4</span><div>
       <label for="s-buf">늘 남겨둘 돈 <span class="opt">선택</span></label>
       ${amountInput("s-buf", "", "예: 10만")}
-      <p class="hint">잔액이 이 금액 아래로 내려가지 않게 계산해요.</p>
+      <p class="hint">잔액이 이 금액 아래로 내려가지 않게 계산합니다.</p>
     </div></div>
     <button class="btn primary block" type="submit">계산 시작</button>
     <div class="setup-more">
@@ -213,36 +213,36 @@ function viewHome() {
 
   const hero = `
   <section class="card hero ${over ? "over" : ""} ${r.daily === 0 ? "zero" : ""}">
-    <p class="eyebrow">${over ? "오늘 계획보다 더 썼어요" : "오늘 더 쓸 수 있는 돈"}</p>
+    <p class="eyebrow">${over ? "오늘 계획보다 더 썼습니다" : "오늘 더 쓸 수 있는 돈"}</p>
     <p class="big" data-testid="today-left">${over ? "−" + won(-r.todayLeft) : won(r.todayLeft)}</p>
     <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><span style="width:${pct}%"></span></div>
-    <p class="sub">하루 <b>${won(r.daily)}</b> 중 ${won(r.todaySpent)} 썼어요</p>
+    <p class="sub">하루 <b>${won(r.daily)}</b> 중 ${won(r.todaySpent)} 썼습니다</p>
     <div class="hero-foot">
       <span class="chip">${fmtDate(r.end)}까지 · ${r.days}일</span>
-      ${r.tomorrowDaily === null ? `<span class="muted">오늘이 기간 마지막 날이에요</span>`
-        : over ? `<span class="muted">내일부터 하루 <b>${won(r.tomorrowDaily)}</b>로 줄어요</span>`
+      ${r.tomorrowDaily === null ? `<span class="muted">오늘이 기간 마지막 날입니다</span>`
+        : over ? `<span class="muted">내일부터 하루 <b>${won(r.tomorrowDaily)}</b>로 줄어듭니다</span>`
         : r.todaySpent > 0 ? `<span class="muted">오늘 더 안 쓰면 내일부터 하루 <b>${won(r.tomorrowDaily)}</b></span>` : ""}
     </div>
   </section>`;
 
   const shortfall = r.shortfall ? `
   <section class="card warn">
-    <h3>${fmtDate(r.shortfall.date, false)}에 ${won(r.shortfall.amount)} 모자라요</h3>
-    <p>하루도 쓰지 않아도 나갈 돈을 감당하기 어려워요. 들어올 돈을 추가하거나, 나갈 돈의 날짜·금액이나 남겨둘 돈(${won(r.buffer)})을 조정해 보세요.</p>
+    <h3>${fmtDate(r.shortfall.date, false)}에 ${won(r.shortfall.amount)} 모자랍니다</h3>
+    <p>하루도 쓰지 않아도 나갈 돈을 감당하기 어렵습니다. 들어올 돈을 추가하거나, 나갈 돈의 날짜·금액이나 남겨둘 돈(${won(r.buffer)})을 조정해 보십시오.</p>
     <div class="btns"><a class="btn outline sm" href="#/schedule">예정 고치기</a><button class="btn ghost sm" type="button" data-act="buffer">남겨둘 돈 고치기</button></div>
   </section>` : "";
 
   const overdue = r.overdue.length ? `
   <section class="card attn">
     <div class="section-head"><h3>확인할 예정 ${r.overdue.length}건</h3></div>
-    <p class="muted small">날짜가 지났어요. 실제로 오갔는지 확인하면 잔액에 반영돼요. 확인 전까지는 오늘 오가는 것으로 계산해요.</p>
+    <p class="muted small">날짜가 지났습니다. 실제로 오갔는지 확인하면 잔액에 반영됩니다. 확인 전까지는 오늘 오가는 것으로 계산합니다.</p>
     <ul class="list">${r.overdue.map((it) => schedRow(it, it.date, true)).join("")}</ul>
   </section>` : "";
 
   const segs = r.segments.length > 1 ? `
   <section class="card">
     <div class="section-head"><h3>날짜별 하루 금액</h3></div>
-    <p class="muted small">돈이 오가는 날짜 때문에 구간마다 쓸 수 있는 금액이 달라요.</p>
+    <p class="muted small">돈이 오가는 날짜 때문에 구간마다 쓸 수 있는 금액이 다릅니다.</p>
     <ol class="segs">${r.segments.map((s, i) => `
       <li class="${i === 0 ? "now" : ""}">
         <div><b>${s.from === t ? "오늘" : fmtShort(s.from)} ~ ${fmtShort(s.to)}</b> <span class="muted">· ${s.days}일</span>
@@ -253,19 +253,19 @@ function viewHome() {
 
   const calc = `
   <section class="card">
-    <div class="section-head"><h3>이렇게 계산했어요</h3></div>
+    <div class="section-head"><h3>이렇게 계산했습니다</h3></div>
     <dl class="calc">
       <div><dt>지금 잔액 ${linked && skippedAccounts().length ? `<span class="muted small">(${skippedAccounts().map((a) => esc(a.name)).join(", ")} 뺌)</span>` : ""}</dt><dd>${won(r.balance)} ${linked
         ? `<a class="link" href="${MONEY}#/accounts">계좌 보기</a>`
         : `<button class="link" type="button" data-act="balance">고치기</button>`}</dd></div>
-      ${r.todaySpent ? `<div><dt>+ 오늘 쓴 돈 <span class="muted small">(오늘 몫에서 따로 빼요)</span></dt><dd>${won(r.todaySpent)}</dd></div>` : ""}
+      ${r.todaySpent ? `<div><dt>+ 오늘 쓴 돈 <span class="muted small">(오늘 몫에서 따로 뺍니다)</span></dt><dd>${won(r.todaySpent)}</dd></div>` : ""}
       <div class="plus"><dt>+ 들어올 돈 <span class="muted small">${r.events.filter((e) => e.type === "in").length}건</span></dt><dd>${won(r.totalIn)}</dd></div>
       <div class="minus"><dt>− 나갈 돈 <span class="muted small">${r.events.filter((e) => e.type === "out").length}건</span></dt><dd>${won(r.totalOut)}</dd></div>
       <div class="minus"><dt>− 남겨둘 돈</dt><dd>${won(r.buffer)} <button class="link" type="button" data-act="buffer">고치기</button></dd></div>
       <div class="total"><dt>기간 동안 쓸 수 있는 돈</dt><dd>${won(Math.max(0, r.free))}</dd></div>
       <div class="total"><dt>÷ ${r.days}일</dt><dd>하루 평균 ${won(avg)}</dd></div>
     </dl>
-    ${r.segments.length > 1 && avg !== r.daily ? `<p class="muted small">돈이 오가는 날짜를 고려해 지금은 하루 ${won(r.daily)}로 계산했어요.</p>` : ""}
+    ${r.segments.length > 1 && avg !== r.daily ? `<p class="muted small">돈이 오가는 날짜를 고려해 지금은 하루 ${won(r.daily)}로 계산했습니다.</p>` : ""}
     <p class="muted small">${periodText(r)}</p>
   </section>`;
 
@@ -281,16 +281,16 @@ function viewHome() {
   const upcomingCard = `
   <section class="card">
     <div class="section-head"><h3>다가올 예정</h3><a class="btn ghost sm" href="#/schedule">관리</a></div>
-    ${inPeriod.length ? `<ul class="list">${inPeriod.map((u) => schedRow(u.item, u.orig, u.orig <= t)).join("")}</ul>` : `<p class="empty">기간 안에 예정된 돈이 없어요.</p>`}
+    ${inPeriod.length ? `<ul class="list">${inPeriod.map((u) => schedRow(u.item, u.orig, u.orig <= t)).join("")}</ul>` : `<p class="empty">기간 안에 예정된 돈이 없습니다.</p>`}
     ${after.length ? `<p class="list-label">기간 다음</p><ul class="list dim">${after.map((u) => schedRow(u.item, u.orig, false)).join("")}</ul>` : ""}
-    ${linked ? `<p class="muted small">예정은 가계부의 <a href="${MONEY}#/budget?to=fixed">고정 수입·지출</a>과 ‘예정’으로 적어 둔 내역에서 와요.</p>`
+    ${linked ? `<p class="muted small">예정은 가계부의 <a href="${MONEY}#/budget?to=fixed">고정 수입·지출</a>과 ‘예정’으로 적어 둔 내역에서 옵니다.</p>`
       : `<div class="btns"><button class="btn outline sm" type="button" data-act="add-sched" data-type="in">+ 들어올 돈</button><button class="btn outline sm" type="button" data-act="add-sched" data-type="out">+ 나갈 돈</button></div>`}
   </section>`;
 
   const todayCard = `
   <section class="card">
     <div class="section-head"><h3>오늘 쓴 돈</h3><a class="btn ghost sm" href="#/history">전체 내역</a></div>
-    ${todays.length ? `<ul class="list">${todays.map(entryRow).join("")}</ul>` : `<p class="empty">아직 없어요. 쓸 때마다 + 버튼으로 적어 주세요.</p>`}
+    ${todays.length ? `<ul class="list">${todays.map(entryRow).join("")}</ul>` : `<p class="empty">아직 없습니다. 쓸 때마다 + 버튼으로 적어 주십시오.</p>`}
   </section>`;
 
   return hero + shortfall + overdue + segs + upcomingCard + chart + calc + todayCard;
@@ -315,7 +315,7 @@ function schedRow(item, date, due) {
       <span class="what"><span class="name">${esc(item.name)}</span><small class="muted">${repeatLabel(item.repeat)}</small></span>
       <span class="amt">${inn ? "+" : "−"}${won(item.amount)}</span>
     </${linked ? "a" : "button"}>
-    ${due ? `<button type="button" class="btn primary sm" data-act="confirm" data-id="${esc(item.id)}">${inn ? "들어왔어요" : "나갔어요"}</button>` : ""}
+    ${due ? `<button type="button" class="btn primary sm" data-act="confirm" data-id="${esc(item.id)}">${inn ? "들어왔습니다" : "나갔습니다"}</button>` : ""}
   </li>`;
 }
 
@@ -400,11 +400,11 @@ function viewSchedule() {
   return `
     <h2 class="page-title">예정</h2>
     <p class="muted page-sub">${fmtDate(r.end)}까지 들어올 돈 <b class="c-in">${won(r.totalIn)}</b>, 나갈 돈 <b class="c-out">${won(r.totalOut)}</b></p>
-    ${block("in", "들어올 돈", "월급, 용돈, 환급처럼 들어올 돈을 적어 주세요.")}
-    ${block("out", "나갈 돈", "카드값, 월세, 통신비, 적금, 구독료처럼 날짜가 정해진 돈을 적어 주세요.")}
+    ${block("in", "들어올 돈", "월급, 용돈, 환급처럼 들어올 돈을 적어 주십시오.")}
+    ${block("out", "나갈 돈", "카드값, 월세, 통신비, 적금, 구독료처럼 날짜가 정해진 돈을 적어 주십시오.")}
     <p class="muted small center">${linked
-      ? `날짜가 된 예정은 ‘들어왔어요·나갔어요’를 누르면 가계부 내역으로 적혀요. 금액·날짜를 고치거나 새로 만드는 일은 <a href="${MONEY}#/budget?to=fixed">가계부</a>에서 해요.`
-      : "날짜가 된 예정은 ‘들어왔어요·나갔어요’를 누르면 잔액에 반영되고, 매월·매주 예정은 다음 날짜로 넘어가요."}</p>`;
+      ? `날짜가 된 예정은 ‘들어왔어요·나갔어요’를 누르면 가계부 내역으로 적힙니다. 금액·날짜를 고치거나 새로 만드는 일은 <a href="${MONEY}#/budget?to=fixed">가계부</a>에서 합니다.`
+      : "날짜가 된 예정은 ‘들어왔어요·나갔어요’를 누르면 잔액에 반영되고, 매월·매주 예정은 다음 날짜로 넘어갑니다."}</p>`;
 }
 
 /* ---------- 내역 ---------- */
@@ -428,7 +428,7 @@ function viewHistory(q) {
       <section class="card day">
         <div class="section-head"><h3>${fmtDate(g.date)}</h3>${g.spent ? `<span class="muted small">지출 ${won(g.spent)}</span>` : ""}</div>
         <ul class="list">${g.items.map(entryRow).join("")}</ul>
-      </section>`).join("") : `<section class="card"><p class="empty">이 달에는 적은 내역이 없어요.</p></section>`}`;
+      </section>`).join("") : `<section class="card"><p class="empty">이 달에는 적은 내역이 없습니다.</p></section>`}`;
 }
 
 /* ---------- 설정 ---------- */
@@ -456,7 +456,7 @@ function viewSettings() {
 
       ${linked && accounts().length ? `
       <h3>잔액에 넣을 계좌</h3>
-      <p class="hint">적금·예금·보증금처럼 당장 쓸 수 없는 통장은 빼 두세요. 뺀 통장의 돈은 하루 금액 계산에 들어가지 않아요.</p>
+      <p class="hint">적금·예금·보증금처럼 당장 쓸 수 없는 통장은 빼 두십시오. 뺀 통장의 돈은 하루 금액 계산에 들어가지 않습니다.</p>
       <ul class="acct-pick">${accounts().map((a) => `<li><label class="check">
         <input type="checkbox" name="acct" value="${esc(a.id)}" ${a.counted ? "checked" : ""}>
         <span class="acct-name">${esc(a.name)}</span><span class="acct-bal">${money(a.balance)}</span>
@@ -464,7 +464,7 @@ function viewSettings() {
 
       <h3>남겨둘 돈</h3>
       ${amountInput("f-buf", state.buffer ? state.buffer.toLocaleString("ko-KR") : "", "0")}
-      <p class="hint">비상금처럼 쓰지 않을 돈이에요. 잔액이 이 아래로 내려가지 않게 계산해요.</p>
+      <p class="hint">비상금처럼 쓰지 않을 돈입니다. 잔액이 이 아래로 내려가지 않게 계산합니다.</p>
 
       <h3>하루 금액 단위</h3>
       <select id="f-unit">
@@ -481,7 +481,7 @@ function viewSettings() {
     ${linked ? `
     <section class="card">
       <h3>자료</h3>
-      <p class="muted small">잔액·예정·내역은 <a href="${MONEY}">$TDL 가계부</a>에 있어요. 여기서 적은 돈은 가계부 거래내역에 바로 적히고, 위 설정만 이 브라우저에 남아요.</p>
+      <p class="muted small">잔액·예정·내역은 <a href="${MONEY}">$TDL 가계부</a>에 있습니다. 여기서 적은 돈은 가계부 거래내역에 바로 적히고, 위 설정만 이 브라우저에 남습니다.</p>
       <div class="btns">
         <a class="btn outline sm" href="${MONEY}#/list">거래내역</a>
         <a class="btn outline sm" href="${MONEY}#/accounts">계좌·잔액</a>
@@ -492,7 +492,7 @@ function viewSettings() {
     <p class="muted small center">하루얼마 · $TDL 가계부와 연동 중</p>` : `
     <section class="card">
       <h3>자료</h3>
-      <p class="muted small">모든 자료는 이 브라우저(localStorage)에만 있어요. 브라우저 기록을 지우거나 다른 기기로 옮길 때는 백업 파일을 내려받아 두세요.</p>
+      <p class="muted small">모든 자료는 이 브라우저(localStorage)에만 있습니다. 브라우저 기록을 지우거나 다른 기기로 옮길 때는 백업 파일을 내려받아 두십시오.</p>
       <div class="btns">
         <button class="btn outline sm" type="button" data-act="export">백업 파일 내려받기</button>
         <button class="btn outline sm" type="button" data-act="import">백업 파일 가져오기</button>
@@ -503,7 +503,7 @@ function viewSettings() {
         <button class="btn ghost sm danger" type="button" data-act="reset">모두 지우기</button>
       </div>
     </section>
-    <p class="muted small center">하루얼마 · 계산은 모두 브라우저 안에서 이루어져요</p>`}`;
+    <p class="muted small center">하루얼마 · 계산은 모두 브라우저 안에서 이루어집니다</p>`}`;
 }
 
 /* ---------- 입력 칸 ---------- */
@@ -523,7 +523,7 @@ function bindAmounts(root) {
     const upd = () => {
       const v = P.parseAmount(el.value);
       const plain = /^[\d,\s]*$/.test(el.value);
-      hint.textContent = !el.value.trim() ? "" : Number.isNaN(v) ? "숫자로 적어 주세요 (예: 12000, 3만5천)" : plain ? "" : `= ${won(v)}`;
+      hint.textContent = !el.value.trim() ? "" : Number.isNaN(v) ? "숫자로 적어 주십시오 (예: 12000, 3만5천)" : plain ? "" : `= ${won(v)}`;
       hint.classList.toggle("bad", !!el.value.trim() && Number.isNaN(v));
     };
     el.addEventListener("input", upd);
@@ -592,14 +592,14 @@ function entrySheet(entry, type = "spend") {
       </div>` : `<p class="pill">${ENTRY_LABEL[kind]}</p>`}
       <label for="e-amt">금액</label>
       ${amountInput("e-amt", e.amount ? Math.abs(e.amount).toLocaleString("ko-KR") : "", "예: 12,000 또는 1만2천", true)}
-      ${kind === "adjust" ? `<p class="hint">${e.amount >= 0 ? "잔액을 늘린" : "잔액을 줄인"} 기록이에요. 지우면 잔액이 원래대로 돌아가요.</p>` : ""}
+      ${kind === "adjust" ? `<p class="hint">${e.amount >= 0 ? "잔액을 늘린" : "잔액을 줄인"} 기록입니다. 지우면 잔액이 원래대로 돌아갑니다.</p>` : ""}
       <label for="e-memo">메모</label>
-      <input id="e-memo" type="text" maxlength="40" value="${esc(e.memo)}" placeholder="어디에 썼나요?">
+      <input id="e-memo" type="text" maxlength="40" value="${esc(e.memo)}" placeholder="어디에 썼습니까?">
       ${kind === "spend" ? `<div class="tags">${SPEND_TAGS.map((tg) => `<button type="button" class="tag" data-tag="${tg}">${tg}</button>`).join("")}</div>` : ""}
       <label for="e-date">날짜</label>
       <input id="e-date" type="date" value="${e.date}" max="${P.addDays(today(), 0)}">
       ${editing ? "" : accountField("e-acct")}
-      <p class="hint" id="e-sign">저장하면 잔액에서 ${kind === "income" || kind === "sched-in" ? "더해요" : kind === "adjust" ? (e.amount >= 0 ? "더해요" : "빼요") : "빼요"}.</p>
+      <p class="hint" id="e-sign">저장하면 잔액에서 ${kind === "income" || kind === "sched-in" ? "더합니다" : kind === "adjust" ? (e.amount >= 0 ? "더합니다" : "뺍니다") : "뺍니다"}.</p>
       <div class="sheet-btns">
         ${editing ? `<button type="button" class="btn ghost danger" data-act="del-entry">지우기</button>` : ""}
         <button type="submit" class="btn primary">${editing ? "저장" : "적기"}</button>
@@ -610,13 +610,13 @@ function entrySheet(entry, type = "spend") {
     $$('input[name="kind"]', root).forEach((r) => r.addEventListener("change", () => {
       const tags = $(".tags", root);
       if (tags) tags.hidden = r.value !== "spend" && r.checked;
-      $("#e-sign", root).textContent = `저장하면 잔액에서 ${r.value === "income" ? "더해요" : "빼요"}.`;
+      $("#e-sign", root).textContent = `저장하면 잔액에서 ${r.value === "income" ? "더합니다" : "뺍니다"}.`;
     }));
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
       const amt = readAmount($("#e-amt", root));
-      if (!(amt > 0) && kind !== "adjust") return toast("금액을 적어 주세요");
-      if (kind === "adjust" && !amt) return toast("금액을 적어 주세요");
+      if (!(amt > 0) && kind !== "adjust") return toast("금액을 적어 주십시오");
+      if (kind === "adjust" && !amt) return toast("금액을 적어 주십시오");
       const date = P.isISO($("#e-date", root).value) ? $("#e-date", root).value : today();
       const k = simple ? ($('input[name="kind"]:checked', root)?.value || "spend") : kind;
       const memo = $("#e-memo", root).value.trim();
@@ -638,7 +638,7 @@ function entrySheet(entry, type = "spend") {
           s.entries.push(ne);
           s.balance += P.entryDelta(ne);
         }
-      }, editing ? "고쳤어요" : k === "spend" ? `${won(amount)} 적었어요` : `${won(amount)} 들어온 돈으로 적었어요`, { tdl });
+      }, editing ? "고쳤습니다" : k === "spend" ? `${won(amount)} 적었어요` : `${won(amount)} 들어온 돈으로 적었어요`, { tdl });
     });
     $('[data-act="del-entry"]', root)?.addEventListener("click", () => {
       sheet.close();
@@ -647,7 +647,7 @@ function entrySheet(entry, type = "spend") {
         if (!cur) return;
         s.balance -= P.entryDelta(cur);
         s.entries = s.entries.filter((x) => x.id !== e.id);
-      }, linked ? "가계부에서도 지웠어요" : "지우고 잔액을 되돌렸어요",
+      }, linked ? "가계부에서도 지웠습니다" : "지우고 잔액을 되돌렸습니다",
       { undo: true, tdl: linked ? () => TDL.removeEntry(e.id) : null });
     });
   });
@@ -701,8 +701,8 @@ function schedSheet(item, type = "out") {
       const t = curType();
       const name = $("#d-name", root).value.trim() || (t === "in" ? "들어올 돈" : "나갈 돈");
       const repeat = $("#d-rep", root).value;
-      if (!(amount > 0)) return toast("금액을 적어 주세요");
-      if (!P.isISO(date)) return toast("날짜를 골라 주세요");
+      if (!(amount > 0)) return toast("금액을 적어 주십시오");
+      if (!P.isISO(date)) return toast("날짜를 골라 주십시오");
       const pay = t === "in" && $("#d-pay", root).checked;
       sheet.close();
       commit((s) => {
@@ -712,7 +712,7 @@ function schedSheet(item, type = "out") {
         else { id = uid(); s.scheduled.push({ id, ...data }); }
         if (pay) { s.period.incomeId = id; s.period.mode = "payday"; }
         else if (s.period.incomeId === id) s.period.incomeId = null;
-      }, editing ? "고쳤어요" : `${name} 추가했어요`);
+      }, editing ? "고쳤습니다" : `${name} 추가했어요`);
     });
     $('[data-act="del-sched"]', root)?.addEventListener("click", () => {
       sheet.close();
@@ -731,24 +731,24 @@ function confirmSheet(item) {
   const isRec = String(item.id).startsWith(TDL.REC);
   openSheet(`
     <form class="form" id="confirm-form" novalidate>
-      <div class="sheet-head"><h3>${esc(item.name)} ${inn ? "들어왔나요?" : "나갔나요?"}</h3><button type="button" class="x" data-close aria-label="닫기">×</button></div>
+      <div class="sheet-head"><h3>${esc(item.name)} ${inn ? "들어왔습니까?" : "나갔습니까?"}</h3><button type="button" class="x" data-close aria-label="닫기">×</button></div>
       <p class="muted small">예정일 ${fmtDate(item.date)} · ${repeatLabel(item.repeat)}</p>
       <label for="c-amt">실제 금액</label>
       ${amountInput("c-amt", item.amount.toLocaleString("ko-KR"), "")}
-      <p class="hint">카드값처럼 금액이 달라졌으면 고쳐 주세요. 잔액에서 ${inn ? "더해요" : "빼요"}.</p>
+      <p class="hint">카드값처럼 금액이 달라졌으면 고쳐 주십시오. 잔액에서 ${inn ? "더합니다" : "뺍니다"}.</p>
       <label for="c-date">날짜</label>
       <input id="c-date" type="date" value="${item.date > t ? t : item.date}" max="${t}">
       ${accountField("c-acct")}
       <div class="sheet-btns">
         ${linked && isRec ? "" : `<button type="button" class="btn ghost" data-act="skip">${linked ? "이 예정 지우기" : rep ? "이번엔 건너뛰기" : "없던 일로"}</button>`}
-        <button type="submit" class="btn primary">${inn ? "들어왔어요" : "나갔어요"}</button>
+        <button type="submit" class="btn primary">${inn ? "들어왔습니다" : "나갔습니다"}</button>
       </div>
-      ${rep ? `<p class="hint center">확인하면 다음 예정일(${fmtDate(P.nextDate(item, item.date), false)})로 넘어가요.</p>` : ""}
+      ${rep ? `<p class="hint center">확인하면 다음 예정일(${fmtDate(P.nextDate(item, item.date), false)})로 넘어갑니다.</p>` : ""}
     </form>`, (root) => {
     $("#confirm-form", root).addEventListener("submit", (ev) => {
       ev.preventDefault();
       const amount = readAmount($("#c-amt", root));
-      if (!(amount > 0)) return toast("금액을 적어 주세요");
+      if (!(amount > 0)) return toast("금액을 적어 주십시오");
       const date = P.isISO($("#c-date", root).value) ? $("#c-date", root).value : t;
       const acct = readAccount("c-acct", root);
       sheet.close();
@@ -769,7 +769,7 @@ function confirmSheet(item) {
       commit((s) => {
         const cur = s.scheduled.find((x) => x.id === item.id);
         if (cur) advance(s, cur);
-      }, linked ? `${item.name} 예정을 지웠어요` : rep ? "이번 회차를 건너뛰었어요" : `${item.name} 지웠어요`,
+      }, linked ? `${item.name} 예정을 지웠어요` : rep ? "이번 회차를 건너뛰었습니다" : `${item.name} 지웠어요`,
       { undo: true, tdl: linked ? () => TDL.removeEntry(item.id) : null });
     });
   });
@@ -786,7 +786,7 @@ function balanceSheet() {
   openSheet(`
     <form class="form" id="bal-form" novalidate>
       <div class="sheet-head"><h3>지금 잔액</h3><button type="button" class="x" data-close aria-label="닫기">×</button></div>
-      <p class="muted small">은행 앱에 보이는 잔액을 그대로 적어 주세요. 차이는 ‘잔액 맞춤’으로 내역에 남아요.</p>
+      <p class="muted small">은행 앱에 보이는 잔액을 그대로 적어 주십시오. 차이는 ‘잔액 맞춤’으로 내역에 남습니다.</p>
       ${amountInput("b-amt", state.balance.toLocaleString("ko-KR"), "", true)}
       <div class="sheet-btns"><button type="submit" class="btn primary">저장</button></div>
     </form>`, (root) => {
@@ -795,7 +795,7 @@ function balanceSheet() {
     $("#bal-form", root).addEventListener("submit", (ev) => {
       ev.preventDefault();
       const v = readAmount(inp);
-      if (Number.isNaN(v)) return toast("금액을 적어 주세요");
+      if (Number.isNaN(v)) return toast("금액을 적어 주십시오");
       sheet.close();
       const diff = v - state.balance;
       if (!diff) return;
@@ -812,7 +812,7 @@ function bufferSheet() {
   openSheet(`
     <form class="form" id="buf-form" novalidate>
       <div class="sheet-head"><h3>늘 남겨둘 돈</h3><button type="button" class="x" data-close aria-label="닫기">×</button></div>
-      <p class="muted small">비상금처럼 쓰지 않을 돈이에요. 잔액이 이 아래로 내려가지 않게 하루 금액을 계산해요.</p>
+      <p class="muted small">비상금처럼 쓰지 않을 돈입니다. 잔액이 이 아래로 내려가지 않게 하루 금액을 계산합니다.</p>
       ${amountInput("u-amt", state.buffer ? state.buffer.toLocaleString("ko-KR") : "", "0", true)}
       <div class="sheet-btns"><button type="submit" class="btn primary">저장</button></div>
     </form>`, (root) => {
@@ -820,7 +820,7 @@ function bufferSheet() {
       ev.preventDefault();
       const raw = $("#u-amt", root).value.trim();
       const v = raw ? readAmount($("#u-amt", root)) : 0;
-      if (Number.isNaN(v) || v < 0) return toast("금액을 적어 주세요");
+      if (Number.isNaN(v) || v < 0) return toast("금액을 적어 주십시오");
       sheet.close();
       commit((s) => { s.buffer = v; }, `남겨둘 돈 ${won(v)}`);
     });
@@ -846,11 +846,11 @@ function pickImport() {
     if (!f) return;
     try {
       const next = importJSON(await f.text());
-      if (state.balanceSetAt && !confirm("지금 자료를 가져온 파일로 바꿀까요? 지금 자료는 사라져요.")) return;
-      commit((s) => { Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, next); }, "가져왔어요", { undo: true });
+      if (state.balanceSetAt && !confirm("지금 자료를 가져온 파일로 바꾸시겠습니까? 지금 자료는 사라집니다.")) return;
+      commit((s) => { Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, next); }, "가져왔습니다", { undo: true });
       go("#/");
     } catch (e) {
-      toast(e?.message?.includes("하루얼마") ? e.message : "파일을 읽지 못했어요");
+      toast(e?.message?.includes("하루얼마") ? e.message : "파일을 읽지 못했습니다");
     }
   });
   inp.click();
@@ -873,7 +873,7 @@ function bind(path) {
     const act = b.dataset.act;
     // 연동 중엔 장부가 $TDL 것이므로 통째로 바꾸는 일은 하지 않는다
     if (linked && ["balance", "sample", "import", "reset", "add-sched", "edit-sched"].includes(act)) {
-      return toast("연동 중에는 가계부에서 고쳐 주세요");
+      return toast("연동 중에는 가계부에서 고쳐 주십시오");
     }
     const findS = () => state.scheduled.find((x) => x.id === b.dataset.id);
     if (act === "add-spend") entrySheet(null, "spend");
@@ -885,15 +885,15 @@ function bind(path) {
     else if (act === "edit-entry") { const e = state.entries.find((x) => x.id === b.dataset.id); if (e) entrySheet(e); }
     else if (act === "setup-add-out") $("#s-outs").append(setupOutRow()), bindAmounts($("#s-outs").lastElementChild);
     else if (act === "sample") {
-      if (state.balanceSetAt && !confirm("지금 자료를 예시 자료로 바꿀까요?")) return;
-      commit((s) => { const n = sampleState(today()); n.theme = s.theme; Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, n); }, "예시 자료를 넣었어요. 설정 → 모두 지우기로 비울 수 있어요", { undo: true });
+      if (state.balanceSetAt && !confirm("지금 자료를 예시 자료로 바꾸시겠습니까?")) return;
+      commit((s) => { const n = sampleState(today()); n.theme = s.theme; Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, n); }, "예시 자료를 넣었습니다. 설정 → 모두 지우기로 비울 수 있습니다", { undo: true });
       go("#/");
     } else if (act === "import") pickImport();
     else if (act === "export") download(`하루얼마-백업-${today()}.json`, exportJSON(state), "application/json");
     else if (act === "csv") csv();
     else if (act === "reset") {
-      if (!confirm("모든 자료를 지울까요? 백업 파일이 없으면 되돌릴 수 없어요.")) return;
-      commit((s) => { const n = defaultState(); n.theme = s.theme; Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, n); }, "모두 지웠어요", { undo: true });
+      if (!confirm("모든 자료를 지우시겠습니까? 백업 파일이 없으면 되돌릴 수 없습니다.")) return;
+      commit((s) => { const n = defaultState(); n.theme = s.theme; Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, n); }, "모두 지웠습니다", { undo: true });
       go("#/");
     }
   };
@@ -905,7 +905,7 @@ function bind(path) {
     setup.addEventListener("submit", (ev) => {
       ev.preventDefault();
       const bal = readAmount($("#s-bal"));
-      if (Number.isNaN(bal)) { toast("지금 잔액을 적어 주세요"); $("#s-bal").focus(); return; }
+      if (Number.isNaN(bal)) { toast("지금 잔액을 적어 주십시오"); $("#s-bal").focus(); return; }
       const incAmt = readAmount($("#s-inc"));
       const incDate = $("#s-inc-date").value;
       const buf = $("#s-buf").value.trim() ? readAmount($("#s-buf")) : 0;
@@ -923,7 +923,7 @@ function bind(path) {
           s.period.incomeId = id;
         }
         for (const o of outs) s.scheduled.push({ id: uid(), type: "out", name: o.name || "나갈 돈", amount: o.amount, date: o.date, repeat: "none" });
-      }, "계산했어요! 날짜가 정해진 돈은 ‘예정’에서 더 추가할 수 있어요");
+      }, "계산했습니다! 날짜가 정해진 돈은 ‘예정’에서 더 추가할 수 있습니다");
     });
   }
 
@@ -941,17 +941,17 @@ function bind(path) {
       ev.preventDefault();
       const mode = $('input[name="mode"]:checked', sf).value;
       const date = $("#f-date", sf).value;
-      if (mode === "date" && !P.isISO(date)) return toast("날짜를 골라 주세요");
+      if (mode === "date" && !P.isISO(date)) return toast("날짜를 골라 주십시오");
       const rawBuf = $("#f-buf", sf).value.trim();
       const buf = rawBuf ? readAmount($("#f-buf", sf)) : 0;
-      if (Number.isNaN(buf) || buf < 0) return toast("남겨둘 돈을 숫자로 적어 주세요");
+      if (Number.isNaN(buf) || buf < 0) return toast("남겨둘 돈을 숫자로 적어 주십시오");
       commit((s) => {
         s.period = { mode, incomeId: $("#f-income", sf).value || null, date: mode === "date" ? date : s.period.date };
         s.buffer = buf;
         s.unit = Number($("#f-unit", sf).value) || 100;
         if (linked && accounts().length) s.useAccounts = $$('input[name="acct"]:checked', sf).map((c) => c.value);
         s.theme = $('input[name="theme"]:checked', sf)?.value || "auto";
-      }, "저장했어요", { tdl: linked ? async () => {} : null });
+      }, "저장했습니다", { tdl: linked ? async () => {} : null });
     });
   }
 }
@@ -984,6 +984,6 @@ async function boot() {
     }
   }
   render();
-  if (TDL.hasSession() && !linked) toast("가계부에서 자료를 가져오지 못해 이 브라우저 자료로 보여 줘요");
+  if (TDL.hasSession() && !linked) toast("가계부에서 자료를 가져오지 못해 이 브라우저 자료로 보여 줍니다");
 }
 boot();

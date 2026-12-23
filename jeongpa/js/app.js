@@ -66,7 +66,7 @@ function viewTree() {
         <span><i></i>이어지는 흐름</span>
         <span><i class="soft"></i>자료에 따라 갈리거나 진영 차원에서만 이어지는 흐름</span>
       </p>
-      <p class="hint">칸이 좁으면 계보도를 옆으로 밀어서 볼 수 있어요.</p>
+      <p class="hint">칸이 좁으면 계보도를 옆으로 밀어서 볼 수 있습니다.</p>
     </header>
     <div class="wrap"><div class="treescroll"><div class="tree">${bands}</div></div></div>
     <div class="wrap">

@@ -273,7 +273,7 @@ main.wrap{padding-bottom:80px}
         <button class="lock-btn" type="submit">로그인</button>
       </form>
       <p class="lock-err" id="lock-err" role="alert"></p>
-      <p class="lock-foot">처음이신가요? <a class="strong" href="/saytqtul/#/auth">가입하기</a></p>
+      <p class="lock-foot">처음이십니까? <a class="strong" href="/saytqtul/#/auth">가입하기</a></p>
       <p class="lock-foot"><a href="/saytqtul/#/find-id">아이디(이메일) 찾기</a><span class="dot" aria-hidden="true">·</span><a href="/saytqtul/#/forgot">비밀번호 찾기</a></p>
     </div>
 
@@ -333,7 +333,7 @@ function drawList() {
 
   document.getElementById("meta").innerHTML = open
     ? `<span>사이트 ${REPOS.length}개</span>`
-    : `<span>${REPOS.length}개 가운데 ${REPOS.length - shut}개는 로그인 없이 바로 볼 수 있어요</span>`;
+    : `<span>${REPOS.length}개 가운데 ${REPOS.length - shut}개는 로그인 없이 바로 볼 수 있습니다</span>`;
 
   const cta = document.querySelector(".hero .solve");
   cta.textContent = open ? "LISTS 보기 →" : "로그인하기 →";
@@ -342,13 +342,13 @@ function drawList() {
 
   document.getElementById("list-sub").textContent = open
     ? "아이콘을 누르면 사이트로 이동합니다."
-    : "자물쇠가 없는 것은 로그인 없이 바로 볼 수 있어요.";
+    : "자물쇠가 없는 것은 로그인 없이 바로 볼 수 있습니다.";
   document.getElementById("list-lock").hidden = open;
 
   const card = (r) => {
     const lock = !open && !r.pub;
     return `<li id="repo-${r.name}"><a class="app${r.off ? " off" : ""}${lock ? " locked" : ""}"
-      href="${lock ? "#list-lock" : r.href}" style="--c:${esc(r.c)}" title="${esc(r.title)}${lock ? " (로그인이 필요해요)" : ""}">
+      href="${lock ? "#list-lock" : r.href}" style="--c:${esc(r.c)}" title="${esc(r.title)}${lock ? " (로그인이 필요합니다)" : ""}">
       <span class="icon" aria-hidden="true">${r.emoji}${lock ? '<span class="pin">🔒</span>' : ""}</span>
       <span class="nm">${esc(r.nm)}</span>
     </a></li>`;
@@ -387,7 +387,7 @@ const meiroClient = sharedClient; // TODAY 칸이 먼저 만들어 두면 그걸
       location.reload(); // 목록과 TODAY 칸을 로그인한 상태로 다시 그림
       return;
     } catch (e2) {
-      err.textContent = "로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.";
+      err.textContent = "로그인에 실패했습니다. 이메일과 비밀번호를 확인해 주십시오.";
     }
     btn.disabled = false; btn.textContent = "로그인";
   });
@@ -431,7 +431,7 @@ const meiroClient = sharedClient; // TODAY 칸이 먼저 만들어 두면 그걸
       const { error } = await sb.from("site_text")
         .upsert({ key: "hero", body, updated_at: new Date().toISOString(), updated_by: user.id });
       btn.disabled = false; btn.textContent = "저장";
-      if (error) { alert("저장하지 못했어요. 잠시 뒤 다시 해 주세요."); return; }
+      if (error) { alert("저장하지 못했습니다. 잠시 뒤 다시 해 주십시오."); return; }
       saved = body; view.textContent = body; show(false);
     };
   })();
@@ -466,7 +466,7 @@ const meiroClient = sharedClient; // TODAY 칸이 먼저 만들어 두면 그걸
 })();
 </script>
 
-<script type="module" src="/today.js?v=4"></script>
-<script type="module" src="/feedback.js?v=2"></script>
+<script type="module" src="/today.js?v=5"></script>
+<script type="module" src="/feedback.js?v=3"></script>
 </body>
 </html>

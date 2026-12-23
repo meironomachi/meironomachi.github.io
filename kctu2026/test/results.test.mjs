@@ -64,7 +64,7 @@ test("퍼센트로 넣으면 표 수로 바뀜 (모의)", async () => {
   // 1차 판정: 40%는 총 투표수 과반이 아님 → 1·2위 결선
   const f = judgeFirst({ first: { votes: r.votes, turnout: r.turnout, invalid: r.invalid, final: true } });
   assert.deepEqual(f.runoff, [1, 2]);
-  assert.match(fromPercents({ eligible: 100, turnoutPct: 50, pcts: { 1: 60, 2: 50 } }, [1, 2]).error, /100%를 넘어요/);
+  assert.match(fromPercents({ eligible: 100, turnoutPct: 50, pcts: { 1: 60, 2: 50 } }, [1, 2]).error, /100%를 넘습니다/);
   assert.match(fromPercents({ eligible: 100, turnoutPct: 0, pcts: { 1: 60 } }, [1]).error, /투표율/);
   assert.match(fromPercents({ eligible: 100, turnoutPct: 50, pcts: { 1: 60 } }, [1, 2]).error, /모두/);
 });

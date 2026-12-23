@@ -6,17 +6,17 @@
  * 고치면 나머지는 안 고쳐져서, 실제로 로그인 판정 코드가 네 가지로
  * 갈라져 있었습니다. 앞으로는 여기만 고치면 됩니다.
  *
- * 불러 쓰는 법 — 꼭 상대 경로로 쓰세요. 브라우저와 테스트(node)가
+ * 불러 쓰는 법 — 꼭 상대 경로로 쓰십시오. 브라우저와 테스트(node)가
  * 같은 길을 쓸 수 있어야 하기 때문입니다.
  *   사이트/js/… 에서  import { esc } from "../../meiro.js?v=1";
  *   맨 위 파일에서    import { esc } from "./meiro.js?v=1";
  *
- * 고친 뒤에는 불러 쓰는 쪽의 ?v= 를 함께 올려 주세요.
+ * 고친 뒤에는 불러 쓰는 쪽의 ?v= 를 함께 올려 주십시오.
  */
 
 /* ---------- Supabase 연결 ---------- */
 // anon 키는 브라우저에 공개되는 키라서 여기 적어도 괜찮습니다.
-// service_role 키는 절대 넣지 마세요.
+// service_role 키는 절대 넣지 마십시오.
 export const SUPABASE_URL = "https://eonixnwmqpiktmcaeznf.supabase.co";
 export const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbml4bndtcXBpa3RtY2Flem5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3MjU3OTMsImV4cCI6MjEwODMwMTc5M30.2N_5RvUGwQUrBYEwq2EvuAoYTqa8faA9bWf2ZdDmB2U";
 

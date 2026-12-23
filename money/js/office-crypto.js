@@ -110,7 +110,7 @@ function sha1(msg) {
 export const HASH = { SHA512: sha512, SHA1: sha1 };
 const hashOf = (name) => {
   const f = HASH[String(name).toUpperCase().replace("-", "")];
-  if (!f) throw new Error(`지원하지 않는 암호 방식이에요 (${name}).`);
+  if (!f) throw new Error(`지원하지 않는 암호 방식입니다 (${name}).`);
   return (...parts) => f(cat(...parts));
 };
 
@@ -160,7 +160,7 @@ export async function decryptOffice(CFB, data, password) {
     // Agile (엑셀 2010 이후)
     const xml = new TextDecoder().decode(info.slice(8));
     const kd = attrs(xml, "keyData"), ek = attrs(xml, "encryptedKey");
-    if (!kd || !ek) throw new Error("암호 정보를 읽지 못했어요.");
+    if (!kd || !ek) throw new Error("암호 정보를 읽지 못했습니다.");
     const H = hashOf(ek.hashAlgorithm), bytes = Number(ek.keyBits) / 8, spin = Number(ek.spinCount);
     let h = H(b64(ek.saltValue), utf16(password));
     for (let i = 0; i < spin; i++) h = H(le32(i), h);
@@ -202,5 +202,5 @@ export async function decryptOffice(CFB, data, password) {
     const pad = (16 - (body.length % 16)) % 16;
     return (await aesEcb(key, pad ? cat(body, new Uint8Array(pad)) : body)).slice(0, size);
   }
-  throw new Error("지원하지 않는 엑셀 암호 방식이에요.");
+  throw new Error("지원하지 않는 엑셀 암호 방식입니다.");
 }

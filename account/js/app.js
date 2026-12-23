@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231925";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231934";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 // meiro.kr의 로그인하는 사이트(일기장, MEIROBOOK, $TDL, MEIRONOTE, MEIROPAY)가 함께 쓰는 회원 관리
@@ -102,7 +102,7 @@ function renderLogin() {
   document.title = "로그인 — 회원 관리";
   app.innerHTML = `<a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>${themeButton("corner")}<main class="auth"><div class="paper">
     <h1 class="acc-mark" style="text-align:center"><a href="#/">회원 관리</a></h1>
-    <p class="muted small" style="text-align:center;margin:8px 0 0">일기장과 같은 계정으로 들어가요</p>
+    <p class="muted small" style="text-align:center;margin:8px 0 0">일기장과 같은 계정으로 들어갑니다</p>
     <form id="auth-form">
       <label class="field">이메일<input class="input" id="email" type="email" required autocomplete="email"></label>
       <label class="field">비밀번호<input class="input" id="pw" type="password" minlength="6" required autocomplete="current-password"></label>
@@ -116,7 +116,7 @@ function renderLogin() {
     btn.disabled = true;
     const { error } = await sb.auth.signInWithPassword({ email: $("#email").value.trim(), password: $("#pw").value });
     btn.disabled = false;
-    if (error) toast("로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.", "error");
+    if (error) toast("로그인에 실패했습니다. 이메일과 비밀번호를 확인해 주십시오.", "error");
   };
 }
 
@@ -140,13 +140,13 @@ async function renderMe() {
     <section class="paper card">
       <h2>닉네임</h2>
       <form id="nick-form" class="row-form"><input class="input" id="nick" required maxlength="40" value="${esc(p.nickname)}" aria-label="닉네임"><button class="btn primary" type="submit">바꾸기</button></form>
-      <p class="hint">아이디(이메일) 찾기에 쓰여요.</p>
+      <p class="hint">아이디(이메일) 찾기에 쓰입니다.</p>
     </section>
     <section class="paper card">
       <h2>이메일 (로그인 아이디)</h2>
-      ${user.new_email ? `<p class="notice-line">확인을 기다리는 새 이메일: <b>${esc(user.new_email)}</b> · 메일의 링크를 누르면 바뀌어요.</p>` : ""}
+      ${user.new_email ? `<p class="notice-line">확인을 기다리는 새 이메일: <b>${esc(user.new_email)}</b> · 메일의 링크를 누르면 바뀝니다.</p>` : ""}
       <form id="email-form" class="row-form"><input class="input" id="new-email" type="email" required placeholder="새 이메일" autocomplete="email" aria-label="새 이메일"><button class="btn primary" type="submit">확인 메일 보내기</button></form>
-      <p class="hint">새 이메일로 확인 메일이 가요. 메일의 링크를 <b>이 브라우저</b>에서 눌러야 바뀌어요. 메일이 안 보이면 스팸함도 확인해 주세요.</p>
+      <p class="hint">새 이메일로 확인 메일이 갑니다. 메일의 링크를 <b>이 브라우저</b>에서 눌러야 바뀝니다. 메일이 안 보이면 스팸함도 확인해 주십시오.</p>
     </section>
     <section class="paper card">
       <h2>비밀번호</h2>
@@ -164,46 +164,46 @@ async function renderMe() {
     const nickname = $("#nick").value.trim();
     if (!nickname) return;
     const { error } = await sb.from("profiles").update({ nickname }).eq("id", state.user.id);
-    if (error) { toast("닉네임을 바꾸지 못했어요.", "error"); return; }
+    if (error) { toast("닉네임을 바꾸지 못했습니다.", "error"); return; }
     state.profile.nickname = nickname;
-    toast("닉네임을 바꿨어요");
+    toast("닉네임을 바꿨습니다");
     renderMe();
   };
   $("#email-form").onsubmit = async (e) => {
     e.preventDefault();
     const email = $("#new-email").value.trim().toLowerCase();
-    if (!EMAIL.test(email)) { toast("이메일 모양이 아니에요.", "error"); return; }
-    if (email === user.email) { toast("지금 쓰는 이메일이에요.", "error"); return; }
+    if (!EMAIL.test(email)) { toast("이메일 모양이 아닙니다.", "error"); return; }
+    if (email === user.email) { toast("지금 쓰는 이메일입니다.", "error"); return; }
     const btn = $("#email-form button");
     btn.disabled = true;
     const { error } = await sb.auth.updateUser({ email }, { emailRedirectTo: `${location.origin}/account/` });
     btn.disabled = false;
     if (error) {
-      toast(/already|registered|exists/i.test(error.message) ? "이미 다른 계정이 쓰는 이메일이에요."
-        : /rate|seconds/i.test(error.message) ? "잠시 뒤에 다시 보내 주세요." : "확인 메일을 보내지 못했어요.", "error");
+      toast(/already|registered|exists/i.test(error.message) ? "이미 다른 계정이 쓰는 이메일입니다."
+        : /rate|seconds/i.test(error.message) ? "잠시 뒤에 다시 보내 주십시오." : "확인 메일을 보내지 못했습니다.", "error");
       return;
     }
-    toast("확인 메일을 보냈어요. 메일함(스팸함도)을 확인해 주세요.");
+    toast("확인 메일을 보냈습니다. 메일함(스팸함도)을 확인해 주십시오.");
     renderMe();
   };
   $("#pw-form").onsubmit = async (e) => {
     e.preventDefault();
     const now = $("#pw-now").value, next = $("#pw-new").value;
-    if (next !== $("#pw-new2").value) { toast("새 비밀번호 두 개가 달라요.", "error"); return; }
+    if (next !== $("#pw-new2").value) { toast("새 비밀번호 두 개가 다릅니다.", "error"); return; }
     const btn = $("#pw-form button");
     btn.disabled = true;
     // 지금 비밀번호가 맞는지 먼저 확인
     const check = await sb.auth.signInWithPassword({ email: user.email, password: now });
-    if (check.error) { btn.disabled = false; toast("지금 비밀번호가 맞지 않아요.", "error"); return; }
+    if (check.error) { btn.disabled = false; toast("지금 비밀번호가 맞지 않습니다.", "error"); return; }
     const { error } = await sb.auth.updateUser({ password: next });
     btn.disabled = false;
     if (error) {
-      toast(/different|same/i.test(error.message) ? "지금과 다른 비밀번호를 정해 주세요."
-        : /weak|short|characters/i.test(error.message) ? "비밀번호를 더 길거나 복잡하게 정해 주세요." : "비밀번호를 바꾸지 못했어요.", "error");
+      toast(/different|same/i.test(error.message) ? "지금과 다른 비밀번호를 정해 주십시오."
+        : /weak|short|characters/i.test(error.message) ? "비밀번호를 더 길거나 복잡하게 정해 주십시오." : "비밀번호를 바꾸지 못했습니다.", "error");
       return;
     }
     $("#pw-form").reset();
-    toast("비밀번호를 바꿨어요");
+    toast("비밀번호를 바꿨습니다");
   };
 }
 
@@ -224,7 +224,7 @@ async function renderMembers() {
     sb.from("profiles").select("id, nickname, email, approved, created_at").order("created_at", { ascending: false }),
     sb.from("user_roles").select("user_id, role").eq("role", "admin"),
   ]);
-  if (error) { app.innerHTML = shell("/members", '<div class="paper notice"><h2>불러오지 못했어요</h2><p>잠시 뒤 새로고침해 주세요.</p></div>'); bindShell(); return; }
+  if (error) { app.innerHTML = shell("/members", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오.</p></div>'); bindShell(); return; }
   const admins = new Set((roles ?? []).map((r) => r.user_id));
   const list = (people ?? []).map((p) => ({ ...p, isAdmin: admins.has(p.id), self: p.id === state.user.id }))
     .sort((a, b) => Number(a.approved) - Number(b.approved)); // 승인 대기를 위로
@@ -247,8 +247,8 @@ async function renderMembers() {
   $$("[data-approve]").forEach((b) => b.onclick = async () => {
     const approved = b.dataset.v === "true";
     const { error: e } = await sb.rpc("approve_user", { _user_id: b.dataset.approve, _approved: approved });
-    if (e) { toast("관리자만 승인할 수 있어요.", "error"); return; }
-    toast(approved ? "승인했어요" : "승인을 취소했어요");
+    if (e) { toast("관리자만 승인할 수 있습니다.", "error"); return; }
+    toast(approved ? "승인했습니다" : "승인을 취소했습니다");
     renderMembers();
   });
   $$("[data-edit]").forEach((b) => b.onclick = () => editMember(byId.get(b.dataset.edit)));
@@ -267,7 +267,7 @@ async function renderFeedback() {
   document.title = "피드백 — 회원 관리";
   if (!state.isAdmin) return go("#/", true);
   const { data, error } = await sb.from("feedback").select("*").order("created_at", { ascending: false });
-  if (error) { app.innerHTML = shell("/feedback", '<div class="paper notice"><h2>불러오지 못했어요</h2><p>잠시 뒤 새로고침해 주세요.</p></div>'); bindShell(); return; }
+  if (error) { app.innerHTML = shell("/feedback", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오.</p></div>'); bindShell(); return; }
   const list = data ?? [];
   const unread = list.filter((f) => !f.is_read).length;
   const counts = { ...(await adminCounts()), unread };
@@ -280,14 +280,14 @@ async function renderFeedback() {
       <p class="fb-text">${esc(f.content)}</p>
       <div class="person-acts"><button class="btn ghost sm" type="button" data-read="${f.id}" data-v="${!f.is_read}">${f.is_read ? "안 읽음으로" : "읽음으로"}</button>
         <button class="btn ghost sm danger" type="button" data-del="${f.id}">삭제</button></div>
-    </li>`).join("")}</ul>` : '<div class="paper notice"><h2>아직 피드백이 없어요</h2><p>사이트 맨 아래 FEEDBACK 칸으로 보낸 의견이 여기에 모여요.</p></div>'}`, counts);
+    </li>`).join("")}</ul>` : '<div class="paper notice"><h2>아직 피드백이 없습니다</h2><p>사이트 맨 아래 FEEDBACK 칸으로 보낸 의견이 여기에 모입니다.</p></div>'}`, counts);
   bindShell();
   $$("[data-read]").forEach((b) => b.onclick = async () => {
     await sb.from("feedback").update({ is_read: b.dataset.v === "true" }).eq("id", b.dataset.read);
     renderFeedback();
   });
   $$("[data-del]").forEach((b) => b.onclick = async () => {
-    if (!confirm("이 피드백을 지울까요?")) return;
+    if (!confirm("이 피드백을 지우시겠습니까?")) return;
     await sb.from("feedback").delete().eq("id", b.dataset.del);
     renderFeedback();
   });
@@ -305,9 +305,9 @@ function editMember(p) {
     <label class="field">닉네임<input class="input" id="m-nick" required maxlength="40" value="${esc(p.nickname)}"></label>
     <label class="field">이메일 (로그인 아이디)<input class="input" id="m-email" type="email" required value="${esc(p.email)}"></label>
     <label class="field"><span>새 비밀번호 <span class="muted">(비워 두면 그대로)</span></span><input class="input" id="m-pw" type="text" minlength="6" autocomplete="off" placeholder="6자 이상"></label>
-    ${p.self ? '<p class="muted small" style="margin:0">내 승인과 관리자 권한은 여기서 끌 수 없어요.</p>' : `<label class="check"><input type="checkbox" id="m-approved" ${p.approved ? "checked" : ""}> 승인됨 (사이트를 쓸 수 있음)</label>
+    ${p.self ? '<p class="muted small" style="margin:0">내 승인과 관리자 권한은 여기서 끌 수 없습니다.</p>' : `<label class="check"><input type="checkbox" id="m-approved" ${p.approved ? "checked" : ""}> 승인됨 (사이트를 쓸 수 있음)</label>
     <label class="check"><input type="checkbox" id="m-admin" ${p.isAdmin ? "checked" : ""}> 관리자 (회원을 관리할 수 있음)</label>`}
-    <p class="muted small" style="margin:0">이메일과 비밀번호는 확인 메일 없이 바로 바뀌어요. 바꾼 뒤 본인에게 알려 주세요.</p>
+    <p class="muted small" style="margin:0">이메일과 비밀번호는 확인 메일 없이 바로 바뀝니다. 바꾼 뒤 본인에게 알려 주십시오.</p>
     <div class="actions"><button class="btn ghost" type="button" value="cancel">취소</button><button class="btn primary" type="submit" id="m-save">저장</button></div>
   </form>`;
   document.body.append(dlg);
@@ -316,8 +316,8 @@ function editMember(p) {
   $("form", dlg).onsubmit = async (e) => {
     e.preventDefault();
     const nickname = $("#m-nick", dlg).value.trim(), email = $("#m-email", dlg).value.trim().toLowerCase(), password = $("#m-pw", dlg).value;
-    if (!EMAIL.test(email)) { toast("이메일 모양이 아니에요.", "error"); return; }
-    if (password && password.length < 6) { toast("비밀번호는 6자 이상이어야 해요.", "error"); return; }
+    if (!EMAIL.test(email)) { toast("이메일 모양이 아닙니다.", "error"); return; }
+    if (password && password.length < 6) { toast("비밀번호는 6자 이상이어야 합니다.", "error"); return; }
     // 바뀐 칸만 보냄
     const body = { user_id: p.id };
     if (nickname !== p.nickname) body.nickname = nickname;
@@ -334,11 +334,11 @@ function editMember(p) {
       let msg = data?.error;
       try { msg = msg ?? (await error.context.json()).error; } catch { /* 메시지 없음 */ }
       $("#m-save", dlg).disabled = false;
-      toast(msg || "바꾸지 못했어요. 잠시 뒤 다시 해 주세요.", "error");
+      toast(msg || "바꾸지 못했습니다. 잠시 뒤 다시 해 주십시오.", "error");
       return;
     }
     dlg.close();
-    toast("회원 정보를 바꿨어요");
+    toast("회원 정보를 바꿨습니다");
     if (p.self) await loadMe();
     renderMembers();
   };
@@ -351,8 +351,8 @@ function removeAccount(p) {
   const dlg = document.createElement("dialog");
   dlg.innerHTML = `<form method="dialog" class="edit-form">
     <h2>계정 삭제</h2>
-    <p><b>${esc(name)}</b> (${esc(p.email)}) 계정을 지워요. 이 사람의 일기, 사진, 댓글, 서재, 가계부, 노트, 근무 기록도 모두 지워지고 <b>되돌릴 수 없어요.</b></p>
-    <label class="field"><span>확인을 위해 <b>${esc(name)}</b>을(를) 그대로 입력해 주세요</span><input class="input" id="confirm-name" autocomplete="off"></label>
+    <p><b>${esc(name)}</b> (${esc(p.email)}) 계정을 지웁니다. 이 사람의 일기, 사진, 댓글, 서재, 가계부, 노트, 근무 기록도 모두 지워지고 <b>되돌릴 수 없습니다.</b></p>
+    <label class="field"><span>확인을 위해 <b>${esc(name)}</b>을(를) 그대로 입력해 주십시오</span><input class="input" id="confirm-name" autocomplete="off"></label>
     <div class="actions"><button class="btn ghost" type="button" value="cancel">취소</button><button class="btn danger-fill" type="submit" id="do-remove" disabled>삭제</button></div>
   </form>`;
   document.body.append(dlg);
@@ -363,7 +363,7 @@ function removeAccount(p) {
     e.preventDefault();
     $("#do-remove", dlg).disabled = true;
     const { data: photos, error } = await sb.rpc("admin_delete_user", { _user_id: p.id });
-    if (error) { $("#do-remove", dlg).disabled = false; toast("삭제하지 못했어요. 관리자만 지울 수 있어요.", "error"); return; }
+    if (error) { $("#do-remove", dlg).disabled = false; toast("삭제하지 못했습니다. 관리자만 지울 수 있습니다.", "error"); return; }
     if (photos?.length) await sb.storage.from(PHOTO_BUCKET).remove(photos); // 사진 파일도 정리
     dlg.close();
     toast(`${name} 계정을 지웠어요`);
@@ -387,7 +387,7 @@ async function route() {
 async function start() {
   fromSite();
   if ((!SUPABASE_URL || !SUPABASE_ANON_KEY) && !window.__ACCOUNT_TEST_CLIENT__) {
-    app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주세요.</p></div></main>';
+    app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주십시오.</p></div></main>';
     return;
   }
   sb = await meiroClient(window.__ACCOUNT_TEST_CLIENT__);
@@ -396,7 +396,7 @@ async function start() {
   // 이메일 변경 확인 메일의 링크로 돌아온 경우
   if (new URLSearchParams(location.search).has("code")) {
     history.replaceState(null, "", location.pathname + (state.user ? "#/" : "#/login"));
-    setTimeout(() => toast(state.user ? "이메일 확인을 마쳤어요" : "링크가 만료됐거나 다른 브라우저에서 열렸어요.", state.user ? "" : "error"), 300);
+    setTimeout(() => toast(state.user ? "이메일 확인을 마쳤습니다" : "링크가 만료됐거나 다른 브라우저에서 열렸습니다.", state.user ? "" : "error"), 300);
   }
   sb.auth.onAuthStateChange((event, session) => {
     const before = state.user?.id;

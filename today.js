@@ -2,7 +2,7 @@
 // 각 사이트와 같은 Supabase 로그인을 씀. 로그인하지 않았으면 할 일 칸만 보여 줌.
 import { monthSummary as moneyMonth, won } from "/money/js/money.js";
 import { monthSummary as payMonth } from "/pay/js/pay.js";
-import * as tm from "/todomate.js";
+import * as tm from "/todomate.js?v=1";
 
 import { esc, client as newClient } from "./meiro.js?v=1";
 
@@ -31,7 +31,7 @@ async function all(build) {
 
 const card = (emoji, title, href, body) => `<article class="tcard"><h3><a href="${href}">${emoji} ${title}<span aria-hidden="true">→</span></a></h3>${body}</article>`;
 const row = (label, value, cls = "") => `<p class="trow ${cls}"><span>${label}</span><b>${value}</b></p>`;
-const failed = (emoji, title, href) => card(emoji, title, href, '<p class="tmuted">불러오지 못했어요</p>');
+const failed = (emoji, title, href) => card(emoji, title, href, '<p class="tmuted">불러오지 못했습니다</p>');
 
 /* ---------- 돈 ---------- */
 async function moneyCard(sb, today) {
@@ -88,7 +88,7 @@ async function recordCard(sb, today) {
   ]);
   const published = posts.filter((p) => p.status !== "draft").length;
   return card("📝", "기록", "/saytqtul/", `
-    ${row("오늘 일기", diary.length ? "썼어요 ✓" : '<a href="/saytqtul/">아직이에요 →</a>', diary.length ? "ok" : "")}
+    ${row("오늘 일기", diary.length ? "썼습니다 ✓" : '<a href="/saytqtul/">아직입니다 →</a>', diary.length ? "ok" : "")}
     ${row("이번 달 올린 글", `${published}편${posts.length - published ? ` <small>· 임시 ${posts.length - published}</small>` : ""}`)}
     ${books.length ? `<ul class="tlist">${books.slice(0, 3).map((b) => `<li><span class="tag">읽는 중</span>${esc(b.title)}${b.total_pages && b.progress_unit !== "percent" ? `<b>${b.progress ?? 0}/${b.total_pages}쪽</b>` : b.progress ? `<b>${b.progress}%</b>` : ""}</li>`).join("")}</ul>` : ""}`);
 }
@@ -101,13 +101,13 @@ async function drawTodos(today) {
   const body = document.getElementById("todo-body");
   if (!body) return;
   if (!tm.isConnected()) {
-    body.innerHTML = `<p class="tmuted">투두메이트에 적은 오늘 할 일을 여기서 볼 수 있어요.</p>
+    body.innerHTML = `<p class="tmuted">투두메이트에 적은 오늘 할 일을 여기서 볼 수 있습니다.</p>
       <details class="tm-connect"><summary>투두메이트 연결하기</summary>
         <form id="tm-form">
           <input name="email" type="email" autocomplete="username" placeholder="투두메이트 이메일" required>
           <input name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required>
           <button type="submit">연결</button>
-          <p class="tnote">비밀번호는 이 브라우저에서 Google(투두메이트 로그인 서버)로만 보내고 저장하지 않아요. 이 기기에만 로그인이 유지돼요. 투두메이트의 공식 기능이 아니라서 앱이 바뀌면 안 될 수 있어요.</p>
+          <p class="tnote">비밀번호는 이 브라우저에서 Google(투두메이트 로그인 서버)로만 보내고 저장하지 않습니다. 이 기기에만 로그인이 유지됩니다. 투두메이트의 공식 기능이 아니라서 앱이 바뀌면 안 될 수 있습니다.</p>
           <p class="terr" id="tm-err" role="alert"></p>
         </form></details>`;
     document.getElementById("tm-form").onsubmit = async (e) => {
@@ -124,7 +124,7 @@ async function drawTodos(today) {
     const done = list.filter((t) => t.done).length;
     body.innerHTML = `${list.length ? `<p class="trow"><span>오늘</span><b>${done}/${list.length} 완료</b></p>
       <ul class="tlist todos">${list.map((t) => `<li class="${t.done ? "done" : ""}"><span class="ck" aria-label="${t.done ? "완료" : "안 함"}">${t.done ? "✓" : ""}</span>${t.goal ? `<span class="goal" style="--c:${esc(t.goal.color ?? "var(--g500)")}">${esc(t.goal.name)}</span>` : ""}<span class="txt">${esc(t.content)}</span></li>`).join("")}</ul>`
-      : '<p class="tmuted">오늘 적은 할 일이 없어요</p>'}
+      : '<p class="tmuted">오늘 적은 할 일이 없습니다</p>'}
       <p class="tfoot"><button type="button" class="linkbtn" id="tm-reload">새로고침</button> · <button type="button" class="linkbtn" id="tm-off">연결 끊기</button></p>`;
   } catch (err) {
     body.innerHTML = `<p class="terr">${esc(err.message)}</p><p class="tfoot"><button type="button" class="linkbtn" id="tm-reload">다시 시도</button> · <button type="button" class="linkbtn" id="tm-off">연결 끊기</button></p>`;
@@ -141,7 +141,7 @@ async function draw() {
   try { sb = await client(); session = (await sb.auth.getSession()).data.session; } catch { /* 연결 실패 → 할 일만 */ }
   box.querySelector(".tgrid").innerHTML = session
     ? '<p class="tmuted">불러오는 중…</p>'
-    : `${todoCard()}<article class="tcard"><h3><span>🔒 로그인</span></h3><p class="tmuted">로그인하면 오늘 쓴 돈, 근무, 일기를 여기서 한눈에 볼 수 있어요.</p></article>`;
+    : `${todoCard()}<article class="tcard"><h3><span>🔒 로그인</span></h3><p class="tmuted">로그인하면 오늘 쓴 돈, 근무, 일기를 여기서 한눈에 볼 수 있습니다.</p></article>`;
   if (session) {
     const parts = await Promise.all([
       moneyCard(sb, today).catch(() => failed("💵", "돈", "/money/")),

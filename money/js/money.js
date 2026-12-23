@@ -94,7 +94,7 @@ export function parseBankRows(rows) {
   // 칸 이름은 띄어쓰기를 빼고 비교 ("적 요", "거 래 일 시" 같은 제목도 있음)
   const tight = (c) => clean(c).replace(/\s+/g, "");
   const headerIdx = rows.findIndex((r) => r.some((c) => H.date.test(tight(c))) && r.some((c) => H.amount.test(tight(c)) || H.out.test(tight(c))));
-  if (headerIdx < 0) return { error: "거래일시와 금액 칸을 찾지 못했어요. 은행에서 받은 거래내역 파일인지 확인해 주세요.", items: [] };
+  if (headerIdx < 0) return { error: "거래일시와 금액 칸을 찾지 못했습니다. 은행에서 받은 거래내역 파일인지 확인해 주십시오.", items: [] };
   const header = rows[headerIdx].map(tight);
   const col = {};
   for (const [key, re] of Object.entries(H)) {
@@ -135,7 +135,7 @@ export function parseBankRows(rows) {
       tx_type: clean(r[col.txType]), place: clean(r[col.place]), memo: clean(r[col.memo]),
     });
   }
-  return { error: items.length ? null : "읽을 거래가 없어요.", items };
+  return { error: items.length ? null : "읽을 거래가 없습니다.", items };
 }
 
 /** 캡처에서 읽은 줄({date "YYYY-MM-DD", time "HH:MM", amount, counterparty, balance_after, tx_type}) → 거래 목록.

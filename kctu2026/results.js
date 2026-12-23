@@ -50,15 +50,15 @@ export function judgeRunoff(data, pair) {
 
 /** 화면에 보일 한 줄 상태 */
 export function headline(first, runoff) {
-  if (!first.started) return { kind: "before", text: "아직 개표 전이에요" };
+  if (!first.started) return { kind: "before", text: "아직 개표 전입니다" };
   if (first.winner) return first.final
     ? { kind: "won", n: first.winner, text: `기호 ${first.winner}번 후보조 당선 (1차 과반)` }
     : { kind: "lead", n: first.winner, text: `개표 중 · 기호 ${first.winner}번 과반 앞섬` };
   if (!first.final) return { kind: "lead", n: first.rows[0].n, text: `개표 중 · 과반 후보조 없음 (지금대로면 결선)` };
-  if (first.tie) return { kind: "tie", text: "과반 후보조 없음 · 2위가 같은 표라 결선 진출 팀을 확인해야 해요" };
+  if (first.tie) return { kind: "tie", text: "과반 후보조 없음 · 2위가 같은 표라 결선 진출 팀을 확인해야 합니다" };
   if (runoff?.started) {
     if (runoff.final && runoff.winner) return { kind: "won", n: runoff.winner, text: `기호 ${runoff.winner}번 후보조 당선 (결선)` };
-    if (runoff.final && runoff.tie) return { kind: "tie", text: "결선 동률 · 규정에 따른 처리를 확인해야 해요" };
+    if (runoff.final && runoff.tie) return { kind: "tie", text: "결선 동률 · 규정에 따른 처리를 확인해야 합니다" };
     return { kind: "lead", n: runoff.rows[0].n, text: `결선 개표 중 · 기호 ${runoff.rows[0].n}번 앞섬` };
   }
   return { kind: "runoff", text: `과반 후보조 없음 · 기호 ${first.runoff[0]}번과 ${first.runoff[1]}번 결선 진출` };
@@ -71,11 +71,11 @@ export function headline(first, runoff) {
 export function fromPercents({ eligible, turnoutPct, pcts }, ids) {
   const p = (v) => (v === "" || v === null || v === undefined ? NaN : Number(v));
   const t = p(turnoutPct);
-  if (!(t > 0 && t <= 100)) return { error: "투표율을 0보다 크고 100 이하로 적어 주세요." };
+  if (!(t > 0 && t <= 100)) return { error: "투표율을 0보다 크고 100 이하로 적어 주십시오." };
   const shares = ids.map((n) => ({ n, v: p(pcts?.[n]) }));
-  if (shares.some((s) => !(s.v >= 0))) return { error: "득표율을 모두 적어 주세요." };
+  if (shares.some((s) => !(s.v >= 0))) return { error: "득표율을 모두 적어 주십시오." };
   const sum = shares.reduce((a, s) => a + s.v, 0);
-  if (sum > 100.0001) return { error: `득표율 합이 ${Math.round(sum * 10) / 10}%로 100%를 넘어요.` };
+  if (sum > 100.0001) return { error: `득표율 합이 ${Math.round(sum * 10) / 10}%로 100%를 넘습니다.` };
   const turnout = Math.round(num(eligible) * t / 100);
   const votes = Object.fromEntries(shares.map((s) => [s.n, Math.round(turnout * s.v / 100)]));
   const used = Object.values(votes).reduce((a, v) => a + v, 0);

@@ -39,7 +39,7 @@ test("출금액·입금액이 따로 있는 은행 파일도 읽음", () => {
 });
 
 test("파일이 아니면 알려 줌", () => {
-  assert.match(parseBankRows([["이름", "나이"], ["a", "1"]]).error, /찾지 못했어요/);
+  assert.match(parseBankRows([["이름", "나이"], ["a", "1"]]).error, /찾지 못했습니다/);
 });
 
 test("금액·날짜 도우미", () => {

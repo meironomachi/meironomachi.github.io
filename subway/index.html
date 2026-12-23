@@ -390,7 +390,7 @@ Promise.all([fetch('meta.json').then(r=>r.json()),fetch('signs.json').then(r=>r.
   const names=Object.keys(SIGNS).sort((a,b)=>a.localeCompare(b,'ko'));
   document.getElementById('names').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
   return load(mode);
-}).catch(()=>{stage.innerHTML='<div id="loading">노선도를 불러오지 못했어요. 새로고침해 주세요.</div>'});
+}).catch(()=>{stage.innerHTML='<div id="loading">노선도를 불러오지 못했습니다. 새로고침해 주십시오.</div>'});
 
 const ptrs=new Map();let last=null,pinch=null,moved=0;
 stage.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});last={x:e.clientX,y:e.clientY};pinch=null;moved=0});
@@ -411,7 +411,7 @@ document.getElementById('zout').onclick=()=>svg&&zoomAt(1.43,...mid());
 
 document.getElementById('all').onclick=()=>{if(!svg)return;const r=stage.clientHeight/stage.clientWidth;fitTo(full.x+full.w/2,full.y+full.h/2+20,Math.max(full.w,full.h/r)*1.02)};
 const mS=document.getElementById('mSchem'),mG=document.getElementById('mGeo');
-function setMode(m){if(m===mode||!META)return;mode=m;mS.setAttribute('aria-pressed',m==='schem');mG.setAttribute('aria-pressed',m==='geo');const keepSel=null;load(m).then(()=>{renderChips();if(xpSel!==null)applyXP(xpSel);if(typeof opSel!=='undefined'&&opSel!==null)applyOP(opSel)}).catch(()=>{err.textContent='지도를 바꾸지 못했어요'})}
+function setMode(m){if(m===mode||!META)return;mode=m;mS.setAttribute('aria-pressed',m==='schem');mG.setAttribute('aria-pressed',m==='geo');const keepSel=null;load(m).then(()=>{renderChips();if(xpSel!==null)applyXP(xpSel);if(typeof opSel!=='undefined'&&opSel!==null)applyOP(opSel)}).catch(()=>{err.textContent='지도를 바꾸지 못했습니다'})}
 mS.onclick=()=>setMode('schem');mG.onclick=()=>setMode('geo');
 const planBtn=document.getElementById('plan');
 function setPlan(on){planOn=on;planBtn.setAttribute('aria-pressed',on);stage.classList.toggle('planon',on);if(META)renderChips()}

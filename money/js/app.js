@@ -1,11 +1,11 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231925";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231934";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
   isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612231925";
+} from "./money.js?v=202612231934";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -188,19 +188,19 @@ function renderLogin() {
   document.title = "로그인 — $TDL";
   app.innerHTML = `<a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>${themeButton("corner")}<main class="auth"><div class="paper">
     <h1 class="money-mark" style="text-align:center"><a href="#/"><span>$</span>TDL</a></h1>
-    <p class="muted small" style="text-align:center;margin:8px 0 0">일기장과 같은 계정으로 들어가요</p>
+    <p class="muted small" style="text-align:center;margin:8px 0 0">일기장과 같은 계정으로 들어갑니다</p>
     <form id="auth-form">
       <label class="field">이메일<input class="input" id="email" type="email" required autocomplete="email"></label>
       <label class="field">비밀번호<input class="input" id="pw" type="password" minlength="6" required autocomplete="current-password"></label>
       <button class="btn primary" type="submit">로그인</button>
     </form>
-    <p class="muted small" style="text-align:center;margin-top:16px">계정이 없으면 <a href="/saytqtul/#/auth">일기장에서 가입</a>해 주세요.</p>
+    <p class="muted small" style="text-align:center;margin-top:16px">계정이 없으면 <a href="/saytqtul/#/auth">일기장에서 가입</a>해 주십시오.</p>
     <p class="find-links"><a href="/saytqtul/#/find-id">아이디(이메일) 찾기</a><span aria-hidden="true">·</span><a href="/saytqtul/#/forgot">비밀번호 찾기</a></p>
   </div></main>`;
   $("#auth-form").onsubmit = async (e) => {
     e.preventDefault();
     const { error } = await sb.auth.signInWithPassword({ email: $("#email").value.trim(), password: $("#pw").value });
-    if (error) toast("로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.", "error");
+    if (error) toast("로그인에 실패했습니다. 이메일과 비밀번호를 확인해 주십시오.", "error");
   };
 }
 
@@ -313,8 +313,8 @@ async function renderMonth(params) {
       ${totalAmt ? `<div class="budget-total">
           <div class="bt-line"><b>${won(s.expense)}</b><span class="muted"> / ${won(totalAmt)}</span><span class="bt-left ${tb.state}">${tb.state === "over" ? `${won(s.expense - totalAmt)} 넘음` : `${won(totalAmt - s.expense)} 남음`}</span></div>
           <div class="meter ${tb.state}"><span style="width:${Math.min(100, tb.ratio * 100)}%"></span></div>
-          ${daysLeft > 0 && tb.state !== "over" ? `<p class="muted small">남은 ${daysLeft}일 동안 하루 ${won(Math.floor((totalAmt - s.expense) / daysLeft))}씩 쓸 수 있어요</p>` : ""}
-        </div>` : '<p class="empty-hint">한 달 예산을 정하면 얼마나 남았는지 보여 드려요.</p>'}
+          ${daysLeft > 0 && tb.state !== "over" ? `<p class="muted small">남은 ${daysLeft}일 동안 하루 ${won(Math.floor((totalAmt - s.expense) / daysLeft))}씩 쓸 수 있습니다</p>` : ""}
+        </div>` : '<p class="empty-hint">한 달 예산을 정하면 얼마나 남았는지 보여 드립니다.</p>'}
     </section>
 
     ${debt.count && m === thisMonth() ? `<section class="paper budget-card debt-card">
@@ -323,7 +323,7 @@ async function renderMonth(params) {
         <div class="bt-line"><b>${won(debt.remaining)}</b><span class="muted"> / 빌린 ${won(debt.principal)}</span>
           <span class="bt-left ok">${Math.round((1 - debt.remaining / debt.principal) * 100)}% 갚음</span></div>
         <div class="meter ok"><span style="width:${Math.round((1 - debt.remaining / debt.principal) * 100)}%"></span></div>
-        <p class="muted small">${debt.count}건${debt.thisMonth ? ` · 이번 달 ${won(debt.thisMonth)} 갚음` : " · 이번 달은 아직 갚은 내역이 없어요"}${debt.nextDue ? ` · 가장 가까운 갚는 날 ${debt.nextDue.replace(/-/g, ".")}` : ""}</p>
+        <p class="muted small">${debt.count}건${debt.thisMonth ? ` · 이번 달 ${won(debt.thisMonth)} 갚음` : " · 이번 달은 아직 갚은 내역이 없습니다"}${debt.nextDue ? ` · 가장 가까운 갚는 날 ${debt.nextDue.replace(/-/g, ".")}` : ""}</p>
       </div>
       <ul class="debt-mini">${debt.each.slice(0, 3).map((x) => `<li><span>${esc(x.debt.name)}</span><b>${won(x.st.remaining)}</b></li>`).join("")}</ul>
     </section>` : ""}
@@ -464,7 +464,7 @@ function donut(title, total, slices) {
         <text x="60" y="66" text-anchor="middle" class="d-total">${total >= 10000 ? `${Math.round(total / 1000) / 10}만` : total.toLocaleString("ko-KR")}</text>
       </svg>
       ${sum ? `<ul class="d-legend">${list.map((x) => `<li><i style="background:${x.color}"></i><span>${esc(x.name)}</span><b>${Math.round((x.value / sum) * 100)}%</b></li>`).join("")}</ul>`
-        : `<p class="muted small">이 달의 ${title}이 없어요</p>`}
+        : `<p class="muted small">이 달의 ${title}이 없습니다</p>`}
     </div>
   </figure>`;
 }
@@ -487,7 +487,7 @@ function catDetails({ key, title, m, total, rows, none }) {
       </a></li>`;
     }).join("")}
     ${none ? `<li><a href="#/list?m=${m}&c=none&k=${key}"><span class="cat-name"><i class="dot" style="background:var(--border)"></i>분류 없음</span><span class="cat-amt">${won(none)}</span><span class="cat-bar"><span style="width:${pct(none)}%;background:var(--muted-fg)"></span></span><span class="cat-ch muted small">눌러서 분류하기</span></a></li>` : ""}
-    </ul>` : `<p class="empty">이 달의 ${income ? "수입" : "지출"}이 없어요.</p>`;
+    </ul>` : `<p class="empty">이 달의 ${income ? "수입" : "지출"}이 없습니다.</p>`;
   return `<details class="cat-section" data-open-key="${key}" ${open ? "open" : ""}>
     <summary><h3>${title}</h3><span class="cat-sum"><b class="${income ? "in" : ""}">${won(total)}</b><span class="muted small">${count ? `${count}개 분류` : ""}</span></span></summary>
     ${body}
@@ -563,7 +563,7 @@ async function renderList(params) {
     const real = list.filter(isReal), plannedN = list.filter((t) => t.planned).length;
     const out = real.filter((t) => t.kind === "expense").reduce((s, t) => s - t.amount, 0), inc = real.filter((t) => t.kind === "income").reduce((s, t) => s + t.amount, 0);
     $("#count").textContent = `${real.length}건 · 지출 ${won(out)} · 수입 ${won(inc)}${plannedN ? ` · 예정 ${plannedN}건(합계 제외)` : ""}`;
-    $("#rows").innerHTML = list.length ? txList(list) : '<p class="empty">내역이 없어요.</p>';
+    $("#rows").innerHTML = list.length ? txList(list) : '<p class="empty">내역이 없습니다.</p>';
     visible = list;
     $("#rows").classList.toggle("selecting", selecting);
     bindTxRows(selecting ? (b) => { picked.has(b.dataset.tx) ? picked.delete(b.dataset.tx) : picked.add(b.dataset.tx); syncSel(); } : null);
@@ -591,12 +591,12 @@ async function renderList(params) {
     const chosen = txs.filter((t) => picked.has(t.id));
     const pairs = [...new Set(chosen.map((t) => t.pair_id).filter(Boolean))];
     const partners = txs.filter((t) => t.pair_id && pairs.includes(t.pair_id) && !picked.has(t.id)).length;
-    if (!confirm(`${chosen.length}건을 지울까요? 되돌릴 수 없어요.${pairs.length ? `\n이체로 짝지어진 반대쪽 내역${partners ? ` ${partners}건` : ""}도 함께 지워져요.` : ""}${chosen.some((t) => t.recurring_id) ? "\n'고정' 내역은 예산·분류의 고정 항목을 끝내지 않으면 다시 만들어져요." : ""}`)) return;
+    if (!confirm(`${chosen.length}건을 지우시겠습니까? 되돌릴 수 없습니다.${pairs.length ? `\n이체로 짝지어진 반대쪽 내역${partners ? ` ${partners}건` : ""}도 함께 지워집니다.` : ""}${chosen.some((t) => t.recurring_id) ? "\n'고정' 내역은 예산·분류의 고정 항목을 끝내지 않으면 다시 만들어집니다." : ""}`)) return;
     $("#sel-del").disabled = true; $("#sel-del").textContent = "지우는 중…";
     const ids = chosen.map((t) => t.id);
     for (let i = 0; i < ids.length; i += 100) {
       const { error } = await sb.from("money_transactions").delete().in("id", ids.slice(i, i + 100));
-      if (error) { toast("지우지 못했어요. 다시 해 주세요.", "error"); syncSel(); return; }
+      if (error) { toast("지우지 못했습니다. 다시 해 주십시오.", "error"); syncSel(); return; }
     }
     if (pairs.length) await sb.from("money_transactions").delete().in("pair_id", pairs);
     toast(`${ids.length}건을 지웠어요`);
@@ -638,7 +638,7 @@ async function txDialog(tx) {
     </div>
     <label class="check planned-check"><input type="checkbox" id="t-planned" ${tx?.planned ? "checked" : ""} ${tx?.source === "import" ? "disabled" : ""}> 예정 내역 <span class="muted small">(아직 안 오간 돈 · 합계·잔액에 안 넣고 표시만, 나중에 고쳐서 확정)</span></label>
     <label class="check" id="rule-wrap" hidden><input type="checkbox" id="t-rule" checked> <span id="rule-text"></span></label>
-    ${tx?.source === "import" ? `<p class="muted small">은행 파일에서 가져온 내역이에요${tx.tx_type ? ` (${esc(tx.tx_type)})` : ""}. 금액·계좌·시각은 파일 기준이라 고칠 수 없어요.</p>` : ""}
+    ${tx?.source === "import" ? `<p class="muted small">은행 파일에서 가져온 내역이에요${tx.tx_type ? ` (${esc(tx.tx_type)})` : ""}. 금액·계좌·시각은 파일 기준이라 고칠 수 없습니다.</p>` : ""}
     <div class="actions">${editing ? '<button class="btn ghost danger" type="button" id="t-del">삭제</button><span style="flex:1"></span>' : ""}${tx?.planned ? '<button class="btn outline" type="button" id="t-confirm">확정</button>' : ""}<button class="btn primary" type="submit" id="t-save">저장</button></div>
   </form>`;
   document.body.append(dlg);
@@ -706,17 +706,17 @@ async function txDialog(tx) {
   $(".dialog-close", dlg).onclick = () => dlg.close();
   dlg.addEventListener("close", () => dlg.remove());
   $("#t-del", dlg)?.addEventListener("click", async () => {
-    if (!confirm(tx.pair_id ? "이 이체의 양쪽 내역을 모두 지울까요?" : "이 내역을 지울까요?")) return;
+    if (!confirm(tx.pair_id ? "이 이체의 양쪽 내역을 모두 지우시겠습니까?" : "이 내역을 지우시겠습니까?")) return;
     const q = sb.from("money_transactions").delete();
     const { error } = await (tx.pair_id ? q.eq("pair_id", tx.pair_id) : q.eq("id", tx.id));
-    if (error) { toast("지우지 못했어요.", "error"); return; }
-    dlg.close(); toast("지웠어요"); rerender();
+    if (error) { toast("지우지 못했습니다.", "error"); return; }
+    dlg.close(); toast("지웠습니다"); rerender();
   });
   $("#t-confirm", dlg)?.addEventListener("click", () => { $("#t-planned", dlg).checked = false; $("#tx-form", dlg).requestSubmit(); });
   $("#tx-form", dlg).onsubmit = async (e) => {
     e.preventDefault();
     const n = parseAmount($("#t-amount", dlg).value);
-    if (!n || n <= 0) { toast("금액을 넣어 주세요.", "error"); return; }
+    if (!n || n <= 0) { toast("금액을 넣어 주십시오.", "error"); return; }
     const sign = kind === "income" ? 1 : kind === "cancel" ? Math.sign(tx.amount) : -1;
     const place = $("#t-place", dlg).value.trim(), memo = $("#t-memo", dlg).value.trim();
     const at = fromLocalInput($("#t-at", dlg).value), acc = $("#t-acc", dlg).value;
@@ -737,7 +737,7 @@ async function txDialog(tx) {
       }
     } else if (kind === "transfer") {
       const to = $("#t-to", dlg).value;
-      if (to === acc) { $("#t-save", dlg).disabled = false; toast("보내는 계좌와 받는 계좌가 같아요.", "error"); return; }
+      if (to === acc) { $("#t-save", dlg).disabled = false; toast("보내는 계좌와 받는 계좌가 같습니다.", "error"); return; }
       const pair_id = crypto.randomUUID();
       ({ error } = await sb.from("money_transactions").insert([
         { account_id: acc, occurred_at: at, amount: -n, kind, category_id: cat, place: place || accOf(to)?.name || "", memo, pair_id, planned },
@@ -746,7 +746,7 @@ async function txDialog(tx) {
     } else if (kind === "saving" && $("#t-save-to", dlg).value) {
       // 저축 + 넣는 계좌: 통장에서 나간 돈(−)과 적금 계좌로 들어온 돈(+)을 짝으로 저장
       const to = $("#t-save-to", dlg).value;
-      if (to === acc) { $("#t-save", dlg).disabled = false; toast("나가는 계좌와 넣는 계좌가 같아요.", "error"); return; }
+      if (to === acc) { $("#t-save", dlg).disabled = false; toast("나가는 계좌와 넣는 계좌가 같습니다.", "error"); return; }
       remember(`money-saving-to-${cat ?? "none"}`, to);
       const pair_id = crypto.randomUUID();
       ({ error } = await sb.from("money_transactions").insert([
@@ -757,7 +757,7 @@ async function txDialog(tx) {
       if (kind === "saving") remember(`money-saving-to-${cat ?? "none"}`, "");
       ({ error } = await sb.from("money_transactions").insert({ account_id: acc, occurred_at: at, amount: sign * n, kind, category_id: cat, place, memo, planned }));
     }
-    if (error) { $("#t-save", dlg).disabled = false; toast("저장하지 못했어요.", "error"); return; }
+    if (error) { $("#t-save", dlg).disabled = false; toast("저장하지 못했습니다.", "error"); return; }
     if (!$("#rule-wrap", dlg).hidden && $("#t-rule", dlg).checked) {
       const key = normalizePlace(place);
       const old = base.rules.find((r) => r.place === key);
@@ -771,7 +771,7 @@ async function txDialog(tx) {
     }
     remember("money-last-account", acc);
     dlg.close();
-    toast(editing ? (tx.planned && !planned ? "확정했어요" : "고쳤어요") : `${planned ? "예정 " : ""}${kindName(kind)} ${won(n)} 넣었어요`);
+    toast(editing ? (tx.planned && !planned ? "확정했습니다" : "고쳤습니다") : `${planned ? "예정 " : ""}${kindName(kind)} ${won(n)} 넣었어요`);
     rerender();
   };
   dlg.showModal();
@@ -810,7 +810,7 @@ async function renderAccounts() {
         <div class="acc-head"><span class="bank b-${a.bank}">${esc(BANKS.find((b) => b.id === a.bank)?.name ?? "")}</span><b>${esc(a.name)}</b><button class="btn ghost sm danger acc-del" type="button" data-del aria-label="${esc(a.name)} 계좌 삭제">삭제</button></div>
         <p class="acc-bal">${won(accountBalance(a, all, base.categories))}</p>
         ${plannedNote(a.id)}
-        <p class="muted small">${savingNote(a) ?? (li ? `파일로 ${kstDay(li).replaceAll("-", ".")}까지 가져옴` : a.bank === "cash" ? "직접 입력으로 관리" : "아직 가져온 파일이 없어요")}</p>
+        <p class="muted small">${savingNote(a) ?? (li ? `파일로 ${kstDay(li).replaceAll("-", ".")}까지 가져옴` : a.bank === "cash" ? "직접 입력으로 관리" : "아직 가져온 파일이 없습니다")}</p>
         ${isSavingAcc(a) ? `<a class="btn outline sm saving-link" href="#/saving?a=${a.id}">적금 계산 →</a>` : ""}
         <details><summary class="small">고치기</summary>
           <form class="acc-edit grid2">
@@ -818,7 +818,7 @@ async function renderAccounts() {
             <label class="field">은행<select class="input" name="bank">${BANKS.map((b) => `<option value="${b.id}" ${b.id === a.bank ? "selected" : ""}>${b.name}</option>`).join("")}</select></label>
             <label class="field">시작 잔액 <span class="muted">(파일 잔액이 없을 때)</span><input class="input" name="opening" inputmode="numeric" value="${a.opening_balance ?? 0}"></label>
             ${hasFileBal(a.id) ? "" : `<label class="field">지금 실제 잔액 <span class="muted">(적으면 시작 잔액을 알아서 맞춤)</span><input class="input" name="real" inputmode="numeric" placeholder="은행 앱의 지금 잔액"></label>`}
-            <label class="field full">적금·예금 입금 이름 <span class="muted">(이 이름의 저축 분류·내역이 이 계좌로 들어온 돈으로 잡혀요. 비우면 일반 계좌)</span><input class="input" name="match" value="${esc(a.saving_match ?? "")}" placeholder="예: 청년미래적금"></label>
+            <label class="field full">적금·예금 입금 이름 <span class="muted">(이 이름의 저축 분류·내역이 이 계좌로 들어온 돈으로 잡힙니다. 비우면 일반 계좌)</span><input class="input" name="match" value="${esc(a.saving_match ?? "")}" placeholder="예: 청년미래적금"></label>
             <div class="add-as"><button class="btn primary sm" type="submit">저장</button></div>
           </form></details>
       </li>`;
@@ -842,13 +842,13 @@ async function renderAccounts() {
       const real = f.real?.value.trim() ? parseAmount(f.real.value.replace(/[^\d-]/g, "")) : null;
       if (real != null) opening = (a.opening_balance ?? 0) + (real - accountBalance(a, all, base.categories));
       await sb.from("money_accounts").update({ name: f.name.value.trim(), bank: f.bank.value, opening_balance: opening, saving_match: f.match.value.trim() || null }).eq("id", a.id);
-      toast(real != null ? `잔액을 ${won(real)}으로 맞췄어요` : "저장했어요"); rerender();
+      toast(real != null ? `잔액을 ${won(real)}으로 맞췄어요` : "저장했습니다"); rerender();
     };
     $("[data-del]", li).onclick = async () => {
       const n = all.filter((t) => t.account_id === a.id).length;
-      if (!confirm(`'${a.name}' 계좌를 지울까요?${n ? `\n이 계좌의 내역 ${n}건도 모두 지워지고 되돌릴 수 없어요.` : ""}`)) return;
+      if (!confirm(`'${a.name}' 계좌를 지우시겠습니까?${n ? `\n이 계좌의 내역 ${n}건도 모두 지워지고 되돌릴 수 없습니다.` : ""}`)) return;
       const { error } = await sb.from("money_accounts").delete().eq("id", a.id);
-      if (error) { toast("지우지 못했어요. 다시 해 주세요.", "error"); return; }
+      if (error) { toast("지우지 못했습니다. 다시 해 주십시오.", "error"); return; }
       toast(`'${a.name}' 계좌를 지웠어요`); rerender();
     };
   });
@@ -856,8 +856,8 @@ async function renderAccounts() {
     e.preventDefault();
     const f = e.target;
     const { error } = await sb.from("money_accounts").insert({ bank: f.bank.value, name: f.name.value.trim(), opening_balance: parseAmount(f.opening.value) ?? 0, sort: base.accounts.length });
-    if (error) { toast("추가하지 못했어요.", "error"); return; }
-    toast("계좌를 추가했어요"); rerender();
+    if (error) { toast("추가하지 못했습니다.", "error"); return; }
+    toast("계좌를 추가했습니다"); rerender();
   };
 }
 
@@ -890,7 +890,7 @@ async function renderSaving(params) {
         <div><span>만기 때 (${d(r.maturity)}) – 지금까지 넣은 돈${r.rows.some((x) => x.marked) ? "과 예정 내역" : ""} 기준</span><b>${w(r.end.total)}</b>
           <small>원금 ${w(r.end.principal)} · 기여금 ${w(r.end.match)} · 원금이자 ${w(r.end.interest)} · 기여금이자 ${w(r.end.matchInterest)}</small></div>
       </div>
-      ${a.saving_plan ? "" : '<p class="muted small">아래에서 내 가입 조건을 먼저 저장해 주세요</p>'}
+      ${a.saving_plan ? "" : '<p class="muted small">아래에서 내 가입 조건을 먼저 저장해 주십시오</p>'}
     </section>
     <details class="paper saving-set" ${a.saving_plan ? "" : "open"}><summary><b>가입 조건</b> <span class="muted small">금리 ${plan.rate}% · 기여금 ${plan.match}%</span></summary>
       <form id="plan-form" class="grid2">
@@ -901,7 +901,7 @@ async function renderSaving(params) {
         <div class="add-as"><button class="btn primary sm" type="submit">저장</button></div>
       </form></details>
     <form class="paper saving-add" id="dep-add">
-      <div class="section-head"><h3>입금 추가</h3><span class="muted small">은행 파일에 없는 달은 여기서 직접 넣어요</span></div>
+      <div class="section-head"><h3>입금 추가</h3><span class="muted small">은행 파일에 없는 달은 여기서 직접 넣습니다</span></div>
       <div class="grid2">
         <label class="field">입금일<input class="input" type="date" name="date" value="${today}" required></label>
         <label class="field">금액<input class="input" name="amount" inputmode="numeric" value="${r.rows.length ? Math.round(r.rows.at(-1).amount).toLocaleString("ko-KR") : ""}" placeholder="500,000" required></label>
@@ -917,7 +917,7 @@ async function renderSaving(params) {
         <tbody>${r.rows.map((x, i) => `<tr class="dep ${x.planned ? "planned" : ""}" data-i="${i}" title="눌러서 고치거나 지우기"><td data-l="입금일">${d(x.date)}${x.planned ? " <small>예정 내역</small>" : ""}</td><td class="r" data-l="입금액">${w(x.amount)}</td><td data-l="기여금 적립일">${d(x.matchDate)}</td><td class="r" data-l="기여금">${w(x.matchAmt)}</td><td class="r" data-l="원금이자">${w(x.interest)}</td><td class="r" data-l="기여금이자">${w(x.matchInterest)}</td><td class="r sum" data-l="합계"><b>${w(x.amount + x.matchAmt + x.interest + x.matchInterest)}</b></td></tr>`).join("")}</tbody>
         <tfoot><tr><td>합계</td><td class="r" data-l="입금액">${w(r.end.principal)}</td><td class="empty"></td><td class="r" data-l="기여금">${w(r.end.match)}</td><td class="r" data-l="원금이자">${w(r.end.interest)}</td><td class="r" data-l="기여금이자">${w(r.end.matchInterest)}</td><td class="r sum" data-l="합계">${w(r.end.total)}</td></tr></tfoot>
       </table></div>
-      <p class="muted small">이자는 단리(입금일부터 만기까지 일수 ÷ 365 × 금액 × 금리)로 계산한 예상치예요. 기여금은 입금한 다음 달 15일에 적립되는 것으로 셈해요. 실제 금리·기여금 조건과 세금은 은행 안내를 확인해 주세요.</p>
+      <p class="muted small">이자는 단리(입금일부터 만기까지 일수 ÷ 365 × 금액 × 금리)로 계산한 예상치입니다. 기여금은 입금한 다음 달 15일에 적립되는 것으로 셈합니다. 실제 금리·기여금 조건과 세금은 은행 안내를 확인해 주십시오.</p>
     </section>`);
   $$("tr.dep").forEach((tr) => tr.onclick = () => { const t = r.rows[Number(tr.dataset.i)].tx; if (t) txDialog(t); });
   $("[name=amount]", $("#dep-add")).addEventListener("input", (e) => { const n = parseAmount(e.target.value.replace(/[^\d]/g, "")); e.target.value = n ? n.toLocaleString("ko-KR") : ""; });
@@ -925,7 +925,7 @@ async function renderSaving(params) {
     e.preventDefault();
     const f = e.target;
     const n = parseAmount(f.amount.value.replace(/[^\d]/g, ""));
-    if (!n) { toast("금액을 넣어 주세요.", "error"); return; }
+    if (!n) { toast("금액을 넣어 주십시오.", "error"); return; }
     const at = new Date(Date.parse(`${f.date.value}T09:00:00+09:00`)).toISOString();
     const planned = f.planned.checked, from = f.from.value;
     const cat = base.categories.find((c) => c.kind === "saving" && normalizePlace(a.name).includes(normalizePlace(c.name)))?.id
@@ -942,7 +942,7 @@ async function renderSaving(params) {
     } else {
       ({ error } = await sb.from("money_transactions").insert({ account_id: a.id, occurred_at: at, amount: n, kind: "saving", category_id: cat, place: "직접 입금", memo: "", planned }));
     }
-    if (error) { f.querySelector("[type=submit]").disabled = false; toast("넣지 못했어요.", "error"); return; }
+    if (error) { f.querySelector("[type=submit]").disabled = false; toast("넣지 못했습니다.", "error"); return; }
     toast(`${planned ? "예정 " : ""}입금 ${won(n)} 넣었어요`); rerender();
   };
   $("#plan-form").onsubmit = async (e) => {
@@ -951,9 +951,9 @@ async function renderSaving(params) {
     const num = (v) => Number(String(v).replace(/[^\d.]/g, ""));
     const next = { start: f.start.value, months: Math.max(1, Math.round(num(f.months.value))), rate: num(f.rate.value), match: num(f.match.value) };
     const { error } = await sb.from("money_accounts").update({ saving_plan: next }).eq("id", a.id);
-    if (error) { toast("저장하지 못했어요.", "error"); return; }
+    if (error) { toast("저장하지 못했습니다.", "error"); return; }
     a.saving_plan = next;
-    toast("가입 조건을 저장했어요"); rerender();
+    toast("가입 조건을 저장했습니다"); rerender();
   };
 }
 
@@ -969,7 +969,7 @@ async function renderDebts() {
     // 여기서 터지면 부채 화면이 통째로 안 그려지므로 빈 배열로 떨어뜨린다
     loadDebtTxs().catch(() => null),
   ]);
-  if (d.error || p.error) { fill('<div class="paper notice"><h2>부채 표가 아직 없어요</h2><p>money.sql의 부채 부분을 실행해 주세요.</p></div>'); return; }
+  if (d.error || p.error) { fill('<div class="paper notice"><h2>부채 표가 아직 없습니다</h2><p>money.sql의 부채 부분을 실행해 주십시오.</p></div>'); return; }
   const debts = d.data ?? [], pays = p.data ?? [], txs = all ?? [];
   const txLoadFailed = all === null;
   const today = kstDay(new Date().toISOString());
@@ -992,7 +992,7 @@ async function renderDebts() {
       <div class="meter debt-meter"><span style="width:${Math.round(r.ratio * 100)}%"></span></div>
       <p class="muted small">빌린 ${won(r.borrowed)}${r.fromTxs ? ' <span class="muted">(거래내역)</span>' : ""} 중 ${won(r.paidPrincipal)} 갚음 (${Math.round(r.ratio * 100)}%)${r.paidInterest ? ` · 이자 ${won(r.paidInterest)}` : ""}${x.rate ? ` · 연 ${x.rate}%` : ""}</p>${
         r.fromTxs && Number(x.principal) !== r.borrowed
-          ? `<p class="muted small">적어 둔 원금은 ${won(Number(x.principal))}이에요. 거래내역에서 잡힌 ${won(r.borrowed)}을 씁니다.</p>` : ""}
+          ? `<p class="muted small">적어 둔 원금은 ${won(Number(x.principal))}입니다. 거래내역에서 잡힌 ${won(r.borrowed)}을 씁니다.</p>` : ""}
       ${(() => {
         const auto = r.payments.filter((q) => q.auto);
         const picked = auto.filter((q) => q.picked).length, dropped = excluded.get(x.id)?.length ?? 0;
@@ -1012,8 +1012,8 @@ async function renderDebts() {
         const asIncome = got.filter((g) => g.kind === "income");
         return `<p class="muted small auto-note">거래내역에서 <b>들어온 돈</b> ${got.length}건 · ${won(sum)}
             <span class="muted">(${got.map((g) => dd(g.on)).join(", ")})</span> — 이 합계를 빌린 금액으로 씁니다</p>
-          ${asIncome.length ? `<p class="borrow-warn">그중 ${asIncome.length}건이 <b>수입</b>으로 잡혀 있어요.
-            빌린 돈은 수입이 아니라서, 그 달 수입 합계가 ${won(asIncome.reduce((a, g) => a + g.amount, 0))} 부풀어요.
+          ${asIncome.length ? `<p class="borrow-warn">그중 ${asIncome.length}건이 <b>수입</b>으로 잡혀 있습니다.
+            빌린 돈은 수입이 아니라서, 그 달 수입 합계가 ${won(asIncome.reduce((a, g) => a + g.amount, 0))} 부풉니다.
             <button class="btn ghost sm" type="button" data-borrow="${x.id}">이체로 바꾸기</button></p>` : ""}`;
       })()}
       <p class="muted small">${x.due_on ? `만기 ${dd(x.due_on)} (${dday(x.due_on)})` : "만기 없음"}${r.payoffMonth && !x.closed ? ` · 지금 속도면 ${r.payoffMonth.replace("-", "년 ")}월에 다 갚아요` : ""}${r.last ? ` · 마지막 상환 ${dd(r.last.paid_on)}` : ""}</p>
@@ -1029,7 +1029,7 @@ async function renderDebts() {
           <span class="pick-day">${dd(q.paid_on)}</span><span class="pick-place">${esc(q.memo)}</span>
           <b>${won(q.amount)}</b>${q.picked ? '<span class="tag sm">내가 넣음</span>' : ""}
           <button class="btn ghost sm" type="button" data-pick-out="${q.tx_id}">빼기</button></li>`).join("")}</ul>`
-          : '<p class="muted small">자동으로 잡힌 거래가 없어요. 아래에서 찾아 넣으세요.</p>'}
+          : '<p class="muted small">자동으로 잡힌 거래가 없습니다. 아래에서 찾아 넣으십시오.</p>'}
         ${excluded.get(x.id)?.length ? `<p class="muted small">뺀 거래 ${excluded.get(x.id).length}건</p>
           <ul class="pick-list out">${excluded.get(x.id).map((t) => `<li>
             <span class="pick-day">${dd(kstDay(t.occurred_at))}</span><span class="pick-place">${esc(t.place ?? "")}</span>
@@ -1042,7 +1042,7 @@ async function renderDebts() {
         </form>
       </details>
       <details><summary class="small">상환 기록 ${r.payments.length}건 · 고치기</summary>
-        ${r.payments.length ? `<ul class="pay-list">${[...r.payments].reverse().map((q) => `<li><span>${dd(q.paid_on)}</span><b>${won(q.amount)}</b>${q.interest ? `<small class="muted">이자 ${won(q.interest)}</small>` : ""}${q.auto ? '<small class="muted">· 거래내역에서</small>' : q.tx_id ? '<small class="muted">· 계좌 반영</small>' : ""}${q.auto ? "" : `<button class="btn ghost sm danger" type="button" data-pay-del="${q.id}">지우기</button>`}</li>`).join("")}</ul>` : '<p class="muted small">아직 상환 기록이 없어요.</p>'}
+        ${r.payments.length ? `<ul class="pay-list">${[...r.payments].reverse().map((q) => `<li><span>${dd(q.paid_on)}</span><b>${won(q.amount)}</b>${q.interest ? `<small class="muted">이자 ${won(q.interest)}</small>` : ""}${q.auto ? '<small class="muted">· 거래내역에서</small>' : q.tx_id ? '<small class="muted">· 계좌 반영</small>' : ""}${q.auto ? "" : `<button class="btn ghost sm danger" type="button" data-pay-del="${q.id}">지우기</button>`}</li>`).join("")}</ul>` : '<p class="muted small">아직 상환 기록이 없습니다.</p>'}
         <form class="debt-edit grid2">
           <label class="field">이름<input class="input" name="name" value="${esc(x.name)}" required></label>
           <label class="field">빌린 곳<input class="input" name="lender" value="${esc(x.lender)}"></label>
@@ -1060,10 +1060,10 @@ async function renderDebts() {
   };
   fill(`<p class="total-balance"><span class="muted">남은 부채</span><b>${won(totalLeft)}</b>${monthPaid ? `<span class="planned-note small">이번 달 상환 ${won(monthPaid)}</span>` : ""}</p>
     <section class="paper debt-cands">
-      <div class="section-head"><h3>거래내역에서 찾기</h3><span class="muted small">거래 ${txs.length.toLocaleString("ko-KR")}건을 훑었어요</span></div>
-      ${txLoadFailed ? '<p class="muted small">거래내역을 읽지 못했어요. 잠시 뒤 다시 열어 보세요.</p>' : ""}
-      ${cands.length ? "" : `<p class="muted small">부채 같아 보이는 곳을 못 찾았어요. '대출·상환·융자·원리금·학자금·전세자금·카드론' 같은 말이
-        거래에 안 적혀 있으면 못 알아봐요. 아래에 곳 이름을 직접 넣어 찾아 보세요.</p>`}
+      <div class="section-head"><h3>거래내역에서 찾기</h3><span class="muted small">거래 ${txs.length.toLocaleString("ko-KR")}건을 훑었습니다</span></div>
+      ${txLoadFailed ? '<p class="muted small">거래내역을 읽지 못했습니다. 잠시 뒤 다시 열어 보십시오.</p>' : ""}
+      ${cands.length ? "" : `<p class="muted small">부채 같아 보이는 곳을 못 찾았습니다. '대출·상환·융자·원리금·학자금·전세자금·카드론' 같은 말이
+        거래에 안 적혀 있으면 못 알아봅니다. 아래에 곳 이름을 직접 넣어 찾아 보십시오.</p>`}
       <form class="cand-find" id="cand-find">
         <label class="field full">곳 이름으로 직접 찾기
           <input class="input" name="q" placeholder="예: 한국장학재단, 국민은행, 엄마" autocomplete="off"></label>
@@ -1074,15 +1074,15 @@ async function renderDebts() {
         <p class="muted small">${g.payCount ? `${g.payCount}번 나감 · 모두 ${won(g.out)}${g.monthly ? ` · 달마다 ${won(g.monthly)}쯤` : ""}` : ""}${g.borrowed ? `${g.payCount ? " · " : ""}들어온 돈 ${won(g.borrowed)}` : ""}</p>
         <form class="cand-add">
           <label class="field">이름<input class="input" name="name" value="${esc(g.place)}" required></label>
-          <label class="field">원금 <span class="muted">${g.borrowed ? "(들어온 돈으로 채웠어요)" : "(빌린 금액)"}</span>
+          <label class="field">원금 <span class="muted">${g.borrowed ? "(들어온 돈으로 채웠습니다)" : "(빌린 금액)"}</span>
             <input class="input money" name="principal" inputmode="numeric" value="${g.borrowed ? Number(g.borrowed).toLocaleString("ko-KR") : ""}" placeholder="0" required></label>
           <div class="add-as"><button class="btn primary sm" type="submit">부채로 등록</button>
-            <button class="btn ghost sm" type="button" data-cand-skip>아니에요</button></div>
+            <button class="btn ghost sm" type="button" data-cand-skip>아닙니다</button></div>
         </form>
       </li>`).join("")}</ul>` : ""}
     </section>
 
-    ${open.length ? `<ul class="accounts debts">${open.map(card).join("")}</ul>` : '<p class="empty">갚고 있는 부채가 없어요.</p>'}
+    ${open.length ? `<ul class="accounts debts">${open.map(card).join("")}</ul>` : '<p class="empty">갚고 있는 부채가 없습니다.</p>'}
     ${closed.length ? `<details class="closed-debts"><summary class="small">다 갚은 부채 ${closed.length}건</summary><ul class="accounts debts">${closed.map(card).join("")}</ul></details>` : ""}
     <form class="paper acc-add" id="debt-add">
       <h3>부채 추가</h3>
@@ -1094,7 +1094,7 @@ async function renderDebts() {
         <label class="field">빌린 날 <span class="muted">(선택)</span><input class="input" type="date" name="started"></label>
         <label class="field">만기 <span class="muted">(선택)</span><input class="input" type="date" name="due"></label>
       </div>
-      <p class="muted small">상환을 기록할 때 돈이 나간 계좌를 고르면 그 계좌 잔액에서도 빠져요. 상환은 지출 합계에는 안 들어가요(내 계좌 사이 이체처럼 셈).</p>
+      <p class="muted small">상환을 기록할 때 돈이 나간 계좌를 고르면 그 계좌 잔액에서도 빠집니다. 상환은 지출 합계에는 안 들어가요(내 계좌 사이 이체처럼 셈).</p>
       <div><button class="btn outline" type="submit">추가</button></div>
     </form>`);
   const num = (v) => parseAmount(String(v ?? "").replace(/[^\d]/g, ""));
@@ -1105,12 +1105,12 @@ async function renderDebts() {
     const x = debts.find((d) => d.id === btn.dataset.borrow);
     const got = debtBorrowings(x, txs).filter((g) => g.kind === "income");
     if (!got.length) return;
-    if (!confirm(`'${x.name}' 으로 들어온 ${got.length}건을 이체로 바꿀까요?\n`
-      + `잔액은 그대로이고 수입 합계에서만 빠져요.`)) return;
+    if (!confirm(`'${x.name}' 으로 들어온 ${got.length}건을 이체로 바꾸시겠습니까?\n`
+      + `잔액은 그대로이고 수입 합계에서만 빠집니다.`)) return;
     btn.disabled = true;
     const { error } = await sb.from("money_transactions").update({ kind: "transfer" })
       .in("id", got.map((g) => g.tx_id));
-    if (error) { btn.disabled = false; toast("바꾸지 못했어요.", "error"); return; }
+    if (error) { btn.disabled = false; toast("바꾸지 못했습니다.", "error"); return; }
     toast(`${got.length}건을 이체로 바꿨어요`); rerender();
   });
 
@@ -1125,7 +1125,7 @@ async function renderDebts() {
       const key = normalizePlace(q);
       const hit = txs.filter((t) => !t.planned && debtText(t).includes(key));
       const outs = hit.filter((t) => t.amount < 0), ins = hit.filter((t) => t.amount > 0);
-      if (!hit.length) { out.innerHTML = `<p class="muted small">'${esc(q)}' 이 든 거래가 없어요.</p>`; return; }
+      if (!hit.length) { out.innerHTML = `<p class="muted small">'${esc(q)}' 이 든 거래가 없습니다.</p>`; return; }
       const days = hit.map((t) => kstDay(t.occurred_at)).sort();
       const sumOut = outs.reduce((a, t) => a - t.amount, 0), sumIn = ins.reduce((a, t) => a + t.amount, 0);
       out.innerHTML = `<p class="muted small">${hit.length}건 · ${days[0].replaceAll("-", ".")} ~ ${days[days.length - 1].replaceAll("-", ".")}
@@ -1145,10 +1145,10 @@ async function renderDebts() {
       const q = findBox.q.value.trim();
       const name = out.querySelector("[name=name]")?.value.trim() || q;
       const principal = num(out.querySelector("[name=principal]")?.value);
-      if (!q || !principal) { toast("원금을 넣어 주세요.", "error"); return; }
+      if (!q || !principal) { toast("원금을 넣어 주십시오.", "error"); return; }
       const { error } = await sb.from("money_debts").insert({ name, lender: "", principal, match: q, sort: debts.length });
-      if (error) { toast("등록하지 못했어요.", "error"); return; }
-      toast(`'${name}' 을 등록했어요. 지난 상환도 함께 붙었어요`); rerender();
+      if (error) { toast("등록하지 못했습니다.", "error"); return; }
+      toast(`'${name}' 을 등록했습니다. 지난 상환도 함께 붙었어요`); rerender();
     };
   }
 
@@ -1166,23 +1166,23 @@ async function renderDebts() {
       e.preventDefault();
       const f = e.target;
       const principal = num(f.principal.value);
-      if (!principal) { toast("원금을 넣어 주세요.", "error"); return; }
+      if (!principal) { toast("원금을 넣어 주십시오.", "error"); return; }
       const { error } = await sb.from("money_debts").insert({
         name: f.name.value.trim(), lender: "", principal,
         match: g.place, started_on: g.borrowed ? g.first : null, sort: debts.length,
       });
-      if (error) { toast("등록하지 못했어요.", "error"); return; }
-      toast(`'${f.name.value.trim()}' 을 등록했어요. 지난 상환도 함께 붙었어요`); rerender();
+      if (error) { toast("등록하지 못했습니다.", "error"); return; }
+      toast(`'${f.name.value.trim()}' 을 등록했습니다. 지난 상환도 함께 붙었어요`); rerender();
     };
   });
 
   $("#debt-add").onsubmit = async (e) => {
     e.preventDefault();
     const row = fields(e.target);
-    if (!row.principal) { toast("원금을 넣어 주세요.", "error"); return; }
+    if (!row.principal) { toast("원금을 넣어 주십시오.", "error"); return; }
     const { error } = await sb.from("money_debts").insert({ ...row, sort: debts.length });
-    if (error) { toast("추가하지 못했어요.", "error"); return; }
-    toast("부채를 추가했어요"); rerender();
+    if (error) { toast("추가하지 못했습니다.", "error"); return; }
+    toast("부채를 추가했습니다"); rerender();
   };
   $$("li.debt").forEach((li) => {
     const x = debts.find((y) => y.id === li.dataset.id);
@@ -1190,39 +1190,39 @@ async function renderDebts() {
     if (pf) pf.onsubmit = async (e) => {
       e.preventDefault();
       const amount = num(pf.amount.value), interest = num(pf.interest.value) ?? 0, acc = pf.acc.value;
-      if (!amount) { toast("상환액을 넣어 주세요.", "error"); return; }
-      if (interest > amount) { toast("이자가 상환액보다 클 수 없어요.", "error"); return; }
+      if (!amount) { toast("상환액을 넣어 주십시오.", "error"); return; }
+      if (interest > amount) { toast("이자가 상환액보다 클 수 없습니다.", "error"); return; }
       pf.querySelector("[type=submit]").disabled = true;
       remember("money-debt-account", acc);
       let tx_id = null;
       if (acc) {
         // 계좌에서 나간 돈: 지출 합계에는 안 넣고 잔액에서만 빠지도록 이체로 기록
         const { data, error } = await sb.from("money_transactions").insert({ account_id: acc, occurred_at: new Date(Date.parse(`${pf.date.value}T09:00:00+09:00`)).toISOString(), amount: -amount, kind: "transfer", place: `부채 상환 · ${x.name}`, memo: interest ? `이자 ${won(interest)} 포함` : "" }).select("id").single();
-        if (error) { pf.querySelector("[type=submit]").disabled = false; toast("계좌에 넣지 못했어요.", "error"); return; }
+        if (error) { pf.querySelector("[type=submit]").disabled = false; toast("계좌에 넣지 못했습니다.", "error"); return; }
         tx_id = data?.id ?? null;
       }
       const { error } = await sb.from("money_debt_payments").insert({ debt_id: x.id, paid_on: pf.date.value, amount, interest, tx_id });
-      if (error) { pf.querySelector("[type=submit]").disabled = false; toast("기록하지 못했어요.", "error"); return; }
+      if (error) { pf.querySelector("[type=submit]").disabled = false; toast("기록하지 못했습니다.", "error"); return; }
       const left = st.get(x.id).remaining - (amount - interest);
       if (left <= 0) await sb.from("money_debts").update({ closed: true }).eq("id", x.id);
-      toast(left <= 0 ? `'${x.name}' 다 갚았어요!` : `상환 ${won(amount)} 기록했어요`); rerender();
+      toast(left <= 0 ? `'${x.name}' 다 갚았습니다!` : `상환 ${won(amount)} 기록했어요`); rerender();
     };
     $$("[data-pay-del]", li).forEach((b) => b.onclick = async () => {
       const q = pays.find((y) => y.id === b.dataset.payDel);
-      if (!confirm(`${dd(q.paid_on)} 상환 ${won(q.amount)}을 지울까요?${q.tx_id ? "\n계좌에 넣은 내역도 함께 지워져요." : ""}`)) return;
+      if (!confirm(`${dd(q.paid_on)} 상환 ${won(q.amount)}을 지우시겠습니까?${q.tx_id ? "\n계좌에 넣은 내역도 함께 지워집니다." : ""}`)) return;
       await sb.from("money_debt_payments").delete().eq("id", q.id);
       if (q.tx_id) await sb.from("money_transactions").delete().eq("id", q.tx_id);
       if (x.closed && st.get(x.id).remaining + (q.amount - q.interest) > 0) await sb.from("money_debts").update({ closed: false }).eq("id", x.id);
-      toast("지웠어요"); rerender();
+      toast("지웠습니다"); rerender();
     });
     $(".debt-edit", li).onsubmit = async (e) => {
       e.preventDefault();
       // fields() 는 tx_out·tx_in 을 건드리지 않는다. update 에 안 넣으면 그대로 남는다
       const row = { ...fields(e.target), memo: e.target.memo.value.trim() };
-      if (!row.principal) { toast("원금을 넣어 주세요.", "error"); return; }
+      if (!row.principal) { toast("원금을 넣어 주십시오.", "error"); return; }
       const { error } = await sb.from("money_debts").update(row).eq("id", x.id);
-      if (error) { toast("저장하지 못했어요.", "error"); return; }
-      toast("저장했어요"); rerender();
+      if (error) { toast("저장하지 못했습니다.", "error"); return; }
+      toast("저장했습니다"); rerender();
     };
     // 거래를 하나씩 넣고 빼기. 목록은 uuid 배열 두 칸(tx_out·tx_in)에 담는다
     const setPick = async (txId, where) => {
@@ -1231,8 +1231,8 @@ async function renderDebts() {
       else { inn.add(txId); out.delete(txId); }
       const { error } = await sb.from("money_debts")
         .update({ tx_out: [...out], tx_in: [...inn] }).eq("id", x.id);
-      if (error) { toast("저장하지 못했어요.", "error"); return; }
-      toast(where === "out" ? "뺐어요" : "넣었어요"); rerender();
+      if (error) { toast("저장하지 못했습니다.", "error"); return; }
+      toast(where === "out" ? "뺐습니다" : "넣었습니다"); rerender();
     };
     $$("[data-pick-out]", li).forEach((btn) => btn.onclick = () => setPick(btn.dataset.pickOut, "out"));
     $$("[data-pick-in]", li).forEach((btn) => btn.onclick = () => setPick(btn.dataset.pickIn, "in"));
@@ -1251,7 +1251,7 @@ async function renderDebts() {
           ? `<ul class="pick-list">${hit.map((t) => `<li><span class="pick-day">${dd(kstDay(t.occurred_at))}</span>
               <span class="pick-place">${esc(t.place)}</span><b>${won(-t.amount)}</b>
               <button class="btn outline sm" type="button" data-add-tx="${t.id}">넣기</button></li>`).join("")}</ul>`
-          : `<p class="muted small">'${esc(q)}' 이 든 거래가 없어요 (이미 잡힌 것은 빼고 봐요).</p>`;
+          : `<p class="muted small">'${esc(q)}' 이 든 거래가 없습니다 (이미 잡힌 것은 빼고 봅니다).</p>`;
         $$("[data-add-tx]", box).forEach((btn) => btn.onclick = () => setPick(btn.dataset.addTx, "in"));
       });
       pick.onsubmit = (e) => e.preventDefault();
@@ -1259,10 +1259,10 @@ async function renderDebts() {
 
     $("[data-close]", li).onclick = async () => { await sb.from("money_debts").update({ closed: !x.closed }).eq("id", x.id); rerender(); };
     $("[data-debt-del]", li).onclick = async () => {
-      if (!confirm(`'${x.name}' 부채를 지울까요? 상환 기록도 모두 지워져요. (계좌에 넣은 상환 내역은 남아요)`)) return;
+      if (!confirm(`'${x.name}' 부채를 지우시겠습니까? 상환 기록도 모두 지워집니다. (계좌에 넣은 상환 내역은 남습니다)`)) return;
       const { error } = await sb.from("money_debts").delete().eq("id", x.id);
-      if (error) { toast("지우지 못했어요.", "error"); return; }
-      toast("지웠어요"); rerender();
+      if (error) { toast("지우지 못했습니다.", "error"); return; }
+      toast("지웠습니다"); rerender();
     };
   });
 }
@@ -1283,7 +1283,7 @@ async function renderBudget(params = new URLSearchParams()) {
   const months = [-1, 0, 1, 2, 3].map((k) => shiftMonth(thisMonth(), k));
   fill(`<form class="paper budget-form" id="budget-form">
       <div class="section-head"><h3>${bm ? `${bm.replace("-", ".")} 예산` : "한 달 예산"}</h3>
-        <span class="muted small">${bm ? "이 달에만 적용돼요. 비우면 기본 예산을 따라가요" : "매달 같은 금액이 적용돼요. 비워 두면 예산 없음"}</span></div>
+        <span class="muted small">${bm ? "이 달에만 적용됩니다. 비우면 기본 예산을 따라갑니다" : "매달 같은 금액이 적용됩니다. 비워 두면 예산 없음"}</span></div>
       <div class="budget-months">
         <a class="${bm ? "" : "on"}" href="#/budget">기본</a>
         ${months.map((x) => `<a class="${bm === x ? "on" : ""}" href="#/budget?m=${x}">${x.replace("-", ".")}${base.budgets.some((b) => b.month === x) ? " ·" : ""}</a>`).join("")}
@@ -1292,19 +1292,19 @@ async function renderBudget(params = new URLSearchParams()) {
       ${base.categories.filter((c) => c.kind === "expense").map((c) => `<label class="budget-row"><span><i class="dot" style="background:${c.color}"></i>${esc(c.name)}</span>
         <span class="money-input"><input class="input" inputmode="numeric" data-b="${c.id}" value="${fmt(budgetOf(c.id))}" placeholder="${ph(c.id)}"><span>원</span></span></label>`).join("")}
       <p class="muted small" id="b-sum"></p>
-      ${["income", "saving"].map((k) => `<div class="section-head goal-head"><h3>${k === "income" ? "한 달 수입 목표" : "한 달 저축 목표"}</h3><span class="muted small">채울수록 막대가 차요</span></div>
+      ${["income", "saving"].map((k) => `<div class="section-head goal-head"><h3>${k === "income" ? "한 달 수입 목표" : "한 달 저축 목표"}</h3><span class="muted small">채울수록 막대가 찹니다</span></div>
         ${base.categories.filter((c) => c.kind === k).map((c) => `<label class="budget-row"><span><i class="dot" style="background:${c.color}"></i>${esc(c.name)}</span>
-          <span class="money-input"><input class="input" inputmode="numeric" data-g="${c.id}" value="${fmt(budgetOf(c.id))}" placeholder="${ph(c.id)}"><span>원</span></span></label>`).join("") || '<p class="empty-hint">아래 분류에서 먼저 분류를 만들어 주세요.</p>'}`).join("")}
+          <span class="money-input"><input class="input" inputmode="numeric" data-g="${c.id}" value="${fmt(budgetOf(c.id))}" placeholder="${ph(c.id)}"><span>원</span></span></label>`).join("") || '<p class="empty-hint">아래 분류에서 먼저 분류를 만들어 주십시오.</p>'}`).join("")}
       <div class="actions"><button class="btn primary" type="submit">예산·목표 저장</button></div>
     </form>
 
     <section class="paper fixed-manage" id="fixed">
-      <div class="section-head"><h3>고정 수입·지출</h3><span class="muted small">매월 정한 날이 되면 내역이 자동으로 들어가요</span></div>
+      <div class="section-head"><h3>고정 수입·지출</h3><span class="muted small">매월 정한 날이 되면 내역이 자동으로 들어갑니다</span></div>
       ${base.recurring.length ? `<ul class="fixed-list">${base.recurring.map((r) => `<li data-r="${r.id}">
         <span class="tag ${r.kind}">${kindName(r.kind)}</span>
         <span class="fx-name"><b>${esc(r.name)}</b><span class="muted small">매월 ${r.day}일 · ${esc(accOf(r.account_id)?.name ?? "")} · ${esc(catOf(r.category_id)?.name ?? "분류 없음")} · ${r.start_month.replace("-", ".")}~${r.end_month ? r.end_month.replace("-", ".") : "계속"}</span></span>
         <span class="fx-amt ${r.kind}">${won(r.amount)}</span>
-        <button class="btn ghost sm danger" type="button">그만두기</button></li>`).join("")}</ul>` : '<p class="empty-hint">아직 고정 항목이 없어요. 용돈, 월세, 구독료처럼 매달 같은 돈을 넣어 보세요.</p>'}
+        <button class="btn ghost sm danger" type="button">그만두기</button></li>`).join("")}</ul>` : '<p class="empty-hint">아직 고정 항목이 없습니다. 용돈, 월세, 구독료처럼 매달 같은 돈을 넣어 보십시오.</p>'}
       <form class="fixed-add" id="fixed-add">
         <div class="grid2">
           <label class="field">이름<input class="input" name="name" placeholder="예: 용돈, 월세" required></label>
@@ -1316,13 +1316,13 @@ async function renderBudget(params = new URLSearchParams()) {
           <label class="field">시작 월<input class="input" name="start" type="month" value="${thisMonth()}" required></label>
           <label class="field">끝 월 <span class="muted">(비우면 계속)</span><input class="input" name="end" type="month"></label>
         </div>
-        <p class="muted small">31일처럼 그 달에 없는 날은 그 달 마지막 날에 들어가요. 은행 파일을 가져올 때 같은 금액이 이틀 안에 있으면 하나로 합쳐져요.</p>
+        <p class="muted small">31일처럼 그 달에 없는 날은 그 달 마지막 날에 들어갑니다. 은행 파일을 가져올 때 같은 금액이 이틀 안에 있으면 하나로 합쳐집니다.</p>
         <div><button class="btn outline" type="submit">고정 항목 추가</button></div>
       </form>
     </section>
 
     <section class="paper cats-manage">
-      <div class="section-head"><h3>분류</h3><span class="muted small">이름과 색을 바꾸면 바로 저장돼요</span></div>
+      <div class="section-head"><h3>분류</h3><span class="muted small">이름과 색을 바꾸면 바로 저장됩니다</span></div>
       ${KINDS.filter((k) => !["cancel", "carry"].includes(k.id)).map((k) => `<h4>${k.name}</h4><ul class="label-list">${base.categories.filter((c) => c.kind === k.id).map((c) => `<li data-id="${c.id}">
         <input type="color" value="${c.color}" aria-label="${esc(c.name)} 색"><input class="input" value="${esc(c.name)}" aria-label="분류 이름"><button class="btn ghost sm danger" type="button">삭제</button></li>`).join("")}</ul>`).join("")}
       <form class="label-add" id="cat-add"><input type="color" value="#5c7cfa" aria-label="새 분류 색"><select class="input" style="width:auto;min-width:96px" aria-label="새 분류 종류">${KINDS.filter((k) => !["cancel", "carry"].includes(k.id)).map((k) => `<option value="${k.id}">${k.name}</option>`).join("")}</select><input class="input" placeholder="새 분류 이름" aria-label="새 분류 이름" required><button class="btn primary" type="submit">추가</button></form>
@@ -1336,7 +1336,7 @@ async function renderBudget(params = new URLSearchParams()) {
   sumDraw();
   if (params.get("to") === "fixed") $("#fixed").scrollIntoView();
   if (bm) $(".budget-form").insertAdjacentHTML("beforeend",
-    `<p class="muted small">이 달 예산을 지우고 싶으면 칸을 비우고 저장하세요. 기본 예산으로 돌아가요.</p>`);
+    `<p class="muted small">이 달 예산을 지우고 싶으면 칸을 비우고 저장하십시오. 기본 예산으로 돌아갑니다.</p>`);
   $$("[data-g]").forEach((i) => i.addEventListener("input", () => { const n = parseAmount(i.value.replace(/[^\d]/g, "")); i.value = n ? n.toLocaleString("ko-KR") : ""; }));
   // 고정 항목: 종류에 맞는 분류만
   const fa = $("#fixed-add");
@@ -1346,18 +1346,18 @@ async function renderBudget(params = new URLSearchParams()) {
   fa.onsubmit = async (e) => {
     e.preventDefault();
     const amount = parseAmount(fa.amount.value);
-    if (!amount || amount <= 0) { toast("금액을 넣어 주세요.", "error"); return; }
-    if (fa.end.value && fa.end.value < fa.start.value) { toast("끝 월이 시작 월보다 빨라요.", "error"); return; }
+    if (!amount || amount <= 0) { toast("금액을 넣어 주십시오.", "error"); return; }
+    if (fa.end.value && fa.end.value < fa.start.value) { toast("끝 월이 시작 월보다 빠릅니다.", "error"); return; }
     const { error } = await sb.from("money_recurring").insert({ name: fa.name.value.trim(), kind: fa.kind.value, amount, category_id: fa.category.value || null,
       account_id: fa.account.value, day: Number(fa.day.value), start_month: fa.start.value, end_month: fa.end.value || null });
-    if (error) { toast("추가하지 못했어요. 데이터베이스 설정(money.sql)을 확인해 주세요.", "error"); return; }
-    toast("고정 항목을 추가했어요"); rerender();
+    if (error) { toast("추가하지 못했습니다. 데이터베이스 설정(money.sql)을 확인해 주십시오.", "error"); return; }
+    toast("고정 항목을 추가했습니다"); rerender();
   };
   $$(".fixed-list li[data-r]").forEach((li) => $("button", li).onclick = async () => {
     const r = base.recurring.find((x) => x.id === li.dataset.r);
-    if (!confirm(`'${r.name}' 고정 항목을 그만둘까요? 이미 들어간 내역은 그대로 남아요.`)) return;
+    if (!confirm(`'${r.name}' 고정 항목을 그만두시겠습니까? 이미 들어간 내역은 그대로 남습니다.`)) return;
     await sb.from("money_recurring").delete().eq("id", r.id);
-    toast("그만뒀어요"); rerender();
+    toast("그만뒀습니다"); rerender();
   });
   $("#budget-form").onsubmit = async (e) => {
     e.preventDefault();
@@ -1368,16 +1368,16 @@ async function renderBudget(params = new URLSearchParams()) {
       else if (old && n !== Number(old.amount)) await sb.from("money_budgets").update({ amount: n }).eq("id", old.id);
       else if (!old && n) await sb.from("money_budgets").insert({ category_id: id, amount: n, month: bm || null });
     }
-    toast(bm ? `${bm.replace("-", ".")} 예산을 저장했어요` : "예산·목표를 저장했어요");
+    toast(bm ? `${bm.replace("-", ".")} 예산을 저장했어요` : "예산·목표를 저장했습니다");
     go(bm ? `#/?m=${bm}` : "#/", true);
   };
   $$(".cats-manage li[data-id]").forEach((li) => {
     const id = li.dataset.id, c = catOf(id);
     const [color, name] = $$("input", li);
     color.onchange = async () => { await sb.from("money_categories").update({ color: color.value }).eq("id", id); };
-    name.onblur = async () => { const v = name.value.trim(); if (v && v !== c.name) { await sb.from("money_categories").update({ name: v }).eq("id", id); c.name = v; toast("이름을 바꿨어요"); } };
+    name.onblur = async () => { const v = name.value.trim(); if (v && v !== c.name) { await sb.from("money_categories").update({ name: v }).eq("id", id); c.name = v; toast("이름을 바꿨습니다"); } };
     $("button", li).onclick = async () => {
-      if (!confirm(`'${c.name}' 분류를 지울까요? 이 분류였던 내역은 '분류 없음'이 돼요.`)) return;
+      if (!confirm(`'${c.name}' 분류를 지우시겠습니까? 이 분류였던 내역은 '분류 없음'이 됩니다.`)) return;
       await sb.from("money_categories").delete().eq("id", id);
       rerender();
     };
@@ -1386,7 +1386,7 @@ async function renderBudget(params = new URLSearchParams()) {
     e.preventDefault();
     const [color, kind, name] = [$("#cat-add input[type=color]"), $("#cat-add select"), $("#cat-add .input:not(select)")];
     await sb.from("money_categories").insert({ name: name.value.trim(), kind: kind.value, color: color.value, sort: base.categories.length });
-    toast("분류를 추가했어요"); rerender();
+    toast("분류를 추가했습니다"); rerender();
   };
 }
 
@@ -1397,7 +1397,7 @@ async function loadXlsx() {
   await new Promise((res, rej) => {
     const s = document.createElement("script");
     s.src = window.__XLSX_URL__ ?? "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
-    s.onload = res; s.onerror = () => rej(new Error("엑셀 읽기 도구를 불러오지 못했어요."));
+    s.onload = res; s.onerror = () => rej(new Error("엑셀 읽기 도구를 불러오지 못했습니다."));
     document.head.append(s);
   });
   return window.XLSX;
@@ -1405,15 +1405,15 @@ async function loadXlsx() {
 
 /** 파일 비밀번호 묻기. 취소하면 멈춤 */
 function askPassword(what, first) {
-  const pw = prompt(first ? `${what} 비밀번호를 입력해 주세요. (은행 거래내역 파일은 보통 생년월일 6자리예요)` : "비밀번호가 맞지 않아요. 다시 입력해 주세요.");
-  if (pw === null) throw new Error("비밀번호를 넣어야 파일을 열 수 있어요.");
+  const pw = prompt(first ? `${what} 비밀번호를 입력해 주십시오. (은행 거래내역 파일은 보통 생년월일 6자리입니다)` : "비밀번호가 맞지 않습니다. 다시 입력해 주십시오.");
+  if (pw === null) throw new Error("비밀번호를 넣어야 파일을 열 수 있습니다.");
   return pw;
 }
 
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612231925");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612231934");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
@@ -1448,7 +1448,7 @@ async function pdfLines(file) {
       doc = await pdfjs.getDocument({ data: data.slice(), password, cMapUrl: `${base}/cmaps/`, cMapPacked: true, standardFontDataUrl: `${base}/standard_fonts/` }).promise;
       break;
     } catch (err) {
-      if (err?.name !== "PasswordException") throw new Error("PDF를 열지 못했어요.");
+      if (err?.name !== "PasswordException") throw new Error("PDF를 열지 못했습니다.");
       password = askPassword("PDF", password === undefined);
     }
   }
@@ -1486,27 +1486,27 @@ async function renderImport() {
   const def = base.accounts.find((a) => a.bank === "kakao") ?? base.accounts[0];
   fill(`<section class="paper import-card">
       <h3>은행 거래내역 파일 올리기</h3>
-      <p class="muted small">은행 앱이나 인터넷뱅킹에서 거래내역을 엑셀(xlsx)·CSV·PDF로 받아 올려 주세요. 비밀번호가 걸린 엑셀·PDF는 올릴 때 비밀번호를 물어봐요. 파일은 이 브라우저 안에서만 읽고, 날짜·금액·잔액·거래구분·내용만 저장해요. 계좌번호는 저장하지 않아요.</p>
+      <p class="muted small">은행 앱이나 인터넷뱅킹에서 거래내역을 엑셀(xlsx)·CSV·PDF로 받아 올려 주십시오. 비밀번호가 걸린 엑셀·PDF는 올릴 때 비밀번호를 물어봅니다. 파일은 이 브라우저 안에서만 읽고, 날짜·금액·잔액·거래구분·내용만 저장합니다. 계좌번호는 저장하지 않습니다.</p>
       <div class="grid2">
-        <label class="field">어느 계좌의 파일인가요?<select class="input" id="i-acc">${base.accounts.filter((a) => a.bank !== "cash").map((a) => `<option value="${a.id}" ${a.id === def?.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>
+        <label class="field">어느 계좌의 파일입니까?<select class="input" id="i-acc">${base.accounts.filter((a) => a.bank !== "cash").map((a) => `<option value="${a.id}" ${a.id === def?.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>
         <label class="field">파일<input class="input" type="file" id="i-file" accept=".xlsx,.xls,.csv,.pdf,application/pdf"></label>
       </div>
-      <p class="muted small">같은 파일이나 기간이 겹치는 파일을 다시 올려도, 이미 있는 내역은 건너뛰어요.</p>
+      <p class="muted small">같은 파일이나 기간이 겹치는 파일을 다시 올려도, 이미 있는 내역은 건너뜁니다.</p>
     </section>
     <section class="paper import-card">
       <h3>거래내역 캡처 글자 붙여넣기</h3>
-      <p class="muted small">아이폰 사진 앱에서 거래내역 캡처를 열고, 글자를 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 아래에 붙여 넣어 주세요. 하나원큐·NH 화면을 읽을 수 있어요. 여러 장은 이어서 붙여도 되고, 겹친 줄은 하나로 합쳐요. 위에서 고른 계좌로 들어가요.</p>
+      <p class="muted small">아이폰 사진 앱에서 거래내역 캡처를 열고, 글자를 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 아래에 붙여 넣어 주십시오. 하나원큐·NH 화면을 읽을 수 있습니다. 여러 장은 이어서 붙여도 되고, 겹친 줄은 하나로 합칩니다. 위에서 고른 계좌로 들어갑니다.</p>
       <textarea class="input" id="i-paste" rows="6" placeholder="2026.10.16 15:11&#10;김도현&#10;-34,000원&#10;0원"></textarea>
       <div class="actions"><button class="btn primary" type="button" id="i-read">읽기</button></div>
       <details class="shot-ai"><summary class="muted small">캡처 이미지로 바로 읽기 (Anthropic API 키를 넣었을 때만)</summary>
         <label class="field">캡처 (여러 장 가능)<input class="input" type="file" id="i-shot" accept="image/*" multiple></label>
-        <p class="muted small">Claude가 캡처를 읽어요. 캡처는 읽는 데만 쓰고 저장하지 않아요.</p>
+        <p class="muted small">Claude가 캡처를 읽습니다. 캡처는 읽는 데만 쓰고 저장하지 않습니다.</p>
       </details>
     </section>
     <div id="preview"></div>`);
   $("#i-read").onclick = () => {
     const rows = parsePastedHistory($("#i-paste").value);
-    if (!rows.length) { $("#preview").innerHTML = `<div class="paper notice"><h2>읽지 못했어요</h2><p>거래를 찾지 못했어요. 거래내역 목록 화면의 글자를 전체 복사했는지 확인해 주세요.</p></div>`; return; }
+    if (!rows.length) { $("#preview").innerHTML = `<div class="paper notice"><h2>읽지 못했습니다</h2><p>거래를 찾지 못했습니다. 거래내역 목록 화면의 글자를 전체 복사했는지 확인해 주십시오.</p></div>`; return; }
     reviewShots($("#preview"), $("#i-acc").value, rows);
   };
   $("#i-shot").onchange = async (e) => {
@@ -1514,20 +1514,20 @@ async function renderImport() {
     e.target.value = "";
     if (!files.length) return;
     const box = $("#preview");
-    box.innerHTML = `<div class="paper notice"><h2>캡처를 읽는 중…</h2><p>장 수에 따라 10초~1분쯤 걸려요.</p></div>`;
+    box.innerHTML = `<div class="paper notice"><h2>캡처를 읽는 중…</h2><p>장 수에 따라 10초~1분쯤 걸립니다.</p></div>`;
     try {
       const images = await shotPieces(files);
       const { data, error } = await sb.functions.invoke("money-ocr", { body: { images } });
       if (error || data?.error) {
         let msg = data?.error;
         try { msg = msg ?? (await error.context.json()).error; } catch { /* 메시지 없음 */ }
-        throw new Error(msg || "캡처를 읽지 못했어요. 잠시 뒤 다시 해 주세요.");
+        throw new Error(msg || "캡처를 읽지 못했습니다. 잠시 뒤 다시 해 주십시오.");
       }
       const items = fromScreenshotRows(data.items);
-      if (!items.length) throw new Error("캡처에서 거래를 찾지 못했어요. 거래내역 목록 화면인지 확인해 주세요.");
+      if (!items.length) throw new Error("캡처에서 거래를 찾지 못했습니다. 거래내역 목록 화면인지 확인해 주십시오.");
       reviewShots(box, $("#i-acc").value, items.map((t) => ({ ...t, date: kstDay(t.occurred_at), time: kstTime(t.occurred_at) })));
     } catch (err) {
-      box.innerHTML = `<div class="paper notice"><h2>읽지 못했어요</h2><p>${esc(err.message)}</p></div>`;
+      box.innerHTML = `<div class="paper notice"><h2>읽지 못했습니다</h2><p>${esc(err.message)}</p></div>`;
     }
   };
   $("#i-file").onchange = async (e) => {
@@ -1545,7 +1545,7 @@ async function renderImport() {
         }
         // 표 모양이 아닌 PDF(앱 화면을 PDF로 저장한 것 등)는 붙여넣기처럼 읽고 확인 표로
         const pasted = parsePastedHistory(lines.map((l) => l.cells.map((c) => c.text).join(" ")).join("\n"));
-        if (!pasted.length) throw new Error("PDF에서 거래내역 표를 찾지 못했어요. 은행에서 받은 거래내역 PDF인지 확인해 주세요.");
+        if (!pasted.length) throw new Error("PDF에서 거래내역 표를 찾지 못했습니다. 은행에서 받은 거래내역 PDF인지 확인해 주십시오.");
         reviewShots(box, $("#i-acc").value, pasted);
         return;
       }
@@ -1553,10 +1553,10 @@ async function renderImport() {
       const wb = await readWorkbook(XLSX, file);
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" });
       const { error, items } = parseBankRows(rows);
-      if (error) { box.innerHTML = `<div class="paper notice"><h2>읽지 못했어요</h2><p>${esc(error)}</p></div>`; return; }
+      if (error) { box.innerHTML = `<div class="paper notice"><h2>읽지 못했습니다</h2><p>${esc(error)}</p></div>`; return; }
       await previewImport(box, $("#i-acc").value, items);
     } catch (err) {
-      box.innerHTML = `<div class="paper notice"><h2>읽지 못했어요</h2><p>${esc(err.message)}</p></div>`;
+      box.innerHTML = `<div class="paper notice"><h2>읽지 못했습니다</h2><p>${esc(err.message)}</p></div>`;
     }
   };
 }
@@ -1567,7 +1567,7 @@ async function shotPieces(files) {
   const out = [];
   for (const f of files) {
     const img = await createImageBitmap(f).catch(() => null);
-    if (!img) throw new Error(`${f.name}: 이미지를 열지 못했어요.`);
+    if (!img) throw new Error(`${f.name}: 이미지를 열지 못했습니다.`);
     const scale = Math.min(1, SHOT_W / img.width);
     const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
     for (let y = 0; y < h; y += SHOT_H - SHOT_OVERLAP) {
@@ -1577,7 +1577,7 @@ async function shotPieces(files) {
       c.width = w; c.height = ph;
       c.getContext("2d").drawImage(img, 0, -y, w, h);
       out.push({ media_type: "image/jpeg", data: c.toDataURL("image/jpeg", 0.9).split(",")[1] });
-      if (out.length > SHOT_MAX) throw new Error(`캡처가 너무 길거나 많아요. 한 번에 ${SHOT_MAX}조각까지 읽을 수 있으니 나눠서 올려 주세요.`);
+      if (out.length > SHOT_MAX) throw new Error(`캡처가 너무 길거나 많습니다. 한 번에 ${SHOT_MAX}조각까지 읽을 수 있으니 나눠서 올려 주십시오.`);
       if (y + ph >= h) break;
     }
   }
@@ -1590,8 +1590,8 @@ function reviewShots(box, accountId, rows) {
   const noDate = rows.filter((r) => !r.date).length;
   box.innerHTML = `<section class="paper import-card">
     <h3>읽은 내역 확인 <span class="muted small">${rows.length}건</span></h3>
-    <p class="muted small">캡처와 비교해 보고 틀린 곳은 고쳐 주세요. 나가는 돈은 −, 들어오는 돈은 +예요. 체크를 끈 줄은 빼고 넘어가요.</p>
-    ${noDate ? `<p class="s-msg small">날짜 줄이 캡처 위로 잘려서 날짜를 모르는 줄이 ${noDate}건 있어요. 날짜를 채워 주세요.</p>` : ""}
+    <p class="muted small">캡처와 비교해 보고 틀린 곳은 고쳐 주십시오. 나가는 돈은 −, 들어오는 돈은 +입니다. 체크를 끈 줄은 빼고 넘어갑니다.</p>
+    ${noDate ? `<p class="s-msg small">날짜 줄이 캡처 위로 잘려서 날짜를 모르는 줄이 ${noDate}건 있습니다. 날짜를 채워 주십시오.</p>` : ""}
     <div class="table-scroll"><table class="import-table shot-table"><thead><tr><th></th><th>날짜</th><th>시각</th><th>누구·어디</th><th class="r">금액</th></tr></thead><tbody>
       ${rows.map((t, i) => `<tr data-i="${i}"><td><input type="checkbox" class="s-on" checked aria-label="이 줄 넣기"></td>
         <td><input class="input s-date${t.date ? "" : " need"}" type="date" value="${t.date}"></td>
@@ -1610,11 +1610,11 @@ function reviewShots(box, accountId, rows) {
       const t = rows[tr.dataset.i];
       const at = parseKstDateTime(`${tr.querySelector(".s-date").value} ${tr.querySelector(".s-time").value || "00:00"}`);
       const amount = parseAmount(tr.querySelector(".s-amount").value.replace(/[−–]/g, "-"));
-      if (!at || !amount) { $("#s-msg").textContent = "날짜와 금액을 확인해 주세요."; tr.querySelector(at ? ".s-amount" : ".s-date").focus(); return; }
+      if (!at || !amount) { $("#s-msg").textContent = "날짜와 금액을 확인해 주십시오."; tr.querySelector(at ? ".s-amount" : ".s-date").focus(); return; }
       // 금액을 고쳤으면 잔액은 맞지 않을 수 있어 뺌
       out.push({ occurred_at: at, amount, place: tr.querySelector(".s-place").value.trim(), balance_after: amount === t.amount ? t.balance_after ?? null : null, tx_type: t.tx_type ?? "", memo: t.memo ?? "" });
     }
-    if (!out.length) { $("#s-msg").textContent = "넣을 줄이 없어요."; return; }
+    if (!out.length) { $("#s-msg").textContent = "넣을 줄이 없습니다."; return; }
     box.innerHTML = loading();
     await previewImport(box, accountId, out);
   };
@@ -1673,16 +1673,16 @@ async function previewImport(box, accountId, items) {
       ${show.slice(0, 80).map((t) => `<tr><td>${kstDay(t.occurred_at).slice(5).replace("-", ".")} ${kstTime(t.occurred_at)}</td><td>${esc(t.place)}</td><td class="muted">${esc(t.tx_type)}</td>
         <td>${tag(t)}${t.kind === "expense" || t.kind === "income" ? esc(catOf(t.category_id)?.name ?? "분류 없음") : ""}</td><td class="r ${t.kind}">${signedWon(t.amount)}</td></tr>`).join("")}
     </tbody></table></div>${show.length > 80 ? `<p class="muted small">외 ${show.length - 80}건</p>` : ""}` : ""}
-    <p class="muted small">분류 없는 내역은 저장한 뒤 내역 화면에서 한 번 분류해 두면, 다음부터 같은 곳은 자동으로 분류돼요.</p>
-    ${fixes.length ? `<p class="muted small">이미 있는 내역 ${fixes.length}건은 거래 상대를 이번에 읽은 대로 고쳐요. (예: ${esc(fixes.slice(0, 3).map((f) => f.place).join(", "))})</p>` : ""}
-    <div class="actions"><button class="btn primary" type="button" id="i-save" ${fresh.length + merges.length + fixes.length ? "" : "disabled"}>${[fresh.length + merges.length ? `${fresh.length + merges.length}건 저장` : "", fixes.length ? `${fixes.length}건 고치기` : ""].filter(Boolean).join(" · ") || "새로 저장할 내역이 없어요"}</button></div>
+    <p class="muted small">분류 없는 내역은 저장한 뒤 내역 화면에서 한 번 분류해 두면, 다음부터 같은 곳은 자동으로 분류됩니다.</p>
+    ${fixes.length ? `<p class="muted small">이미 있는 내역 ${fixes.length}건은 거래 상대를 이번에 읽은 대로 고칩니다. (예: ${esc(fixes.slice(0, 3).map((f) => f.place).join(", "))})</p>` : ""}
+    <div class="actions"><button class="btn primary" type="button" id="i-save" ${fresh.length + merges.length + fixes.length ? "" : "disabled"}>${[fresh.length + merges.length ? `${fresh.length + merges.length}건 저장` : "", fixes.length ? `${fixes.length}건 고치기` : ""].filter(Boolean).join(" · ") || "새로 저장할 내역이 없습니다"}</button></div>
   </section>`;
   $("#i-save").onclick = async () => {
     $("#i-save").disabled = true; $("#i-save").textContent = "저장 중…";
     const rows = fresh.map(({ _new, id, ...t }) => t);
     for (let i = 0; i < rows.length; i += 200) {
       const { error } = await sb.from("money_transactions").insert(rows.slice(i, i + 200));
-      if (error) { toast("저장하지 못했어요. 다시 시도해 주세요.", "error"); $("#i-save").disabled = false; $("#i-save").textContent = "다시 저장"; return; }
+      if (error) { toast("저장하지 못했습니다. 다시 시도해 주십시오.", "error"); $("#i-save").disabled = false; $("#i-save").textContent = "다시 저장"; return; }
     }
     for (const { manual, t } of merges) {
       await sb.from("money_transactions").update({ occurred_at: t.occurred_at, balance_after: t.balance_after, tx_type: t.tx_type, import_key: t.import_key, source: "import", place: manual.place || t.place, planned: false }).eq("id", manual.id);
@@ -1711,7 +1711,7 @@ async function route() {
     state.profile = data ?? { nickname: "", approved: false };
   }
   if (!state.profile.approved) {
-    app.innerHTML = shell("/", '<div class="paper notice"><h2>승인을 기다리고 있어요</h2><p>관리자가 가입을 승인하면 가계부를 쓸 수 있어요.</p></div>');
+    app.innerHTML = shell("/", '<div class="paper notice"><h2>승인을 기다리고 있습니다</h2><p>관리자가 가입을 승인하면 가계부를 쓸 수 있습니다.</p></div>');
     bindShell(); $("#fab")?.remove(); return;
   }
   try {
@@ -1725,14 +1725,14 @@ async function route() {
     return await renderMonth(params);
   } catch (err) {
     console.error(err); // 원인 확인용 (화면에는 안내만)
-    app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했어요</h2><p>잠시 뒤 새로고침해 주세요. 계속되면 데이터베이스 설정(money.sql)을 확인해 주세요.</p></div>');
+    app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오. 계속되면 데이터베이스 설정(money.sql)을 확인해 주십시오.</p></div>');
     bindShell();
   }
 }
 
 async function start() {
   if ((!SUPABASE_URL || !SUPABASE_ANON_KEY) && !window.__MONEY_TEST_CLIENT__) {
-    app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주세요.</p></div></main>';
+    app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주십시오.</p></div></main>';
     return;
   }
   sb = await meiroClient(window.__MONEY_TEST_CLIENT__); // 아래 FEEDBACK 칸도 같은 로그인을 씀

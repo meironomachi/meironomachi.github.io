@@ -39,20 +39,20 @@ async function mount() {
   const box = document.createElement("footer");
   box.className = "meiro-fb";
   box.setAttribute("aria-labelledby", "meiro-fb-title");
-  box.innerHTML = `<h2 id="meiro-fb-title">FEEDBACK</h2><p class="fb-desc">이 웹사이트에 필요한 점이 있다면 알려 주세요.</p><div class="fb-body"><p class="fb-who">불러오는 중…</p></div>`;
+  box.innerHTML = `<h2 id="meiro-fb-title">FEEDBACK</h2><p class="fb-desc">이 웹사이트에 필요한 점이 있다면 알려 주십시오.</p><div class="fb-body"><p class="fb-who">불러오는 중…</p></div>`;
   // 알림(토스트) 칸보다 앞, 본문 맨 끝에
   const toasts = document.getElementById("toasts");
   if (toasts) toasts.before(box); else document.body.append(box);
 
   let sb;
-  try { sb = await client(); } catch { box.querySelector(".fb-body").innerHTML = '<p class="fb-err">지금은 보낼 수 없어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
+  try { sb = await client(); } catch { box.querySelector(".fb-body").innerHTML = '<p class="fb-err">지금은 보낼 수 없습니다. 잠시 뒤 새로고침해 주십시오.</p>'; return; }
   let me = null; // 로그인한 회원의 닉네임
   let draft = "", guestName = "";
 
   const draw = (msg = "") => {
     const body = box.querySelector(".fb-body");
     body.innerHTML = `<form novalidate>
-      ${me ? `<p class="fb-who"><b>${esc(me)}</b> 님으로 보내요</p>` : `<input name="nick" maxlength="40" placeholder="닉네임" aria-label="닉네임" autocomplete="nickname" value="${esc(guestName)}">`}
+      ${me ? `<p class="fb-who"><b>${esc(me)}</b> 님으로 보냅니다</p>` : `<input name="nick" maxlength="40" placeholder="닉네임" aria-label="닉네임" autocomplete="nickname" value="${esc(guestName)}">`}
       <textarea name="content" maxlength="2000" placeholder="필요한 기능, 불편한 점, 고쳐야 할 곳 …" aria-label="피드백 내용">${esc(draft)}</textarea>
       <div class="fb-row"><span class="fb-count">${draft.length}/2000</span><button type="submit">전송</button></div>
       ${msg}
@@ -71,9 +71,9 @@ async function mount() {
       if (f.querySelector("button").disabled) return;
       f.querySelector("button").disabled = true;
       const { error } = await sb.from("feedback").insert({ nickname: me ?? guestName.trim(), content: draft.trim(), page: location.pathname.slice(0, 200) });
-      if (error) { draw('<p class="fb-err">보내지 못했어요. 잠시 뒤 다시 해 주세요.</p>'); return; }
+      if (error) { draw('<p class="fb-err">보내지 못했습니다. 잠시 뒤 다시 해 주십시오.</p>'); return; }
       draft = "";
-      draw('<p class="fb-done">보냈어요. 고마워요!</p>');
+      draw('<p class="fb-done">보냈습니다. 고맙습니다!</p>');
     };
   };
 

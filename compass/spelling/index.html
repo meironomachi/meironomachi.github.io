@@ -2035,7 +2035,7 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
 
     <!-- 5. Bottom Submit & Control Deck -->
     <footer class="action-deck">
-      <span class="lumi-body-m" id="footer-status-text" style="color: var(--on-surface-variant);">모든 문항을 마킹한 뒤 답안지를 제출하세요.</span>
+      <span class="lumi-body-m" id="footer-status-text" style="color: var(--on-surface-variant);">모든 문항을 마킹한 뒤 답안지를 제출하십시오.</span>
       <div class="action-buttons">
         <button type="button" class="lumi-btn lumi-btn--tonal" id="btn-retake-bottom">
           <span class="material-icon" aria-hidden="true">↻</span>
@@ -2065,8 +2065,8 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       { min: 90, grade: "A0", comment: "최상위권 실력입니다. 현직 교열 기자나 국어학 전공자 못지않은 정서법 감각을 갖추었습니다." },
       { min: 85, grade: "B+", comment: "우수한 성적이나, 보조 용언 띄어쓰기 예외나 한자어 사이시옷 6개 규칙 한두 문제에서 아쉽게 실점했습니다." },
       { min: 80, grade: "B0", comment: "기본 정서법은 탄탄하지만 문어체 어미와 준말 규정에서 보완이 필요합니다." },
-      { min: 70, grade: "C+", comment: "일상 표기는 무난하나 고난도 어문 규정 함정에 많이 흔들렸습니다. 오답 해설을 꼼꼼히 점검하세요." },
-      { min: 0, grade: "F (재수강)", comment: "어문 규정의 예외 조항과 형태소 분석부터 다시 다져야 하는 수준입니다. 재응시에 도전해 보세요!" }
+      { min: 70, grade: "C+", comment: "일상 표기는 무난하나 고난도 어문 규정 함정에 많이 흔들렸습니다. 오답 해설을 꼼꼼히 점검하십시오." },
+      { min: 0, grade: "F (재수강)", comment: "어문 규정의 예외 조항과 형태소 분석부터 다시 다져야 하는 수준입니다. 재응시에 도전해 보십시오!" }
     ];
 
     const RAW_QUESTIONS = [
@@ -2610,7 +2610,7 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         submitBtn.disabled = false;
         const remaining = state.answers.filter(v => v === null).length;
         if (footerStatus) footerStatus.textContent = remaining === 0
-          ? "모든 문항을 마킹했습니다. 답안지를 제출하세요."
+          ? "모든 문항을 마킹했습니다. 답안지를 제출하십시오."
           : `미응답 문항이 ${remaining}개 남아 있습니다.`;
         return;
       }

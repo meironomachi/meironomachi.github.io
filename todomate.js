@@ -30,17 +30,17 @@ export async function connect(email, password) {
 }
 
 function loginMessage(code = "") {
-  if (/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(code)) return "이메일이나 비밀번호가 맞지 않아요. (구글·애플·카카오로만 가입했다면 이메일 로그인이 안 될 수 있어요)";
-  if (/TOO_MANY_ATTEMPTS/.test(code)) return "로그인 시도가 너무 많아요. 잠시 뒤 다시 해 주세요.";
-  if (/USER_DISABLED/.test(code)) return "사용할 수 없는 계정이에요.";
-  return "투두메이트에 로그인하지 못했어요.";
+  if (/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(code)) return "이메일이나 비밀번호가 맞지 않습니다. (구글·애플·카카오로만 가입했다면 이메일 로그인이 안 될 수 있습니다)";
+  if (/TOO_MANY_ATTEMPTS/.test(code)) return "로그인 시도가 너무 많습니다. 잠시 뒤 다시 해 주십시오.";
+  if (/USER_DISABLED/.test(code)) return "사용할 수 없는 계정입니다.";
+  return "투두메이트에 로그인하지 못했습니다.";
 }
 
 /** 짧게 쓰는 로그인 표(1시간)를 저장해 둔 토큰으로 새로 받음 */
 async function token() {
   if (id && id.until - 60000 > Date.now()) return id;
   const s = load();
-  if (!s?.refreshToken) throw new Error("투두메이트에 연결해 주세요.");
+  if (!s?.refreshToken) throw new Error("투두메이트에 연결해 주십시오.");
   const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${API_KEY}`, {
     method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: s.refreshToken }),
@@ -48,7 +48,7 @@ async function token() {
   const j = await r.json().catch(() => ({}));
   if (!r.ok) {
     if (r.status === 400) disconnect(); // 비밀번호를 바꿨거나 토큰이 만료됨 → 다시 연결해야 함
-    throw new Error("투두메이트 연결이 끊겼어요. 다시 연결해 주세요.");
+    throw new Error("투두메이트 연결이 끊겼습니다. 다시 연결해 주십시오.");
   }
   save({ refreshToken: j.refresh_token, uid: j.user_id });
   id = { token: j.id_token, uid: j.user_id, until: Date.now() + Number(j.expires_in) * 1000 };
@@ -80,7 +80,7 @@ async function query(collection, filters) {
     method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${t.token}` },
     body: JSON.stringify({ structuredQuery: { from: [{ collectionId: collection }], where } }),
   });
-  if (!r.ok) throw new Error("투두메이트 할 일을 불러오지 못했어요.");
+  if (!r.ok) throw new Error("투두메이트 할 일을 불러오지 못했습니다.");
   return (await r.json()).filter((x) => x.document).map((x) => docOf(x.document));
 }
 

@@ -1,9 +1,9 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231925";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231934";
 import {
   KIND_NAME, safeColor, kstDay, isDay, isMonth, shiftMonth, plainText, textStats, num,
   postFields, sameFields, isBlank, draftKey, readLocalDraft, pickResume, filterPosts, monthReport,
-} from "./note.js?v=202612231925";
-import { richEditor, toHtml } from "./richtext.js?v=202612231925";
+} from "./note.js?v=202612231934";
+import { richEditor, toHtml } from "./richtext.js?v=202612231934";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const BUCKET = "diary-photos"; // 일기장과 같은 사진 저장소 (내 폴더 안 note/ 아래)
@@ -98,7 +98,7 @@ function shell(current, inner) {
 function bindShell() {
   $('[data-act="logout"]')?.addEventListener("click", async () => { await sb.auth.signOut(); go("#/login", true); });
 }
-const waiting = () => `<div class="paper notice"><h2>승인을 기다리고 있어요</h2><p>관리자가 가입을 승인하면 글을 쓸 수 있어요.</p></div>`;
+const waiting = () => `<div class="paper notice"><h2>승인을 기다리고 있습니다</h2><p>관리자가 가입을 승인하면 글을 쓸 수 있습니다.</p></div>`;
 const loading = () => '<p class="muted">불러오는 중…</p>';
 
 /* ---------- 데이터 ---------- */
@@ -129,14 +129,14 @@ function renderLogin() {
   const draw = () => {
     app.innerHTML = `<a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>${themeButton("corner")}<main class="auth"><div class="paper">
       <h1 class="note-mark" style="text-align:center"><a href="#/">${brand()}</a></h1>
-      <p class="muted small" style="text-align:center;margin:8px 0 0">${mode === "in" ? "일기장과 같은 계정으로 들어가요" : "새 계정을 만들어요"}</p>
+      <p class="muted small" style="text-align:center;margin:8px 0 0">${mode === "in" ? "일기장과 같은 계정으로 들어갑니다" : "새 계정을 만듭니다"}</p>
       <form id="auth-form">
         ${mode === "up" ? '<label class="field">닉네임<input class="input" id="nick" required autocomplete="nickname"></label>' : ""}
         <label class="field">이메일<input class="input" id="email" type="email" required autocomplete="email"></label>
         <label class="field">비밀번호<input class="input" id="pw" type="password" minlength="6" required autocomplete="${mode === "in" ? "current-password" : "new-password"}"></label>
         <button class="btn primary" type="submit">${mode === "in" ? "로그인" : "가입하기"}</button>
       </form>
-      <button class="switch" type="button" id="switch">${mode === "in" ? "계정이 없나요? 가입하기" : "이미 계정이 있나요? 로그인"}</button>
+      <button class="switch" type="button" id="switch">${mode === "in" ? "계정이 없습니까? 가입하기" : "이미 계정이 있습니까? 로그인"}</button>
       ${mode === "in" ? '<p class="find-links"><a href="/saytqtul/#/find-id">아이디(이메일) 찾기</a><span aria-hidden="true">·</span><a href="/saytqtul/#/forgot">비밀번호 찾기</a></p>' : ""}
     </div></main>`;
     $("#switch").onclick = () => { mode = mode === "in" ? "up" : "in"; draw(); };
@@ -147,11 +147,11 @@ function renderLogin() {
       const email = $("#email").value.trim(), password = $("#pw").value;
       if (mode === "in") {
         const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) toast("로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.", "error");
+        if (error) toast("로그인에 실패했습니다. 이메일과 비밀번호를 확인해 주십시오.", "error");
       } else {
         const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: { nickname: $("#nick").value.trim() } } });
         if (error) toast(error.message, "error");
-        else if (!data.session) $(".auth-result")?.remove(), $("#auth-form").insertAdjacentHTML("afterend", '<p class="auth-result">확인 메일을 보냈어요. 메일의 링크를 누르면 가입이 완료돼요. 메일이 안 보이면 <b>스팸함</b>도 확인해 주세요.</p>');
+        else if (!data.session) $(".auth-result")?.remove(), $("#auth-form").insertAdjacentHTML("afterend", '<p class="auth-result">확인 메일을 보냈습니다. 메일의 링크를 누르면 가입이 완료됩니다. 메일이 안 보이면 <b>스팸함</b>도 확인해 주십시오.</p>');
       }
       btn.disabled = false;
     };
@@ -189,7 +189,7 @@ async function renderList(params) {
 }
 
 function postList(posts) {
-  if (!posts.length) return '<p class="empty">글이 없어요.</p>';
+  if (!posts.length) return '<p class="empty">글이 없습니다.</p>';
   return `<ol class="list">${posts.map((p) => {
     const href = p.status === "draft" ? `#/edit/${p.id}` : `#/post/${p.id}`;
     const first = p.photos[0];
@@ -221,7 +221,7 @@ function folderManager(onDone) {
   const dlg = document.createElement("dialog");
   dlg.innerHTML = `<h2>폴더 관리</h2>
     <button class="btn ghost sm dialog-close" type="button" aria-label="닫기">닫기</button>
-    <p class="muted small" style="margin:-8px 0 12px">폴더를 지우면 안에 있던 글은 '폴더 없음'으로 옮겨져요.</p>
+    <p class="muted small" style="margin:-8px 0 12px">폴더를 지우면 안에 있던 글은 '폴더 없음'으로 옮겨집니다.</p>
     <ul class="label-list"></ul>
     <form class="label-add"><input type="color" value="#0031b0" aria-label="새 폴더 색"><input class="input" placeholder="예: 에세이" aria-label="새 폴더 이름"><button class="btn primary" type="submit">추가</button></form>`;
   document.body.append(dlg);
@@ -232,14 +232,14 @@ function folderManager(onDone) {
         <input class="input" value="${esc(f.name)}" aria-label="폴더 이름">
         <button class="btn ghost sm" type="button" data-move="-1" ${i ? "" : "disabled"} aria-label="위로">↑</button>
         <button class="btn ghost sm danger" type="button" data-del>삭제</button></li>`).join("")
-      : '<li class="empty-hint">아직 폴더가 없어요.</li>';
+      : '<li class="empty-hint">아직 폴더가 없습니다.</li>';
     $$("li[data-id]", list).forEach((li) => {
       const id = li.dataset.id, f = folderOf(id);
       const [color, name] = $$("input", li);
       color.onchange = () => update(id, { color: color.value });
       name.onblur = () => { const v = name.value.trim(); if (v && v !== f.name) update(id, { name: v }); };
       $("[data-del]", li).onclick = async () => {
-        if (!confirm(`'${f.name}' 폴더를 지울까요? 안의 글은 지워지지 않고 '폴더 없음'으로 옮겨져요.`)) return;
+        if (!confirm(`'${f.name}' 폴더를 지우시겠습니까? 안의 글은 지워지지 않고 '폴더 없음'으로 옮겨집니다.`)) return;
         await sb.from("writing_folders").delete().eq("id", id);
         await loadFolders(); draw();
       };
@@ -258,7 +258,7 @@ function folderManager(onDone) {
     const [color, name] = $$(".label-add input", dlg);
     if (!name.value.trim()) return;
     const { error } = await sb.from("writing_folders").insert({ name: name.value.trim(), color: color.value, sort: state.folders.length });
-    if (error) { toast("추가하지 못했어요.", "error"); return; }
+    if (error) { toast("추가하지 못했습니다.", "error"); return; }
     name.value = "";
     await loadFolders(); draw();
   };
@@ -288,7 +288,7 @@ async function renderPost(id) {
     loadFolders(),
   ]);
   if (error) throw error;
-  if (!post) { $("main").lastElementChild.outerHTML = '<div class="paper notice"><h2>글을 찾을 수 없어요</h2><p><a href="#/">목록으로</a></p></div>'; return; }
+  if (!post) { $("main").lastElementChild.outerHTML = '<div class="paper notice"><h2>글을 찾을 수 없습니다</h2><p><a href="#/">목록으로</a></p></div>'; return; }
   if (post.status === "draft") return go(`#/edit/${id}`, true);
   document.title = `${post.title || "제목 없음"} — MEIRONOTE`;
   const f = postFields(post);
@@ -297,7 +297,7 @@ async function renderPost(id) {
   const pending = (versions ?? []).filter((v) => v.kind !== "publish" && Date.parse(v.updated_at) > Date.parse(post.updated_at))
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0];
   $("main").lastElementChild.outerHTML = `<section class="paper entry">
-      ${pending ? `<p class="pending">올리지 않은 고친 내용이 있어요 (${kstStamp(pending.updated_at)} ${KIND_NAME[pending.kind]}) <a class="btn outline sm" href="#/edit/${id}">이어 쓰기</a></p>` : ""}
+      ${pending ? `<p class="pending">올리지 않은 고친 내용이 있습니다 (${kstStamp(pending.updated_at)} ${KIND_NAME[pending.kind]}) <a class="btn outline sm" href="#/edit/${id}">이어 쓰기</a></p>` : ""}
       <div class="meta-row"><p class="date">${longDate(f.written_on)}</p>${folderChip(f.folder_id)}</div>
       <div class="read-head">
         <h2>${esc(f.title || "제목 없음")}</h2>
@@ -320,14 +320,14 @@ async function renderPost(id) {
 }
 
 async function removePost(post) {
-  if (!confirm("이 글을 삭제할까요? 버전 기록, 댓글, 사진도 함께 지워져요.")) return false;
+  if (!confirm("이 글을 삭제하시겠습니까? 버전 기록, 댓글, 사진도 함께 지워집니다.")) return false;
   const { data: versions } = await sb.from("writing_versions").select("fields").eq("post_id", post.id);
   const photos = [...new Set([...(post.photos ?? []), ...(versions ?? []).flatMap((v) => postFields(v.fields).photos)])];
   const { error } = await sb.from("writing_posts").delete().eq("id", post.id);
-  if (error) { toast("삭제하지 못했어요.", "error"); return false; }
+  if (error) { toast("삭제하지 못했습니다.", "error"); return false; }
   if (photos.length) await sb.storage.from(BUCKET).remove(photos);
   try { localStorage.removeItem(draftKey(state.user.id, post.id)); } catch { /* 없어도 됨 */ }
-  toast("삭제했어요");
+  toast("삭제했습니다");
   go("#/", true);
   return true;
 }
@@ -345,7 +345,7 @@ async function commentsBlock(el, postId) {
     const text = $("#comment", el).value;
     if (!text.trim()) return;
     const { error } = await sb.from("writing_comments").insert({ post_id: postId, content: text });
-    if (error) { toast("댓글을 달지 못했어요.", "error"); return; }
+    if (error) { toast("댓글을 달지 못했습니다.", "error"); return; }
     commentsBlock(el, postId);
   };
 }
@@ -353,19 +353,19 @@ async function commentsBlock(el, postId) {
 /* ---------- 버전 기록 창 ---------- */
 async function versionsDialog(postId, onLoad) {
   const { data, error } = await sb.from("writing_versions").select("*").eq("post_id", postId).order("updated_at", { ascending: false });
-  if (error) { toast("버전 기록을 불러오지 못했어요.", "error"); return; }
+  if (error) { toast("버전 기록을 불러오지 못했습니다.", "error"); return; }
   const list = data ?? [];
   const dlg = document.createElement("dialog");
   dlg.className = "versions";
   dlg.innerHTML = `<h2>버전 기록</h2>
     <button class="btn ghost sm dialog-close" type="button" aria-label="닫기">닫기</button>
-    <p class="muted small" style="margin:-8px 0 12px">자동 저장은 고치는 동안 계속 덮어써지고, 임시저장과 올림은 누를 때마다 하나씩 남아요.</p>
+    <p class="muted small" style="margin:-8px 0 12px">자동 저장은 고치는 동안 계속 덮어써지고, 임시저장과 올림은 누를 때마다 하나씩 남습니다.</p>
     ${list.length ? `<div class="v-layout"><ol class="v-list">${list.map((v, i) => {
       const f = postFields(v.fields);
       return `<li><button type="button" data-v="${v.id}" aria-pressed="${i === 0}">
         <span class="v-top"><span class="badge ${v.kind}">${KIND_NAME[v.kind]}</span><time>${kstStamp(v.updated_at)}</time></span>
         <span class="v-title">${esc(f.title || "제목 없음")}</span><span class="muted small">${num(textStats(f.content).chars)}자</span></button></li>`;
-    }).join("")}</ol><div class="v-preview" id="v-preview"></div></div>` : '<p class="empty" style="padding:32px 0">아직 저장된 버전이 없어요.</p>'}`;
+    }).join("")}</ol><div class="v-preview" id="v-preview"></div></div>` : '<p class="empty" style="padding:32px 0">아직 저장된 버전이 없습니다.</p>'}`;
   document.body.append(dlg);
   const show = (id) => {
     const v = list.find((x) => x.id === id);
@@ -396,7 +396,7 @@ async function renderEdit(id, params) {
     ]);
     if (p.error) throw p.error;
     post = p.data;
-    if (!post) { $("main").lastElementChild.outerHTML = '<div class="paper notice"><h2>글을 찾을 수 없어요</h2><p><a href="#/">목록으로</a></p></div>'; return; }
+    if (!post) { $("main").lastElementChild.outerHTML = '<div class="paper notice"><h2>글을 찾을 수 없습니다</h2><p><a href="#/">목록으로</a></p></div>'; return; }
     versions = v.data ?? [];
   }
   await loadFolders();
@@ -422,7 +422,7 @@ async function renderEdit(id, params) {
   const flushLocal = () => {
     if (!localDirty) return;
     try { localStorage.setItem(key, JSON.stringify({ updatedAt: Date.now(), fields: f })); localDirty = false; }
-    catch { setStatus("이 기기에는 저장할 수 없어요. 자동 저장은 계속돼요."); }
+    catch { setStatus("이 기기에는 저장할 수 없습니다. 자동 저장은 계속됩니다."); }
   };
   const clearLocal = () => { clearTimeout(localTimer); localDirty = false; try { localStorage.removeItem(key); } catch { /* 없어도 됨 */ } };
 
@@ -465,7 +465,7 @@ async function renderEdit(id, params) {
       setStatus(`자동 저장됨 ${hhmm(Date.now())}`);
     } catch {
       serverDirty = true;
-      setStatus("자동 저장하지 못했어요. 이 기기에는 남아 있어요.");
+      setStatus("자동 저장하지 못했습니다. 이 기기에는 남아 있습니다.");
     }
   }));
   const changed = () => {
@@ -494,12 +494,12 @@ async function renderEdit(id, params) {
       await syncDraftPost(new Date().toISOString());
       clearLocal();
       setStatus(`임시저장함 ${hhmm(Date.now())}`);
-      toast("임시저장했어요");
-    } catch { toast("임시저장하지 못했어요.", "error"); serverDirty = true; }
+      toast("임시저장했습니다");
+    } catch { toast("임시저장하지 못했습니다.", "error"); serverDirty = true; }
     btn.disabled = false;
   }
   async function publish() {
-    if (!plainText(f.content).trim()) { toast("내용을 적어 주세요.", "error"); return; }
+    if (!plainText(f.content).trim()) { toast("내용을 적어 주십시오.", "error"); return; }
     const btn = $("#publish");
     btn.disabled = true; btn.textContent = "올리는 중…";
     try {
@@ -509,16 +509,16 @@ async function renderEdit(id, params) {
       if (error) throw error;
       clearLocal();
       leaveHook = null;
-      toast("올렸어요");
+      toast("올렸습니다");
       go(`#/post/${post.id}`, true);
-    } catch { btn.disabled = false; btn.textContent = post?.status === "published" ? "고친 내용 올리기" : "올리기"; toast("올리지 못했어요.", "error"); serverDirty = true; }
+    } catch { btn.disabled = false; btn.textContent = post?.status === "published" ? "고친 내용 올리기" : "올리기"; toast("올리지 못했습니다.", "error"); serverDirty = true; }
   }
 
   const draw = () => {
     const published = post?.status === "published";
     $("main").lastElementChild.outerHTML = `<section class="paper entry editing">
       <div class="save-bar">
-        <p class="status" id="save-status">${message || (published ? "올린 글을 고치는 중이에요. 올리기 전까지는 버전 기록에만 남아요." : "입력하면 자동으로 저장돼요")}</p>
+        <p class="status" id="save-status">${message || (published ? "올린 글을 고치는 중입니다. 올리기 전까지는 버전 기록에만 남습니다." : "입력하면 자동으로 저장됩니다")}</p>
         <p class="status counts" id="counts"></p>
       </div>
       <div class="stack">
@@ -547,7 +547,7 @@ async function renderEdit(id, params) {
       const name = prompt("새 폴더 이름");
       if (name?.trim()) {
         const { data, error } = await sb.from("writing_folders").insert({ name: name.trim(), sort: state.folders.length }).select().single();
-        if (error) toast("폴더를 만들지 못했어요.", "error");
+        if (error) toast("폴더를 만들지 못했습니다.", "error");
         else { await loadFolders(); f.folder_id = data.id; changed(); }
       }
       e.target.outerHTML = `<select class="input" id="folder"><option value="">폴더 없음</option>${state.folders.map((x) => `<option value="${x.id}" ${x.id === f.folder_id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}<option value="+">+ 새 폴더…</option></select>`;
@@ -582,7 +582,7 @@ async function renderEdit(id, params) {
       for (const file of input.files) {
         const path = `${uid}/note/${crypto.randomUUID()}.${file.name.split(".").pop() || "jpg"}`;
         const { error } = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type });
-        if (error) toast(`${file.name}을(를) 올리지 못했어요.`, "error"); else f.photos = [...f.photos, path];
+        if (error) toast(`${file.name}을(를) 올리지 못했습니다.`, "error"); else f.photos = [...f.photos, path];
       }
       changed(); photosEditor(el);
     };
@@ -608,7 +608,7 @@ async function renderReports(params) {
       <div class="month-nav"><button class="btn outline sm" type="button" data-m="-1" aria-label="이전 달">${icon("left")}</button>
         <input class="input" type="month" id="month" value="${month}" aria-label="리포트 월">
         <button class="btn outline sm" type="button" data-m="1" aria-label="다음 달">${icon("right")}</button></div>
-      <p class="muted small" style="margin:0">올린 글만 세요. 임시저장 중인 글은 빠져요.</p>
+      <p class="muted small" style="margin:0">올린 글만 셉니다. 임시저장 중인 글은 빠집니다.</p>
     </div><div class="report"></div>`;
   const draw = () => {
     history.replaceState(null, "", `#/reports?month=${month}`);
@@ -623,7 +623,7 @@ async function renderReports(params) {
         <div><span class="muted small">글자 수 (공백 제외)</span><b>${num(r.noSpace)}<small>자</small></b></div>
         <div><span class="muted small">단어 수</span><b>${num(r.words)}<small>단어</small></b>${diff(r.words, prev.words, "단어")}</div>
       </div>
-      <p class="muted small summary-line">${r.count ? `${r.days}일 동안 썼고, 한 편에 평균 ${num(r.average)}자예요.${r.longest ? ` 가장 긴 글은 <a href="#/post/${r.longest.id}">${esc(r.longest.title || "제목 없음")}</a> (${num(r.longest.stats.chars)}자)` : ""}` : "이 달에 올린 글이 없어요."}</p>
+      <p class="muted small summary-line">${r.count ? `${r.days}일 동안 썼고, 한 편에 평균 ${num(r.average)}자입니다.${r.longest ? ` 가장 긴 글은 <a href="#/post/${r.longest.id}">${esc(r.longest.title || "제목 없음")}</a> (${num(r.longest.stats.chars)}자)` : ""}` : "이 달에 올린 글이 없습니다."}</p>
       ${r.count ? `<section class="report-section"><h2 style="font-size:20px">날짜별 글자 수</h2>${dayChart(r)}</section>
       <section class="report-section"><h2 style="font-size:20px">폴더별</h2>
         <ul class="bars">${r.byFolder.map((g) => `<li><div class="lab"><span style="font-weight:600;display:inline-flex;align-items:center;gap:8px"><i class="dot" style="background:${g.color}"></i>${esc(g.name)}</span><span class="muted">${g.count}편 · ${num(g.chars)}자</span></div>
@@ -699,14 +699,14 @@ async function route() {
     if (parts[0] === "search") return await renderSearch();
     return await renderList(params);
   } catch {
-    app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했어요</h2><p>잠시 뒤 새로고침해 주세요. 계속되면 데이터베이스 설정(note.sql)을 확인해 주세요.</p></div>');
+    app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오. 계속되면 데이터베이스 설정(note.sql)을 확인해 주십시오.</p></div>');
     bindShell();
   }
 }
 
 async function start() {
   if ((!SUPABASE_URL || !SUPABASE_ANON_KEY) && !window.__NOTE_TEST_CLIENT__) {
-    app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주세요.</p></div></main>';
+    app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주십시오.</p></div></main>';
     return;
   }
   sb = await meiroClient(window.__NOTE_TEST_CLIENT__); // 아래 FEEDBACK 칸도 같은 로그인을 씀

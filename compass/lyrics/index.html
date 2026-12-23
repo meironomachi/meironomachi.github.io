@@ -2757,7 +2757,7 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         const isCorrect = currentAns.isCorrect;
         feedbackBanner.className = `feedback-banner ${isCorrect ? 'is-correct' : 'is-wrong'}`;
 
-        document.getElementById('feedbackStatus').textContent = isCorrect ? '정답입니다!' : '아쉽네요, 오답입니다.';
+        document.getElementById('feedbackStatus').textContent = isCorrect ? '정답입니다!' : '아쉽습니다, 오답입니다.';
         document.getElementById('feedbackDetail').textContent = `정답: ${q.correctText} (${q.yearHint})`;
 
         if (nextBtn) nextBtn.textContent = (currentNum === totalCount) ? '결과 및 호칭 보기' : '다음 문제';

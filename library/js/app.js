@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231925";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231934";
 import {
   STATUSES, statusName, COLORS, colorOf, GENRES, QUESTIONS, parseHighlights, shelve, doneInYear,
   progressText, progressRatio, bigCover, spineHue, plainText, ymd,
   sessionMs, isPaused, minutesByDay, streak, readingLevel, clockOf, durationOf, dayKey, dayStartMs,
-} from "./library.js?v=202612231925";
-import { richEditor, toHtml } from "./richtext.js?v=202612231925";
+} from "./library.js?v=202612231934";
+import { richEditor, toHtml } from "./richtext.js?v=202612231934";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const app = document.getElementById("app");
@@ -110,7 +110,7 @@ setInterval(() => {
 function bindShell() {
   $('[data-act="logout"]')?.addEventListener("click", async () => { await sb.auth.signOut(); go("#/login", true); });
 }
-const waiting = () => `<div class="paper notice"><h2>승인을 기다리고 있어요</h2><p>관리자가 가입을 승인하면 서재를 쓸 수 있어요.</p></div>`;
+const waiting = () => `<div class="paper notice"><h2>승인을 기다리고 있습니다</h2><p>관리자가 가입을 승인하면 서재를 쓸 수 있습니다.</p></div>`;
 const loading = () => '<p class="muted">불러오는 중…</p>';
 
 /* 표지: 카카오 표지는 큰 크기 → 원래 크기 → 제목 표지 순서로 */
@@ -144,14 +144,14 @@ function renderLogin() {
   const draw = () => {
     app.innerHTML = `<a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>${themeButton("corner")}<main class="auth"><div class="paper">
       <h1 class="lib-mark" style="text-align:center"><a href="#/">MEIRO<span>BOOK</span></a></h1>
-      <p class="muted small" style="text-align:center;margin:8px 0 0">${mode === "in" ? "일기장과 같은 계정으로 들어가요" : "새 계정을 만들어요"}</p>
+      <p class="muted small" style="text-align:center;margin:8px 0 0">${mode === "in" ? "일기장과 같은 계정으로 들어갑니다" : "새 계정을 만듭니다"}</p>
       <form id="auth-form">
         ${mode === "up" ? '<label class="field">닉네임<input class="input" id="nick" required autocomplete="nickname"></label>' : ""}
         <label class="field">이메일<input class="input" id="email" type="email" required autocomplete="email"></label>
         <label class="field">비밀번호<input class="input" id="pw" type="password" minlength="6" required autocomplete="${mode === "in" ? "current-password" : "new-password"}"></label>
         <button class="btn primary" type="submit">${mode === "in" ? "로그인" : "가입하기"}</button>
       </form>
-      <button class="switch" type="button" id="switch">${mode === "in" ? "계정이 없나요? 가입하기" : "이미 계정이 있나요? 로그인"}</button>
+      <button class="switch" type="button" id="switch">${mode === "in" ? "계정이 없습니까? 가입하기" : "이미 계정이 있습니까? 로그인"}</button>
       ${mode === "in" ? '<p class="find-links"><a href="/saytqtul/#/find-id">아이디(이메일) 찾기</a><span aria-hidden="true">·</span><a href="/saytqtul/#/forgot">비밀번호 찾기</a></p>' : ""}
     </div></main>`;
     $("#switch").onclick = () => { mode = mode === "in" ? "up" : "in"; draw(); };
@@ -162,11 +162,11 @@ function renderLogin() {
       const email = $("#email").value.trim(), password = $("#pw").value;
       if (mode === "in") {
         const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) toast("로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.", "error");
+        if (error) toast("로그인에 실패했습니다. 이메일과 비밀번호를 확인해 주십시오.", "error");
       } else {
         const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: { nickname: $("#nick").value.trim() } } });
         if (error) toast(error.message, "error");
-        else if (!data.session) $(".auth-result")?.remove(), $("#auth-form").insertAdjacentHTML("afterend", '<p class="auth-result">확인 메일을 보냈어요. 메일의 링크를 누르면 가입이 완료돼요. 메일이 안 보이면 <b>스팸함</b>도 확인해 주세요.</p>');
+        else if (!data.session) $(".auth-result")?.remove(), $("#auth-form").insertAdjacentHTML("afterend", '<p class="auth-result">확인 메일을 보냈습니다. 메일의 링크를 누르면 가입이 완료됩니다. 메일이 안 보이면 <b>스팸함</b>도 확인해 주십시오.</p>');
       }
       btn.disabled = false;
     };
@@ -207,10 +207,10 @@ async function renderShelf() {
   $("main").insertAdjacentHTML("beforeend", `
     <div class="year-head">
       <p class="year-count"><b>${year}년</b>에 읽은 책 <b class="num">${doneInYear(books, year)}</b>권</p>
-      <p class="year-stats">${days ? `<span class="streak"><b>${days}일</b>째 읽는 중</span>` : `<span class="muted">오늘 읽으면 연속 기록이 시작돼요</span>`}${yearMin ? `<span class="muted">올해 독서 ${durationOf(yearMin * 60000)}</span>` : ""}</p>
+      <p class="year-stats">${days ? `<span class="streak"><b>${days}일</b>째 읽는 중</span>` : `<span class="muted">오늘 읽으면 연속 기록이 시작됩니다</span>`}${yearMin ? `<span class="muted">올해 독서 ${durationOf(yearMin * 60000)}</span>` : ""}</p>
     </div>
     ${readingCalendar(byDay, year)}
-    ${books.length ? "" : `<div class="paper notice"><h2>서재가 비어 있어요</h2><p>첫 책을 추가해 보세요.</p><p style="margin-top:20px"><a class="btn primary" href="#/add">${icon("plus")}책 추가</a></p></div>`}
+    ${books.length ? "" : `<div class="paper notice"><h2>서재가 비어 있습니다</h2><p>첫 책을 추가해 보십시오.</p><p style="margin-top:20px"><a class="btn primary" href="#/add">${icon("plus")}책 추가</a></p></div>`}
     ${small(s.reading, "읽는 중")}
     ${done}
     ${small(s.want, "읽고 싶은")}
@@ -243,7 +243,7 @@ function renderAdd(params) {
     box.innerHTML = loading();
     const { data, error } = await sb.functions.invoke("book-search", { body: { query: q } });
     if (error || data?.error) {
-      box.innerHTML = `<div class="paper notice"><h2>검색하지 못했어요</h2><p>${esc(data?.error ?? "책 검색 기능이 아직 연결되지 않았을 수 있어요.")} 아래 '직접 입력'으로 추가할 수 있어요.</p></div>`;
+      box.innerHTML = `<div class="paper notice"><h2>검색하지 못했습니다</h2><p>${esc(data?.error ?? "책 검색 기능이 아직 연결되지 않았을 수 있습니다.")} 아래 '직접 입력'으로 추가할 수 있습니다.</p></div>`;
       $("#manual").open = true;
       return;
     }
@@ -252,7 +252,7 @@ function renderAdd(params) {
         ${cover({ title: d.title, authors: d.authors, cover_url: d.thumbnail }, "sm")}
         <div class="row-info"><b>${esc(d.title)}</b><span class="muted small">${esc((d.authors ?? []).join(", "))}${d.publisher ? ` · ${esc(d.publisher)}` : ""}${d.datetime ? ` · ${d.datetime.slice(0, 4)}` : ""}</span>
           <div class="add-as">${["reading", "done", "want"].map((s) => `<button class="btn sm ${s === "reading" ? "primary" : "outline"}" type="button" data-i="${i}" data-s="${s}">${statusName(s)}</button>`).join("")}</div></div>
-      </li>`).join("")}</ul>` : '<p class="empty">찾는 책이 없어요. 다른 낱말로 검색하거나 직접 입력해 주세요.</p>';
+      </li>`).join("")}</ul>` : '<p class="empty">찾는 책이 없습니다. 다른 낱말로 검색하거나 직접 입력해 주십시오.</p>';
     bindCovers(box);
     $$("[data-i]", box).forEach((b) => b.onclick = () => {
       const d = docs[Number(b.dataset.i)];
@@ -275,12 +275,12 @@ function renderAdd(params) {
 async function addBook(fields, status) {
   if (fields.isbn) {
     const { data: same } = await sb.from("books").select("id").eq("isbn", fields.isbn).maybeSingle();
-    if (same) { toast("이미 서재에 있는 책이에요."); go(`#/book/${same.id}`); return; }
+    if (same) { toast("이미 서재에 있는 책입니다."); go(`#/book/${same.id}`); return; }
   }
   const today = ymd(new Date());
   const row = { ...fields, status, started_on: status === "want" ? null : today, finished_on: status === "done" ? today : null };
   const { data, error } = await sb.from("books").insert(row).select().single();
-  if (error) { toast("추가하지 못했어요.", "error"); return; }
+  if (error) { toast("추가하지 못했습니다.", "error"); return; }
   toast(`'${fields.title}'을(를) 서재에 꽂았어요`);
   go(status === "done" ? `#/book/${data.id}/edit` : `#/book/${data.id}`);
 }
@@ -299,7 +299,7 @@ async function finishSession(s, { endAt = nowIso(), progressTo = null } = {}) {
 async function startTimer(book) {
   if (running) await finishSession(running); // 한 번에 한 권만
   const { data, error } = await sb.from("reading_sessions").insert({ book_id: book.id, started_at: nowIso(), progress_from: book.progress ?? 0 }).select().single();
-  if (error) { toast("타이머를 시작하지 못했어요.", "error"); return; }
+  if (error) { toast("타이머를 시작하지 못했습니다.", "error"); return; }
   if (book.status !== "reading") await sb.from("books").update({ status: "reading", started_on: book.started_on ?? ymd(new Date()), updated_at: nowIso() }).eq("id", book.id);
   running = { ...data, title: book.title };
 }
@@ -307,7 +307,7 @@ async function startTimer(book) {
 async function togglePause() {
   const pauses = isPaused(running) ? closePauses(running.pauses, nowIso()) : [...(running.pauses ?? []), { from: nowIso(), to: null }];
   const { error } = await sb.from("reading_sessions").update({ pauses }).eq("id", running.id);
-  if (error) { toast("바꾸지 못했어요.", "error"); return; }
+  if (error) { toast("바꾸지 못했습니다.", "error"); return; }
   running.pauses = pauses;
 }
 
@@ -330,19 +330,19 @@ async function timerCard(el, b, params) {
         <p class="timer-label">${mine ? (isPaused(mine) ? "잠깐 멈춤" : "읽는 중") : "독서 시간"}</p>
         ${mine ? `<time class="timer-clock" data-run-clock>${clockOf(sessionMs(mine))}</time>`
           : `<p class="timer-total">${total ? durationOf(total) : "아직 기록 없음"}</p>`}
-        <p class="muted small">${mine ? `이 책 총 ${durationOf(total)}` : sessions.length ? `${sessions.length}번 읽음` : "읽기 시작을 누르면 시간을 재요"}</p>
+        <p class="muted small">${mine ? `이 책 총 ${durationOf(total)}` : sessions.length ? `${sessions.length}번 읽음` : "읽기 시작을 누르면 시간을 잽니다"}</p>
       </div>
       <div class="timer-btns">${mine
         ? `<button class="btn outline" type="button" id="t-pause">${isPaused(mine) ? "다시 읽기" : "잠깐 멈춤"}</button><button class="btn primary" type="button" id="t-finish">끝내기</button>`
         : `<button class="btn primary lg-ish" type="button" id="t-start">읽기 시작</button>`}</div>
     </div>
-    ${long ? `<div class="timer-alert" id="t-long"><p>3시간 넘게 재고 있어요. 아직 읽는 중인가요?</p>
+    ${long ? `<div class="timer-alert" id="t-long"><p>3시간 넘게 재고 있습니다. 아직 읽는 중입니까?</p>
       <div class="add-as"><button class="btn sm outline" type="button" id="t-keep">계속 읽는 중</button><button class="btn sm outline" type="button" id="t-fix">끝낸 시각 정하기</button></div></div>` : ""}
     <form class="finish" id="t-done" hidden>
       <label class="field" id="t-end-field" hidden>끝낸 시각<input class="input" type="datetime-local" id="t-end"></label>
-      <label class="field">몇 ${b.progress_unit === "page" ? "쪽" : "%"}까지 읽었어요?
+      <label class="field">몇 ${b.progress_unit === "page" ? "쪽" : "%"}까지 읽었습니다?
         <span class="finish-input"><input class="input" type="number" id="t-progress" min="0" max="${max}" value="${b.progress ?? 0}" inputmode="numeric"><span>${b.progress_unit === "page" ? "쪽" : "%"}</span></span></label>
-      <label class="check" id="t-done-wrap" hidden><input type="checkbox" id="t-mark-done"> 다 읽었어요 (다 읽음으로 바꾸고 정리하기)</label>
+      <label class="check" id="t-done-wrap" hidden><input type="checkbox" id="t-mark-done"> 다 읽었습니다 (다 읽음으로 바꾸고 정리하기)</label>
       <div class="add-as"><button class="btn primary" type="submit">저장하고 끝내기</button><button class="btn ghost" type="button" id="t-skip">진도 없이 끝내기</button></div>
     </form>
     <details class="sessions" ${params.get("log") ? "open" : ""}><summary>읽은 기록 ${sessions.length}</summary>
@@ -350,7 +350,7 @@ async function timerCard(el, b, params) {
           <span>${md(x.started_at)} ${hm(x.started_at)}~${hm(x.ended_at)}</span><b>${durationOf(sessionMs(x))}</b>
           <span class="muted">${x.progress_to != null ? `${x.progress_from != null ? `${pText(b, x.progress_from)}→` : ""}${pText(b, x.progress_to)}` : ""}${x.manual ? " · 직접 입력" : ""}</span>
           <span class="s-actions"><button class="btn ghost sm" type="button" data-edit>고치기</button><button class="btn ghost sm danger" type="button" data-del>삭제</button></span>
-        </li>`).join("") || '<li class="muted">아직 기록이 없어요.</li>'}</ul>
+        </li>`).join("") || '<li class="muted">아직 기록이 없습니다.</li>'}</ul>
       <form class="manual-session" id="t-manual">
         <p class="small" style="margin:0;font-weight:700">직접 입력 <span class="muted" style="font-weight:400">타이머를 못 켰을 때</span></p>
         <div class="grid2">
@@ -363,7 +363,7 @@ async function timerCard(el, b, params) {
     </details>`;
 
   const redraw = (opts = "") => go(`#/book/${b.id}${opts}`, true);
-  $("#t-start", el)?.addEventListener("click", async () => { await startTimer(b); toast("읽기 시작! 다 읽으면 끝내기를 눌러 주세요"); redraw(); });
+  $("#t-start", el)?.addEventListener("click", async () => { await startTimer(b); toast("읽기 시작! 다 읽으면 끝내기를 눌러 주십시오"); redraw(); });
   $("#t-pause", el)?.addEventListener("click", async () => { await togglePause(); timerCard(el, b, params); });
   const openFinish = (withEnd = false) => {
     $("#t-done", el).hidden = false;
@@ -378,8 +378,8 @@ async function timerCard(el, b, params) {
   const finish = async (progressTo) => {
     const endInput = $("#t-end", el);
     const endAt = endInput && !$("#t-end-field", el).hidden && endInput.value ? new Date(endInput.value).toISOString() : nowIso();
-    if (Date.parse(endAt) < Date.parse(mine.started_at)) { toast("끝낸 시각이 시작보다 빨라요.", "error"); return; }
-    try { await finishSession(mine, { endAt, progressTo }); } catch { toast("저장하지 못했어요.", "error"); return; }
+    if (Date.parse(endAt) < Date.parse(mine.started_at)) { toast("끝낸 시각이 시작보다 빠릅니다.", "error"); return; }
+    try { await finishSession(mine, { endAt, progressTo }); } catch { toast("저장하지 못했습니다.", "error"); return; }
     toast(`${durationOf(sessionMs({ ...mine, ended_at: endAt, pauses: closePauses(mine.pauses, endAt) }))} 읽었어요`);
     if ($("#t-mark-done", el)?.checked) {
       await sb.from("books").update({ status: "done", finished_on: ymd(new Date()), updated_at: nowIso() }).eq("id", b.id);
@@ -395,7 +395,7 @@ async function timerCard(el, b, params) {
   $$(".session-list li[data-id]", el).forEach((li) => {
     const x = sessions.find((y) => y.id === li.dataset.id);
     $("[data-del]", li).onclick = async () => {
-      if (!confirm("이 기록을 지울까요?")) return;
+      if (!confirm("이 기록을 지우시겠습니까?")) return;
       await sb.from("reading_sessions").delete().eq("id", x.id);
       redraw("?log=1");
     };
@@ -409,7 +409,7 @@ async function timerCard(el, b, params) {
         e.preventDefault();
         const st = new Date(start.value).getTime();
         await sb.from("reading_sessions").update({ started_at: new Date(st).toISOString(), ended_at: new Date(st + Number(min.value) * 60000).toISOString(), pauses: [] }).eq("id", x.id);
-        toast("고쳤어요");
+        toast("고쳤습니다");
         redraw("?log=1");
       };
     };
@@ -420,7 +420,7 @@ async function timerCard(el, b, params) {
     const row = { book_id: b.id, started_at: new Date(st).toISOString(), ended_at: new Date(st + min * 60000).toISOString(), manual: true,
       progress_from: pv === "" ? null : b.progress ?? 0, progress_to: pv === "" ? null : Math.min(max, Number(pv)) };
     const { error } = await sb.from("reading_sessions").insert(row);
-    if (error) { toast("추가하지 못했어요.", "error"); return; }
+    if (error) { toast("추가하지 못했습니다.", "error"); return; }
     if (row.progress_to !== null) await sb.from("books").update({ progress: row.progress_to, updated_at: nowIso() }).eq("id", b.id);
     toast(`${durationOf(min * 60000)} 기록을 추가했어요`);
     redraw("?log=1");
@@ -448,7 +448,7 @@ function readingCalendar(byDay, year) {
         return `<i class="lv${readingLevel(min)} ${d > today ? "future" : ""} ${d === today ? "today" : ""}" title="${mo}월 ${da}일${min ? ` · ${durationOf(min * 60000)}` : ""}"></i>`;
       }).join("")}</div>
     </div></div>
-    <p class="rc-legend muted small">적게 <i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i> 많이 · 하루는 새벽 6시에 바뀌어요</p>`;
+    <p class="rc-legend muted small">적게 <i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i> 많이 · 하루는 새벽 6시에 바뀝니다</p>`;
 }
 
 /* ---------- 책 한 권 ---------- */
@@ -459,7 +459,7 @@ async function renderBook(id, params = new URLSearchParams()) {
     sb.from("books").select("*").eq("id", id).maybeSingle(),
     sb.from("highlights").select("*").eq("book_id", id).order("page", { ascending: true, nullsFirst: false }),
   ]);
-  if (!b) { $("main").lastElementChild.outerHTML = '<p class="empty">책을 찾을 수 없어요.</p>'; return; }
+  if (!b) { $("main").lastElementChild.outerHTML = '<p class="empty">책을 찾을 수 없습니다.</p>'; return; }
   document.title = `${b.title} — MEIROBOOK`;
   const highlights = hs ?? [];
   const answered = QUESTIONS.filter((q) => b[q.key]?.trim());
@@ -499,7 +499,7 @@ async function renderBook(id, params = new URLSearchParams()) {
       ${answered.length || hasReview ? `<section class="reflect">
         ${answered.map((q) => `<div class="qa"><h3>${q.label}</h3><p>${esc(b[q.key])}</p></div>`).join("")}
         ${hasReview ? `<div class="qa"><h3>감상</h3><div class="review">${toHtml(b.review)}</div></div>` : ""}
-      </section>` : b.status === "done" ? `<div class="paper notice slim"><p>아직 감상을 남기지 않았어요.</p><p style="margin-top:12px"><a class="btn primary" href="#/book/${b.id}/edit">정리하기</a></p></div>` : ""}
+      </section>` : b.status === "done" ? `<div class="paper notice slim"><p>아직 감상을 남기지 않았습니다.</p><p style="margin-top:12px"><a class="btn primary" href="#/book/${b.id}/edit">정리하기</a></p></div>` : ""}
 
       <section class="hl-section" id="highlights">
         <div class="section-head"><h3>밑줄 <span class="muted">${highlights.length}</span></h3>
@@ -508,7 +508,7 @@ async function renderBook(id, params = new URLSearchParams()) {
             <p>${esc(h.text)}</p>
             <div class="hl-meta"><span>${h.page ? `${h.page}p` : ""}${h.page && h.highlighted_at ? " · " : ""}${kstStamp(h.highlighted_at)}</span>
               <button class="btn ghost sm" type="button" data-del="${h.id}">삭제</button></div></li>`).join("")}</ul>`
-          : `<p class="empty-hint">밀리의 서재 하이라이트를 복사해서 <a href="#/book/${b.id}/highlights">한꺼번에 붙여 넣을</a> 수 있어요.</p>`}
+          : `<p class="empty-hint">밀리의 서재 하이라이트를 복사해서 <a href="#/book/${b.id}/highlights">한꺼번에 붙여 넣을</a> 수 있습니다.</p>`}
       </section>
     </article>`);
   bindCovers();
@@ -522,7 +522,7 @@ async function renderBook(id, params = new URLSearchParams()) {
     if (status === "reading" && !b.started_on) patch.started_on = today;
     if (status === "done" && b.progress_unit === "percent") patch.progress = 100;
     const { error } = await sb.from("books").update(patch).eq("id", b.id);
-    if (error) { toast("바꾸지 못했어요.", "error"); return; }
+    if (error) { toast("바꾸지 못했습니다.", "error"); return; }
     toast(`${statusName(status)}(으)로 바꿨어요`);
     if (status === "done" && !answered.length && !hasReview) go(`#/book/${b.id}/edit`); else renderBook(b.id);
   };
@@ -532,10 +532,10 @@ async function renderBook(id, params = new URLSearchParams()) {
     range.onchange = async () => { await sb.from("books").update({ progress: Number(range.value), updated_at: new Date().toISOString() }).eq("id", b.id); };
   }
   $("#del").onclick = async () => {
-    if (!confirm(`'${b.title}'을(를) 서재에서 뺄까요? 감상과 밑줄도 함께 지워져요.`)) return;
+    if (!confirm(`'${b.title}'을(를) 서재에서 빼시겠습니까? 감상과 밑줄도 함께 지워집니다.`)) return;
     const { error } = await sb.from("books").delete().eq("id", b.id);
-    if (error) { toast("삭제하지 못했어요.", "error"); return; }
-    toast("서재에서 뺐어요");
+    if (error) { toast("삭제하지 못했습니다.", "error"); return; }
+    toast("서재에서 뺐습니다");
     go("#/", true);
   };
   $$("[data-del]").forEach((btn) => btn.onclick = async () => {
@@ -556,7 +556,7 @@ async function renderEdit(id) {
   app.innerHTML = shell("", loading());
   bindShell();
   const { data: b } = await sb.from("books").select("*").eq("id", id).maybeSingle();
-  if (!b) { $("main").lastElementChild.outerHTML = '<p class="empty">책을 찾을 수 없어요.</p>'; return; }
+  if (!b) { $("main").lastElementChild.outerHTML = '<p class="empty">책을 찾을 수 없습니다.</p>'; return; }
   document.title = `정리하기: ${b.title} — MEIROBOOK`;
 
   // 임시저장: 쓰던 감상이 날아가지 않게 이 기기에 저장
@@ -578,7 +578,7 @@ async function renderEdit(id) {
     <a class="back" href="#/book/${b.id}">${icon("left")}${esc(b.title)}</a>
     <form class="paper edit" id="edit">
       <div class="edit-head">${cover(b, "sm")}<div><h2>정리하기</h2><p class="muted small">${esc(b.title)} · ${esc((b.authors ?? []).join(", "))}</p></div></div>
-      <p class="status" id="draft">${restored ? "임시저장한 내용을 불러왔어요" : ""}</p>
+      <p class="status" id="draft">${restored ? "임시저장한 내용을 불러왔습니다" : ""}</p>
 
       <div class="grid2">
         <label class="field">상태<select class="input" id="f-status">${STATUSES.map((s) => `<option value="${s.id}" ${s.id === f.status ? "selected" : ""}>${s.name}</option>`).join("")}</select></label>
@@ -605,7 +605,7 @@ async function renderEdit(id) {
 
   const drawStars = () => {
     $$("[data-star]").forEach((s) => { s.setAttribute("aria-checked", String(f.rating === Number(s.dataset.star))); s.classList.toggle("on", Number(s.dataset.star) <= (f.rating ?? 0)); });
-    $("#star-text").textContent = f.rating ? `${f.rating}점` : "누른 별을 다시 누르면 지워져요";
+    $("#star-text").textContent = f.rating ? `${f.rating}점` : "누른 별을 다시 누르면 지워집니다";
   };
   drawStars();
   $$("[data-star]").forEach((s) => s.onclick = () => { const n = Number(s.dataset.star); f.rating = f.rating === n ? null : n; drawStars(); changed(); });
@@ -639,10 +639,10 @@ async function renderEdit(id) {
     };
     if (paper !== (b.format === "paper")) patch.progress = 0; // 단위가 바뀌면 진도를 새로 셈
     const { error } = await sb.from("books").update(patch).eq("id", b.id);
-    if (error) { btn.disabled = false; btn.textContent = "저장"; toast("저장하지 못했어요.", "error"); return; }
+    if (error) { btn.disabled = false; btn.textContent = "저장"; toast("저장하지 못했습니다.", "error"); return; }
     clearTimeout(timer); dirty = false;
     try { localStorage.removeItem(key); } catch { /* 없어도 됨 */ }
-    toast("저장했어요");
+    toast("저장했습니다");
     go(`#/book/${b.id}`, true);
   };
 }
@@ -652,15 +652,15 @@ async function renderHighlights(id) {
   app.innerHTML = shell("", loading());
   bindShell();
   const { data: b } = await sb.from("books").select("id, title, authors, cover_url").eq("id", id).maybeSingle();
-  if (!b) { $("main").lastElementChild.outerHTML = '<p class="empty">책을 찾을 수 없어요.</p>'; return; }
+  if (!b) { $("main").lastElementChild.outerHTML = '<p class="empty">책을 찾을 수 없습니다.</p>'; return; }
   document.title = `밑줄 추가: ${b.title} — MEIROBOOK`;
   let color = "yellow";
   $("main").lastElementChild.remove();
   $("main").insertAdjacentHTML("beforeend", `
     <a class="back" href="#/book/${b.id}">${icon("left")}${esc(b.title)}</a>
     <div class="paper edit">
-      <div class="edit-head">${cover(b, "sm")}<div><h2>밑줄 추가</h2><p class="muted small">밀리의 서재 하이라이트를 복사해서 붙여 넣으세요. 여러 개를 한꺼번에 넣어도 돼요.</p></div></div>
-      <textarea class="input paste" id="paste" rows="8" placeholder="가족주의는 남한뿐만 아니라 북한과 해외동포 사회에서도 나타난다.&#10;24p · 2026.10.23 18:16&#10;&#10;쪽수·시각 줄이 없으면 한 줄에 한 문장으로 나눠요."></textarea>
+      <div class="edit-head">${cover(b, "sm")}<div><h2>밑줄 추가</h2><p class="muted small">밀리의 서재 하이라이트를 복사해서 붙여 넣으십시오. 여러 개를 한꺼번에 넣어도 됩니다.</p></div></div>
+      <textarea class="input paste" id="paste" rows="8" placeholder="가족주의는 남한뿐만 아니라 북한과 해외동포 사회에서도 나타난다.&#10;24p · 2026.10.23 18:16&#10;&#10;쪽수·시각 줄이 없으면 한 줄에 한 문장으로 나눕니다."></textarea>
       <div class="field-block"><span class="label">색</span>
         <div class="chips" id="colors">${COLORS.map((c) => `<button type="button" class="hl-dot big" data-c="${c.id}" aria-pressed="${c.id === color}" style="--c:${c.value}" aria-label="${c.name}"><span>${c.name}</span></button>`).join("")}</div></div>
       <div id="preview"></div>
@@ -685,7 +685,7 @@ async function renderHighlights(id) {
   $("#add").onclick = async () => {
     const rows = parsed.map((h) => ({ ...h, color, book_id: b.id }));
     const { error } = await sb.from("highlights").insert(rows);
-    if (error) { toast("추가하지 못했어요.", "error"); return; }
+    if (error) { toast("추가하지 못했습니다.", "error"); return; }
     await sb.from("books").update({ updated_at: new Date().toISOString() }).eq("id", b.id);
     toast(`밑줄 ${rows.length}개를 추가했어요`);
     go(`#/book/${b.id}`, true);
@@ -714,14 +714,14 @@ async function route() {
     }
     return await renderShelf();
   } catch {
-    app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했어요</h2><p>잠시 뒤 새로고침해 주세요. 계속되면 데이터베이스 설정(library.sql)을 확인해 주세요.</p></div>');
+    app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오. 계속되면 데이터베이스 설정(library.sql)을 확인해 주십시오.</p></div>');
     bindShell();
   }
 }
 
 async function start() {
   if ((!SUPABASE_URL || !SUPABASE_ANON_KEY) && !window.__LIBRARY_TEST_CLIENT__) {
-    app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주세요.</p></div></main>';
+    app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주십시오.</p></div></main>';
     return;
   }
   sb = await meiroClient(window.__LIBRARY_TEST_CLIENT__); // 아래 FEEDBACK 칸도 같은 로그인을 씀

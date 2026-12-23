@@ -95,7 +95,7 @@ export function exportJSON(state) {
 export function importJSON(text) {
   const o = JSON.parse(text);
   if (!o || typeof o !== "object" || !("scheduled" in o || "entries" in o || "balance" in o)) {
-    throw new Error("하루얼마에서 내보낸 파일이 아니에요");
+    throw new Error("하루얼마에서 내보낸 파일이 아닙니다");
   }
   return normalize(o);
 }
