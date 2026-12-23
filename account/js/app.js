@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612221618";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231925";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 // meiro.kr의 로그인하는 사이트(일기장, MEIROBOOK, $TDL, MEIRONOTE, MEIROPAY)가 함께 쓰는 회원 관리

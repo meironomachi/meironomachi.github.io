@@ -132,7 +132,11 @@ input[type="color"] { width: 36px; height: 36px; flex: none; padding: 2px; borde
   :root:not([data-theme="light"]) .theme-btn .sun { display: inline-flex; }
   :root:not([data-theme="light"]) .theme-btn .moon { display: none; }
 }
-.theme-btn.corner { position: fixed; z-index: 20; top: calc(16px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+/* 화면이 넓을 때 구석에 고정한 것이 화면 끝까지 밀려나지 않게 한다.
+   --edge 는 본문 기둥의 바깥 모서리 자리다. 좁은 화면에서는 16px 여백으로 돌아간다. */
+:root { --half: 520px; --edge: max(16px, env(safe-area-inset-right, 0px), calc(50vw - var(--half) + 16px)); }
+
+.theme-btn.corner { position: fixed; z-index: 20; top: calc(16px + env(safe-area-inset-top, 0px)); right: var(--edge);
   width: 36px; height: 36px; padding: 0; border-radius: 999px; border-color: var(--border); background: var(--card); color: var(--fg); }
 
 .notice { padding: 40px; text-align: center; }
@@ -148,7 +152,7 @@ input[type="color"] { width: 36px; height: 36px; flex: none; padding: 2px; borde
 
 /* meiro.kr 처음으로 */
 .meiro-btn { font-weight: 800; letter-spacing: .04em; color: var(--fg); }
-.home-link { position: fixed; z-index: 20; top: calc(16px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px));
+.home-link { position: fixed; z-index: 20; top: calc(16px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px), calc(50vw - var(--half) + 16px));
   height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border);
   background: var(--card); color: var(--fg); font-size: 13px; font-weight: 800; letter-spacing: .04em; text-decoration: none; }
 .home-link:hover { background: var(--muted); }
@@ -255,7 +259,7 @@ main.wrap { padding-bottom: 120px; }
 @media (max-width: 480px) { .selecting .tx { grid-template-columns: 22px minmax(0, 1fr) auto; } .selecting .tx-check { grid-row: span 2; } .selecting .tx-cat { grid-column: 2 / -1; } }
 
 /* 빠른 입력 버튼과 창 */
-.fab { position: fixed; z-index: 30; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 60px; height: 60px; border-radius: 50%; border: 0;
+.fab { position: fixed; z-index: 30; right: calc(var(--edge) + 4px); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 60px; height: 60px; border-radius: 50%; border: 0;
   background: var(--primary); color: var(--primary-fg); box-shadow: 0 10px 24px -8px rgba(0, 49, 176, .55); cursor: pointer; display: grid; place-items: center; }
 .fab svg { width: 28px; height: 28px; }
 .fab:hover { filter: brightness(1.08); }
