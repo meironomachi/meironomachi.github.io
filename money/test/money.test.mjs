@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace, ruleFits, DEFAULT_CATEGORIES,
-  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtStatus, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, isSafebox, safeboxRows, safeboxBalance, safeboxMiscounted, safeboxByAccount, frequentEntries, signedWon, isReal, debtText,
+  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtStatus, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, isSafebox, safeboxRows, safeboxBalance, safeboxMiscounted, safeboxByAccount, isSafeboxInterest, safeboxInterestRows, safeboxInterestTotal, safeboxFixes, frequentEntries, signedWon, isReal, debtText,
 } from "../js/money.js";
 
 // 보내 주신 카카오뱅크 캡처와 같은 모양 (내용 칸은 예시)
@@ -802,4 +802,56 @@ test("지출로 잘못 들어가 있는 세이프박스 내역을 찾아낸다",
   const txs = [sbox({ amount: -300000, kind: "expense" }), sbox({ amount: -200000 }), sbox({ amount: 50000, kind: "income" })];
   assert.equal(safeboxBalance(txs), 450000); // 종류와 상관없이 제대로 셈한다
   assert.deepEqual(safeboxMiscounted(txs).map((t) => t.kind).sort(), ["expense", "income"]);
+});
+
+/* ---------- 세이프박스 이자 ---------- */
+// 이자는 입출금통장으로 들어오면서 줄에 '세이프박스' 가 같이 적힌다.
+// 꺼낸 돈으로 보면 모인 돈이 이자만큼 적게 나온다.
+const ints = (over) => ({ id: "i", account_id: "a1", occurred_at: "2026-12-31T23:59:00+09:00", amount: 27, kind: "income", tx_type: "세이프박스이자", place: "", memo: "", ...over });
+
+test("세이프박스 이자는 오간 돈이 아니다", () => {
+  assert.ok(isSafeboxInterest({ tx_type: "세이프박스이자" }));
+  assert.ok(isSafeboxInterest({ place: "세이프박스", memo: "이자" }));
+  assert.ok(!isSafebox({ tx_type: "세이프박스이자" }));
+  assert.ok(isSafebox({ tx_type: "세이프박스" }));
+  assert.ok(!isSafeboxInterest({ tx_type: "이자" })); // 세이프박스와 상관없는 이자
+});
+
+test("이자는 꺼낸 돈으로 빼지 않는다 — 모인 돈이 이자만큼 적게 나오던 문제", () => {
+  const txs = [sbox({ amount: -300000 }), ints()];
+  assert.equal(safeboxBalance(txs), 300000); // 299,973 이 아니다
+  assert.equal(safeboxRows(txs).length, 1);
+  assert.equal(safeboxInterestTotal(txs), 27);
+});
+
+test("세이프박스 이자는 저축이 아니라 수입으로 간다", () => {
+  const got = classify({ amount: 27, tx_type: "세이프박스이자", place: "" }, [], CATS);
+  assert.equal(got.kind, "income");
+  assert.equal(got.category_id, CATS.find((c) => c.name === "기타 수입").id);
+});
+
+test("한 달 합계: 이자는 수입에 들어가고 모은 돈은 줄지 않는다", () => {
+  const r = monthSummary([sbox({ amount: -300000 }), ints({ occurred_at: "2026-12-31T09:00:00+09:00" })]);
+  assert.equal(r.saving, 300000);
+  assert.equal(r.income, 27);
+  assert.equal(r.expense, 0);
+});
+
+test("고칠 거리: 오간 돈은 저축으로, 이자는 수입으로", () => {
+  const txs = [
+    sbox({ amount: -300000, kind: "expense" }),   // 지출에 섞임
+    sbox({ amount: -200000 }),                     // 이미 맞음
+    ints({ kind: "saving" }),                      // 이자인데 저축으로 들어감
+    ints({ occurred_at: "2026-11-30T23:59:00+09:00" }), // 이미 맞음
+  ];
+  const f = safeboxFixes(txs);
+  assert.equal(f.toSaving.length, 1);
+  assert.equal(f.toSaving[0].amount, -300000);
+  assert.equal(f.toIncome.length, 1);
+  assert.equal(f.toIncome[0].kind, "saving");
+  assert.equal(safeboxBalance(txs), 500000); // 종류와 상관없이 제대로 셈한다
+});
+
+test("예정 이자는 셈에서 뺀다", () => {
+  assert.equal(safeboxInterestTotal([ints({ planned: true })]), 0);
 });

@@ -297,14 +297,25 @@ export const ruleFits = (rule, amount) => {
  *  둘 다 같은 통장에 찍히므로, 적금 계좌로 보낸 돈과는 셈하는 법이 다르다. */
 export const SAFEBOX = /세이프\s*박스|safebox|저금통/i;
 
+/** 세이프박스 이자. 이자는 입출금통장으로 들어오면서 줄에 '세이프박스' 가 같이 적히는데,
+ *  이건 세이프박스에서 꺼낸 돈이 아니라 새로 생긴 수입이다.
+ *  꺼낸 돈으로 보면 모인 돈이 이자만큼 적게 나온다. */
+export const INTEREST = /이자/;
+
+const txText = (t) => `${t.tx_type ?? ""} ${t.place ?? ""} ${t.memo ?? ""}`;
+
+/** 이 거래가 세이프박스 이자인가 */
+export const isSafeboxInterest = (t) => SAFEBOX.test(txText(t)) && INTEREST.test(txText(t));
+
 /** 이 거래가 세이프박스로 오간 돈인가. 적요·내용·메모를 모두 본다
- *  (은행마다 '세이프박스' 가 적히는 칸이 다르다) */
-export const isSafebox = (t) => SAFEBOX.test(`${t.tx_type ?? ""} ${t.place ?? ""} ${t.memo ?? ""}`);
+ *  (은행마다 '세이프박스' 가 적히는 칸이 다르다). 이자는 오간 돈이 아니므로 뺀다 */
+export const isSafebox = (t) => SAFEBOX.test(txText(t)) && !INTEREST.test(txText(t));
 
 export function classify(t, rules, categories) {
   const byName = (name) => categories.find((c) => c.name === name)?.id ?? null;
   // 세이프박스는 내 규칙보다 먼저 가른다. 한 번 지출로 잡혀 규칙이 생겨 버렸더라도
   // 통장 안에서 옮긴 돈을 다시 지출로 셈하면 안 되기 때문이다.
+  if (isSafeboxInterest(t)) return { kind: "income", category_id: byName("기타 수입") };
   if (isSafebox(t)) return { kind: "saving", category_id: byName("저축") };
   const rule = t.place && rules.find((r) => r.place === normalizePlace(t.place));
   if (rule && ruleFits(rule, t.amount)) return { kind: rule.kind, category_id: rule.category_id };
@@ -559,9 +570,26 @@ export const safeboxRows = (txs) =>
 /** 세이프박스에 모여 있는 돈: 넣은 돈(−) − 꺼낸 돈(+) */
 export const safeboxBalance = (txs) => safeboxRows(txs).reduce((s, t) => s - t.amount, 0);
 
+/** 세이프박스 이자로 받은 내역, 최근 것부터 */
+export const safeboxInterestRows = (txs) =>
+  txs.filter((t) => isReal(t) && isSafeboxInterest(t))
+    .sort((a, b) => Date.parse(b.occurred_at) - Date.parse(a.occurred_at));
+
+/** 이자로 받은 돈 합계 */
+export const safeboxInterestTotal = (txs) => safeboxInterestRows(txs).reduce((s, t) => s + t.amount, 0);
+
+/** 종류가 잘못 들어가 있는 내역.
+ *  toSaving: 세이프박스로 오간 돈인데 지출·수입에 섞인 것
+ *  toIncome: 세이프박스 이자인데 수입이 아닌 것 */
+export function safeboxFixes(txs) {
+  return {
+    toSaving: safeboxRows(txs).filter((t) => t.kind === "expense" || t.kind === "income"),
+    toIncome: safeboxInterestRows(txs).filter((t) => t.kind !== "income"),
+  };
+}
+
 /** 세이프박스인데 아직 저축으로 안 잡혀 지출·수입에 섞여 있는 내역 */
-export const safeboxMiscounted = (txs) =>
-  safeboxRows(txs).filter((t) => t.kind === "expense" || t.kind === "income");
+export const safeboxMiscounted = (txs) => safeboxFixes(txs).toSaving;
 
 /** 통장별로 모은 돈 [{ account_id, amount, count, last }], 많은 쪽부터 */
 export function safeboxByAccount(txs) {

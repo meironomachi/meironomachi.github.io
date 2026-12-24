@@ -53,6 +53,8 @@ const db = {
     tx({ account_id: "a-kakao", occurred_at: at("2026-10-02T09:10"), amount: -200000, kind: "saving", category_id: cid("저축"), source: "import", import_key: "sb1", tx_type: "이체", place: "세이프박스" }),
     tx({ account_id: "a-kakao", occurred_at: at("2026-10-18T14:20"), amount: 50000, kind: "saving", category_id: cid("저축"), source: "import", import_key: "sb2", tx_type: "이체", place: "세이프박스" }),
     tx({ account_id: "a-kakao", occurred_at: at("2026-09-05T09:00"), amount: -100000, source: "import", import_key: "sb3", tx_type: "이체", place: "세이프박스" }),
+    // 세이프박스 이자: 입출금통장으로 들어오면서 '세이프박스' 가 같이 적힌다. 꺼낸 돈이 아니다
+    tx({ account_id: "a-kakao", occurred_at: at("2026-10-31T23:59"), amount: 27, kind: "saving", category_id: cid("저축"), source: "import", import_key: "sb4", tx_type: "세이프박스이자" }),
   ],
 };
 

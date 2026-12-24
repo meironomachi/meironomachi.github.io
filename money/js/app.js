@@ -1,11 +1,11 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612240157";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612240358";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
-  isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxMiscounted, safeboxByAccount, dailyFlow, debtStatus, frequentEntries,
+  isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxByAccount, safeboxInterestRows, safeboxInterestTotal, safeboxFixes, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612240157";
+} from "./money.js?v=202612240358";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -876,8 +876,11 @@ async function renderSafebox() {
   bindShell();
   const all = await selectAll(() => sb.from("money_transactions").select("id, account_id, amount, occurred_at, kind, place, tx_type, memo, planned"));
   const rows = safeboxRows(all);
-  const bad = safeboxMiscounted(all);
+  const fixes = safeboxFixes(all);
+  const bad = [...fixes.toSaving, ...fixes.toIncome];
   const byAcc = safeboxByAccount(all);
+  const interest = safeboxInterestRows(all);
+  const interestSum = safeboxInterestTotal(all);
   const d = (x) => kstDay(x).replaceAll("-", ".").slice(5);
   const accName = (id) => accOf(id)?.name ?? "(지운 계좌)";
   fill(`${accTabs("safebox")}
@@ -887,12 +890,18 @@ async function renderSafebox() {
       <h3>세이프박스는 지출이 아닙니다</h3>
       <p class="muted small">카카오뱅크 세이프박스는 통장 안의 저금통이라, 돈이 밖으로 나간 것이 아니라
         같은 통장 안에서 자리만 옮긴 것입니다. 그래서 이번 달 지출·수입 합계에서는 빼고,
-        저축으로 셈합니다. 도로 꺼낸 돈은 모은 돈에서 뺍니다.</p>
+        저축으로 셈합니다. 도로 꺼낸 돈은 모은 돈에서 뺍니다.
+        다만 <b>이자는 꺼낸 돈이 아닙니다</b>. 새로 생긴 돈이라 수입으로 셈하고, 모인 돈에서 빼지 않습니다.</p>
     </section>
+    ${interest.length ? `<section class="paper sbox-int">
+      <div class="section-head"><h3>이자로 받은 돈</h3><b class="in">${won(interestSum)}</b></div>
+      <p class="muted small">${interest.length}건 · 마지막 ${kstDay(interest[0].occurred_at).replaceAll("-", ".")} · 수입으로 셈합니다</p>
+    </section>` : ""}
     ${bad.length ? `<section class="paper sbox-fix">
-      <h3>지출·수입에 섞여 있는 ${bad.length}건</h3>
-      <p class="muted small">예전에 가져온 내역입니다. 눌러서 저축으로 고치면 이번 달 합계에서 빠집니다.</p>
-      <button class="btn primary sm" id="sbox-fix" type="button">${bad.length}건 저축으로 고치기</button>
+      <h3>종류가 잘못 들어가 있는 ${bad.length}건</h3>
+      <p class="muted small">예전에 가져온 내역입니다. 눌러서 고치면 이번 달 합계가 바로잡힙니다.
+        ${fixes.toSaving.length ? `오간 돈 ${fixes.toSaving.length}건은 저축으로` : ""}${fixes.toSaving.length && fixes.toIncome.length ? ", " : ""}${fixes.toIncome.length ? `이자 ${fixes.toIncome.length}건은 수입으로` : ""} 바꿉니다.</p>
+      <button class="btn primary sm" id="sbox-fix" type="button">${bad.length}건 고치기</button>
     </section>` : ""}
     ${byAcc.length ? `<ul class="accounts sbox-accs">${byAcc.map((x) => `<li class="paper">
       <div class="acc-head"><span class="bank b-${accOf(x.account_id)?.bank ?? "cash"}">${esc(BANKS.find((b) => b.id === accOf(x.account_id)?.bank)?.name ?? "")}</span><b>${esc(accName(x.account_id))}</b></div>
@@ -903,20 +912,22 @@ async function renderSafebox() {
       <div class="section-head"><h3>오간 내역</h3><span class="muted small">${rows.length}건</span></div>
       <ul class="sbox-rows">${rows.map((t) => `<li>
         <span class="sbox-d">${d(t.occurred_at)}</span>
-        <span class="sbox-p">${esc(accName(t.account_id))}${t.kind === "expense" || t.kind === "income" ? ' <em class="sbox-warn">지출·수입에 섞임</em>' : ""}</span>
+        <span class="sbox-p">${esc(accName(t.account_id))}${fixes.toSaving.includes(t) ? ' <em class="sbox-warn">지출·수입에 섞임</em>' : ""}</span>
         <b class="${t.amount < 0 ? "in" : "out"}">${t.amount < 0 ? `넣음 ${won(-t.amount)}` : `꺼냄 ${won(t.amount)}`}</b>
       </li>`).join("")}</ul>
     </section>` : `<p class="empty-hint">아직 세이프박스로 오간 내역이 없습니다. 거래내역 파일을 가져오면 '세이프박스'라고 적힌 줄을 여기로 모읍니다.</p>`}`);
   const fix = $("#sbox-fix");
   if (fix) fix.onclick = async () => {
     fix.disabled = true;
-    const cat = base.categories.find((c) => c.name === "저축")?.id ?? null;
-    for (let i = 0; i < bad.length; i += 100) {
-      const { error } = await sb.from("money_transactions")
-        .update({ kind: "saving", category_id: cat }).in("id", bad.slice(i, i + 100).map((t) => t.id));
-      if (error) { fix.disabled = false; toast("고치지 못했습니다. 다시 해 주십시오.", "error"); return; }
+    const catOfName = (n) => base.categories.find((c) => c.name === n)?.id ?? null;
+    for (const [list, kind, cat] of [[fixes.toSaving, "saving", catOfName("저축")], [fixes.toIncome, "income", catOfName("기타 수입")]]) {
+      for (let i = 0; i < list.length; i += 100) {
+        const { error } = await sb.from("money_transactions")
+          .update({ kind, category_id: cat }).in("id", list.slice(i, i + 100).map((t) => t.id));
+        if (error) { fix.disabled = false; toast("고치지 못했습니다. 다시 해 주십시오.", "error"); return; }
+      }
     }
-    toast(`${bad.length}건을 저축으로 고쳤습니다`);
+    toast(`${bad.length}건을 고쳤습니다`);
     rerender();
   };
 }
@@ -1473,7 +1484,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612240157");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612240358");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
