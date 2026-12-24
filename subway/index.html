@@ -18,8 +18,8 @@
 @font-face{font-family:KorailOld;src:url(fonts/KorailOld.woff2) format('woff2');font-display:swap}
 @font-face{font-family:DXGothic30;src:url(fonts/DXGothic30.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Jihacheol;src:url(fonts/Jihacheol.woff2) format('woff2');font-weight:400;font-display:swap}
-:root{--ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light dark;--paper:light-dark(#fbf8f1,#16181b);--ink:light-dark(#1d1d1b,#ece9e2);--mute:light-dark(#6d6a63,#9a978f);--river:light-dark(#d7e7ef,#1d3340);--bar:light-dark(rgba(251,248,241,.94),rgba(22,24,27,.94));--line:light-dark(#e3ded3,#2b2e33)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light;--paper:light-dark(#fbf8f1,#16181b);--ink:light-dark(#1d1d1b,#ece9e2);--mute:light-dark(#6d6a63,#9a978f);--river:light-dark(#d7e7ef,#1d3340);--bar:light-dark(rgba(251,248,241,.94),rgba(22,24,27,.94));--line:light-dark(#e3ded3,#2b2e33)}
+/* 노선도는 늘 흰 바탕이다. 종이 노선도처럼 보여야 하고, 역 색과 강조가 어두운 쪽에서 흐려진다 */
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--ui);overflow:hidden}
@@ -43,15 +43,25 @@ h1 .home-link{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04e
 h1 .home-link:hover{color:var(--ink)}
 #err{position:fixed;top:118px;left:14px;z-index:4;color:#c0392b;font-size:13px}
 @media(max-width:600px){#zin,#zout{display:none}h1 small{display:none}input{width:120px}.tools{margin-inline-start:0}header button{padding:0 11px}}
+/* 좁은 화면에서는 머리글이 세 줄까지 늘어나 지도를 많이 먹는다. 단추를 눌러 두 줄에 담는다 */
+@media(max-width:430px){
+  header{gap:6px 10px;padding:8px 12px}
+  h1{font-size:17px}
+  header button{padding:0 9px;min-height:34px;font-size:13.5px}
+  .seg button{min-height:32px}
+  input{height:34px;width:104px;font-size:16px;padding:0 11px}
+  .lg{display:none}   /* 좁으면 '개통 예정' 까지만 */
+}
 </style>
 <header>
 <h1><a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>수도권 전철 노선도<small id="sub">25개 노선 · 659개 역</small></h1>
 <div class="tools">
 <input id="q" list="names" placeholder="역 찾기" aria-label="역 이름 검색" autocomplete="off"><datalist id="names"></datalist>
 <div class="seg" role="group" aria-label="지도 형태"><button id="mSchem" aria-pressed="true">도식</button><button id="mGeo" aria-pressed="false">지형</button></div>
-<button id="plan" aria-pressed="false">개통 예정 노선</button>
+<button id="plan" aria-pressed="false">개통 예정<span class="lg"> 노선</span></button>
 <button id="xpBtn" aria-pressed="false">급행</button>
 <button id="opBtn" aria-pressed="false">운영사</button>
+<button id="wayBtn" aria-pressed="false">길찾기</button>
 <button id="ttBtn" aria-pressed="true">첫막차</button><button id="rtBtn" aria-pressed="false" title="옛 역명판 보기">레트로</button><button id="all">전체</button>
 <button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button>
 </div>
@@ -238,12 +248,25 @@ body.nott .tt{display:none}
 .sign.ls .row i{width:6px;align-self:stretch;flex:none}
 .sign.ls .row .nb{flex:1;background:#fff;color:#222}
 .sign.ls .xpr,.sign.ls .tt{background:#fff}
-.legendop{padding:6px 16px 0;font-size:11.5px;color:var(--mute)}
+/* 역명판이 화면을 많이 가려서, 좁고 낮은 화면일수록 판을 고르게 줄인다.
+   zoom 은 판 전체를 비율 그대로 줄일 뿐이라 서체 설정은 건드리지 않는다. */
+.signs{zoom:.92}
+@media (max-height:820px){.signs{zoom:.84}}
+@media (max-height:700px){.signs{zoom:.76}}
+#sheet{max-height:72vh;overflow-y:auto;overscroll-behavior:contain}
+
+/* 서체 안내는 늘 읽을 것이 아니라 접어 둔다 */
+.legendop{padding:4px 16px 0;font-size:11.5px;color:var(--mute)}
+.legendop summary{cursor:pointer;color:var(--mute);font-size:11.5px;list-style:none}
+.legendop summary::-webkit-details-marker{display:none}
+.legendop summary::before{content:"서체 안내 ▸";}
+.legendop[open] summary::before{content:"서체 안내 ▾";}
+.legendop p{margin:5px 0 0;line-height:1.55}
 </style>
 <section id="sheet" aria-live="polite" aria-label="역명판">
 <div class="top"><b id="sname"></b><span id="sinfo"></span><button id="sclose">닫기</button></div>
 <div class="signs" id="signs"></div>
-<div class="legendop">서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·GTX-A·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</div>
+<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·GTX-A·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
 </section>
 
 <style>
@@ -309,7 +332,65 @@ body.nott .tt{display:none}
 .xrow span.a{color:var(--mute);font-size:13px}
 .xrow span+span::before{content:"›";margin:0 6px;color:var(--mute);font-weight:400}
 .xdesc{font-size:12.5px;color:var(--mute);margin:2px 0 10px}
+
+/* 길찾기 */
+#waysheet{position:fixed;left:0;right:0;bottom:0;z-index:7;max-height:min(48vh,440px);display:flex;flex-direction:column;
+  background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(8px);
+  transform:translateY(110%);transition:transform .22s;padding-bottom:env(safe-area-inset-bottom)}
+#waysheet.open{transform:none}
+#waysheet .top{display:flex;align-items:center;gap:8px;padding:10px 16px 6px}
+#waysheet .top b{font-size:15px;font-weight:600}
+#waysheet .top button{margin-inline-start:auto;min-height:36px}
+.wform{display:grid;grid-template-columns:1fr auto;gap:7px;padding:0 16px 8px;align-items:center}
+.wform .wins{display:grid;gap:6px}
+.wform input{width:100%;min-height:38px;padding:0 11px;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper)}
+.wswap{min-height:38px;width:38px;padding:0;border-radius:9px;font-size:16px;line-height:1}
+.wgo{grid-column:1/-1;min-height:40px;border-radius:9px;background:var(--ink);color:var(--paper);
+  border-color:var(--ink);font-weight:600}
+.wmsg{padding:0 16px 8px;color:var(--mute);font-size:13px}
+.wmsg:empty{display:none}
+/* 길이 나오면 입력칸을 접어 지도를 넓힌다 */
+#waysheet.done .wform{display:none}
+#waysheet:not(.done) .wdone{display:none}
+.wdone{display:flex;align-items:center;gap:10px;padding:0 16px 9px;font-size:14px}
+.wdone b{font-weight:700}
+.wdone button{margin-inline-start:auto;min-height:34px;font-size:13px;padding:0 12px}
+.wout{overflow-y:auto;padding:0 16px 16px}
+.wplan{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 10px;background:var(--paper)}
+.wplan>h3{margin:0 0 7px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:baseline}
+.wplan>h3 span{font-weight:500;color:var(--mute)}
+.wleg{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;padding:4px 0}
+.wbar{width:7px;border-radius:4px;background:var(--c);align-self:stretch;min-height:34px}
+.wln{font-size:13px;font-weight:700;color:var(--c)}
+.wrun{font-size:14px;line-height:1.5}
+.wrun b{font-weight:700}
+.wsub{font-size:12px;color:var(--mute);margin-top:1px}
+.wxf{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute);padding:3px 0 3px 16px}
+.wxf b{color:var(--ink);font-weight:600}
+.wwalk{color:#B4531B;font-weight:600}
+.wnote{font-size:11.5px;color:var(--mute);line-height:1.55;padding:2px 16px 12px}
+#stage .rt path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:9;opacity:.95}
+#stage .rt circle{fill:var(--paper);stroke-width:3}
+#stage .rt circle.end{stroke:var(--ink);stroke-width:4;r:7}
 </style>
+<section id="waysheet" aria-label="길찾기">
+<div class="top"><b>길찾기</b><button id="wclose">닫기</button></div>
+<form class="wform" id="wform">
+  <div class="wins">
+    <input id="wfrom" list="names" placeholder="출발역" aria-label="출발역" autocomplete="off" enterkeyhint="search">
+    <input id="wto" list="names" placeholder="도착역" aria-label="도착역" autocomplete="off" enterkeyhint="search">
+  </div>
+  <button type="button" class="wswap" id="wswap" aria-label="출발역과 도착역 바꾸기">⇅</button>
+  <button type="submit" class="wgo">경로 찾기</button>
+</form>
+<p class="wdone" id="wdone"><span id="wdoneTxt"></span><button type="button" id="wedit">고치기</button></p>
+<p class="wmsg" id="wmsg" role="status"></p>
+<div class="wout" id="wout"></div>
+<p class="wnote">역 수와 환승 횟수로 고른 길입니다. 열차 운행 시각과 걸리는 시간, 환승 통로 길이는
+  셈하지 않았습니다. 첫·막차는 역을 눌러 역명판에서 보십시오.</p>
+</section>
+
 <section id="osheet" class="xsh" aria-label="운영사">
 <div class="top"><b id="otitle">운영사</b><button id="oback" style="display:none">목록</button><button id="oclose">닫기</button></div>
 <div id="olist"></div>
@@ -384,6 +465,8 @@ async function load(m){
   keep?fitTo(keep.cx,keep.cy,keep.w):home();
   stage.classList.toggle('planon',planOn);
   if(typeof retroMap==='function')retroMap();
+  // 지도를 새로 그렸으니 찾아 둔 길도 다시 그린다
+  if(typeof WAYS!=='undefined'&&WAYS.length&&wsheet.classList.contains('open'))drawWay(WAYS[waySel]);
 }
 Promise.all([fetch('meta.json').then(r=>r.json()),fetch('signs.json').then(r=>r.json())]).then(([m,s])=>{
   META=m;SIGNS=s;renderChips();
@@ -549,6 +632,158 @@ q.addEventListener('change',find);q.addEventListener('keydown',e=>{if(e.key==='E
 q.addEventListener('input',()=>{err.textContent=''});
 
 document.addEventListener('click',e=>{const b=e.target.closest('.tt .ttd button');if(!b)return;e.stopPropagation();TTDAY=b.dataset.d;const sl=signsEl.scrollLeft;showSign(curName,curPlan);signsEl.scrollLeft=sl},true);
+/* ───────── 길찾기 ─────────
+   이웃은 signs.json 의 prev·next 를 합쳐 본다. 되돌아오는 쪽이 없으면 한쪽 방향만 둔다
+   (6호선 응암순환이 그렇다). 같은 이름이라고 늘 갈아탈 수 있는 것은 아니라서 두 가지를 적어 둔다.
+   노선도에서 점이 둘로 나뉜 역은 양평 하나뿐임을 확인하고 적었다. */
+const NOXFER=[['양평',['5호선','경의·중앙선']]];                 // 60km 떨어진 다른 역
+const WALK  =[['신촌',['2호선','경의·중앙선']]];                 // 역을 나와 걸어야 한다 (약 500m)
+const pk=(st,a,b)=>st+'|'+[a,b].sort().join('|');
+const mkSet=L=>new Set(L.flatMap(([st,ls])=>ls.flatMap((a,i)=>ls.slice(i+1).map(b=>pk(st,a,b)))));
+const NOSET=mkSet(NOXFER),WKSET=mkSet(WALK);
+let G=null;
+function buildGraph(){
+  const nodes=new Map(),byStation=new Map(),key=(st,ln)=>st+'|'+ln;
+  for(const [st,arr] of Object.entries(SIGNS))for(const e of arr){ if(e.plan&&!planOn)continue;
+    const k=key(st,e.l);
+    if(!nodes.has(k))nodes.set(k,{st,ln:e.l,c:e.c,to:[]});
+    if(!byStation.has(st))byStation.set(st,[]);
+    if(!byStation.get(st).includes(k))byStation.get(st).push(k);}
+  for(const [st,arr] of Object.entries(SIGNS))for(const e of arr){ if(e.plan&&!planOn)continue;
+    for(const n of new Set([...(e.prev||[]),...(e.next||[])])){
+      const a=key(st,e.l),b=key(n,e.l); if(nodes.has(a)&&nodes.has(b))nodes.get(a).to.push(b);}}
+  return {nodes,byStation};
+}
+function findPath(from,to,xfer){
+  const dist=new Map(),prev=new Map(),pq=[],seen=new Set();
+  const push=(k,d,p)=>{if(!(dist.get(k)<=d)){dist.set(k,d);prev.set(k,p);pq.push([d,k])}};
+  G.byStation.get(from).forEach(k=>push(k,0,null));
+  const goal=new Set(G.byStation.get(to));
+  while(pq.length){
+    pq.sort((a,b)=>a[0]-b[0]); const [d,k]=pq.shift();
+    if(seen.has(k))continue; seen.add(k);
+    if(goal.has(k))return legsOf(prev,k,from);
+    const nd=G.nodes.get(k);
+    for(const t of nd.to)push(t,d+1,k);
+    for(const o of G.byStation.get(nd.st)){ if(o===k)continue;
+      const key2=pk(nd.st,nd.ln,G.nodes.get(o).ln);
+      if(NOSET.has(key2))continue;
+      push(o,d+xfer+(WKSET.has(key2)?xfer:0),k);}}
+  return null;
+}
+function legsOf(prev,end,from){
+  const path=[];let k=end;while(k){path.unshift(k);k=prev.get(k)}
+  const legs=[];let cur=null;
+  for(const k of path){const n=G.nodes.get(k);
+    if(!cur||cur.ln!==n.ln){cur={ln:n.ln,c:n.c,stops:[n.st]};legs.push(cur)}else cur.stops.push(n.st)}
+  let kept=legs.filter(l=>l.stops.length>1); if(!kept.length)kept=[legs[0]];
+  for(let i=0;i<kept.length-1;i++){const e=kept[i].stops[kept[i].stops.length-1];
+    if(kept[i+1].stops[0]!==e)kept[i+1].stops.unshift(e)}
+  if(kept[0].stops[0]!==from)kept[0].stops.unshift(from);
+  for(let i=1;i<kept.length;i++)kept[i].walk=WKSET.has(pk(kept[i].stops[0],kept[i-1].ln,kept[i].ln));
+  return {legs:kept,hops:kept.reduce((a,l)=>a+l.stops.length-1,0),xfers:kept.length-1};
+}
+/* 고른 길과, 그와 다르면 환승이 가장 적은 길도 함께 준다 */
+function findRoutes(from,to){
+  const best=findPath(from,to,4); if(!best)return [];
+  const few=findPath(from,to,60);
+  const key=r=>r.legs.map(l=>l.ln+':'+l.stops[0]+'>'+l.stops[l.stops.length-1]).join('|');
+  return !few||key(few)===key(best)?[best]:[best,few];
+}
+const wsheet=document.getElementById('waysheet'),wBtn=document.getElementById('wayBtn');
+const wfrom=document.getElementById('wfrom'),wto=document.getElementById('wto');
+const wout=document.getElementById('wout'),wmsg=document.getElementById('wmsg');
+const wdone=document.getElementById('wdoneTxt');
+document.getElementById('wedit').onclick=()=>{wsheet.classList.remove('done');wfrom.focus();wfrom.select()};
+let WAYS=[],waySel=0;
+const norm=v=>{v=v.trim().replace(/역$/,''); if(!v)return null;
+  return SIGNS[v]?v:Object.keys(SIGNS).find(n=>n.startsWith(v))||null};
+function wayShow(open){
+  wsheet.classList.toggle('open',open); wBtn.setAttribute('aria-pressed',String(open));
+  if(open){sheet.classList.remove('open');osheet.classList.remove('open');
+    oBtn.setAttribute('aria-pressed','false');clearOP();
+    if(!xleg.hidden)xpShow(false);
+    if(!wfrom.value&&curName)wfrom.value=curName;
+    if(!wsheet.classList.contains('done'))(wfrom.value?wto:wfrom).focus();}
+  else clearWay();
+}
+wBtn.onclick=()=>wayShow(!wsheet.classList.contains('open'));
+document.getElementById('wclose').onclick=()=>wayShow(false);
+document.getElementById('wswap').onclick=()=>{const a=wfrom.value;wfrom.value=wto.value;wto.value=a;
+  if(wfrom.value&&wto.value)document.getElementById('wform').requestSubmit()};
+document.getElementById('wform').addEventListener('submit',e=>{e.preventDefault();runWay()});
+function runWay(){
+  if(!SIGNS){wmsg.textContent='노선도를 아직 불러오는 중입니다.';return}
+  const a=norm(wfrom.value),b=norm(wto.value);
+  wout.innerHTML='';wsheet.classList.remove('done');
+  if(!a||!b){wmsg.textContent=!a&&!b?'출발역과 도착역을 적어 주십시오.':`'${esc((a?wto:wfrom).value.trim())}' 역을 찾지 못했습니다.`;drawWay(null);return}
+  if(a===b){wmsg.textContent='출발역과 도착역이 같습니다.';drawWay(null);return}
+  G=buildGraph();
+  WAYS=findRoutes(a,b);
+  if(!WAYS.length){wmsg.textContent=`${esc(a)}역에서 ${esc(b)}역으로 가는 길을 찾지 못했습니다.`;drawWay(null);return}
+  wmsg.textContent='';waySel=0;renderWays(a,b);drawWay(WAYS[0]);
+  wdone.innerHTML=`<b>${esc(a)}</b> → <b>${esc(b)}</b>`;wsheet.classList.add('done');
+}
+function termOf(ln,a,b){
+  const nb=st=>{const e=(SIGNS[st]||[]).find(x=>x.l===ln&&(!x.plan||planOn));
+    return e?[...new Set([...(e.prev||[]),...(e.next||[])])]:[]};
+  let prev=a,cur=b;
+  for(let i=0;i<400;i++){
+    const on=nb(cur).filter(n=>n!==prev);
+    if(on.length!==1)return on.length?null:cur;   // 갈림길이면 적지 않는다
+    prev=cur;cur=on[0];
+    if(cur===a)return null;                        // 순환선
+  }
+  return null;
+}
+const LABEL=['고른 길','환승을 줄인 길'];
+function renderWays(a,b){
+  wout.innerHTML=WAYS.map((r,i)=>`<div class="wplan" data-w="${i}">
+    <h3>${esc(a)} → ${esc(b)}<span>${r.hops}역 · ${r.xfers?`환승 ${r.xfers}번`:'환승 없음'}${WAYS.length>1?' · '+LABEL[i]:''}</span></h3>
+    ${r.legs.map((l,j)=>{
+      const to=l.stops[1],end=l.stops[l.stops.length-1];
+      return `${j?`<p class="wxf"><b>${esc(l.stops[0])}</b>에서 ${l.walk?'<span class="wwalk">걸어서 </span>':''}갈아타기</p>`:''}
+      <div class="wleg"><i class="wbar" style="--c:${l.c}"></i><div>
+        <p class="wln" style="--c:${l.c}">${esc(l.ln)}</p>
+        <p class="wrun"><b>${esc(l.stops[0])}</b> → <b>${esc(end)}</b> · ${l.stops.length-1}역</p>
+        <p class="wsub">${esc(to)} 방향${(()=>{const t=termOf(l.ln,l.stops[0],to);
+          return t&&t!==to&&t!==end?` · ${esc(t)} 방면`:''})()}</p></div></div>`}).join('')}
+  </div>`).join('');
+}
+wout.addEventListener('click',e=>{const d=e.target.closest('.wplan');if(!d)return;
+  waySel=+d.dataset.w;drawWay(WAYS[waySel])});
+/* 지도에 길을 그린다. 역 점을 이어 그리므로 굽은 구간은 곧게 지나간다 */
+function clearWay(){if(!svg)return;svg.querySelectorAll('.rt').forEach(g=>g.remove());
+  svg.querySelectorAll('.on').forEach(el=>el.classList.remove('on'));
+  if(!stage.classList.contains('opv'))stage.classList.remove('hl')}
+function drawWay(r){
+  if(!svg)return; clearWay(); if(!r)return;
+  const at=n=>svg.querySelector(`.st circle[data-n="${CSS.escape(n)}"]`)||svg.querySelector(`.pl circle[data-n="${CSS.escape(n)}"]`);
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','rt');
+  const names=new Set();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,any=false;
+  for(const l of r.legs){const pts=[];
+    for(const n of l.stops){const c=at(n);if(!c)continue;names.add(n);
+      const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');pts.push([x,y]);
+      x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);any=true}
+    if(pts.length<2)continue;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d','M'+pts.map(q=>q.join(',')).join('L'));p.setAttribute('stroke',l.c);g.appendChild(p)}
+  const ends=[r.legs[0].stops[0],r.legs[r.legs.length-1].stops.slice(-1)[0]];
+  for(const n of ends){const c=at(n);if(!c)continue;
+    const d=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    d.setAttribute('class','end');d.setAttribute('cx',c.getAttribute('cx'));d.setAttribute('cy',c.getAttribute('cy'));
+    d.setAttribute('r',7);g.appendChild(d)}
+  svg.appendChild(g);
+  stage.classList.add('hl');
+  svg.querySelectorAll('.st circle,.pl circle').forEach(c=>{if(names.has(c.dataset.n))c.classList.add('on')});
+  svg.querySelectorAll('.lbl text').forEach(t=>{if(names.has(t.dataset.n||t.textContent))t.classList.add('on')});
+  if(any){const W=stage.clientWidth,H=stage.clientHeight;
+    const top=document.querySelector('header').getBoundingClientRect().bottom;
+    const bot=wsheet.classList.contains('open')?wsheet.getBoundingClientRect().top:H;
+    const band=Math.max(140,bot-top);
+    const sc=Math.max((x1-x0)/(W*0.84)||0,(y1-y0)/(band*0.84)||0)||0.5;
+    fitTo((x0+x1)/2,(y0+y1)/2+(H/2-(top+bot)/2)*sc,Math.max(sc*W,160))}
+}
 let XP=[],xpSel=null;
 fetch('express.json').then(r=>r.json()).then(d=>{XP=d;renderXList()}).catch(()=>{});
 const xBtn=document.getElementById('xpBtn');
