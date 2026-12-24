@@ -250,10 +250,12 @@ body.nott .tt{display:none}
 .sign.ls .xpr,.sign.ls .tt{background:#fff}
 /* 역명판이 화면을 많이 가려서, 좁고 낮은 화면일수록 판을 고르게 줄인다.
    zoom 은 판 전체를 비율 그대로 줄일 뿐이라 서체 설정은 건드리지 않는다. */
-.signs{zoom:.92}
-@media (max-height:820px){.signs{zoom:.84}}
-@media (max-height:700px){.signs{zoom:.76}}
-#sheet{max-height:72vh;overflow-y:auto;overscroll-behavior:contain}
+.signs{--z:.8;zoom:var(--z)}
+@media (max-height:820px){.signs{--z:.74}}
+@media (max-height:700px){.signs{--z:.68}}
+#sheet{max-height:58vh;overflow-y:auto;overscroll-behavior:contain;padding:8px 0 10px}
+#sheet .top{padding:0 16px 7px}
+.signs{padding:2px 16px 4px}
 
 /* 서체 안내는 늘 읽을 것이 아니라 접어 둔다 */
 .legendop{padding:4px 16px 0;font-size:11.5px;color:var(--mute)}
@@ -415,8 +417,11 @@ body.nott .tt{display:none}
 .tt .tts{display:flex;flex-wrap:wrap;gap:2px 12px}
 .tt .ttr em{font-style:normal;font-weight:700;opacity:.7;min-width:2.4em}
 .tt .ttr b{font-variant-numeric:tabular-nums;font-weight:700}
-.tt .ttd{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:3px}
+.tt .ttd{grid-column:2;grid-row:1/3;display:flex;flex-direction:row;align-items:center;gap:4px}
 .tt .ttd button{min-height:24px;padding:1px 8px;font-size:11.5px;border-radius:999px}
+/* 판을 zoom 으로 줄이면 이 단추도 같이 줄어 누르기 어려워진다. 되돌려 키운다
+   (--z 는 .signs 의 zoom 과 같은 값으로 둔다) */
+.tt .ttd button{zoom:calc(1 / var(--z,.8));min-height:30px;padding:2px 9px;font-size:11px}
 .tt .ttd button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .sign .row>.tt{flex:1 0 100%;padding-left:20px}
 .sign .row{flex-wrap:wrap}.sign .row>.nb{flex:1 1 calc(100% - 12px)}.sign .row>.xpr{flex:1 0 100%;padding-left:20px}
