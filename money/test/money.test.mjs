@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace, ruleFits, DEFAULT_CATEGORIES,
-  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtStatus, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, frequentEntries, signedWon, isReal, debtText,
+  findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtStatus, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, isSafebox, safeboxRows, safeboxBalance, safeboxMiscounted, safeboxByAccount, frequentEntries, signedWon, isReal, debtText,
 } from "../js/money.js";
 
 // 보내 주신 카카오뱅크 캡처와 같은 모양 (내용 칸은 예시)
@@ -718,4 +718,88 @@ test("빌린 금액: 거래내역의 + 합계를 쓰고, 없을 때만 적어 �
   const tot = debtTotal([debt], pays, today, txs);
   assert.equal(tot.principal, 1500000);
   assert.equal(tot.remaining, 1200000);
+});
+
+/* ---------- 세이프박스 (카카오뱅크 통장 안의 저금통) ---------- */
+const CATS = DEFAULT_CATEGORIES.map((c, i) => ({ ...c, id: `c${i}` }));
+const savingCat = CATS.find((c) => c.name === "저축").id;
+const sbox = (over) => ({ id: "x", account_id: "a1", occurred_at: "2026-12-10T09:00:00+09:00", amount: -100000, kind: "saving", tx_type: "", place: "세이프박스", memo: "", ...over });
+
+test("세이프박스는 적요·내용·메모 어디에 적혀도 알아본다", () => {
+  assert.ok(isSafebox({ place: "세이프박스" }));
+  assert.ok(isSafebox({ tx_type: "세이프박스출금" }));
+  assert.ok(isSafebox({ memo: "세이프 박스" }));
+  assert.ok(isSafebox({ place: "SafeBox" }));
+  assert.ok(!isSafebox({ place: "세이프웨이", tx_type: "체크카드" }));
+  assert.ok(!isSafebox({}));
+});
+
+test("세이프박스는 지출이 아니라 저축으로 간다", () => {
+  const got = classify({ amount: -100000, tx_type: "이체", place: "세이프박스" }, [], CATS);
+  assert.equal(got.kind, "saving");
+  assert.equal(got.category_id, savingCat);
+});
+
+test("세이프박스에서 꺼낸 돈도 수입이 되지 않는다", () => {
+  assert.equal(classify({ amount: 100000, tx_type: "세이프박스", place: "" }, [], CATS).kind, "saving");
+});
+
+test("세이프박스를 지출로 잡아 둔 내 규칙이 있어도 저축으로 간다", () => {
+  // 예전에 한 번 지출로 잡아 규칙이 생겨 버린 경우. 통장 안에서 옮긴 돈이므로 규칙보다 앞선다
+  const rules = [{ place: normalizePlace("세이프박스"), kind: "expense", category_id: CATS[0].id }];
+  assert.equal(classify({ amount: -100000, tx_type: "이체", place: "세이프박스" }, rules, CATS).kind, "saving");
+});
+
+test("한 달 합계: 세이프박스는 지출에 안 들어가고, 꺼낸 돈은 모은 돈에서 뺀다", () => {
+  const txs = [
+    sbox({ amount: -300000 }),
+    sbox({ amount: 100000, occurred_at: "2026-12-20T09:00:00+09:00" }),
+    { account_id: "a1", occurred_at: "2026-12-11T09:00:00+09:00", amount: -7100, kind: "expense", category_id: CATS[0].id, place: "가게" },
+  ];
+  const r = monthSummary(txs);
+  assert.equal(r.expense, 7100);
+  assert.equal(r.income, 0);
+  assert.equal(r.saving, 200000); // 30만 넣고 10만 꺼냄
+});
+
+test("적금 계좌로 들어온 쪽(+)은 예전처럼 모은 돈에서 빼지 않는다", () => {
+  // 세이프박스가 아닌 보통 저축 짝: 통장에서 −10만, 적금 계좌에 +10만
+  const pid = "p1";
+  const txs = [
+    { account_id: "a1", occurred_at: "2026-12-05T09:00:00+09:00", amount: -100000, kind: "saving", place: "청년미래적금", pair_id: pid },
+    { account_id: "a2", occurred_at: "2026-12-05T09:00:00+09:00", amount: 100000, kind: "saving", place: "생활비통장", pair_id: pid },
+  ];
+  assert.equal(monthSummary(txs).saving, 100000);
+});
+
+test("세이프박스에 모인 돈과 통장별 집계", () => {
+  const txs = [
+    sbox({ amount: -300000 }),
+    sbox({ amount: -200000, occurred_at: "2026-12-15T09:00:00+09:00" }),
+    sbox({ amount: 50000, occurred_at: "2026-12-20T09:00:00+09:00" }),
+    sbox({ account_id: "a2", amount: -40000 }),
+    { account_id: "a1", occurred_at: "2026-12-11T09:00:00+09:00", amount: -7100, kind: "expense", place: "가게" },
+  ];
+  assert.equal(safeboxBalance(txs), 490000);
+  assert.equal(safeboxRows(txs).length, 4);
+  assert.equal(safeboxRows(txs)[0].occurred_at, "2026-12-20T09:00:00+09:00"); // 최근 것부터
+  const by = safeboxByAccount(txs);
+  assert.deepEqual(by.map((x) => [x.account_id, x.amount, x.count]), [["a1", 450000, 3], ["a2", 40000, 1]]);
+  assert.equal(by[0].last, "2026-12-20T09:00:00+09:00");
+});
+
+test("분류별 합계도 한 달 합계와 같은 값을 낸다", () => {
+  const txs = [sbox({ amount: -300000, category_id: savingCat }), sbox({ amount: 100000, category_id: savingCat, occurred_at: "2026-12-20T09:00:00+09:00" })];
+  assert.equal(inflowByCat(txs)[savingCat], monthSummary(txs).saving);
+  assert.equal(inflowByCat(txs)[savingCat], 200000);
+});
+
+test("예정 내역은 세이프박스 셈에서 뺀다", () => {
+  assert.equal(safeboxBalance([sbox({ amount: -300000, planned: true })]), 0);
+});
+
+test("지출로 잘못 들어가 있는 세이프박스 내역을 찾아낸다", () => {
+  const txs = [sbox({ amount: -300000, kind: "expense" }), sbox({ amount: -200000 }), sbox({ amount: 50000, kind: "income" })];
+  assert.equal(safeboxBalance(txs), 450000); // 종류와 상관없이 제대로 셈한다
+  assert.deepEqual(safeboxMiscounted(txs).map((t) => t.kind).sort(), ["expense", "income"]);
 });

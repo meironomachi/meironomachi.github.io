@@ -49,6 +49,10 @@ const db = {
     tx({ account_id: "a-kakao", occurred_at: at("2026-09-10T12:00"), amount: -60000, category_id: cid("식비"), place: "식당" }),
     tx({ account_id: "a-kakao", occurred_at: at("2026-09-11T12:00"), amount: -20000, category_id: cid("카페"), place: "카페" }),
     tx({ account_id: "a-kakao", occurred_at: at("2026-09-01T07:00"), amount: 300000, kind: "income", category_id: cid("용돈"), place: "엄마" }),
+    // 세이프박스(통장 안의 저금통): 넣은 쪽·꺼낸 쪽, 그리고 예전에 지출로 잘못 들어간 줄 하나
+    tx({ account_id: "a-kakao", occurred_at: at("2026-10-02T09:10"), amount: -200000, kind: "saving", category_id: cid("저축"), source: "import", import_key: "sb1", tx_type: "이체", place: "세이프박스" }),
+    tx({ account_id: "a-kakao", occurred_at: at("2026-10-18T14:20"), amount: 50000, kind: "saving", category_id: cid("저축"), source: "import", import_key: "sb2", tx_type: "이체", place: "세이프박스" }),
+    tx({ account_id: "a-kakao", occurred_at: at("2026-09-05T09:00"), amount: -100000, source: "import", import_key: "sb3", tx_type: "이체", place: "세이프박스" }),
   ],
 };
 

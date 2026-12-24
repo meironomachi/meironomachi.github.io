@@ -292,11 +292,23 @@ export const ruleFits = (rule, amount) => {
   return !want || Math.sign(amount) === want;
 };
 
+/** 카카오뱅크 '세이프박스' 같은, 같은 은행 안의 저금통.
+ *  통장 안에서 자리만 옮긴 돈이라 지출도 수입도 아니다. 넣은 쪽(−)과 꺼낸 쪽(+)이
+ *  둘 다 같은 통장에 찍히므로, 적금 계좌로 보낸 돈과는 셈하는 법이 다르다. */
+export const SAFEBOX = /세이프\s*박스|safebox|저금통/i;
+
+/** 이 거래가 세이프박스로 오간 돈인가. 적요·내용·메모를 모두 본다
+ *  (은행마다 '세이프박스' 가 적히는 칸이 다르다) */
+export const isSafebox = (t) => SAFEBOX.test(`${t.tx_type ?? ""} ${t.place ?? ""} ${t.memo ?? ""}`);
+
 export function classify(t, rules, categories) {
+  const byName = (name) => categories.find((c) => c.name === name)?.id ?? null;
+  // 세이프박스는 내 규칙보다 먼저 가른다. 한 번 지출로 잡혀 규칙이 생겨 버렸더라도
+  // 통장 안에서 옮긴 돈을 다시 지출로 셈하면 안 되기 때문이다.
+  if (isSafebox(t)) return { kind: "saving", category_id: byName("저축") };
   const rule = t.place && rules.find((r) => r.place === normalizePlace(t.place));
   if (rule && ruleFits(rule, t.amount)) return { kind: rule.kind, category_id: rule.category_id };
-  const byName = (name) => categories.find((c) => c.name === name)?.id ?? null;
-  if (/적금|예금|저축|세이프박스|저금통/.test(`${t.tx_type} ${t.place}`)) return { kind: "saving", category_id: byName("저축") };
+  if (/적금|예금|저축/.test(`${t.tx_type} ${t.place}`)) return { kind: "saving", category_id: byName("저축") };
   if (t.amount > 0) return { kind: "income", category_id: /용돈/.test(t.place) ? byName("용돈") : /급여|월급/.test(`${t.tx_type} ${t.place}`) ? byName("급여") : null };
   return { kind: "expense", category_id: null };
 }
@@ -348,7 +360,10 @@ export function monthSummary(txs) {
     if (t.planned) continue;
     if (t.kind === "income") income += t.amount;
     else if (t.kind === "expense") { expense += -t.amount; const k = t.category_id ?? "none"; byCat[k] = (byCat[k] ?? 0) + -t.amount; }
-    else if (t.kind === "saving" && t.amount < 0) saving += -t.amount; // 적금 계좌로 들어온 쪽(+)은 빼고 셈
+    // 적금 계좌로 들어온 쪽(+)은 짝으로 또 적히므로 빼고 셈한다.
+    // 세이프박스는 같은 통장 안에서 오가니, 도로 꺼낸 돈(+)은 모은 돈에서 뺀다.
+    else if (t.kind === "saving" && t.amount < 0) saving += -t.amount;
+    else if (t.kind === "saving" && isSafebox(t)) saving -= t.amount;
   }
   return { income, expense, net: income - expense, saving, byCat };
 }
@@ -534,6 +549,32 @@ export function savingDeposits(account, txs, categories = []) {
     && normalizePlace(`${t.place ?? ""}${t.tx_type ?? ""}${t.memo ?? ""}${catName(t.category_id)}`).includes(key));
 }
 
+/* ---------- 세이프박스 (통장 안의 저금통) ---------- */
+/** 세이프박스로 오간 내역, 최근 것부터. 종류가 아니라 적힌 말로 고른다:
+ *  예전에 지출로 잘못 들어간 내역도 여기서는 제대로 보여야 하기 때문이다 */
+export const safeboxRows = (txs) =>
+  txs.filter((t) => isReal(t) && isSafebox(t))
+    .sort((a, b) => Date.parse(b.occurred_at) - Date.parse(a.occurred_at));
+
+/** 세이프박스에 모여 있는 돈: 넣은 돈(−) − 꺼낸 돈(+) */
+export const safeboxBalance = (txs) => safeboxRows(txs).reduce((s, t) => s - t.amount, 0);
+
+/** 세이프박스인데 아직 저축으로 안 잡혀 지출·수입에 섞여 있는 내역 */
+export const safeboxMiscounted = (txs) =>
+  safeboxRows(txs).filter((t) => t.kind === "expense" || t.kind === "income");
+
+/** 통장별로 모은 돈 [{ account_id, amount, count, last }], 많은 쪽부터 */
+export function safeboxByAccount(txs) {
+  const by = new Map();
+  for (const t of safeboxRows(txs)) {
+    const v = by.get(t.account_id) ?? { account_id: t.account_id, amount: 0, count: 0, last: t.occurred_at };
+    v.amount -= t.amount; v.count += 1;
+    if (Date.parse(t.occurred_at) > Date.parse(v.last)) v.last = t.occurred_at;
+    by.set(t.account_id, v);
+  }
+  return [...by.values()].sort((x, y) => y.amount - x.amount);
+}
+
 /* ---------- 적금 계산 (청년미래적금처럼 정부 기여금이 붙는 적금) ---------- */
 // plan: { start: "YYYY-MM-DD" 가입일, months: 기간(개월), rate: 적금 금리(%), match: 기여금 비율(%) }
 // 엑셀 계산기와 같은 방식: 이자는 단리(일수/365 × 금액 × 금리). 기여금 = 입금액 × 비율, 입금한 다음 달 15일에 적립
@@ -671,6 +712,8 @@ export function inflowByCat(txs) {
     if (t.planned) continue;
     if (t.kind === "income") out[t.category_id ?? "none"] = (out[t.category_id ?? "none"] ?? 0) + t.amount;
     else if (t.kind === "saving" && t.amount < 0) out[t.category_id ?? "none"] = (out[t.category_id ?? "none"] ?? 0) - t.amount;
+    // monthSummary 와 같은 잣대: 세이프박스에서 도로 꺼낸 돈은 모은 돈에서 뺀다
+    else if (t.kind === "saving" && isSafebox(t)) out[t.category_id ?? "none"] = (out[t.category_id ?? "none"] ?? 0) - t.amount;
   }
   return out;
 }

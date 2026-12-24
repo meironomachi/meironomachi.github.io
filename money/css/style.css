@@ -480,6 +480,32 @@ details.cat-section .cat-rows { margin-bottom: 12px; }
 .debt-edit .field.full { grid-column: 1 / -1; }
 .closed-debts { margin-bottom: 20px; }
 
+/* 계좌 화면의 갈래 단추 (통장 / 세이프박스) */
+.acc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.acc-tabs a { border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px;
+  font-size: 13px; color: var(--muted-fg); text-decoration: none; background: var(--card); }
+.acc-tabs a:hover { border-color: var(--primary); color: var(--primary); }
+.acc-tabs a.on { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); font-weight: 600; }
+
+/* 세이프박스 */
+.sbox-what, .sbox-fix, .sbox-list { padding: 18px 20px; margin-bottom: 16px; display: grid; gap: 8px; }
+.sbox-what h3, .sbox-fix h3 { margin: 0; font-size: 15px; }
+.sbox-what p, .sbox-fix p { margin: 0; }
+.sbox-fix { border-color: var(--warn); }
+.sbox-fix .btn { justify-self: start; margin-top: 4px; }
+.sbox-accs { margin-bottom: 16px; }
+.sbox-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.sbox-rows li { display: grid; grid-template-columns: 46px 1fr auto; align-items: baseline; gap: 10px;
+  padding: 7px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.sbox-rows li:first-child { border-top: 0; }
+.sbox-d { color: var(--muted-fg); font-variant-numeric: tabular-nums; }
+.sbox-p { overflow-wrap: anywhere; }
+.sbox-warn { font-style: normal; font-size: 11px; font-weight: 700; color: var(--warn);
+  border: 1px solid var(--warn); border-radius: 999px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
+.sbox-rows b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sbox-rows b.in { color: var(--income); }
+.sbox-rows b.out { color: var(--muted-fg); }
+
 /* 예산 달 고르기 */
 .budget-months { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .budget-months a { border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px;

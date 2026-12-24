@@ -1,11 +1,11 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231934";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612240157";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
-  isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, dailyFlow, debtStatus, frequentEntries,
+  isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxMiscounted, safeboxByAccount, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612231934";
+} from "./money.js?v=202612240157";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -779,7 +779,8 @@ async function txDialog(tx) {
 }
 
 /* ---------- 계좌 ---------- */
-async function renderAccounts() {
+async function renderAccounts(params) {
+  if (params?.get("t") === "safebox") return await renderSafebox();
   document.title = "계좌 — $TDL";
   app.innerHTML = shell("/accounts", loading());
   bindShell();
@@ -803,7 +804,8 @@ async function renderAccounts() {
     const last = dep.map((t) => t.occurred_at).sort().at(-1);
     return dep.length ? `적금 · '${a.saving_match}' 입금 ${dep.length}건 반영 (마지막 ${kstDay(last).replaceAll("-", ".")})` : `적금 · '${a.saving_match}' 이름으로 나간 내역이 아직 없어요`;
   };
-  fill(`<p class="total-balance"><span class="muted">모든 계좌</span><b>${won(sum)}</b>${plannedSum ? `<span class="planned-note small">예정까지 더하면 ${won(sum + plannedSum)}</span>` : ""}</p>
+  fill(`${accTabs("")}
+    <p class="total-balance"><span class="muted">모든 계좌</span><b>${won(sum)}</b>${plannedSum ? `<span class="planned-note small">예정까지 더하면 ${won(sum + plannedSum)}</span>` : ""}</p>
     <ul class="accounts">${base.accounts.map((a) => {
       const li = lastImport(a.id);
       return `<li class="paper" data-id="${a.id}">
@@ -858,6 +860,64 @@ async function renderAccounts() {
     const { error } = await sb.from("money_accounts").insert({ bank: f.bank.value, name: f.name.value.trim(), opening_balance: parseAmount(f.opening.value) ?? 0, sort: base.accounts.length });
     if (error) { toast("추가하지 못했습니다.", "error"); return; }
     toast("계좌를 추가했습니다"); rerender();
+  };
+}
+
+/* ---------- 세이프박스 (통장 안의 저금통) ---------- */
+/** 계좌 화면의 갈래 단추. cur 는 "" (통장) 또는 "safebox" */
+const accTabs = (cur) => `<nav class="acc-tabs">
+  <a class="${cur ? "" : "on"}" href="#/accounts"${cur ? "" : ' aria-current="page"'}>통장</a>
+  <a class="${cur === "safebox" ? "on" : ""}" href="#/accounts?t=safebox"${cur === "safebox" ? ' aria-current="page"' : ""}>세이프박스</a>
+</nav>`;
+
+async function renderSafebox() {
+  document.title = "세이프박스 — $TDL";
+  app.innerHTML = shell("/accounts", loading());
+  bindShell();
+  const all = await selectAll(() => sb.from("money_transactions").select("id, account_id, amount, occurred_at, kind, place, tx_type, memo, planned"));
+  const rows = safeboxRows(all);
+  const bad = safeboxMiscounted(all);
+  const byAcc = safeboxByAccount(all);
+  const d = (x) => kstDay(x).replaceAll("-", ".").slice(5);
+  const accName = (id) => accOf(id)?.name ?? "(지운 계좌)";
+  fill(`${accTabs("safebox")}
+    <p class="total-balance"><span class="muted">세이프박스에 모인 돈</span><b>${won(safeboxBalance(all))}</b>
+      <span class="planned-note small">넣은 돈에서 꺼낸 돈을 뺀 금액입니다</span></p>
+    <section class="paper sbox-what">
+      <h3>세이프박스는 지출이 아닙니다</h3>
+      <p class="muted small">카카오뱅크 세이프박스는 통장 안의 저금통이라, 돈이 밖으로 나간 것이 아니라
+        같은 통장 안에서 자리만 옮긴 것입니다. 그래서 이번 달 지출·수입 합계에서는 빼고,
+        저축으로 셈합니다. 도로 꺼낸 돈은 모은 돈에서 뺍니다.</p>
+    </section>
+    ${bad.length ? `<section class="paper sbox-fix">
+      <h3>지출·수입에 섞여 있는 ${bad.length}건</h3>
+      <p class="muted small">예전에 가져온 내역입니다. 눌러서 저축으로 고치면 이번 달 합계에서 빠집니다.</p>
+      <button class="btn primary sm" id="sbox-fix" type="button">${bad.length}건 저축으로 고치기</button>
+    </section>` : ""}
+    ${byAcc.length ? `<ul class="accounts sbox-accs">${byAcc.map((x) => `<li class="paper">
+      <div class="acc-head"><span class="bank b-${accOf(x.account_id)?.bank ?? "cash"}">${esc(BANKS.find((b) => b.id === accOf(x.account_id)?.bank)?.name ?? "")}</span><b>${esc(accName(x.account_id))}</b></div>
+      <p class="acc-bal">${won(x.amount)}</p>
+      <p class="muted small">오간 내역 ${x.count}건 · 마지막 ${kstDay(x.last).replaceAll("-", ".")}</p>
+    </li>`).join("")}</ul>` : ""}
+    ${rows.length ? `<section class="paper sbox-list">
+      <div class="section-head"><h3>오간 내역</h3><span class="muted small">${rows.length}건</span></div>
+      <ul class="sbox-rows">${rows.map((t) => `<li>
+        <span class="sbox-d">${d(t.occurred_at)}</span>
+        <span class="sbox-p">${esc(accName(t.account_id))}${t.kind === "expense" || t.kind === "income" ? ' <em class="sbox-warn">지출·수입에 섞임</em>' : ""}</span>
+        <b class="${t.amount < 0 ? "in" : "out"}">${t.amount < 0 ? `넣음 ${won(-t.amount)}` : `꺼냄 ${won(t.amount)}`}</b>
+      </li>`).join("")}</ul>
+    </section>` : `<p class="empty-hint">아직 세이프박스로 오간 내역이 없습니다. 거래내역 파일을 가져오면 '세이프박스'라고 적힌 줄을 여기로 모읍니다.</p>`}`);
+  const fix = $("#sbox-fix");
+  if (fix) fix.onclick = async () => {
+    fix.disabled = true;
+    const cat = base.categories.find((c) => c.name === "저축")?.id ?? null;
+    for (let i = 0; i < bad.length; i += 100) {
+      const { error } = await sb.from("money_transactions")
+        .update({ kind: "saving", category_id: cat }).in("id", bad.slice(i, i + 100).map((t) => t.id));
+      if (error) { fix.disabled = false; toast("고치지 못했습니다. 다시 해 주십시오.", "error"); return; }
+    }
+    toast(`${bad.length}건을 저축으로 고쳤습니다`);
+    rerender();
   };
 }
 
@@ -1413,7 +1473,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612231934");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612240157");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
@@ -1717,7 +1777,7 @@ async function route() {
   try {
     await loadBase();
     if (path === "/list") return await renderList(params);
-    if (path === "/accounts") return await renderAccounts();
+    if (path === "/accounts") return await renderAccounts(params);
     if (path === "/budget") return await renderBudget(params);
     if (path === "/import") return await renderImport();
     if (path === "/saving") return await renderSaving(params);
