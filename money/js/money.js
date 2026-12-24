@@ -324,6 +324,12 @@ export function classify(t, rules, categories) {
   return { kind: "expense", category_id: null };
 }
 
+/** 합계를 낼 때 쓰는 종류. 세이프박스 줄은 저장된 종류가 무엇이든 늘 이렇게 본다.
+ *  예전에 지출로 들어간 내역을 고쳐 쓰지 않고도 합계가 맞게 하기 위해서다.
+ *  (저장된 값을 한꺼번에 바꾸면 되돌리기 어렵고, 손으로 정한 분류까지 덮어쓴다) */
+export const effectiveKind = (t) =>
+  isSafeboxInterest(t) ? "income" : isSafebox(t) ? "saving" : t.kind;
+
 /* ---------- 취소·이체·겹침 ---------- */
 /** 예정 내역(아직 실제로 오가지 않은 돈)은 합계·잔액·짝 찾기에서 뺌 */
 // 합계·잔액에 들어가는 내역. 예정 내역과 전월 이월금 줄은 뺀다
@@ -369,12 +375,13 @@ export function monthSummary(txs) {
   const byCat = {};
   for (const t of txs) {
     if (t.planned) continue;
-    if (t.kind === "income") income += t.amount;
-    else if (t.kind === "expense") { expense += -t.amount; const k = t.category_id ?? "none"; byCat[k] = (byCat[k] ?? 0) + -t.amount; }
+    const kind = effectiveKind(t);
+    if (kind === "income") income += t.amount;
+    else if (kind === "expense") { expense += -t.amount; const k = t.category_id ?? "none"; byCat[k] = (byCat[k] ?? 0) + -t.amount; }
     // 적금 계좌로 들어온 쪽(+)은 짝으로 또 적히므로 빼고 셈한다.
     // 세이프박스는 같은 통장 안에서 오가니, 도로 꺼낸 돈(+)은 모은 돈에서 뺀다.
-    else if (t.kind === "saving" && t.amount < 0) saving += -t.amount;
-    else if (t.kind === "saving" && isSafebox(t)) saving -= t.amount;
+    else if (kind === "saving" && t.amount < 0) saving += -t.amount;
+    else if (kind === "saving" && isSafebox(t)) saving -= t.amount;
   }
   return { income, expense, net: income - expense, saving, byCat };
 }
@@ -653,8 +660,9 @@ export function dailyFlow(txs, month, today) {
     if (t.planned) continue;
     const d = days[Number(kstDay(t.occurred_at).slice(8, 10)) - 1];
     if (!d || !kstDay(t.occurred_at).startsWith(month)) continue;
-    if (t.kind === "expense") d.out -= t.amount;
-    else if (t.kind === "income") d.in += t.amount;
+    const kind = effectiveKind(t);
+    if (kind === "expense") d.out -= t.amount;
+    else if (kind === "income") d.in += t.amount;
   }
   return days;
 }
@@ -687,7 +695,7 @@ export function debtStatus(debt, payments, today, txs = []) {
 export function frequentEntries(txs, limit = 6) {
   const count = new Map();
   for (const t of txs) {
-    if (!t.place || t.kind !== "expense" || t.planned) continue;
+    if (!t.place || effectiveKind(t) !== "expense" || t.planned) continue;
     const k = `${t.place}|${t.category_id ?? ""}`;
     const c = count.get(k) ?? { place: t.place, category_id: t.category_id, amount: -t.amount, n: 0 };
     c.n++; count.set(k, c);
@@ -738,10 +746,11 @@ export function inflowByCat(txs) {
   const out = {};
   for (const t of txs) {
     if (t.planned) continue;
-    if (t.kind === "income") out[t.category_id ?? "none"] = (out[t.category_id ?? "none"] ?? 0) + t.amount;
-    else if (t.kind === "saving" && t.amount < 0) out[t.category_id ?? "none"] = (out[t.category_id ?? "none"] ?? 0) - t.amount;
+    const kind = effectiveKind(t);
+    if (kind === "income") out[t.category_id ?? "none"] = (out[t.category_id ?? "none"] ?? 0) + t.amount;
+    else if (kind === "saving" && t.amount < 0) out[t.category_id ?? "none"] = (out[t.category_id ?? "none"] ?? 0) - t.amount;
     // monthSummary 와 같은 잣대: 세이프박스에서 도로 꺼낸 돈은 모은 돈에서 뺀다
-    else if (t.kind === "saving" && isSafebox(t)) out[t.category_id ?? "none"] = (out[t.category_id ?? "none"] ?? 0) - t.amount;
+    else if (kind === "saving" && isSafebox(t)) out[t.category_id ?? "none"] = (out[t.category_id ?? "none"] ?? 0) - t.amount;
   }
   return out;
 }

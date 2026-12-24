@@ -1,11 +1,11 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612240358";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612240409";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
-  isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxByAccount, safeboxInterestRows, safeboxInterestTotal, safeboxFixes, dailyFlow, debtStatus, frequentEntries,
+  isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxByAccount, safeboxInterestRows, safeboxInterestTotal, effectiveKind, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612240358";
+} from "./money.js?v=202612240409";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -209,7 +209,7 @@ function renderLogin() {
 function plannedSection(txs) {
   const list = txs.filter((t) => t.planned);
   if (!list.length) return "";
-  const inn = list.filter((t) => t.amount > 0 && t.kind === "income").reduce((s, t) => s + t.amount, 0);
+  const inn = list.filter((t) => t.amount > 0 && effectiveKind(t) === "income").reduce((s, t) => s + t.amount, 0);
   const out = list.filter((t) => t.amount < 0).reduce((s, t) => s - t.amount, 0);
   return `<section class="paper planned-card"><div class="section-head"><h3>예정</h3><span class="muted small">${inn ? `들어올 돈 ${won(inn)}` : ""}${inn && out ? " · " : ""}${out ? `나갈 돈 ${won(out)}` : ""} · 합계·잔액에 아직 안 넣음</span></div>
     <ul class="tx-list">${list.sort((a, b) => a.occurred_at.localeCompare(b.occurred_at)).map(txRow).join("")}</ul></section>`;
@@ -288,7 +288,7 @@ async function renderMonth(params) {
   const none = s.byCat.none ?? 0;
   // 수입·저축 목표와 이 달의 고정 항목
   const inflow = inflowByCat(txs), prevInflow = inflowByCat(prev);
-  const incomeNone = txs.filter((t) => t.kind === "income" && !t.category_id && !t.planned).reduce((sum, t) => sum + t.amount, 0);
+  const incomeNone = txs.filter((t) => effectiveKind(t) === "income" && !t.category_id && !t.planned).reduce((sum, t) => sum + t.amount, 0);
   const incomeRows = base.categories.filter((c) => c.kind === "income")
     .map((c) => ({ c, amt: inflow[c.id] ?? 0, before: prevInflow[c.id] ?? 0, budget: bud(c.id) }))
     .filter((r) => r.amt || r.budget).sort((a, b) => b.amt - a.amt);
@@ -501,26 +501,28 @@ document.addEventListener("toggle", (e) => {
 /* ---------- 내역 ---------- */
 function txRow(t) {
   const c = catOf(t.category_id), a = accOf(t.account_id);
+  // 합계와 같은 잣대로 보여 준다. 저장된 종류가 '지출' 이어도 세이프박스는 저축으로 적힌다
+  const kind = effectiveKind(t);
   // 전월 이월금은 저절로 적히고 저절로 맞춰지는 줄이라 누르지 못하게 한다
   if (t.kind === "carry") return `<li><div class="tx tx-carry">
     <span class="tx-cat carry-cat">이월</span>
     <span class="tx-main"><b>전월 이월금</b><span class="muted small">${esc(a?.name ?? "")} · 지난달 말 잔액</span></span>
     <span class="tx-amt carry">${won(t.amount)}</span>
   </div></li>`;
-  const title = t.place || c?.name || t.tx_type || kindName(t.kind);
-  const tag = (t.planned ? '<span class="tag planned">예정</span>' : "") + (t.recurring_id ? '<span class="tag fixed">고정</span>' : "") + (t.kind === "expense" || t.kind === "income" ? "" : `<span class="tag ${t.kind}">${kindName(t.kind)}</span>`);
+  const title = t.place || c?.name || t.tx_type || kindName(kind);
+  const tag = (t.planned ? '<span class="tag planned">예정</span>' : "") + (t.recurring_id ? '<span class="tag fixed">고정</span>' : "") + (kind === "expense" || kind === "income" ? "" : `<span class="tag ${kind}">${kindName(kind)}</span>`);
   return `<li><button type="button" class="tx${t.planned ? " is-planned" : ""}" data-tx="${t.id}">
     <span class="tx-check" aria-hidden="true"></span>
-    <span class="tx-cat" style="--c:${c?.color ?? "var(--border)"}">${esc(c?.name ?? "분류 없음")}</span>
+    <span class="tx-cat" style="--c:${(kind === t.kind ? c : null)?.color ?? "var(--border)"}">${esc(kind === t.kind ? (c?.name ?? "분류 없음") : kindName(kind))}</span>
     <span class="tx-main"><b>${esc(title)}</b><span class="muted small">${t.planned ? `${kstDay(t.occurred_at).slice(5).replace("-", ".")} ` : ""}${kstTime(t.occurred_at)} · ${esc(a?.name ?? "")}${t.memo ? ` · ${esc(t.memo)}` : ""}${t.source === "manual" ? " · 직접 입력" : ""}</span></span>
-    <span class="tx-amt ${t.kind}">${tag}${signedWon(t.amount)}</span>
+    <span class="tx-amt ${kind}">${tag}${signedWon(t.amount)}</span>
   </button></li>`;
 }
 function txList(txs) {
   const days = [...new Set(txs.map((t) => kstDay(t.occurred_at)))];
   return days.map((d) => {
     const list = txs.filter((t) => kstDay(t.occurred_at) === d);
-    const out = list.filter((t) => t.kind === "expense" && !t.planned).reduce((s, t) => s - t.amount, 0);
+    const out = list.filter((t) => effectiveKind(t) === "expense" && !t.planned).reduce((s, t) => s - t.amount, 0);
     return `<div class="day"><h4>${dayLabel(d)}${out ? `<span>지출 ${won(out)}</span>` : ""}</h4><ul class="tx-list">${list.map(txRow).join("")}</ul></div>`;
   }).join("");
 }
@@ -561,7 +563,7 @@ async function renderList(params) {
     const list = txs.filter((t) => (!q || `${t.place} ${t.memo} ${t.tx_type}`.toLowerCase().includes(q)) && (!acc || t.account_id === acc)
       && (!cat || (cat === "none" ? !t.category_id && t.kind === (kind || "expense") : t.category_id === cat)) && (!kind || t.kind === kind));
     const real = list.filter(isReal), plannedN = list.filter((t) => t.planned).length;
-    const out = real.filter((t) => t.kind === "expense").reduce((s, t) => s - t.amount, 0), inc = real.filter((t) => t.kind === "income").reduce((s, t) => s + t.amount, 0);
+    const out = real.filter((t) => effectiveKind(t) === "expense").reduce((s, t) => s - t.amount, 0), inc = real.filter((t) => effectiveKind(t) === "income").reduce((s, t) => s + t.amount, 0);
     $("#count").textContent = `${real.length}건 · 지출 ${won(out)} · 수입 ${won(inc)}${plannedN ? ` · 예정 ${plannedN}건(합계 제외)` : ""}`;
     $("#rows").innerHTML = list.length ? txList(list) : '<p class="empty">내역이 없습니다.</p>';
     visible = list;
@@ -876,8 +878,6 @@ async function renderSafebox() {
   bindShell();
   const all = await selectAll(() => sb.from("money_transactions").select("id, account_id, amount, occurred_at, kind, place, tx_type, memo, planned"));
   const rows = safeboxRows(all);
-  const fixes = safeboxFixes(all);
-  const bad = [...fixes.toSaving, ...fixes.toIncome];
   const byAcc = safeboxByAccount(all);
   const interest = safeboxInterestRows(all);
   const interestSum = safeboxInterestTotal(all);
@@ -892,17 +892,14 @@ async function renderSafebox() {
         같은 통장 안에서 자리만 옮긴 것입니다. 그래서 이번 달 지출·수입 합계에서는 빼고,
         저축으로 셈합니다. 도로 꺼낸 돈은 모은 돈에서 뺍니다.
         다만 <b>이자는 꺼낸 돈이 아닙니다</b>. 새로 생긴 돈이라 수입으로 셈하고, 모인 돈에서 빼지 않습니다.</p>
+      <p class="muted small">예전에 가져와 지출로 저장돼 있는 줄이 있어도 그대로 둡니다.
+        합계를 낼 때마다 세이프박스 줄을 다시 보고 빼므로, 저장된 내역을 건드리지 않아도 숫자는 맞습니다.</p>
     </section>
     ${interest.length ? `<section class="paper sbox-int">
       <div class="section-head"><h3>이자로 받은 돈</h3><b class="in">${won(interestSum)}</b></div>
       <p class="muted small">${interest.length}건 · 마지막 ${kstDay(interest[0].occurred_at).replaceAll("-", ".")} · 수입으로 셈합니다</p>
     </section>` : ""}
-    ${bad.length ? `<section class="paper sbox-fix">
-      <h3>종류가 잘못 들어가 있는 ${bad.length}건</h3>
-      <p class="muted small">예전에 가져온 내역입니다. 눌러서 고치면 이번 달 합계가 바로잡힙니다.
-        ${fixes.toSaving.length ? `오간 돈 ${fixes.toSaving.length}건은 저축으로` : ""}${fixes.toSaving.length && fixes.toIncome.length ? ", " : ""}${fixes.toIncome.length ? `이자 ${fixes.toIncome.length}건은 수입으로` : ""} 바꿉니다.</p>
-      <button class="btn primary sm" id="sbox-fix" type="button">${bad.length}건 고치기</button>
-    </section>` : ""}
+
     ${byAcc.length ? `<ul class="accounts sbox-accs">${byAcc.map((x) => `<li class="paper">
       <div class="acc-head"><span class="bank b-${accOf(x.account_id)?.bank ?? "cash"}">${esc(BANKS.find((b) => b.id === accOf(x.account_id)?.bank)?.name ?? "")}</span><b>${esc(accName(x.account_id))}</b></div>
       <p class="acc-bal">${won(x.amount)}</p>
@@ -912,24 +909,10 @@ async function renderSafebox() {
       <div class="section-head"><h3>오간 내역</h3><span class="muted small">${rows.length}건</span></div>
       <ul class="sbox-rows">${rows.map((t) => `<li>
         <span class="sbox-d">${d(t.occurred_at)}</span>
-        <span class="sbox-p">${esc(accName(t.account_id))}${fixes.toSaving.includes(t) ? ' <em class="sbox-warn">지출·수입에 섞임</em>' : ""}</span>
+        <span class="sbox-p">${esc(accName(t.account_id))}</span>
         <b class="${t.amount < 0 ? "in" : "out"}">${t.amount < 0 ? `넣음 ${won(-t.amount)}` : `꺼냄 ${won(t.amount)}`}</b>
       </li>`).join("")}</ul>
     </section>` : `<p class="empty-hint">아직 세이프박스로 오간 내역이 없습니다. 거래내역 파일을 가져오면 '세이프박스'라고 적힌 줄을 여기로 모읍니다.</p>`}`);
-  const fix = $("#sbox-fix");
-  if (fix) fix.onclick = async () => {
-    fix.disabled = true;
-    const catOfName = (n) => base.categories.find((c) => c.name === n)?.id ?? null;
-    for (const [list, kind, cat] of [[fixes.toSaving, "saving", catOfName("저축")], [fixes.toIncome, "income", catOfName("기타 수입")]]) {
-      for (let i = 0; i < list.length; i += 100) {
-        const { error } = await sb.from("money_transactions")
-          .update({ kind, category_id: cat }).in("id", list.slice(i, i + 100).map((t) => t.id));
-        if (error) { fix.disabled = false; toast("고치지 못했습니다. 다시 해 주십시오.", "error"); return; }
-      }
-    }
-    toast(`${bad.length}건을 고쳤습니다`);
-    rerender();
-  };
 }
 
 /* ---------- 적금 계산 ---------- */
@@ -1484,7 +1467,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612240358");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612240409");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
@@ -1729,7 +1712,7 @@ async function previewImport(box, accountId, items) {
   for (const pair of transfers) { const pid = crypto.randomUUID(); for (const t of pair) { t.kind = "transfer"; t.category_id = transferCat; t.pair_id = pid; } }
 
   const show = fresh.slice().sort((a, b) => b.occurred_at.localeCompare(a.occurred_at));
-  const tag = (t) => (t.kind === "expense" || t.kind === "income" ? "" : `<span class="tag ${t.kind}">${kindName(t.kind)}</span>`);
+  const tag = (t) => { const k = effectiveKind(t); return k === "expense" || k === "income" ? "" : `<span class="tag ${k}">${kindName(k)}</span>`; };
   box.innerHTML = `<section class="paper import-card">
     <h3>미리보기</h3>
     <ul class="import-stats">
@@ -1742,7 +1725,7 @@ async function previewImport(box, accountId, items) {
     </ul>
     ${show.length ? `<div class="table-scroll"><table class="import-table"><thead><tr><th>날짜</th><th>어디서</th><th>거래구분</th><th>분류</th><th class="r">금액</th></tr></thead><tbody>
       ${show.slice(0, 80).map((t) => `<tr><td>${kstDay(t.occurred_at).slice(5).replace("-", ".")} ${kstTime(t.occurred_at)}</td><td>${esc(t.place)}</td><td class="muted">${esc(t.tx_type)}</td>
-        <td>${tag(t)}${t.kind === "expense" || t.kind === "income" ? esc(catOf(t.category_id)?.name ?? "분류 없음") : ""}</td><td class="r ${t.kind}">${signedWon(t.amount)}</td></tr>`).join("")}
+        <td>${tag(t)}${effectiveKind(t) === "expense" || effectiveKind(t) === "income" ? esc(catOf(t.category_id)?.name ?? "분류 없음") : ""}</td><td class="r ${effectiveKind(t)}">${signedWon(t.amount)}</td></tr>`).join("")}
     </tbody></table></div>${show.length > 80 ? `<p class="muted small">외 ${show.length - 80}건</p>` : ""}` : ""}
     <p class="muted small">분류 없는 내역은 저장한 뒤 내역 화면에서 한 번 분류해 두면, 다음부터 같은 곳은 자동으로 분류됩니다.</p>
     ${fixes.length ? `<p class="muted small">이미 있는 내역 ${fixes.length}건은 거래 상대를 이번에 읽은 대로 고칩니다. (예: ${esc(fixes.slice(0, 3).map((f) => f.place).join(", "))})</p>` : ""}

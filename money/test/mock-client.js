@@ -50,7 +50,8 @@ const db = {
     tx({ account_id: "a-kakao", occurred_at: at("2026-09-11T12:00"), amount: -20000, category_id: cid("카페"), place: "카페" }),
     tx({ account_id: "a-kakao", occurred_at: at("2026-09-01T07:00"), amount: 300000, kind: "income", category_id: cid("용돈"), place: "엄마" }),
     // 세이프박스(통장 안의 저금통): 넣은 쪽·꺼낸 쪽, 그리고 예전에 지출로 잘못 들어간 줄 하나
-    tx({ account_id: "a-kakao", occurred_at: at("2026-10-02T09:10"), amount: -200000, kind: "saving", category_id: cid("저축"), source: "import", import_key: "sb1", tx_type: "이체", place: "세이프박스" }),
+    // 일부러 지출로 저장해 둔 줄 — 고치지 않아도 지출 합계에 들어가면 안 된다
+    tx({ account_id: "a-kakao", occurred_at: at("2026-10-02T09:10"), amount: -200000, kind: "expense", category_id: cid("기타"), source: "import", import_key: "sb1", tx_type: "이체", place: "세이프박스" }),
     tx({ account_id: "a-kakao", occurred_at: at("2026-10-18T14:20"), amount: 50000, kind: "saving", category_id: cid("저축"), source: "import", import_key: "sb2", tx_type: "이체", place: "세이프박스" }),
     tx({ account_id: "a-kakao", occurred_at: at("2026-09-05T09:00"), amount: -100000, source: "import", import_key: "sb3", tx_type: "이체", place: "세이프박스" }),
     // 세이프박스 이자: 입출금통장으로 들어오면서 '세이프박스' 가 같이 적힌다. 꺼낸 돈이 아니다
