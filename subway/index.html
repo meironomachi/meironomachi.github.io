@@ -185,6 +185,7 @@ h1 .home-link:hover{color:var(--ink)}
 #stage.rt .st circle.rc0{stroke:#D6282F}
 #stage.rt .st circle.rc1,#stage.rt .st circle.rc2{stroke:#0052A4}
 .sign.rsm{background:#fff;color:#111;border:1px solid #cfcfcf;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.14);font-family:JihacheolR,Jihacheol,sans-serif;overflow:hidden}
+.sign.rsm.ko{font-family:KorailOld,KorailNew,sans-serif} /* 일산선: 양식은 같고 글꼴만 옛 코레일체 */
 .sign.rsm .rtop{display:flex;align-items:center;gap:14px;padding:16px 18px 12px}
 .sign.rsm .rno{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c);color:var(--t);display:flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:-.03em}
 .sign.rsm .rno.long{width:auto;min-width:46px;padding:0 8px;border-radius:23px;box-sizing:border-box}
@@ -570,8 +571,10 @@ const enOf=(n,l)=>{const a=SIGNS[n]||[];const x=a.find(s=>s.l===l&&s.en)||a.find
 // 레트로용 옛 부역명: 개업 때 붙어 있었거나 2005년 전에 처음 붙은 것(서울교통공사 역명 변경 이력 기준). '노선|역'은 그 노선만
 const RSUB={"2호선|구의": "광진구청", "강변": "동서울터미널", "2호선|잠실": "송파구청", "8호선|잠실": "송파구청", "삼성": "무역센터", "교대": "법원·검찰청", "서울대입구": "관악구청", "2호선|대림": "구로구청", "충정로": "경기대입구", "3호선|양재": "서초구청", "회현": "남대문시장", "4호선|이수": "이수", "한성대입구": "한성대입구", "신정": "은행정", "올림픽공원": "한국체육대학", "오목교": "목동운동장앞", "서대문": "강북삼성병원", "광화문": "세종문화회관", "5호선|종로3가": "탑골공원", "5호선|군자": "능동", "아차산": "어린이대공원후문", "광나루": "장신대", "5호선|천호": "풍납토성", "굽은다리": "강동구민회관앞", "6호선|효창공원앞": "용산구청", "새절": "신사", "증산": "명지대앞", "광흥창": "서강", "대흥": "서강대앞", "안암": "고대병원앞", "고려대": "종암", "월곡": "동덕여대", "상월곡": "한국과학기술연구원", "화랑대": "서울여대입구", "공릉": "서울산업대입구", "남성": "총신대입구", "상도": "중앙대앞", "어린이대공원": "세종대", "숭실대입구": "살피재", "몽촌토성": "평화의문", "죽전": "단국대학"};
 const rSub=(name,s)=>RSUB[s.l+'|'+name]||RSUB[name]||'';
-const retroSM=(name,s0)=>{const s=s0.l==='1호선'?{...s0,c:RED1}:s0;const sub=rSub(name,s);const no=s.no||s.l.replace(/호선.*/,'');const go=a=>a.map(n=>`<button class="go" data-go="${esc(n)}">${esc(oName(n,s.l))}</button>`).join(' · ');const on=oName(name,s.l),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);
-  return `<div class="sign rsm" style="--c:${s.c};--t:${ink(s.c)}"><div class="rtop"><span class="rno${no.length>3?' long':''}">${esc(no)}</span><span class="rnmw"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</span></div><div class="rbar"><span>${s.prev.length?'◀ '+go(s.prev):''}</span><span>${s.next.length?go(s.next)+' ▶':''}</span></div>${oXp(s)}</div>`};
+// 1호선 색이 빨강에서 남색으로 바뀐 뒤(2000년) 문을 연 1호선 역: 빨간 역명판을 단 적이 없다. 동묘앞 1호선은 2005.12.
+const NORED=new Set(['동묘앞']);
+const retroSM=(name,s0)=>{const s=s0.l==='1호선'&&!NORED.has(name)?{...s0,c:RED1}:s0;const sub=rSub(name,s);const no=s.no||s.l.replace(/호선.*/,'');const go=a=>a.map(n=>`<button class="go" data-go="${esc(n)}">${esc(oName(n,s.l))}</button>`).join(' · ');const on=oName(name,s.l),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);
+  return `<div class="sign rsm${s.op==='kr'?' ko':''}" style="--c:${s.c};--t:${ink(s.c)}"><div class="rtop"><span class="rno${no.length>3?' long':''}">${esc(no)}</span><span class="rnmw"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</span></div><div class="rbar"><span>${s.prev.length?'◀ '+go(s.prev):''}</span><span>${s.next.length?go(s.next)+' ▶':''}</span></div>${oXp(s)}</div>`};
 // 서울교통공사 옛 양식 역명판을 단 적이 없는 역(2005년 이후 개통): 레트로에서도 지금 역명판.
 // 3호선 오금(2010)과 5호선 오금(1996)처럼 노선마다 개통 때가 다르므로 '노선|역' 으로 적는다.
 // 9호선(2009~)은 위에서 통째로 뺀다.
