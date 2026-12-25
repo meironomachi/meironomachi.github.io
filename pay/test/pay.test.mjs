@@ -68,6 +68,21 @@ test("세금: 3.3%, 4대보험, 없음", () => {
   assert.equal(by["근로소득세"] % 10, 0);
 });
 
+test("원천징수: 2026년 12월까지 3.3%, 2027년 1월부터 2.2%", async () => {
+  const { taxName } = await import("../js/pay.js");
+  const month = (m, place = cafe) => monthSummary([], [place], m, [{ place_id: place.id, month: m, gross: 1000000, net: null }]).byPlace[0];
+  assert.equal(month("2026-12").deducted, 33000);
+  assert.equal(month("2027-01").deducted, 22000);
+  assert.equal(month("2028-05").deducted, 22000);
+  assert.deepEqual(month("2027-01").deductions.map((x) => [x.name, x.amount]), [["소득세 (2%)", 20000], ["지방소득세 (0.2%)", 2000]]);
+  assert.deepEqual(month("2026-12").deductions.map((x) => x.name), ["소득세 (3%)", "지방소득세 (0.3%)"]);
+  // 일당으로 받는 곳도 같고, 4대보험은 그대로
+  const day = { id: "d", pay_kind: "daily", wage: 100000, tax_type: "biz33" };
+  assert.equal(monthSummary([{ place_id: "d", work_date: "2027-01-04", start_time: "00:00", end_time: "00:00" }], [day], "2027-01").deducted, 2200);
+  assert.equal(month("2026-12", pub).deducted, month("2027-01", pub).deducted);
+  assert.deepEqual([taxName("biz33", cafe, "2026-12"), taxName("biz33", cafe, "2027-01"), taxName("insured", pub, "2027-01")], ["3.3%", "2.2%", "4대보험"]);
+});
+
 test("한 달 합계와 전월 대비", () => {
   const shifts = [
     s("2026-10-05", "09:00", "18:00", "c", 60), s("2026-10-06", "09:00", "18:00", "c", 60),
@@ -181,8 +196,8 @@ test("보너스: 세전에 더하고 세금도 같이 매김", () => {
   const withB = monthSummary(shifts, [cafe], "2027-01", [], BONUS);
   assert.equal(withB.gross - without.gross, 50000);
   assert.equal(withB.byPlace[0].bonus, 50000);
-  // 3.3%라서 보너스에도 3.3%가 붙음
-  assert.equal(withB.deducted - without.deducted, Math.floor(50000 * 0.03 / 10) * 10 + Math.floor(50000 * 0.003 / 10) * 10);
+  // 2027년 1월이라 보너스에도 2.2%가 붙음
+  assert.equal(withB.deducted - without.deducted, 1000 + 100);
 
   // 근무가 하나도 없어도 보너스만으로 그 곳이 나옴
   const only = monthSummary([], [cafe], "2027-02", [], BONUS);

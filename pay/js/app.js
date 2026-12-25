@@ -1,9 +1,9 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231934";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612251348";
 import {
   MIN_WAGE_2026, RATES, TAX_TYPES, DAILY_TAX_TYPES, taxName, taxTypesOf, isDaily, NO_TIME, hasTime, won, hoursText, hoursShort, isDay, isMonth, shiftMonth, monthCells, dow,
   shiftPay, monthSummary, compare, dayTotals, weeklyPlan, weeklyPick, addDays, bonusWhen,
-} from "./pay.js?v=202612231934";
+} from "./pay.js?v=202612251348";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -138,7 +138,7 @@ function renderCalendar(params) {
   document.title = `${monthName(month)} — MEIROPAY`;
   if (!state.places.length) {
     app.innerHTML = shell("/", `<div class="paper notice"><h2>먼저 일하는 곳을 만들어 주십시오</h2>
-      <p>시급이나 일당, 세금 방식(3.3% · 4대보험 · 세금 없음)을 정해 두면, 달력에서 날짜를 눌러 근무를 적을 수 있습니다.</p>
+      <p>시급이나 일당, 세금 방식(원천징수 · 4대보험 · 세금 없음)을 정해 두면, 달력에서 날짜를 눌러 근무를 적을 수 있습니다.</p>
       <p style="margin-top:20px"><a class="btn primary" href="#/places?new=1">일하는 곳 만들기</a></p></div>`);
     bindShell();
     return;
@@ -216,7 +216,7 @@ function drawSummary(month) {
       </div>
     </section>
     ${cur.byPlace.map((x) => `<section class="paper place-card" style="--c:${x.place.color}">
-      <div class="pc-head"><h3><i></i>${esc(x.place.name)}</h3><span class="tax-badge">${taxName(x.place.tax_type, x.place)}</span></div>
+      <div class="pc-head"><h3><i></i>${esc(x.place.name)}</h3><span class="tax-badge">${taxName(x.place.tax_type, x.place, month)}</span></div>
       ${x.manual ? `<p class="manual-note">직접 적은 금액${x.manual.memo ? ` · ${esc(x.manual.memo)}` : ""}${x.shifts ? ` <span class="muted">(근무 ${x.shifts}번 기록은 계산에 안 씀)</span>` : ""}${x.bonusList.length ? ' <span class="muted">(보너스도 이 금액에 들어 있다고 보고 따로 더하지 않습니다)</span>' : ""}
         <button class="btn ghost sm" type="button" data-manual="${x.place.id}">고치기</button></p>`
         : `<p class="muted small" style="margin:2px 0 10px">${x.shifts ? `${x.days}일${x.minutes ? ` · ${hoursText(x.minutes)}` : ""}${x.night ? ` · 야간 ${hoursText(x.night)}` : ""}` : "근무 기록 없이 보너스만 있는 달입니다"}</p>`}
@@ -254,7 +254,7 @@ function monthDialog(month, placeId) {
         <label class="field">세전 금액<input class="input" name="gross" required inputmode="numeric" value="${m ? m.gross.toLocaleString("ko-KR") : ""}" placeholder="0"></label>
         <label class="field"><span>세후 금액 <span class="muted">(선택)</span></span><input class="input" name="net" inputmode="numeric" value="${m?.net != null ? m.net.toLocaleString("ko-KR") : ""}" placeholder="비우면 계산"></label>
       </div>
-      <p class="muted small" style="margin:-6px 0 0">세후를 비우면 ${esc(p.name)}의 세금 방식(${esc(taxName(p.tax_type, p))})대로 계산합니다.${isDaily(p) && p.tax_type === "insured" ? " 일용직 세금은 하루 단위라 한 달 금액으로는 정확히 계산할 수 없어서, 세후도 적어 주십시오." : ""}</p>
+      <p class="muted small" style="margin:-6px 0 0">세후를 비우면 ${esc(p.name)}의 세금 방식(${esc(taxName(p.tax_type, p, month))})대로 계산합니다.${isDaily(p) && p.tax_type === "insured" ? " 일용직 세금은 하루 단위라 한 달 금액으로는 정확히 계산할 수 없어서, 세후도 적어 주십시오." : ""}</p>
       <label class="field">메모<input class="input" name="memo" maxlength="80" value="${esc(m?.memo ?? "")}" placeholder="선택"></label>
       <div class="actions">${m ? '<button class="btn ghost danger" type="button" id="del-month">지우기</button><span class="spacer"></span>' : ""}<button class="btn ghost" type="button" value="cancel">취소</button><button class="btn primary" type="submit">저장</button></div>
     </form>`;

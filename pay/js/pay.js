@@ -11,22 +11,31 @@ export const RATES = {
   health: 0.03595, // 건강보험 7.19%의 절반
   care: 0.1314, // 장기요양보험: 건강보험료의 13.14%
   employment: 0.009, // 고용보험
-  biz: 0.03, // 사업소득 원천징수 3% (+ 지방소득세 0.3%)
+  biz: 0.03, // 사업소득 원천징수 3% (+ 지방소득세 0.3%), 2026년 12월까지
 };
+// 인적용역 사업소득 원천징수: 2027년 1월 1일 이후 지급분부터 3% → 2% (지방소득세까지 3.3% → 2.2%)
+export const BIZ_CUT = { from: "2027-01", biz: 0.02 };
+/** 그달(YYYY-MM)에 맞는 요율 */
+export const ratesFor = (month) => (month >= BIZ_CUT.from ? { ...RATES, biz: BIZ_CUT.biz } : RATES);
+const pct = (r) => `${+(r * 100).toFixed(2)}%`;
+/** 그달의 원천징수 이름: 3.3% 또는 2.2% */
+export const bizName = (month) => pct(ratesFor(month).biz * 1.1);
+const BIZ_LONG = "사업소득 원천징수 (2026년까지 3.3%, 2027년 1월부터 2.2%)";
 export const TAX_TYPES = [
-  { id: "biz33", name: "3.3%", long: "사업소득 3.3% (소득세 3% + 지방소득세 0.3%)" },
+  { id: "biz33", name: "원천징수", long: BIZ_LONG },
   { id: "insured", name: "4대보험", long: "4대보험 + 근로소득세 (간이세액 계산)" },
   { id: "none", name: "세금 없음", long: "떼는 것 없음" },
 ];
 // 일당으로 받는 곳(일용직)은 '4대보험' 자리에 일용근로소득세 + 고용보험
 export const DAILY_TAX_TYPES = [
-  { id: "biz33", name: "3.3%", long: "사업소득 3.3% (소득세 3% + 지방소득세 0.3%)" },
+  { id: "biz33", name: "원천징수", long: BIZ_LONG },
   { id: "insured", name: "일용직 세금", long: "일용근로소득세 (하루 15만 원 넘는 부분의 2.7%) + 고용보험 0.9%" },
   { id: "none", name: "세금 없음", long: "떼는 것 없음" },
 ];
 export const isDaily = (place) => place?.pay_kind === "daily";
 export const taxTypesOf = (place) => (isDaily(place) ? DAILY_TAX_TYPES : TAX_TYPES);
-export const taxName = (id, place = null) => taxTypesOf(place).find((t) => t.id === id)?.name ?? "";
+/** month를 주면 원천징수는 그달 세율(3.3% 또는 2.2%)로 보여 줌 */
+export const taxName = (id, place = null, month = "") => (id === "biz33" && month ? bizName(month) : null) ?? taxTypesOf(place).find((t) => t.id === id)?.name ?? "";
 export const NO_TIME = "00:00"; // 일당 근무에서 시각을 안 적으면 시작·끝 둘 다 00:00으로 저장
 export const hasTime = (s) => !(s.start_time === NO_TIME && s.end_time === NO_TIME);
 
@@ -144,8 +153,8 @@ export function incomeTaxMonthly(monthly, pensionMonthly = 0) {
 export function deductions(gross, taxType, rates = RATES) {
   const items = [];
   if (taxType === "biz33") {
-    const income = floor10(gross * rates.biz);
-    items.push({ name: "소득세 (3%)", amount: income }, { name: "지방소득세 (0.3%)", amount: floor10(income * 0.1) });
+    const income = floor10(Math.round(gross * rates.biz * 100) / 100);
+    items.push({ name: `소득세 (${pct(rates.biz)})`, amount: income }, { name: `지방소득세 (${pct(rates.biz * 0.1)})`, amount: floor10(income * 0.1) });
   } else if (taxType === "insured") {
     const pension = floor10(Math.min(gross, rates.pensionCap) * rates.pension);
     const health = floor10(gross * rates.health);
@@ -222,6 +231,7 @@ export function bonusWhen(b) {
  */
 export function monthSummary(shifts, places, month, manual = [], bonuses = []) {
   const inMonth = (d) => d.startsWith(`${month}-`);
+  const rates = ratesFor(month);
   const byPlace = places.map((place) => {
     const mine = shifts.filter((s) => s.place_id === place.id && inMonth(s.work_date));
     const pays = mine.map((s) => shiftPay(s, place));
@@ -240,11 +250,11 @@ export function monthSummary(shifts, places, month, manual = [], bonuses = []) {
       const gross = Number(m.gross) || 0;
       const ded = m.net !== null && m.net !== undefined && m.net !== ""
         ? { items: [{ name: "떼는 돈 (직접 적음)", amount: gross - Number(m.net) }], total: gross - Number(m.net) }
-        : deductions(gross, place.tax_type);
+        : deductions(gross, place.tax_type, rates);
       return { ...info, manual: m, bonus: 0, gross, deductions: ded.items, deducted: ded.total, net: gross - ded.total };
     }
     const gross = sum("total") + info.weekly + bonus;
-    const ded = isDaily(place) ? dailyDeductions(pays.map((p) => p.total), place.tax_type, RATES, bonus) : deductions(gross, place.tax_type);
+    const ded = isDaily(place) ? dailyDeductions(pays.map((p) => p.total), place.tax_type, rates, bonus) : deductions(gross, place.tax_type, rates);
     return { ...info, gross, deductions: ded.items, deducted: ded.total, net: gross - ded.total };
   }).filter((x) => x.shifts || x.weekly || x.manual || x.bonus);
   const total = (k) => byPlace.reduce((t, x) => t + x[k], 0);
