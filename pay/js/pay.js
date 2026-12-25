@@ -11,16 +11,17 @@ export const RATES = {
   health: 0.03595, // 건강보험 7.19%의 절반
   care: 0.1314, // 장기요양보험: 건강보험료의 13.14%
   employment: 0.009, // 고용보험
-  biz: 0.03, // 사업소득 원천징수 3% (+ 지방소득세 0.3%), 2026년 12월까지
+  biz: 0.03, // 사업소득 원천징수 3% (+ 지방소득세 0.3%), 2026년 11월 근무분까지
 };
-// 인적용역 사업소득 원천징수: 2027년 1월 1일 이후 지급분부터 3% → 2% (지방소득세까지 3.3% → 2.2%)
-export const BIZ_CUT = { from: "2027-01", biz: 0.02 };
-/** 그달(YYYY-MM)에 맞는 요율 */
+// 인적용역 사업소득 원천징수: 2027년 1월 1일 이후 지급분부터 3% → 2% (지방소득세까지 3.3% → 2.2%).
+// 급여는 일한 다음 달에 받는 것으로 보고, 1월에 받는 2026년 12월 근무분부터 적용
+export const BIZ_CUT = { from: "2026-12", biz: 0.02 };
+/** 일한 달(YYYY-MM)에 맞는 요율 */
 export const ratesFor = (month) => (month >= BIZ_CUT.from ? { ...RATES, biz: BIZ_CUT.biz } : RATES);
 const pct = (r) => `${+(r * 100).toFixed(2)}%`;
 /** 그달의 원천징수 이름: 3.3% 또는 2.2% */
 export const bizName = (month) => pct(ratesFor(month).biz * 1.1);
-const BIZ_LONG = "사업소득 원천징수 (2026년까지 3.3%, 2027년 1월부터 2.2%)";
+const BIZ_LONG = "사업소득 원천징수 (3.3%, 2026년 12월 근무분부터 2.2%)";
 export const TAX_TYPES = [
   { id: "biz33", name: "원천징수", long: BIZ_LONG },
   { id: "insured", name: "4대보험", long: "4대보험 + 근로소득세 (간이세액 계산)" },
