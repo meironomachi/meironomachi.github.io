@@ -527,7 +527,7 @@ const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255
 function signHTML(name,s){
   if(RETRO&&!s.plan&&s.op==='sm'&&s.l!=='9호선'&&!SM_NEW.has(s.l+'|'+name))return retroSM(name,s);
   if(RETRO&&!s.plan&&s.op==='kr'&&s.l==='3호선'&&!KR_NEW.has(name))return retroSM(name,s);
-  if(RETRO&&!s.plan&&s.op==='kr'&&!KR_NEW.has(name))return retroKR(name,s);
+  if(RETRO&&!s.plan&&s.op==='kr'&&!KRN_LINE.has(s.l)&&!KR_NEW.has(name))return retroKR(name,s);
   const tag=s.plan?`<span class="tag">개통 예정 ${esc(s.plan)}</span>`:'';const c=`style="--c:${s.c};--t:${ink(s.c)}"`;
   if(s.l==='김포골드라인'||(s.l==='공항철도'&&!s.plan))return `<div class="sign gg" ${c}>${tag}<div class="main"><span class="ggno">${esc(s.no||'G')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
   if(s.op==='sm'||s.op==='slm'||s.op==='ic'||(s.l==='우이신설선'&&!s.plan))return `<div class="sign sm ls" ${c}>${tag}<div class="main">${s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no">${esc(s.l.replace(/호선.*/,''))}</span>`}${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
@@ -591,6 +591,12 @@ const SM_NEW=new Set([
   '8호선|암사역사공원','8호선|장자호수공원','8호선|구리','8호선|동구릉',
   '8호선|다산','8호선|별내',                                          // 2024.08. 별내선
 ]);
+
+// 철도청 양식 역명판을 단 적이 없는 노선: 역 이름이 아니라 노선으로 뺀다.
+// 서해선은 자료에서 op 가 shr(13곳)과 kr(9곳)으로 갈려 있어, kr 쪽만 철도청 역명판을 받고
+// 있었다. 대곡·일산·백마·능곡처럼 경의중앙선과 함께 쓰는 역에서는 경의중앙선 역명판은
+// 그대로 두고 서해선 것만 빼야 하므로 노선으로 거르는 것이 맞다.
+const KRN_LINE=new Set(['서해선']);
 
 // 철도청(2004년까지) 양식 역명판을 단 적이 없는 코레일 역: 레트로에서도 지금 역명판
 const KR_NEW=new Set('녹양 양주 덕계 지행 동두천중앙 보산 동두천 청산 세마 오산대 진위 송탄 평택지제 두정 봉명 쌍용 아산 탕정 배방 서동탄 도화 원흥 수리산 홍대입구 서강대 공덕 효창공원앞 디지털미디어시티 곡산 야당 운정 금릉 운천 풍산 중랑 양원 양정 도심 운길산 오빈 상봉 신내 별내 평내호평 천마산 굴봉산 판교 삼동 경기광주 초월 곤지암 신둔도예촌 이천 부발 세종대왕릉 여주 성남 서울숲 압구정로데오 강남구청 선정릉 죽전 보정 구성 신갈 기흥 상갈 청명 영통 망포 매탄권선 수원시청 매교 고색 오목천 어천 야목 사리 달월 월곶 소래포구 인천논현 호구포 남동인더스파크 원인재 연수 송도 인하대 숭의 신포'.split(' '));
