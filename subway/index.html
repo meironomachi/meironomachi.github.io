@@ -525,7 +525,7 @@ const goB=a=>a.map(n=>`<button class="go" data-go="${esc(n)}" aria-label="${esc(
 const nb=(a,b)=>`<div class="nb"><span>${a.length?'<b class="ar">◀</b> '+goB(a):''}</span><span>${b.length?goB(b)+' <b class="ar">▶</b>':''}</span></div>`;
 const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return (0.2126*L(r)+0.7152*L(g)+0.0722*L(b))>0.36?'#1d1d1b':'#fff'};
 function signHTML(name,s){
-  if(RETRO&&!s.plan&&s.op==='sm'&&s.l!=='9호선')return retroSM(name,s);
+  if(RETRO&&!s.plan&&s.op==='sm'&&s.l!=='9호선'&&!SM_NEW.has(s.l+'|'+name))return retroSM(name,s);
   if(RETRO&&!s.plan&&s.op==='kr'&&s.l==='3호선'&&!KR_NEW.has(name))return retroSM(name,s);
   if(RETRO&&!s.plan&&s.op==='kr'&&!KR_NEW.has(name))return retroKR(name,s);
   const tag=s.plan?`<span class="tag">개통 예정 ${esc(s.plan)}</span>`:'';const c=`style="--c:${s.c};--t:${ink(s.c)}"`;
@@ -572,6 +572,26 @@ const RSUB={"2호선|구의": "광진구청", "강변": "동서울터미널", "2
 const rSub=(name,s)=>RSUB[s.l+'|'+name]||RSUB[name]||'';
 const retroSM=(name,s0)=>{const s=s0.l==='1호선'?{...s0,c:RED1}:s0;const sub=rSub(name,s);const no=s.no||s.l.replace(/호선.*/,'');const go=a=>a.map(n=>`<button class="go" data-go="${esc(n)}">${esc(oName(n,s.l))}</button>`).join(' · ');const on=oName(name,s.l),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);
   return `<div class="sign rsm" style="--c:${s.c};--t:${ink(s.c)}"><div class="rtop"><span class="rno${no.length>3?' long':''}">${esc(no)}</span><span class="rnmw"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</span></div><div class="rbar"><span>${s.prev.length?'◀ '+go(s.prev):''}</span><span>${s.next.length?go(s.next)+' ▶':''}</span></div>${oXp(s)}</div>`};
+// 서울교통공사 옛 양식 역명판을 단 적이 없는 역(2005년 이후 개통): 레트로에서도 지금 역명판.
+// 3호선 오금(2010)과 5호선 오금(1996)처럼 노선마다 개통 때가 다르므로 '노선|역' 으로 적는다.
+// 9호선(2009~)은 위에서 통째로 뺀다.
+const SM_NEW=new Set([
+  '2호선|용두',                                                     // 2005.10.
+  '5호선|마곡',                                                     // 2008.06.
+  '3호선|경찰병원','3호선|오금',                                      // 2010.02. (5호선 오금은 1996년)
+  '7호선|까치울','7호선|부천종합운동장','7호선|춘의','7호선|신중동',
+  '7호선|부천시청','7호선|상동','7호선|삼산체육관','7호선|굴포천',
+  '7호선|부평구청',                                                  // 2012.10. 온수~부평구청
+  '6호선|신내',                                                     // 2019.12.
+  '5호선|강일','5호선|미사','5호선|하남풍산','5호선|하남시청',          // 2020.08. 하남선
+  '5호선|하남검단산',                                                // 2021.03. 하남선
+  '7호선|산곡','7호선|석남',                                         // 2021.05. 부평구청~석남
+  '8호선|남위례',                                                    // 2021.12.
+  '4호선|별내별가람','4호선|오남','4호선|진접',                        // 2022.03. 진접선
+  '8호선|암사역사공원','8호선|장자호수공원','8호선|구리','8호선|동구릉',
+  '8호선|다산','8호선|별내',                                          // 2024.08. 별내선
+]);
+
 // 철도청(2004년까지) 양식 역명판을 단 적이 없는 코레일 역: 레트로에서도 지금 역명판
 const KR_NEW=new Set('녹양 양주 덕계 지행 동두천중앙 보산 동두천 청산 세마 오산대 진위 송탄 평택지제 두정 봉명 쌍용 아산 탕정 배방 서동탄 도화 원흥 수리산 홍대입구 서강대 공덕 효창공원앞 디지털미디어시티 곡산 야당 운정 금릉 운천 풍산 중랑 양원 양정 도심 운길산 오빈 상봉 신내 별내 평내호평 천마산 굴봉산 판교 삼동 경기광주 초월 곤지암 신둔도예촌 이천 부발 세종대왕릉 여주 성남 서울숲 압구정로데오 강남구청 선정릉 죽전 보정 구성 신갈 기흥 상갈 청명 영통 망포 매탄권선 수원시청 매교 고색 오목천 어천 야목 사리 달월 월곶 소래포구 인천논현 호구포 남동인더스파크 원인재 연수 송도 인하대 숭의 신포'.split(' '));
 // 코레일이 운영하는 1호선 구간, 일산선(3호선), 과천선·안산선(4호선)은 레트로에서 '국철'로 표기
