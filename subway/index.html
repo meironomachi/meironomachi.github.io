@@ -522,8 +522,11 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!svg
   const r=stage.clientHeight/stage.clientWidth;fitTo((x0+x1)/2,(y0+y1)/2+20,Math.max(x1-x0,(y1-y0)/r)*1.25+120)});
 
 const sheet=document.getElementById('sheet'),signsEl=document.getElementById('signs');
-const goB=a=>a.map(n=>`<button class="go" data-go="${esc(n)}" aria-label="${esc(n)}역으로 이동">${esc(n)}</button>`).join(' · ');
-const nb=(a,b)=>`<div class="nb"><span>${a.length?'<b class="ar">◀</b> '+goB(a):''}</span><span>${b.length?goB(b)+' <b class="ar">▶</b>':''}</span></div>`;
+// 같은 역이라도 노선에 따라 정식 역명이 다른 곳: 4호선은 총신대입구(이수), 7호선은 이수(총신대입구)
+const LNAME={'4호선|이수':'총신대입구'};
+const lName=(n,l)=>LNAME[l+'|'+n]||n;
+const goB=(a,l='')=>a.map(n=>lName(n,l)).map((t,i)=>`<button class="go" data-go="${esc(a[i])}" aria-label="${esc(t)}역으로 이동">${esc(t)}</button>`).join(' · ');
+const nb=(a,b,l='')=>`<div class="nb"><span>${a.length?'<b class="ar">◀</b> '+goB(a,l):''}</span><span>${b.length?goB(b,l)+' <b class="ar">▶</b>':''}</span></div>`;
 const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return (0.2126*L(r)+0.7152*L(g)+0.0722*L(b))>0.36?'#1d1d1b':'#fff'};
 function signHTML(name,s){
   if(RETRO&&!s.plan&&s.op==='sm'&&s.l!=='9호선'&&!SM_NEW.has(s.l+'|'+name))return retroSM(name,s);
@@ -531,7 +534,7 @@ function signHTML(name,s){
   if(RETRO&&!s.plan&&s.op==='kr'&&!KRN_LINE.has(s.l)&&!KR_NEW.has(name))return retroKR(name,s);
   const tag=s.plan?`<span class="tag">개통 예정 ${esc(s.plan)}</span>`:'';const c=`style="--c:${s.c};--t:${ink(s.c)}"`;
   if(s.l==='김포골드라인'||(s.l==='공항철도'&&!s.plan))return `<div class="sign gg" ${c}>${tag}<div class="main"><span class="ggno">${esc(s.no||'G')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
-  if(s.op==='sm'||s.op==='slm'||s.op==='ic'||(s.l==='우이신설선'&&!s.plan))return `<div class="sign sm ls" ${c}>${tag}<div class="main">${s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no">${esc(s.l.replace(/호선.*/,''))}</span>`}${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
+  if(s.op==='sm'||s.op==='slm'||s.op==='ic'||(s.l==='우이신설선'&&!s.plan))return `<div class="sign sm ls" ${c}>${tag}<div class="main">${s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no">${esc(s.l.replace(/호선.*/,''))}</span>`}${nmB(lName(name,s.l),s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
   if(s.op==='kr'||s.op==='gtx'||s.op==='shr')return `<div class="sign kr ls${s.op!=='kr'?' '+s.op:''}" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${esc(s.no||s.l)}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
   if(s.op==='sbd')return `<div class="sign sbd" ${c}>${tag}<div class="main"><span class="dx">${esc(s.no||'DX')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
   if(s.op==='ic')return `<div class="sign ic" ${c}>${tag}<div class="side">${esc(s.l.replace('인천 ','인천<br>'))}${s.no?'<small>'+esc(s.no)+'</small>':''}</div><div class="main">${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`.replace(esc(s.l.replace('인천 ','인천<br>')),s.l.replace('인천 ','인천<br>'));
@@ -561,15 +564,15 @@ function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);retroNames
 }
 
 // 광역전철·지하철 영업을 처음 시작할 때의 역명 (현재 이름 → [그때 이름, 영문, 한자]; '노선|역'은 그 노선만)
-const OLDN={'2호선|동대문역사문화공원':['서울운동장','Seoul Stadium','서울運動場'],'동대문역사문화공원':['동대문운동장','Dongdaemun Stadium','東大門運動場'],'2호선|건대입구':['화양','Hwayang','華陽'],'경복궁':['중앙청','Jungangcheong','中央廳'],'남부터미널':['화물터미널','Hwamul Terminal','貨物터미널'],'용답':['기지','Giji','基地'],'잠실나루':['성내','Seongnae','城內'],'잠실새내':['신천','Sincheon','新川'],'구로디지털단지':['구로공단','Guro Industrial Complex','九老工團'],'가산디지털단지':['가리봉','Garibong','加里峰'],'4호선|이수':['총신대입구','Chongshin Univ.','總神大入口'],'미아사거리':['미아삼거리','Miasamgeori','彌阿三거리'],'불암산':['당고개','Danggogae','堂고개'],'개롱':['개농','Gaenong',''],'6호선|디지털미디어시티':['수색','Susaek','水色'],'월드컵경기장':['성산','Seongsan','城山'],'광명사거리':['광명','Gwangmyeong','光明'],'자양':['뚝섬유원지','Ttukseom Resort','뚝섬遊園地'],'산성':['남한산성','Namhansanseong','南漢山城'],'남한산성입구':['단대','Dandae','丹大'],'1호선|시청':['시청앞','City Hall','市廳앞'],'5호선|청구':['광희문','Gwanghuimun','光熙門'],'4호선|한성대입구':['삼선교','Samseongyo','三仙橋'],'가능':['의정부북부','Uijeongbu Bukbu','議政府北部'],'금천구청':['시흥','Siheung','始興'],'의왕':['부곡','Bugok','富谷'],'성균관대':['율전','Yuljeon','栗田'],'광운대':['성북','Seongbuk','城北'],'외대앞':['휘경','Hwigyeong','徽慶'],'1호선|부천':['소사','Sosa','素砂'],'평택지제':['지제','Jije','芝制'],'한국항공대':['화전','Hwajeon','花田'],'초지':['공단','Gongdan','工團'],'인천 1호선|경인교대입구':['인천교대',"Incheon Nat'l Univ. of Education",'仁川敎大'],'평촌':['벌말','Beolmal',''],'경마공원':['경마장','Racecourse','競馬場'],'정부과천청사':['제2종합청사','Government Complex 2','第2綜合廳舍'],'수내':['초림','Chorim','草林'],'정자':['백궁','Baekgung','白宮'],'가천대':['경원대','Kyungwon Univ.','慶園大']};
+const OLDN={'2호선|동대문역사문화공원':['서울운동장','Seoul Stadium','서울運動場'],'동대문역사문화공원':['동대문운동장','Dongdaemun Stadium','東大門運動場'],'2호선|건대입구':['화양','Hwayang','華陽'],'경복궁':['중앙청','Jungangcheong','中央廳'],'남부터미널':['화물터미날','Hwamul Terminal','貨物터미날'],'용답':['기지','Giji','基地'],'잠실나루':['성내','Seongnae','城內'],'잠실새내':['신천','Sincheon','新川'],'구로디지털단지':['구로공단','Guro Industrial Complex','九老工團'],'가산디지털단지':['가리봉','Garibong','加里峰'],'4호선|이수':['총신대입구','Chongshin Univ.','總神大入口'],'미아사거리':['미아삼거리','Miasamgeori','彌阿三거리'],'불암산':['당고개','Danggogae','堂고개'],'개롱':['개농','Gaenong',''],'6호선|디지털미디어시티':['수색','Susaek','水色'],'광명사거리':['광명','Gwangmyeong','光明'],'자양':['뚝섬유원지','Ttukseom Resort','뚝섬遊園地'],'산성':['남한산성','Namhansanseong','南漢山城'],'남한산성입구':['단대','Dandae','丹大'],'1호선|시청':['시청앞','City Hall','市廳앞'],'5호선|청구':['광희문','Gwanghuimun','光熙門'],'4호선|한성대입구':['삼선교','Samseongyo','三仙橋'],'가능':['의정부북부','Uijeongbu Bukbu','議政府北部'],'금천구청':['시흥','Siheung','始興'],'의왕':['부곡','Bugok','富谷'],'성균관대':['율전','Yuljeon','栗田'],'광운대':['성북','Seongbuk','城北'],'외대앞':['휘경','Hwigyeong','徽慶'],'1호선|부천':['소사','Sosa','素砂'],'평택지제':['지제','Jije','芝制'],'한국항공대':['화전','Hwajeon','花田'],'초지':['공단','Gongdan','工團'],'인천 1호선|경인교대입구':['인천교대',"Incheon Nat'l Univ. of Education",'仁川敎大'],'평촌':['벌말','Beolmal',''],'경마공원':['경마장','Racecourse','競馬場'],'정부과천청사':['제2종합청사','Government Complex 2','第2綜合廳舍'],'수내':['초림','Chorim','草林'],'정자':['백궁','Baekgung','白宮'],'가천대':['경원대','Kyungwon Univ.','慶園大']};
 const oXp=s=>xpRow(s).replace(/([가-힣0-9]+)행/g,(m,n)=>oName(n,s.l)+'행');
 const old=(n,l)=>OLDN[l+'|'+n]||OLDN[n]||null;
 const oName=(n,l)=>{const o=old(n,l);return o?o[0]:n};
 const oHJ=(n,l)=>{const o=old(n,l);return o?o[2]:(HJ[n]||'')};
 const oEN=(n,l,en)=>{const o=old(n,l);return o?o[1]:en};
 const enOf=(n,l)=>{const a=SIGNS[n]||[];const x=a.find(s=>s.l===l&&s.en)||a.find(s=>s.en);return x?x.en:''};
-// 레트로용 옛 부역명: 개업 때 붙어 있었거나 2005년 전에 처음 붙은 것(서울교통공사 역명 변경 이력 기준). '노선|역'은 그 노선만
-const RSUB={"2호선|구의": "광진구청", "강변": "동서울터미널", "2호선|잠실": "송파구청", "8호선|잠실": "송파구청", "삼성": "무역센터", "교대": "법원·검찰청", "서울대입구": "관악구청", "2호선|대림": "구로구청", "충정로": "경기대입구", "3호선|양재": "서초구청", "회현": "남대문시장", "4호선|이수": "이수", "한성대입구": "한성대입구", "신정": "은행정", "올림픽공원": "한국체육대학", "오목교": "목동운동장앞", "서대문": "강북삼성병원", "광화문": "세종문화회관", "5호선|종로3가": "탑골공원", "5호선|군자": "능동", "아차산": "어린이대공원후문", "광나루": "장신대", "5호선|천호": "풍납토성", "굽은다리": "강동구민회관앞", "6호선|효창공원앞": "용산구청", "새절": "신사", "증산": "명지대앞", "광흥창": "서강", "대흥": "서강대앞", "안암": "고대병원앞", "고려대": "종암", "월곡": "동덕여대", "상월곡": "한국과학기술연구원", "화랑대": "서울여대입구", "공릉": "서울산업대입구", "남성": "총신대입구", "상도": "중앙대앞", "어린이대공원": "세종대", "숭실대입구": "살피재", "몽촌토성": "평화의문", "죽전": "단국대학"};
+// 레트로용 옛 부역명: 화면에 나오는 옛 역명을 쓰던 때, 또는 2005년까지 붙어 있던 것(서울교통공사_역명변경현황_20260903 기준). '노선|역'은 그 노선만
+const RSUB={"2호선|구의": "광진구청", "강변": "동서울터미널", "2호선|잠실": "송파구청", "8호선|잠실": "송파구청", "삼성": "무역센터", "교대": "법원·검찰청", "서울대입구": "관악구청", "2호선|대림": "구로구청", "충정로": "경기대입구", "3호선|양재": "서초구청", "회현": "남대문시장", "4호선|이수": "이수", "한성대입구": "한성대입구", "신정": "은행정", "올림픽공원": "한국체육대학", "오목교": "목동운동장앞", "광화문": "세종문화회관", "5호선|종로3가": "탑골공원", "5호선|군자": "능동", "아차산": "어린이대공원후문", "광나루": "장신대", "5호선|천호": "풍납토성", "굽은다리": "강동구민회관앞", "6호선|효창공원앞": "용산구청", "새절": "신사", "증산": "명지대앞", "광흥창": "서강", "대흥": "서강대앞", "안암": "고대병원앞", "고려대": "종암", "월곡": "동덕여대", "상월곡": "한국과학기술연구원", "화랑대": "서울여대입구", "공릉": "서울산업대입구", "남성": "총신대입구", "상도": "중앙대앞", "어린이대공원": "세종대", "숭실대입구": "살피재", "몽촌토성": "평화의문", "2호선|신촌": "지하", "4호선|숙대입구": "갈월", "4호선|성신여대입구": "돈암", "6호선|월드컵경기장": "성산", "7호선|상봉": "시외버스터미널", "7호선|군자": "능동", "7호선|대림": "구로구청", "8호선|천호": "풍납토성"};
 const rSub=(name,s)=>RSUB[s.l+'|'+name]||RSUB[name]||'';
 // 1호선 색이 빨강에서 남색으로 바뀐 뒤(2000년) 문을 연 1호선 역: 빨간 역명판을 단 적이 없다. 동묘앞 1호선은 2005.12.
 const NORED=new Set(['동묘앞']);
@@ -620,7 +623,7 @@ const xpRow=(s)=>xpRow0(s)+ttRow(s);
 const xpRow0=(s)=>{if(!s.xp||!s.xp.length)return'';let L=s.xp.map(x=>{const q=(typeof XP!=='undefined'&&XP.find(e=>e.name===x));return{n:x,c:q&&q.xc||s.c}});
   if(s.l==='1호선'){const B=L.filter(x=>/\(B\)/.test(x.n)),O=L.filter(x=>!/\(B\)/.test(x.n));L=[];if(O.length)L.push({n:'급행 정차',c:s.c});B.forEach(x=>L.push({n:'경부 출퇴근 급행 (B)',c:x.c}))}
   return `<div class="xpr">${s.l==='1호선'?'':'<b>급행</b>'}${L.map(x=>`<span style="--c:${x.c};--t:${ink(x.c)}">${esc(x.n)}</span>`).join('')}</div>`};
-const nbRow0=(s)=>`<div class="nb" style="--c:${s.c};--t:${ink(s.c)}"><span>${s.prev.length?'<b class="ar">◀</b> '+goB(s.prev):''}</span><span>${s.next.length?goB(s.next)+' <b class="ar">▶</b>':''}</span></div>`;
+const nbRow0=(s)=>`<div class="nb" style="--c:${s.c};--t:${ink(s.c)}"><span>${s.prev.length?'<b class="ar">◀</b> '+goB(s.prev,s.l):''}</span><span>${s.next.length?goB(s.next,s.l)+' <b class="ar">▶</b>':''}</span></div>`;
 const nbRow=(s)=>nbRow0(s)+xpRow(s);
 function mergedHTML(name,g){
   const op=g[0].op;
@@ -641,8 +644,8 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
   document.getElementById('sname').textContent=name.endsWith('정거장')?name:name+'역';
   const ops=new Set(list.filter(s=>!s.plan).map(s=>s.l));
   document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:'개통 예정';
-  const groups=[];const byOp={};
-  for(const s of list){if(!s.plan&&(RETRO?(KR_NEW.has(name)?['ic','kr']:['ic']):['sm','kr','ic']).includes(s.op)){if(!byOp[s.op]){byOp[s.op]=[];groups.push(byOp[s.op])}byOp[s.op].push(s)}else groups.push([s])}
+  const groups=[];const byOp={}; // 부역명이 다르면(종로3가 5호선만 탑골공원) 한 판에 합치지 않는다
+  for(const s of list){if(!s.plan&&(RETRO?(KR_NEW.has(name)?['ic','kr']:['ic']):['sm','kr','ic']).includes(s.op)){const k=s.op+'|'+(RETRO?'':subOf(name,[s]));if(!byOp[k]){byOp[k]=[];groups.push(byOp[k])}byOp[k].push(s)}else groups.push([s])}
   signsEl.innerHTML=groups.map(g=>g.length>1?mergedHTML(name,g):signHTML(name,g[0])).join('');signsEl.scrollLeft=0;sheet.classList.add('open');
 }
 document.getElementById('sclose').onclick=()=>sheet.classList.remove('open');
