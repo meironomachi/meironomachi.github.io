@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -355 1618 985">
+<path class="rv" style="stroke-width:20" d="M-60.0,1100.0 C-40.0,1030.0 28.3,773.3 60.0,680.0 C91.7,586.7 107.5,580.0 130.0,540.0 C152.5,500.0 191.7,488.3 195.0,440.0 C198.3,391.7 160.8,313.3 150.0,250.0 C139.2,186.7 131.7,111.7 130.0,60.0 C128.3,8.3 123.3,-25.0 140.0,-60.0 C156.7,-95.0 203.3,-120.8 230.0,-150.0 C256.7,-179.2 266.7,-218.3 300.0,-235.0 C333.3,-251.7 396.7,-235.8 430.0,-250.0 C463.3,-264.2 481.7,-291.7 500.0,-320.0 C518.3,-348.3 533.3,-403.3 540.0,-420.0"/>
+<path class="rv" style="stroke-width:15" d="M380.0,1100.0 C383.3,1030.0 397.5,788.3 400.0,680.0 C402.5,571.7 389.2,505.0 395.0,450.0 C400.8,395.0 414.2,383.3 435.0,350.0 C455.8,316.7 497.5,278.3 520.0,250.0 C542.5,221.7 570.0,211.7 570.0,180.0 C570.0,148.3 530.0,103.3 520.0,60.0 C510.0,16.7 523.3,-38.3 510.0,-80.0 C496.7,-121.7 453.3,-161.7 440.0,-190.0 C426.7,-218.3 431.7,-240.0 430.0,-250.0"/>
+<path class="rv" style="stroke-width:11" d="M1100.0,1100.0 C1085.0,1030.0 1039.2,783.3 1010.0,680.0 C980.8,576.7 936.7,533.3 925.0,480.0 C913.3,426.7 947.5,403.3 940.0,360.0 C932.5,316.7 913.3,260.0 880.0,220.0 C846.7,180.0 786.7,146.7 740.0,120.0 C693.3,93.3 637.5,75.0 600.0,60.0 C562.5,45.0 529.2,35.0 515.0,30.0"/>
+<path class="rv" style="stroke-width:26" d="M1400.0,-560.0 C1330.0,-536.7 1086.7,-455.0 980.0,-420.0 C873.3,-385.0 833.3,-353.3 760.0,-350.0 C686.7,-346.7 633.3,-385.0 540.0,-400.0 C446.7,-415.0 340.0,-420.0 200.0,-440.0 C60.0,-460.0 -216.7,-506.7 -300.0,-520.0"/>
+<g class="ln">
+<path data-l="0" stroke="#007448" stroke-width="6" d="M-160.0,-310.0 L-160.0,-86.0 Q-160.0,-60.0 -141.6,-41.6 L-118.4,-18.4 Q-100.0,0.0 -74.0,0.0 L353.0,0.0 Q360.0,0.0 364.9,4.9 L715.1,355.1 Q720.0,360.0 727.0,360.0 L1143.0,360.0 Q1150.0,360.0 1157.0,360.0 L1170.0,360.0 Q1190.0,360.0 1208.4,378.4 L1290.0,460.0"/>
+</g>
+<g id="pl" class="pl">
+<g data-p="pD1">
+<path stroke="#007448" d="M1290.0,460.0 L1340.0,510.0"/>
+</g>
+<g data-p="pD2">
+<path stroke="#98C971" d="M0.0,450.0 L0.0,-188.0 Q0.0,-210.0 22.0,-210.0 L338.0,-210.0 Q360.0,-210.0 360.0,-188.0 L360.0,-7.0 Q360.0,0.0 367.0,0.0 L1218.0,0.0 Q1240.0,0.0 1240.0,22.0 L1240.0,263.0 Q1240.0,285.0 1232.5,285.0 L1232.5,285.0 Q1225.0,285.0 1209.8,300.9 L1165.2,347.1 Q1150.0,363.0 1134.8,347.1 L1090.2,300.9 Q1075.0,285.0 1053.0,285.0 L1012.0,285.0 Q990.0,285.0 990.0,307.0 L990.0,438.0 Q990.0,460.0 968.0,460.0 L842.0,460.0 Q820.0,460.0 804.4,444.4 L724.9,364.9 Q720.0,360.0 713.0,360.0 L422.0,360.0 Q400.0,360.0 384.4,375.6 L314.9,445.1 Q310.0,450.0 303.0,450.0 L0.0,450.0"/>
+<path stroke="#98C971" d="M960.0,0.0 L960.0,-260.0"/>
+<path stroke="#98C971" d="M0.0,450.0 L-110.0,450.0"/>
+</g>
+<g data-p="pCC">
+<path stroke="#0054A6" d="M600.0,-290.0 L600.0,374.0 Q600.0,400.0 581.6,418.4 L568.4,431.6 Q550.0,450.0 524.0,450.0 L317.0,450.0 Q310.0,450.0 305.1,454.9 L188.4,571.6 Q170.0,590.0 144.0,590.0 L0.0,590.0"/>
+</g>
+</g>
+<g class="st">
+<circle cx="1290.0" cy="460.0" r="4" stroke="#007448" data-n="판암" data-l="0" data-ps="pD1"/>
+<circle cx="1240.0" cy="410.0" r="4" stroke="#007448" data-n="신흥" data-l="0" data-ps=""/>
+<circle cx="1150.0" cy="360.0" r="5.6" stroke="#1d1d1b" data-n="대동" data-l="0" data-ps="pD2"/>
+<circle cx="990.0" cy="360.0" r="5.6" stroke="#1d1d1b" data-n="대전역" data-l="0" data-ps="pD2"/>
+<circle cx="890.0" cy="360.0" r="4" stroke="#007448" data-n="중앙로" data-l="0" data-ps=""/>
+<circle cx="805.0" cy="360.0" r="4" stroke="#007448" data-n="중구청" data-l="0" data-ps=""/>
+<circle cx="720.0" cy="360.0" r="5.6" stroke="#1d1d1b" data-n="서대전네거리" data-l="0" data-ps="pD2"/>
+<circle cx="660.0" cy="300.0" r="4" stroke="#007448" data-n="오룡" data-l="0" data-ps=""/>
+<circle cx="540.0" cy="180.0" r="4" stroke="#007448" data-n="용문" data-l="0" data-ps=""/>
+<circle cx="480.0" cy="120.0" r="4" stroke="#007448" data-n="탄방" data-l="0" data-ps=""/>
+<circle cx="420.0" cy="60.0" r="4" stroke="#007448" data-n="시청" data-l="0" data-ps=""/>
+<circle cx="360.0" cy="0.0" r="5.6" stroke="#1d1d1b" data-n="정부청사" data-l="0" data-ps="pD2"/>
+<circle cx="270.0" cy="0.0" r="4" stroke="#007448" data-n="갈마" data-l="0" data-ps=""/>
+<circle cx="180.0" cy="0.0" r="4" stroke="#007448" data-n="월평" data-l="0" data-ps=""/>
+<circle cx="85.0" cy="0.0" r="4" stroke="#007448" data-n="갑천" data-l="0" data-ps=""/>
+<circle cx="0.0" cy="0.0" r="5.6" stroke="#1d1d1b" data-n="유성온천" data-l="0" data-ps="pD2"/>
+<circle cx="-80.0" cy="0.0" r="4" stroke="#007448" data-n="구암" data-l="0" data-ps=""/>
+<circle cx="-160.0" cy="-90.0" r="4" stroke="#007448" data-n="현충원" data-l="0" data-ps=""/>
+<circle cx="-160.0" cy="-145.0" r="4" stroke="#007448" data-n="월드컵경기장" data-l="0" data-ps=""/>
+<circle cx="-160.0" cy="-200.0" r="4" stroke="#007448" data-n="노은" data-l="0" data-ps=""/>
+<circle cx="-160.0" cy="-255.0" r="4" stroke="#007448" data-n="지족" data-l="0" data-ps=""/>
+<circle cx="-160.0" cy="-310.0" r="4" stroke="#007448" data-n="반석" data-l="0" data-ps=""/>
+<circle cx="1340.0" cy="510.0" r="3.6" stroke="#007448" data-n="식장산" data-l="" data-ps="pD1"/>
+<circle cx="600.0" cy="240.0" r="5.6" stroke="#1d1d1b" data-n="용두" data-l="" data-ps="pCC"/>
+<circle cx="600.0" cy="360.0" r="5.6" stroke="#1d1d1b" data-n="서대전역" data-l="" data-ps="pD2 pCC"/>
+<circle cx="770.0" cy="410.0" r="3.6" stroke="#98C971" data-n="대사" data-l="" data-ps="pD2"/>
+<circle cx="855.0" cy="460.0" r="3.6" stroke="#98C971" data-n="보문산공원" data-l="" data-ps="pD2"/>
+<circle cx="990.0" cy="425.0" r="3.6" stroke="#98C971" data-n="인동" data-l="" data-ps="pD2"/>
+<circle cx="1050.0" cy="285.0" r="3.6" stroke="#98C971" data-n="대전역(혁신도시)" data-l="" data-ps="pD2"/>
+<circle cx="1240.0" cy="215.0" r="3.6" stroke="#98C971" data-n="자양" data-l="" data-ps="pD2"/>
+<circle cx="1240.0" cy="110.0" r="3.6" stroke="#98C971" data-n="가양" data-l="" data-ps="pD2"/>
+<circle cx="1130.0" cy="0.0" r="3.6" stroke="#98C971" data-n="대전복합터미널" data-l="" data-ps="pD2"/>
+<circle cx="960.0" cy="0.0" r="3.6" stroke="#98C971" data-n="용전" data-l="" data-ps="pD2"/>
+<circle cx="780.0" cy="0.0" r="3.6" stroke="#98C971" data-n="중리" data-l="" data-ps="pD2"/>
+<circle cx="600.0" cy="0.0" r="5.6" stroke="#1d1d1b" data-n="오정" data-l="" data-ps="pD2 pCC"/>
+<circle cx="540.0" cy="0.0" r="3.6" stroke="#98C971" data-n="오정농수산물시장" data-l="" data-ps="pD2"/>
+<circle cx="480.0" cy="0.0" r="3.6" stroke="#98C971" data-n="둔산" data-l="" data-ps="pD2"/>
+<circle cx="420.0" cy="0.0" r="3.6" stroke="#98C971" data-n="샘머리공원" data-l="" data-ps="pD2"/>
+<circle cx="360.0" cy="-75.0" r="3.6" stroke="#98C971" data-n="둔산선사유적지" data-l="" data-ps="pD2"/>
+<circle cx="360.0" cy="-145.0" r="3.6" stroke="#98C971" data-n="만년" data-l="" data-ps="pD2"/>
+<circle cx="210.0" cy="-210.0" r="3.6" stroke="#98C971" data-n="국립중앙과학관" data-l="" data-ps="pD2"/>
+<circle cx="90.0" cy="-210.0" r="3.6" stroke="#98C971" data-n="구성" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="-140.0" r="3.6" stroke="#98C971" data-n="유성구청" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="-70.0" r="3.6" stroke="#98C971" data-n="궁동" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="52.0" r="3.6" stroke="#98C971" data-n="상대" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="106.0" r="3.6" stroke="#98C971" data-n="원골" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="160.0" r="3.6" stroke="#98C971" data-n="대전시립박물관" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="214.0" r="3.6" stroke="#98C971" data-n="도안" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="268.0" r="3.6" stroke="#98C971" data-n="용계" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="322.0" r="3.6" stroke="#98C971" data-n="대정" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="376.0" r="3.6" stroke="#98C971" data-n="원앙네거리" data-l="" data-ps="pD2"/>
+<circle cx="0.0" cy="450.0" r="3.6" stroke="#98C971" data-n="관저네거리" data-l="" data-ps="pD2"/>
+<circle cx="80.0" cy="450.0" r="3.6" stroke="#98C971" data-n="관저" data-l="" data-ps="pD2"/>
+<circle cx="160.0" cy="450.0" r="3.6" stroke="#98C971" data-n="가수원네거리" data-l="" data-ps="pD2"/>
+<circle cx="235.0" cy="450.0" r="3.6" stroke="#98C971" data-n="정림삼거리" data-l="" data-ps="pD2"/>
+<circle cx="310.0" cy="450.0" r="5.6" stroke="#1d1d1b" data-n="도마·복수" data-l="" data-ps="pD2 pCC"/>
+<circle cx="415.0" cy="360.0" r="3.6" stroke="#98C971" data-n="도마네거리" data-l="" data-ps="pD2"/>
+<circle cx="480.0" cy="360.0" r="3.6" stroke="#98C971" data-n="버드내네거리" data-l="" data-ps="pD2"/>
+<circle cx="542.0" cy="360.0" r="3.6" stroke="#98C971" data-n="유천" data-l="" data-ps="pD2"/>
+<circle cx="960.0" cy="-65.0" r="3.6" stroke="#98C971" data-n="동춘당" data-l="" data-ps="pD2"/>
+<circle cx="960.0" cy="-130.0" r="3.6" stroke="#98C971" data-n="법동" data-l="" data-ps="pD2"/>
+<circle cx="960.0" cy="-195.0" r="3.6" stroke="#98C971" data-n="읍내" data-l="" data-ps="pD2"/>
+<circle cx="960.0" cy="-260.0" r="3.6" stroke="#98C971" data-n="연축" data-l="" data-ps="pD2"/>
+<circle cx="-110.0" cy="450.0" r="3.6" stroke="#98C971" data-n="진잠네거리" data-l="" data-ps="pD2"/>
+<circle cx="600.0" cy="-290.0" r="3.6" stroke="#0054A6" data-n="신탄진" data-l="" data-ps="pCC"/>
+<circle cx="600.0" cy="-215.0" r="3.6" stroke="#0054A6" data-n="덕암" data-l="" data-ps="pCC"/>
+<circle cx="600.0" cy="-140.0" r="3.6" stroke="#0054A6" data-n="회덕" data-l="" data-ps="pCC"/>
+<circle cx="600.0" cy="120.0" r="3.6" stroke="#0054A6" data-n="중촌" data-l="" data-ps="pCC"/>
+<circle cx="470.0" cy="450.0" r="3.6" stroke="#0054A6" data-n="문화" data-l="" data-ps="pCC"/>
+<circle cx="240.0" cy="520.0" r="3.6" stroke="#0054A6" data-n="가수원" data-l="" data-ps="pCC"/>
+<circle cx="120.0" cy="590.0" r="3.6" stroke="#0054A6" data-n="흑석리" data-l="" data-ps="pCC"/>
+<circle cx="0.0" cy="590.0" r="3.6" stroke="#0054A6" data-n="계룡" data-l="" data-ps="pCC"/>
+</g>
+<g class="lbl">
+<text class="r" data-n="판암" x="1296.4" y="453.6" text-anchor="start">판암</text>
+<text class="r" data-n="신흥" x="1246.4" y="403.6" text-anchor="start">신흥</text>
+<text class="i" data-n="대동" x="1150.0" y="380.8" text-anchor="middle">대동</text>
+<text class="i" data-n="대전역" x="997.5" y="376.2" text-anchor="start">대전역</text>
+<text class="r" data-n="중앙로" x="890.0" y="350.0" text-anchor="middle">중앙로</text>
+<text class="r" data-n="중구청" x="805.0" y="377.5" text-anchor="middle">중구청</text>
+<text class="i" data-n="서대전네거리" x="727.5" y="352.5" text-anchor="start">서대전네거리</text>
+<text class="r" data-n="오룡" x="666.4" y="293.6" text-anchor="start">오룡</text>
+<text class="r" data-n="용문" x="546.4" y="173.6" text-anchor="start">용문</text>
+<text class="r" data-n="탄방" x="486.4" y="113.6" text-anchor="start">탄방</text>
+<text class="r" data-n="시청" x="426.4" y="53.6" text-anchor="start">시청</text>
+<text class="i" data-n="정부청사" x="352.5" y="16.2" text-anchor="end">정부청사</text>
+<text class="r" data-n="갈마" x="270.0" y="-10.0" text-anchor="middle">갈마</text>
+<text class="r" data-n="월평" x="180.0" y="-10.0" text-anchor="middle">월평</text>
+<text class="r" data-n="갑천" x="85.0" y="-10.0" text-anchor="middle">갑천</text>
+<text class="i" data-n="유성온천" x="7.5" y="-7.5" text-anchor="start">유성온천</text>
+<text class="r" data-n="구암" x="-80.0" y="-10.0" text-anchor="middle">구암</text>
+<text class="r" data-n="현충원" x="-151.5" y="-86.2" text-anchor="start">현충원</text>
+<text class="r" data-n="월드컵경기장" x="-151.5" y="-141.2" text-anchor="start">월드컵경기장</text>
+<text class="r" data-n="노은" x="-151.5" y="-196.2" text-anchor="start">노은</text>
+<text class="r" data-n="지족" x="-151.5" y="-251.2" text-anchor="start">지족</text>
+<text class="r" data-n="반석" x="-151.5" y="-306.2" text-anchor="start">반석</text>
+<text class="r" data-n="식장산" x="1348.5" y="513.8" text-anchor="start">식장산</text>
+<text class="i" data-n="용두" x="590.0" y="244.5" text-anchor="end">용두</text>
+<text class="i" data-n="서대전역" x="592.5" y="352.5" text-anchor="end">서대전역</text>
+<text class="r" data-n="대사" x="776.4" y="403.6" text-anchor="start">대사</text>
+<text class="r" data-n="보문산공원" x="855.0" y="450.0" text-anchor="middle">보문산공원</text>
+<text class="r" data-n="인동" x="998.5" y="428.8" text-anchor="start">인동</text>
+<text class="r" data-n="대전역(혁신도시)" x="1050.0" y="275.0" text-anchor="middle">대전역(혁신도시)</text>
+<text class="r" data-n="자양" x="1248.5" y="218.8" text-anchor="start">자양</text>
+<text class="r" data-n="가양" x="1248.5" y="113.8" text-anchor="start">가양</text>
+<text class="r" data-n="대전복합터미널" x="1130.0" y="-10.0" text-anchor="middle">대전복합터미널</text>
+<text class="r" data-n="용전" x="960.0" y="17.5" text-anchor="middle">용전</text>
+<text class="r" data-n="중리" x="780.0" y="-10.0" text-anchor="middle">중리</text>
+<text class="i" data-n="오정" x="607.5" y="-7.5" text-anchor="start">오정</text>
+<text class="r" data-n="오정농수산물시장" x="540.0" y="17.5" text-anchor="middle">오정농수산물시장</text>
+<text class="r" data-n="둔산" x="480.0" y="-10.0" text-anchor="middle">둔산</text>
+<text class="r" data-n="샘머리공원" x="420.0" y="-10.0" text-anchor="middle">샘머리공원</text>
+<text class="r" data-n="둔산선사유적지" x="368.5" y="-71.2" text-anchor="start">둔산선사유적지</text>
+<text class="r" data-n="만년" x="368.5" y="-141.2" text-anchor="start">만년</text>
+<text class="r" data-n="국립중앙과학관" x="210.0" y="-220.0" text-anchor="middle">국립중앙과학관</text>
+<text class="r" data-n="구성" x="90.0" y="-220.0" text-anchor="middle">구성</text>
+<text class="r" data-n="유성구청" x="8.5" y="-136.2" text-anchor="start">유성구청</text>
+<text class="r" data-n="궁동" x="8.5" y="-66.2" text-anchor="start">궁동</text>
+<text class="r" data-n="상대" x="8.5" y="55.8" text-anchor="start">상대</text>
+<text class="r" data-n="원골" x="8.5" y="109.8" text-anchor="start">원골</text>
+<text class="r" data-n="대전시립박물관" x="8.5" y="163.8" text-anchor="start">대전시립박물관</text>
+<text class="r" data-n="도안" x="8.5" y="217.8" text-anchor="start">도안</text>
+<text class="r" data-n="용계" x="8.5" y="271.8" text-anchor="start">용계</text>
+<text class="r" data-n="대정" x="8.5" y="325.8" text-anchor="start">대정</text>
+<text class="r" data-n="원앙네거리" x="8.5" y="379.8" text-anchor="start">원앙네거리</text>
+<text class="r" data-n="관저네거리" x="-6.4" y="463.7" text-anchor="end">관저네거리</text>
+<text class="r" data-n="관저" x="80.0" y="440.0" text-anchor="middle">관저</text>
+<text class="r" data-n="가수원네거리" x="160.0" y="440.0" text-anchor="middle">가수원네거리</text>
+<text class="r" data-n="정림삼거리" x="235.0" y="467.5" text-anchor="middle">정림삼거리</text>
+<text class="i" data-n="도마·복수" x="302.5" y="442.5" text-anchor="end">도마·복수</text>
+<text class="r" data-n="도마네거리" x="415.0" y="350.0" text-anchor="middle">도마네거리</text>
+<text class="r" data-n="버드내네거리" x="480.0" y="350.0" text-anchor="middle">버드내네거리</text>
+<text class="r" data-n="유천" x="542.0" y="377.5" text-anchor="middle">유천</text>
+<text class="r" data-n="동춘당" x="968.5" y="-61.2" text-anchor="start">동춘당</text>
+<text class="r" data-n="법동" x="968.5" y="-126.2" text-anchor="start">법동</text>
+<text class="r" data-n="읍내" x="968.5" y="-191.2" text-anchor="start">읍내</text>
+<text class="r" data-n="연축" x="968.5" y="-256.2" text-anchor="start">연축</text>
+<text class="r" data-n="진잠네거리" x="-110.0" y="440.0" text-anchor="middle">진잠네거리</text>
+<text class="r" data-n="신탄진" x="608.5" y="-286.2" text-anchor="start">신탄진</text>
+<text class="r" data-n="덕암" x="608.5" y="-211.2" text-anchor="start">덕암</text>
+<text class="r" data-n="회덕" x="608.5" y="-136.2" text-anchor="start">회덕</text>
+<text class="r" data-n="중촌" x="608.5" y="123.8" text-anchor="start">중촌</text>
+<text class="r" data-n="문화" x="470.0" y="440.0" text-anchor="middle">문화</text>
+<text class="r" data-n="가수원" x="246.4" y="533.7" text-anchor="start">가수원</text>
+<text class="r" data-n="흑석리" x="120.0" y="580.0" text-anchor="middle">흑석리</text>
+<text class="r" data-n="계룡" x="0.0" y="580.0" text-anchor="middle">계룡</text>
+</g></svg>
