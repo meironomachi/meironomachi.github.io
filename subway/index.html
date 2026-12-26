@@ -450,6 +450,18 @@ body.nott .tt{display:none}
 .sign.rl.nin .nm{font-size:42px;font-weight:800}.sign.rl.nin.lng .nm{font-size:32px}
 .sign.rl.nin .nbr{margin-top:16px}.sign.rl.nin .fr,.sign.rl.nin .fr .tx{align-items:flex-start}
 .sign.rl.nin .fr{color:#8b8d98}.sign.rl.nin .to,.sign.rl.nin .to .tx{align-items:flex-end;text-align:right}
+/* 9호선 언주~중앙보훈병원: 어두운 판에 점선 */
+.sign.rl.nid{--bd:#4b4741;--g:#c4933f;background:var(--bd);border:3px solid #77716a;border-radius:2px;color:#fff;font-family:SeoulNamsan,var(--ui)}
+.sign.rl.nid .main{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 14px 12px}
+.sign.rl.nid .top0{display:flex;align-items:center;gap:8px}
+.sign.rl.nid .no{width:44px;height:44px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:18px;font-weight:800}
+.sign.rl.nid .nm{font-size:38px;font-weight:800}.sign.rl.nid.lng .nm{font-size:28px}
+.sign.rl.nid .trk{color:#d9d7d3;margin:4px 4px 0}.sign.rl.nid .trk .me{background:#fff}
+.sign.rl.nid .nbr{align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));gap:18px}
+.sign.rl.nid .fr,.sign.rl.nid .to,.sign.rl.nid .go .tx{align-items:center;text-align:center}.sign.rl.nid .fr{color:#c9c6c1}
+.sign.rl.nid .go{align-items:flex-start;gap:5px}
+.sign.rl.nid .go .n{font:700 9px/1 SeoulNamsan,var(--ui);width:22px;height:22px;box-sizing:border-box;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;margin-top:-3px}
+.sign.rl.nid .to .go .n{background:var(--g)}
 .sign.rl.arx{background:#37383b;border-radius:2px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
 .sign.rl.arx .top0{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 18px 16px}
 .sign.rl.arx .no{width:50px;height:50px;box-sizing:border-box;border-radius:50%;background:#3f7fd6;border:2px solid #fff;display:grid;place-items:center;font-size:18px;font-weight:600}
@@ -747,17 +759,18 @@ const ARROW=`<svg class="arw" viewBox="0 0 34 30" aria-hidden="true"><path d="M1
 // 급행이 서는 역: 실물처럼 역번호 옆에 빨간 딱지
 const xpBadge=s=>s.xp&&s.xp.length?`<span class="xb0">${s.l==='공항철도'?'직통':'급행'}<small>Express</small></span>`:'';
 function realSign(name,s,tag,c){
-  const k=s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
+  const k=s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l==='9호선'&&s.no>='926'?'nid':s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
   if(!k)return'';
   const from=s.prev,to=s.next,AR=to.length?ARROW:'',nm=lName(name,s.l),sb=subOf(name,[s]),hj=HJ[s.l+'|'+name]||HJ[name]||'',L=[...nm].length;
   const noOf=n=>((SIGNS[n]||[]).find(x=>x.l===s.l)||{}).no||'';
   const go=(a,no)=>a.map(n=>`<button class="go" data-go="${esc(n)}">${no&&noOf(n)?`<i class="n">${esc(noOf(n))}</i>`:''}<span class="tx"><b>${esc(lName(n,s.l))}</b>${enOf(n,s.l)&&a.length<2?`<span>${esc(enOf(n,s.l))}</span>`:''}${HJ[n]&&a.length<2?`<span lang="ko-Hani">${esc(HJ[s.l+'|'+n]||HJ[n])}</span>`:''}</span></button>`).join('');
   const N=`<span class="nm">${esc(nm)}</span>`,B=sb?`<span class="sb">(${esc(sb)})</span>`:'',E=s.en?`<span class="en">${esc(s.en)}</span>`:'',H=hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:'';
   const no0=s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no w">${lnB({l:s.l.replace(/호선.*/,'호선')})}</span>`,X=xpBadge(s),no=X?`<span class="nx">${no0}${X}</span>`:no0;
-  const F=`<div class="fr">${go(from,k[0]==='k')}</div>`,T=`<div class="to">${go(to,k[0]==='k')}</div>`;
+  const F=`<div class="fr">${go(from,k[0]==='k'||k==='nid')}</div>`,T=`<div class="to">${go(to,k[0]==='k'||k==='nid')}</div>`;
   const track=`<div class="trk${from.length?'':' first'}${to.length?'':' last'}"><i class="ln0"></i>${from.length?'<i class="d a"></i>':''}<i class="me"></i>${to.length?'<i class="d b"></i>':''}${AR}</div>`;
   const M={
     smn:()=>`<div class="top0">${no}${N}</div>${B}${E}${H}${track}<div class="nbr">${F}${T}</div>`,
+    nid:()=>`<div class="top0">${no}${N}</div>${B}${E}${H}${track}<div class="nbr">${F}${T}</div>`,
     nin:()=>`<div class="top0"><span class="nl">${no}${to.length?'<i class="tri"></i>':''}</span><span class="tx0">${N}${B}${E}${H}</span></div><div class="nbr">${F}${T}</div>`,
     arx:()=>`<div class="top0">${no}${N}${B}${E}${H}</div><div class="nbr">${F}${T}${AR}</div>`,
     sbn:()=>`${no}${N}${B}<div class="eh">${E}${H}</div><div class="nbr">${F}<i class="bar0"></i>${T}</div>`,
