@@ -61,8 +61,8 @@ def busan():
         if v[1] == '부산진': v[4] = '해양수산부·동구청'  # 2025-12 개정
     key = {'동래': '동래(동해선)', '좌천': '좌천(동해선)'}
     for i in r: X.line(f'{i}호선', C[f'{i}호선'], 'bs', r[i])
-    X.line('부산김해경전철', C['B'], 'etc', bg); X.line('동해선', C['K'], 'kr', dh, key)
-    X.line('양산선', C['Y'], 'etc', ys, plan='2026.12.31', open=OPEN, k='pYS'); X.line('5호선', C['5'], 'bs', l5, plan='2029', k='pB5')
+    X.line('부산김해경전철', C['B'], 'krb', bg); X.line('동해선', C['K'], 'kr', dh, key)
+    X.line('양산선', C['Y'], 'krb', ys, plan='2026.12.31', open=OPEN, k='pYS'); X.line('5호선', C['5'], 'bs', l5, plan='2029', k='pB5')
     X.fix('양산중앙', '2호선', plan='2026.12.31', open=OPEN); X.fix('북울산', '동해선', plan='2026.12.31', open=OPEN); X.sub.setdefault('양산중앙', {})['2호선'] = '종합운동장'; X.fix('양산중앙', '2호선', en='Yangsan Jungang')
     n1, n2, n3, n4 = (X.names[f'{i}호선'] for i in (1, 2, 3, 4)); nb, nk, ny, n5 = (X.names[k] for k in ('부산김해경전철', '동해선', '양산선', '5호선'))
     S = {}; W = lambda y, xs: [(x, y) for x in xs]; V = lambda x, ys_: [(x, y) for y in ys_]

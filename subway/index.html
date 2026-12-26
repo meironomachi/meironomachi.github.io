@@ -430,6 +430,9 @@ body.nott .tt{display:none}
 .sign.djs .go b{font:700 17px/1.2 "Gothic A1",var(--ui)}.sign.djs .go i{font-style:normal}
 .sign.djs .go span{font-size:10.5px;line-height:1.25;opacity:.85}
 .sign.djs .tt{background:#fff}
+/* 부산김해경전철·양산선: 코레일 광역전철 판에 글씨만 부산교통공사 역명판 것 */
+.sign.krb .nm,.sign.krb .nb{font-family:"Gothic A1",var(--ui);font-weight:800}.sign.krb .nb{font-weight:700}
+.sign.krb .sub{font-family:var(--ui);font-weight:600}.sign.krb .en,.sign.krb .badge{font-family:Arial,var(--ui)}
 .sign.bsn,.sign.dgn{background:#fff}
 .sign.bsn .go,.sign.dgn .go{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:1px;min-width:0}
 .sign.bsn .go:focus-visible,.sign.dgn .go:focus-visible{outline:2px solid currentColor}
@@ -648,7 +651,7 @@ function signHTML(name,s){
       return `<div class="sign bsn" ${c}>${tag}<div class="bsb"><div class="arm l">${go(L)}</div><div class="arm r">${go(Rt)}</div><div class="ring${s.en.length>28||name.length>9?' lg':''}"><span class="nm" style="font-size:${z<3?38:z<4?33:z<5?28:z<6?23:z<8?18:15}px">${br(name)}</span>${sb?`<span class="sb${sb.length>8?' s':''}">${br(sb)}</span>`:''}<span class="en"><i>${esc(s.no)}</i> ${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div></div>${xpRow(s)}</div>`}
     return `<div class="sign dgn" ${c}>${tag}<div class="dgb"><div class="to"><svg viewBox="0 0 34 30" width="30" height="26" aria-hidden="true"><path d="M17 2 4 15l13 13M4 15h30" fill="none" stroke="currentColor" stroke-width="4.5"/></svg>${go(L)}</div><div class="me${sb||name.length>4||s.en.length>13?' col':''}"><span class="nm" style="font-size:${name.length<4?34:name.length<5?30:name.length<6?26:name.length<7?22:19}px">${esc(name)}${sb?`<small>(${esc(sb)})</small>`:''}</span><span class="eh"><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></span></div><div class="fr">${go(Rt)}</div></div><div class="bar">${esc(s.l)} · ${esc(s.no)}</div>${xpRow(s)}</div>`}
   if(s.op==='gj')return `<div class="sign gj" ${c}>${tag}<div class="main"><span class="gjl">${esc(s.l)}<small>${esc(s.no)}</small></span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
-  if(s.op==='kr'||s.op==='gtx'||s.op==='shr')return `<div class="sign kr ls${s.op!=='kr'?' '+s.op:''}" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${lnB(s)}</span>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
+  if(s.op==='kr'||s.op==='gtx'||s.op==='shr'||s.op==='krb')return `<div class="sign kr ls${s.op!=='kr'?' '+s.op:''}" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${lnB(s)}</span>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
   if(s.op==='sbd')return `<div class="sign sbd" ${c}>${tag}<div class="main"><span class="dx">${esc(s.no||'DX')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
   if(s.op==='ic')return `<div class="sign ic" ${c}>${tag}<div class="side">${esc(s.l.replace('인천 ','인천<br>'))}${s.no?'<small>'+esc(s.no)+'</small>':''}</div><div class="main">${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`.replace(esc(s.l.replace('인천 ','인천<br>')),s.l.replace('인천 ','인천<br>'));
   return `<div class="sign etc${s.plan?' plan':''}" ${c}>${tag}<div class="main"><div class="ln">${esc(s.l)}${s.no?' · '+esc(s.no):''}</div>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
