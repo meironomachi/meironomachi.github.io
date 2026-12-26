@@ -102,6 +102,9 @@ h1 .home-link:hover{color:var(--ink)}
 #sheet .top{display:flex;align-items:center;gap:8px;padding:0 16px 10px}
 #sheet .top b{font-size:15px;font-weight:600}
 #sheet .top span{font-size:12px;color:var(--mute)}
+#sheet .top #smid{padding:2px 8px;border:1px solid currentColor;border-radius:999px;font-size:11px;line-height:1.4;word-break:keep-all}
+#sheet .top #smid[hidden]{display:none}
+#sheet .top #sname,#sheet .top #sinfo,#sheet .top button{flex:none}
 #sheet .top button{margin-inline-start:auto;min-height:36px}
 .signs{display:flex;gap:12px;overflow-x:auto;padding:4px 16px 6px;scroll-snap-type:x mandatory}
 .sign{flex:none;width:min(330px,82vw);scroll-snap-align:start;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.12);color:#111;position:relative}
@@ -267,7 +270,7 @@ body.nott .tt{display:none}
 .legendop p{margin:5px 0 0;line-height:1.55}
 </style>
 <section id="sheet" aria-live="polite" aria-label="역명판">
-<div class="top"><b id="sname"></b><span id="sinfo"></span><button id="sclose">닫기</button></div>
+<div class="top"><b id="sname"></b><span id="sinfo"></span><span id="smid" hidden></span><button id="sclose">닫기</button></div>
 <div class="signs" id="signs"></div>
 <details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·GTX-A·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
 </section>
@@ -637,6 +640,10 @@ function mergedHTML(name,g){
     return `<div class="sign ic multi"><div class="side multi">${side}</div><div class="main">${nmB(name,(g.find(x=>x.en)||{}).en,subOf(name,g))}</div><div class="rows">${g.map(s=>`<div class="row"><i style="background:${s.c}"></i>${nbRow(s)}</div>`).join('')}</div></div>`}
   return g.map(s=>signHTML(name,s)).join('');
 }
+// 중간종착역: 노선 끝이 아닌데 낮에도 열차가 꾸준히 끊기는 역. 막차 때만 끊기는 역(애오개·한성대입구 등)은 넣지 않는다.
+// 1~9호선은 서울교통공사 열차운행시각표(2025-09-30) 평일 9~22시 종착 3회 이상으로 골랐다. 6호선 응암은 고리의 종점이라 뺐다.
+const MID={'1호선':'광운대 구로 동두천 동묘앞 동인천 병점 부평 소요산 양주 영등포 용산 의정부 천안 청량리','2호선':'성수 신도림','3호선':'구파발 삼송 수서','4호선':'불암산 사당 안산','5호선':'상일동','6호선':'봉화산','7호선':'도봉산 온수','9호선':'김포공항','경의·중앙선':'문산 용산 덕소 팔당 용문','경춘선':'상봉','서해선':'대곡','수인분당선':'왕십리 죽전 고색 오이도'};
+for(const l in MID)MID[l]=new Set(MID[l].split(' '));
 let curPlan;
 function showSign(name,plKey){curName=name;curPlan=plKey;
   let list=SIGNS[name]||[];if(plKey)list=list.filter(s=>s.k===plKey);
@@ -644,6 +651,8 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
   document.getElementById('sname').textContent=name.endsWith('정거장')?name:name+'역';
   const ops=new Set(list.filter(s=>!s.plan).map(s=>s.l));
   document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:'개통 예정';
+  const mid=[...ops].filter(l=>MID[l]&&MID[l].has(name)),sm=document.getElementById('smid');
+  sm.hidden=!mid.length;sm.textContent=(mid.length===ops.size?'':mid.join('·')+' ')+'중간종착역';
   const groups=[];const byOp={}; // 부역명이 다르면(종로3가 5호선만 탑골공원) 한 판에 합치지 않는다
   for(const s of list){if(!s.plan&&(RETRO?(KR_NEW.has(name)?['ic','kr']:['ic']):['sm','kr','ic']).includes(s.op)){const k=s.op+'|'+(RETRO?'':subOf(name,[s]));if(!byOp[k]){byOp[k]=[];groups.push(byOp[k])}byOp[k].push(s)}else groups.push([s])}
   signsEl.innerHTML=groups.map(g=>g.length>1?mergedHTML(name,g):signHTML(name,g[0])).join('');signsEl.scrollLeft=0;sheet.classList.add('open');
