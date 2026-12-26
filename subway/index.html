@@ -126,7 +126,7 @@ body.city .sd,body.city .legendop{display:none}
 .sign{flex:none;width:min(330px,82vw);scroll-snap-align:start;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.12);color:#111;position:relative}
 .sign .tag{position:absolute;top:8px;right:8px;font:600 11px/1 var(--ui);background:#111;color:#fff;padding:4px 7px;border-radius:10px}
 .sign .nb{display:flex;justify-content:space-between;gap:10px;font-size:14px}
-.sign .nb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sign .nb span{word-break:keep-all}
 .sign .nb span:last-child{text-align:right}
 
 .sm{background:#fff;font-family:SeoulNamsan,var(--ui)}
@@ -555,8 +555,9 @@ body.nott .tt{display:none}
 .bsb .arm.r{padding:0 15px 0 87px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
 .bsb .go b{font:700 15px/1.15 "Gothic A1",var(--ui);word-break:keep-all}
 .sign .go.lg b{font-size:12px}
-.bsb .go span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.bsb .go.lg span{-webkit-line-clamp:1}
+/* 긴 이웃 역 이름은 자르지 않고 줄을 바꾼다. 줄이 늘면 띠를 높인다 */
+.bsb .go span{text-wrap:balance}.bsb .go.lg span{font-size:8.5px;line-height:1.12;word-break:keep-all}
+.bsb:has(.go.lg) .arm{height:86px}
 .bsb .ring.lg{gap:1px}.bsb .ring.lg .nm{font-size:17px!important}.bsb .ring.lg .en,.bsb .ring.lg .hj{font-size:8.5px}.bsb .ring.lg .sb{font-size:8px}
 .bsb .ring{grid-area:1/1/2/3;justify-self:center;z-index:1;width:166px;height:166px;box-sizing:border-box;border:11px solid var(--c);border-radius:50%;background:#fff;color:#15181b;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:0 9px}
 .bsb .arm{grid-row:1}.bsb .arm.l{grid-column:1}.bsb .arm.r{grid-column:2}
@@ -817,7 +818,7 @@ function signHTML(name,s){
     return `<div class="sign djs${s.op==='dj'?'':' l2'}" ${c}>${tag}<div class="main">${s.no?`<span class="djn">${esc(s.no)}</span>`:''}<span class="nm">${esc(lName(name,s.l))}${sb?`<small${sb.length>6?' class="br"':''}>(${esc(sb)})</small>`:''}</span><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div><div class="djb">${side(s.prev,1)}${side(s.next,0)}</div>${xpRow(s)}</div>`}
   // 부산·대구: 다른 판과 같이 왼쪽이 이전 역, 오른쪽이 다음 역
   if(s.op==='bs'||s.op==='dg'){const L=s.prev,Rt=s.next,sb=subOf(name,[s]);
-    const go=a=>a.map(n=>`<button class="go${n.length>5?' lg':''}" data-go="${esc(n)}"><b>${esc(lName(n,s.l)).replace(/·/g,'·<wbr>')}</b><span>${esc(enOf(n,s.l))}</span><span>${esc(HJ[n]||'')}</span></button>`).join('');
+    const go=a=>a.map(n=>`<button class="go${n.length>5?' lg':''}" data-go="${esc(n)}"><b>${esc(lName(n,s.l)).replace('대양산캠','대<wbr>양산캠').replace(/·/g,'\u2060·<wbr>')}</b><span>${esc(enOf(n,s.l)).replace(/·/g,'\u2060·<wbr>')}</span><span>${esc(HJ[n]||'').replace(/·/g,'\u2060·<wbr>')}</span></button>`).join('');
     if(s.op==='bs'){const z=Math.max(...name.split('·').map(x=>x.length)),br=t=>esc(t).replace(/·/g,'·<wbr>');
       return `<div class="sign bsn" ${c}>${tag}<div class="bsb"><div class="arm l">${go(L)}</div><div class="arm r">${go(Rt)}</div><div class="ring${s.en.length>28||name.length>9?' lg':''}"><span class="nm" style="font-size:${z<3?38:z<4?33:z<5?28:z<6?23:z<8?18:15}px">${br(name)}</span>${sb?`<span class="sb${sb.length>8?' s':''}">${br(sb)}</span>`:''}<span class="en"><i>${esc(s.no)}</i> ${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div></div>${xpRow(s)}</div>`}
     return `<div class="sign dgn" ${c}>${tag}<div class="dgb${Rt.length?'':' term'}"><div class="fr">${go(L)}</div><div class="me${sb||name.length>4||s.en.length>13?' col':''}"><span class="nm" style="font-size:${name.length<4?34:name.length<5?30:name.length<6?26:name.length<7?22:19}px">${esc(name)}${sb?`<small>(${esc(sb)})</small>`:''}</span><span class="eh"><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></span></div>${Rt.length?`<div class="to">${go(Rt)}${ARROW}</div>`:''}</div><div class="bar">${esc(s.l)} · ${esc(s.no)}</div>${xpRow(s)}</div>`}
