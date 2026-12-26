@@ -477,18 +477,41 @@ body.nott .tt{display:none}
 .sign.rl.icn .fr{color:#a3a8b2;align-items:flex-end;text-align:right}.sign.rl.icn .fr .tx{align-items:flex-end}
 .sign.rl.krn{background:#eceae5;border-radius:6px;font-family:KorailNew,var(--ui)}
 .sign.rl.krn .main{display:flex;align-items:center;justify-content:center;padding:12px 8px}
-.sign.rl.krn .fr,.sign.rl.krn .to{background:var(--c);color:var(--t);min-height:70px;box-sizing:border-box;justify-content:center;min-width:44px;flex:1 0 auto}
-.sign.rl.krn .fr{border-radius:35px 0 0 35px;padding:6px 24px 6px 13px;margin-inline-end:-16px}
-.sign.rl.krn .to{border-radius:0 35px 35px 0;padding:6px 36px 6px 24px;margin-inline-start:-16px;position:relative;background:color-mix(in srgb,var(--c) 86%,#000)}
+.sign.rl.krn .fr,.sign.rl.krn .to{background:var(--c);color:var(--t);min-height:70px;box-sizing:border-box;justify-content:center;min-width:62px;flex:1 0 auto}
+.sign.rl.krn .fr{border-radius:35px 0 0 35px;padding:6px 38px 6px 22px;margin-inline-end:-16px}
+.sign.rl.krn .to{border-radius:0 35px 35px 0;padding:6px 48px 6px 38px;margin-inline-start:-16px;position:relative;background:color-mix(in srgb,var(--c) 86%,#000)}
 .sign.rl.krn .fr .go{color:inherit;opacity:.88}.sign.rl.krn .go .tx{align-items:center}.sign.rl.krn .go b{font-weight:600;font-size:16px}
 .sign.rl.krn .go .n{font:600 9px/1 var(--ui);background:#fff;color:#444;min-width:25px;height:25px;border-radius:13px;display:grid;place-items:center;box-sizing:border-box;padding:0 3px}
-.sign.rl.krn .to .arw{position:absolute;right:10px;top:50%;width:20px;height:18px;margin-top:-9px;transform:scaleX(-1)}
+.sign.rl.krn .to .arw{position:absolute;right:15px;top:50%;width:20px;height:18px;margin-top:-9px;transform:scaleX(-1)}
 .sign.rl.krn .pill{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:12px;min-height:98px;box-sizing:border-box;background:#fff;color:#141518;border:7px solid var(--c);outline:2px solid #eceae5;border-radius:49px;padding:6px 26px 6px 11px}
 .sign.rl.krn .no{min-width:50px;height:50px;box-sizing:border-box;border-radius:25px;padding:0 5px;background:var(--c);color:var(--t);display:grid;place-items:center;font-size:17px;font-weight:600}
 .sign.rl.krn .no.w{font-size:12px}.sign.rl.krn .tx0{align-items:center;text-align:center;min-width:76px}
 .sign.rl.krn .nm{font-size:30px;font-weight:600}.sign.rl.krn .nm.sp{letter-spacing:.3em;margin-inline-end:-.3em}.sign.rl.krn.lng .nm{font-size:23px}
 .sign.rl.krn .en{font-size:12.5px}.sign.rl.krn .hj{font-size:12px}.sign.rl.krn .sb{font-size:12.5px}
 .sign.rl.krn .tag{top:4px}
+/* 수도권 1호선 코레일 구간: 실물은 남색 판에 흰 글씨지만 흰 바탕에 파란 글씨로 뒤집었다 */
+.sign.rl.k1n{background:#fff;color:var(--c);border:2px solid var(--c);border-radius:3px;font-family:KorailNew,var(--ui)}
+.sign.rl.k1n .main{padding:14px 0 7px}
+.sign.rl.k1n .nbr{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:22px;padding:0 16px;align-items:end}
+.sign.rl.k1n .top0{display:flex;align-items:center;justify-content:center;gap:10px}
+.sign.rl.k1n .no{min-width:40px;height:40px;box-sizing:border-box;border:1.5px solid var(--c);border-radius:20px;padding:0 5px;display:grid;place-items:center;font-size:17px;font-weight:400}
+.sign.rl.k1n .nm{font-size:37px;font-weight:600;letter-spacing:.16em;margin-inline-end:-.16em}.sign.rl.k1n.lng .nm{font-size:27px;letter-spacing:.03em;margin-inline-end:0}
+.sign.rl.k1n .ctr{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:2px}.sign.rl.k1n .sb{font-size:13px}
+.sign.rl.k1n .eh{display:flex;justify-content:center;align-items:center;border-top:2px solid var(--c);margin-top:4px;padding-top:4px}
+.sign.rl.k1n .eh .hj{border-inline-start:2px solid var(--c);margin-inline-start:7px;padding-inline-start:7px;font-weight:600}
+.sign.rl.k1n .fr,.sign.rl.k1n .to{align-items:center}.sign.rl.k1n .fr{opacity:.55}
+.sign.rl.k1n .go{flex-direction:column;gap:4px}
+.sign.rl.k1n .go .n{font:400 12px/1 KorailNew,var(--ui);border:1px solid var(--c);border-radius:14px;min-width:28px;height:28px;box-sizing:border-box;padding:0 4px;display:grid;place-items:center}
+.sign.rl.k1n .to .go .n{background:var(--c);color:#fff}
+.sign.rl.k1n .go .tx{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;gap:3px 0}.sign.rl.k1n .go b{grid-column:1/-1;font-weight:600;letter-spacing:.08em}
+.sign.rl.k1n .go .tx span{border-top:1px solid var(--c);padding:3px 4px 0;align-self:stretch;width:100%;box-sizing:border-box;text-align:center}
+.sign.rl.k1n .go .tx span:last-child:not(:nth-child(3)){grid-column:1/-1}
+/* 갈림역: 이웃이 둘이면 번호와 이름을 한 줄로 */
+.sign.rl.k1n .go:not(:only-child){flex-direction:row}
+.sign.rl.k1n .yl{display:block;width:100%;height:20px;margin-top:9px;fill:#f6c500}
+.sign.rl.k1n .kl{text-align:center;font:italic 800 12px/1 Arial,var(--ui);letter-spacing:.03em;margin-top:-6px}
+.sign.rl.k1n .go .tx span,.sign.rl.krn .go .tx span{white-space:normal;max-width:96px;text-align:center;text-wrap:balance}
+.sign.rl.k1n .go .tx span:last-child:not(:nth-child(3)){max-width:none}
 /* 부산김해경전철·양산선: 코레일 판에 글씨만 부산교통공사 역명판 것 */
 .sign.rl.krn.krb,.sign.rl.krn.krb .nm,.sign.rl.krn.krb .go b{font-family:"Gothic A1",var(--ui);font-weight:800}.sign.rl.krn.krb .en,.sign.rl.krn.krb .no,.sign.rl.krn.krb .go .n{font-family:Arial,var(--ui)}
 .sign.bsn,.sign.dgn{background:#fff}
@@ -713,14 +736,14 @@ const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255
 // 화살표는 가는 방향(다음 역, 종점이면 되돌아가는 쪽)이고 지나온 역은 흐리게 적는다.
 const ARROW=`<svg class="arw" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 2 4 15l13 13M4 15h30" fill="none" stroke="currentColor" stroke-width="4"/></svg>`;
 function realSign(name,s,tag,c){
-  const k=s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
+  const k=s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
   if(!k)return'';
   const [from,to]=s.next.length?[s.prev,s.next]:[[],s.prev],nm=lName(name,s.l),sb=subOf(name,[s]),hj=HJ[s.l+'|'+name]||HJ[name]||'',L=[...nm].length;
   const noOf=n=>((SIGNS[n]||[]).find(x=>x.l===s.l)||{}).no||'';
   const go=(a,no)=>a.map(n=>`<button class="go" data-go="${esc(n)}">${no&&noOf(n)?`<i class="n">${esc(noOf(n))}</i>`:''}<span class="tx"><b>${esc(lName(n,s.l))}</b>${enOf(n,s.l)&&a.length<2?`<span>${esc(enOf(n,s.l))}</span>`:''}${HJ[n]&&a.length<2?`<span lang="ko-Hani">${esc(HJ[s.l+'|'+n]||HJ[n])}</span>`:''}</span></button>`).join('');
   const N=`<span class="nm">${esc(nm)}</span>`,B=sb?`<span class="sb">(${esc(sb)})</span>`:'',E=s.en?`<span class="en">${esc(s.en)}</span>`:'',H=hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:'';
   const no=s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no w">${lnB({l:s.l.replace(/호선.*/,'호선')})}</span>`;
-  const F=`<div class="fr">${go(from,k==='krn')}</div>`,T=`<div class="to">${go(to,k==='krn')}</div>`;
+  const F=`<div class="fr">${go(from,k[0]==='k')}</div>`,T=`<div class="to">${go(to,k[0]==='k')}</div>`;
   const track=`<div class="trk${from.length?'':' end'}"><i class="ln0"></i>${from.length?'<i class="d a"></i>':''}<i class="me"></i>${to.length?'<i class="d b"></i>':''}${ARROW}</div>`;
   const M={
     smn:()=>`<div class="top0">${no}${N}</div>${B}${E}${H}${track}<div class="nbr">${F}${T}</div>`,
@@ -729,6 +752,7 @@ function realSign(name,s,tag,c){
     sbn:()=>`${no}${N}${B}<div class="eh">${E}${H}</div><div class="nbr">${F}<i class="bar0"></i>${T}</div>`,
     uin:()=>`<div class="top0"><span class="nl"><b class="ui">UI</b>${s.no?`<small>${esc(s.no)}</small>`:''}</span><span class="tx0">${N}${B}${E}${H}</span></div>${track}<div class="nbr">${T}${F}</div>`,
     icn:()=>`<div class="top0">${no}${N}${B}${E}${H}</div><div class="nbr">${T}${ARROW}${F}</div>`,
+    k1n:()=>`<div class="nbr">${F}<div class="ctr"><div class="top0">${no}<span class="nm">${esc(nm)}</span></div>${B}<div class="eh">${E}${H}</div></div>${T}</div><svg class="yl" viewBox="0 0 400 24" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="M-2000 0H388L366 24H352L363 11H-2000Z"/></svg><div class="kl">KORAIL</div>`,
     krn:()=>`${F}<div class="pill">${no}<span class="tx0"><span class="nm${L<3?' sp':''}">${esc(nm)}</span>${B}${E}${H}</span></div>${T.replace('</div>',ARROW+'</div>')}`
   };
   return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${L>5?' lng':''}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
