@@ -421,7 +421,6 @@ body.nott .tt{display:none}
 .nx{display:inline-flex;align-items:center;gap:5px}
 .xb0{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:30px;height:30px;box-sizing:border-box;background:#e0203a;color:#fff;border-radius:2px;font-size:13px;line-height:1;font-weight:700;letter-spacing:-.02em}
 .xb0 small{font:700 6.5px/1 Arial,var(--ui);letter-spacing:0}
-.sign.rl.krn .nx{margin-inline-end:-4px}.sign.rl.krn.two .xb0{width:26px;height:26px;font-size:11.5px}.sign.rl.krn.two .xb0 small{font-size:5.5px}
 .sign.rl .nbr{display:flex;justify-content:space-between;gap:26px}
 .sign.rl .tx0{display:flex;flex-direction:column;gap:3px}
 /* 개통 예정 딱지가 역명을 가리지 않게 */
@@ -442,7 +441,7 @@ body.nott .tt{display:none}
 .sign.rl.smn .fr,.sign.rl.smn .to,.sign.rl.smn .go,.sign.rl.smn .go .tx{align-items:center}.sign.rl.smn .fr{color:#6b6e73}
 /* 김포골드라인·신림선: 서울교통공사 양식에 고딕 */
 .sign.rl.smn.got{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}.sign.rl.smn.got .nm{letter-spacing:-.02em}
-.sign.rl.nin{background:#e6e4e3;border:1px solid #bdbbb9;border-radius:2px;font-family:SeoulNamsan,var(--ui);color:#1d2026}
+.sign.rl.nin{background:#e6e4e3;border:5px solid var(--c);border-radius:2px;font-family:SeoulNamsan,var(--ui);color:#1d2026}
 .sign.rl.nin .main{padding:16px 16px 12px}
 .sign.rl.nin .top0{display:flex;justify-content:center;gap:14px;padding:0 24px 0 8px}
 .sign.rl.nin .nl{display:flex;flex-direction:column;align-items:flex-end;gap:9px;font-size:18px;font-weight:500}
@@ -744,8 +743,8 @@ const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255
 // 실물 사진을 따른 역명판(서울교통공사·9호선·공항철도·신분당선·우이신설선·인천교통공사·한국철도공사).
 // 사진마다 가는 방향이 다르지만, 헷갈리지 않게 모두 왼쪽은 이전 역(흐리게), 오른쪽은 다음 역(화살표)으로 통일한다.
 const ARROW=`<svg class="arw" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 2 4 15l13 13M4 15h30" fill="none" stroke="currentColor" stroke-width="4"/></svg>`;
-// 급행이 서는 역: 실물처럼 역번호 옆에 빨간 딱지
-const xpBadge=s=>s.xp&&s.xp.length?`<span class="xb0">${s.l==='공항철도'?'직통':'급행'}<small>Express</small></span>`:'';
+// 9호선 급행이 서는 역: 실물처럼 역번호 옆에 빨간 딱지
+const xpBadge=s=>s.l==='9호선'&&s.xp&&s.xp.length?`<span class="xb0">급행<small>Express</small></span>`:'';
 function realSign(name,s,tag,c){
   const k=s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
   if(!k)return'';
@@ -766,7 +765,7 @@ function realSign(name,s,tag,c){
     k1n:()=>`<div class="nbr">${F}<div class="ctr"><div class="top0">${no}<span class="nm">${esc(nm)}</span></div>${B}<div class="eh">${E}${H}</div></div>${T}</div><svg class="yl" viewBox="0 0 400 24" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="${to.length?'M-2000 0H388L366 24H352L363 11H-2000Z':'M-2000 0H400V11H-2000Z'}"/></svg><div class="kl">KORAIL</div>`,
     krn:()=>`${F}<div class="pill">${no}<span class="tx0"><span class="nm${L<3?' sp':''}">${esc(nm)}</span>${B}${E}${H}</span></div>${T.replace('</div>',AR+'</div>')}`
   };
-  return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${s.l==='김포골드라인'||s.op==='slm'?' got':''}${L>5?' lng':''}${to.length?'':' term'}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s,1)}</div>`;
+  return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${s.l==='김포골드라인'||s.op==='slm'?' got':''}${L>5?' lng':''}${to.length?'':' term'}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
 }
 // 4호선과 수인분당선이 선로를 함께 쓰는 한대앞~오이도: 한 판에 두 색(왼쪽 4호선, 오른쪽 수인분당선)
 function sharedSign(name,a,b){
@@ -774,7 +773,7 @@ function sharedSign(name,a,b){
   const side=k=>[...new Set([...a[k],...b[k]])].map((n,i,all)=>{const no=[a,b].filter(x=>x[k].includes(n)).map(x=>[x,((SIGNS[n]||[]).find(y=>y.l===x.l)||{}).no]).filter(x=>x[1]);
     return `<button class="go" data-go="${esc(n)}"><span class="ns">${no.map(([x,v])=>`<i class="n">${esc(v)}</i>`).join('')}</span><span class="tx"><b>${esc(n)}</b>${all.length<2?`<span>${esc(enOf(n,a.l))}</span>${HJ[n]?`<span lang="ko-Hani">${esc(HJ[n])}</span>`:''}`:''}</span></button>`}).join('');
   const arr=a.next.length||b.next.length?ARROW:'';
-  return `<div class="sign rl krn two" style="--c:${a.c};--c2:${b.c};--t:${ink(a.c)}"><div class="main"><div class="fr" ${col(a)}>${side('prev')}</div><div class="pill"><span class="nos">${[a,b].map(x=>`<span class="nx"><span class="no" ${col(x)}>${esc(x.no)}</span>${xpBadge(x)}</span>`).join('')}</span><span class="tx0"><span class="nm${[...name].length<3?' sp':''}">${esc(name)}</span>${sb?`<span class="sb">(${esc(sb)})</span>`:''}<span class="en">${esc(a.en||b.en)}</span>${hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:''}</span></div><div class="to" ${col(b)}>${side('next')}${arr}</div></div>${[a,b].map(x=>`<div class="lnrow" ${col(x)}><b>${esc(x.l)}</b>${xpRow(x)}</div>`).join('')}</div>`;
+  return `<div class="sign rl krn two" style="--c:${a.c};--c2:${b.c};--t:${ink(a.c)}"><div class="main"><div class="fr" ${col(a)}>${side('prev')}</div><div class="pill"><span class="nos">${[a,b].map(x=>`<span class="no" ${col(x)}>${esc(x.no)}</span>`).join('')}</span><span class="tx0"><span class="nm${[...name].length<3?' sp':''}">${esc(name)}</span>${sb?`<span class="sb">(${esc(sb)})</span>`:''}<span class="en">${esc(a.en||b.en)}</span>${hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:''}</span></div><div class="to" ${col(b)}>${side('next')}${arr}</div></div>${[a,b].map(x=>`<div class="lnrow" ${col(x)}><b>${esc(x.l)}</b>${xpRow(x)}</div>`).join('')}</div>`;
 }
 function signHTML(name,s){
   if(RETRO&&!s.plan&&s.op==='sm'&&s.l!=='9호선'&&!SM_NEW.has(s.l+'|'+name))return retroSM(name,s);
@@ -874,11 +873,9 @@ let curName='',TTDAY=([0,6].includes(new Date().getDay())?'hol':'wk');
 const ttRow=(s)=>{if(s.plan)return'';const t=TT[curName]&&TT[curName][s.l];if(!t)return'';const D=t[TTDAY]||t.wk||t.hol;if(!D)return'';
   const dirs=['up','dn','in','out'].filter(k=>D[k]);const f=i=>dirs.map(k=>{const L=D[k][i][1];return `<span>${esc(L)}${/순환$/.test(L)?'':'행'} <b>${D[k][i][0]}</b></span>`}).join('');
   return `<div class="tt"><div class="ttr"><em>첫차</em><div class="tts">${f(0)}</div></div><div class="ttr"><em>막차</em><div class="tts">${f(1)}</div></div>${t.wk&&t.hol?`<div class="ttd"><button data-d="wk" aria-pressed="${TTDAY==='wk'}">평일</button><button data-d="hol" aria-pressed="${TTDAY==='hol'}">휴일</button></div>`:''}</div>`};
-// b: 역번호 옆에 딱지가 붙은 판. 급행이 한 종류뿐이라 딱지로 충분하면 아래 줄은 뺀다
-const xpRow=(s,b)=>xpRow0(s,b)+ttRow(s);
-const xpRow0=(s,b)=>{if(!s.xp||!s.xp.length||b&&/^(9호선|공항철도)/.test(s.l))return'';let L=s.xp.map(x=>{const q=(typeof XP!=='undefined'&&XP.find(e=>e.name===x));return{n:x,c:q&&q.xc||s.c}});
-  if(s.l==='1호선'){const B=L.filter(x=>/\(B\)/.test(x.n)),O=L.filter(x=>!/\(B\)/.test(x.n));L=[];if(O.length&&!b)L.push({n:'급행 정차',c:s.c});B.forEach(x=>L.push({n:'경부 출퇴근 급행 (B)',c:x.c}))}
-  if(!L.length)return'';
+const xpRow=s=>xpRow0(s)+ttRow(s);
+const xpRow0=s=>{if(!s.xp||!s.xp.length||s.l==='9호선')return'';let L=s.xp.map(x=>{const q=(typeof XP!=='undefined'&&XP.find(e=>e.name===x));return{n:x,c:q&&q.xc||s.c}});
+  if(s.l==='1호선'){const B=L.filter(x=>/\(B\)/.test(x.n)),O=L.filter(x=>!/\(B\)/.test(x.n));L=[];if(O.length)L.push({n:'급행 정차',c:s.c});B.forEach(x=>L.push({n:'경부 출퇴근 급행 (B)',c:x.c}))}
   return `<div class="xpr">${s.l==='1호선'?'':'<b>급행</b>'}${L.map(x=>`<span style="--c:${x.c};--t:${ink(x.c)}">${esc(x.n)}</span>`).join('')}</div>`};
 // 기종점: 노선 끝이 아닌데 낮에도 열차가 꾸준히 시종착하는 역과 그 행선지(평일 하루 10회 안팎 이상, 적은 역은 5회 안팎까지).
 // 1~9호선은 서울교통공사 열차운행시각표(2025-09-30)에서 셌다. 행선지가 빈 노선은 그 시각표에 없어 '중간종착역'으로만 적는다.
