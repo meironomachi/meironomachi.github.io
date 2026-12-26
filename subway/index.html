@@ -143,47 +143,25 @@ body.city .sd,body.city .legendop{display:none}
 .kr .nb{font-weight:600}
 .kr .nb{padding:10px 16px 14px;color:#38475a;border-top:1px solid #dfe4ea}
 
-.ic{background:#fff;font-family:"Gothic A1",var(--ui);display:grid;grid-template-columns:62px 1fr}
-.ic .side{background:var(--c);color:var(--t);display:grid;place-items:center;font-weight:800;font-size:13px;text-align:center;padding:6px;line-height:1.2}
-.ic .main{padding:16px 14px 6px}
-.ic .nm{font-size:32px;font-weight:900;letter-spacing:-.02em;line-height:1}
-.ic .nb{grid-column:2;padding:8px 14px 14px;color:#444;font-weight:700;font-size:13px}
 
-.sbd{background:#fff;font-family:var(--ui);border:3px solid var(--c);border-radius:8px}
-.sbd .main{display:flex;align-items:center;gap:10px;padding:18px 16px 10px}
-.sbd .dx{background:var(--c);color:var(--t);font:700 13px/1 var(--ui);padding:6px 8px;border-radius:3px;flex:none}
-.sbd .nm{font-family:Jihacheol,"Gothic A1",sans-serif;font-weight:400;font-size:36px;line-height:1}
-.sbd .nb{padding:8px 16px 14px;color:#333;font-weight:600;border-top:2px solid var(--c)}
 .etc{background:#fff;font-family:var(--ui);border-top:8px solid var(--c)}
 .etc .main{padding:16px 16px 8px}
 .etc .ln{font-size:12px;color:#555}
 .etc .nm{font-size:32px;font-weight:700;line-height:1.1}
 .etc .nb{padding:8px 16px 14px;color:#444;font-weight:600}
 .etc.plan{border-top-style:dashed;background:#fdfdfb}
-.sign.multi{width:max-content;min-width:min(360px,86vw)}
-.sm.multi .main{gap:14px}.sm .nos{display:flex;gap:6px;flex:none}
-.sm.multi .no{width:40px;height:40px;font-size:14px}
-.sm.multi .nb{background:var(--c);color:var(--t);padding:8px 14px}
-.sm.multi .nb+.nb{border-top:2px solid #fff}
 .kr .badges{display:flex;flex-direction:column;gap:4px;flex:none}
 .kr .row,.ic .row{display:flex;align-items:center;border-top:1px solid #dfe4ea}
 .kr .row i,.ic .row i{width:6px;align-self:stretch;flex:none}
-.kr.multi .nb,.ic.multi .nb{flex:1;border-top:0;padding:9px 14px;color:#38475a}
-.ic.multi{display:grid;grid-template-columns:62px 1fr}
-.ic .side.multi{display:flex;flex-direction:column;padding:0}
-.ic .side.multi div{flex:1;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.2;padding:6px}
-.ic .rows{grid-column:1/3}
 .nmw{display:flex;flex-direction:column;gap:4px;min-width:0}
 .nmw .en{font:500 13px/1.1 var(--ui);color:#5b6470;letter-spacing:0}
 .sm .nmw{align-items:flex-start}
-.ic .side small{display:block;font-size:11px;font-weight:700;margin-top:3px;opacity:.9}
 
 .sign.ls{background:#fff;border:3px solid var(--c);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
 .sign.ls .stripe{display:none}
 .sign.ls .main{background:var(--mb,var(--c));color:var(--mt,var(--t));justify-content:flex-start;padding:18px 16px 16px}
 .sign.ls .nm{color:inherit}
 .sign.ls .nmw .en{color:inherit;opacity:.82}
-.sign.ls.multi .main{padding-right:30%}
 .sign.ls .no{background:#fff;color:#111;border:0;box-shadow:none;width:auto;min-width:40px;height:40px;padding:0 8px;border-radius:20px;display:flex;align-items:center;justify-content:center;line-height:1;padding-top:1px;box-sizing:border-box;font-variant-numeric:tabular-nums}
 .sign.ls .no{color:#111;font-weight:800}
 .sign.ls .no.two{height:auto;padding:6px 12px;font-size:13px;line-height:1.2;border-radius:18px;text-align:center}
@@ -252,7 +230,6 @@ body.city .sd,body.city .legendop{display:none}
 .nmw .hj{white-space:nowrap}
 .nmw .hj{font-size:13px;font-weight:500;line-height:1.15;letter-spacing:.02em;color:#5b6470}
 .sign.ls .nmw .hj{color:inherit;opacity:.82}
-.sign.ls.multi .main{padding-right:var(--pr,112px)}
 .nb .go{all:unset;cursor:pointer;border-radius:4px;padding:1px 3px;margin:-1px -3px}
 .nb .go:hover,.nb .go:focus-visible{background:rgba(0,0,0,.07);outline:none}
 .nb .go:active{background:rgba(0,0,0,.14)}
@@ -435,9 +412,85 @@ body.nott .tt{display:none}
 .sign.djs .go b{font:700 17px/1.2 "Gothic A1",var(--ui)}.sign.djs .go i{font-style:normal}
 .sign.djs .go span{font-size:10.5px;line-height:1.25;opacity:.85}
 .sign.djs .tt{background:#fff}
-/* 부산김해경전철·양산선: 코레일 광역전철 판에 글씨만 부산교통공사 역명판 것 */
-.sign.krb .nm,.sign.krb .nb{font-family:"Gothic A1",var(--ui);font-weight:800}.sign.krb .nb{font-weight:700}
-.sign.krb .sub{font-family:var(--ui);font-weight:600}.sign.krb .en,.sign.krb .badge{font-family:Arial,var(--ui)}
+/* ---- 실물 사진을 따른 역명판 ---- */
+.sign.rl .main{box-sizing:border-box;position:relative}
+.sign.rl .go{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px}
+.sign.rl .go:focus-visible{outline:2px solid currentColor}.sign.rl .go:active{opacity:.6}
+.sign.rl .go .tx{display:flex;flex-direction:column;align-items:inherit;gap:2px;white-space:nowrap}
+.sign.rl .go b{font-size:17px;font-weight:800;line-height:1.1}.sign.rl .go .tx span{font:500 10.5px/1.15 var(--ui)}
+.sign.rl .fr,.sign.rl .to{display:flex;flex-direction:column;gap:5px}
+.sign.rl .nm{line-height:1.05}.sign.rl .en{font:600 14px/1.15 var(--ui);white-space:nowrap}
+.sign.rl .hj{font:500 13px/1.15 var(--ui);white-space:nowrap}.sign.rl .sb{font-size:15px;font-weight:600;line-height:1.1;white-space:nowrap}
+.sign.rl .arw{width:26px;height:23px;flex:none}
+.sign.rl .xpr,.sign.rl .tt{background:#fff;color:#111;font-family:var(--ui)}
+.sign.rl .main .no.w{width:auto;height:auto;border-radius:16px;padding:6px 10px;font-size:13px;line-height:1.15;text-align:center}
+.sign.rl .nbr{display:flex;justify-content:space-between;gap:26px}
+.sign.rl .tx0{display:flex;flex-direction:column;gap:3px}
+/* 개통 예정 딱지가 역명을 가리지 않게 */
+.sign.rl:not(.krn):not(.arx) .tag~.main{padding-top:32px}
+/* 점선 위 역 표시(서울교통공사·우이신설선) */
+.trk{position:relative;height:26px;align-self:stretch}
+.trk i{position:absolute;top:50%}.trk .ln0{left:0;right:10px;border-top:4px dotted currentColor;margin-top:-2px}
+.trk .d{width:12px;height:12px;border-radius:50%;background:currentColor;margin:-6px}.trk .a{left:23%}.trk .b{left:77%}
+.trk .me{left:50%;width:20px;height:20px;box-sizing:border-box;border:4px solid currentColor;border-radius:50%;background:var(--bd);margin:-10px}
+.trk .arw{position:absolute;right:0;top:1px;transform:scaleX(-1)}.trk.end .ln0{left:50%}
+.sign.rl.smn{--bd:#fbfbfc;background:var(--bd);border:5px solid var(--c);border-radius:3px;font-family:SeoulNamsan,var(--ui)}
+.sign.rl.smn .main{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 16px 12px;color:#1c1c1e}
+.sign.rl.smn .top0{display:flex;align-items:center;gap:10px}
+.sign.rl.smn .no{min-width:44px;height:44px;border-radius:22px;background:var(--c);color:var(--t);display:grid;place-items:center;font-size:19px;font-weight:800;box-sizing:border-box;padding:0 4px}
+.sign.rl.smn .nm{font-size:38px;font-weight:800}.sign.rl.smn.lng .nm{font-size:30px}
+.sign.rl.smn .trk{color:#55575b;margin:4px 6px 0}
+.sign.rl.smn .nbr{align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));gap:18px;text-align:center}
+.sign.rl.smn .fr,.sign.rl.smn .to,.sign.rl.smn .go,.sign.rl.smn .go .tx{align-items:center}.sign.rl.smn .fr{color:#6b6e73}
+.sign.rl.nin{background:#e6e4e3;border:1px solid #bdbbb9;border-radius:2px;font-family:SeoulNamsan,var(--ui);color:#1d2026}
+.sign.rl.nin .main{padding:16px 16px 12px}
+.sign.rl.nin .top0{display:flex;justify-content:center;gap:14px;padding:0 24px 0 8px}
+.sign.rl.nin .nl{display:flex;flex-direction:column;align-items:flex-end;gap:9px;font-size:18px;font-weight:500}
+.sign.rl.nin .no.w{padding:0;font-size:15px}.sign.rl.nin .tri{border:8px solid transparent;border-right:14px solid #1d2026;border-left:0;margin-inline-end:16px}
+.sign.rl.nin .nm{font-size:42px;font-weight:800}.sign.rl.nin.lng .nm{font-size:32px}
+.sign.rl.nin .nbr{margin-top:16px}.sign.rl.nin .to,.sign.rl.nin .to .go,.sign.rl.nin .to .tx{align-items:flex-start}
+.sign.rl.nin .fr{color:#8b8d98;text-align:right;align-items:flex-end}.sign.rl.nin .fr .tx{align-items:flex-end}
+.sign.rl.arx{background:#37383b;border-radius:2px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+.sign.rl.arx .top0{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 18px 16px}
+.sign.rl.arx .no{width:50px;height:50px;box-sizing:border-box;border-radius:50%;background:#3f7fd6;border:2px solid #fff;display:grid;place-items:center;font-size:18px;font-weight:600}
+.sign.rl.arx .nm{font-size:36px;font-weight:800}.sign.rl.arx.lng .nm{font-size:31px}.sign.rl.arx .en{color:#f6ae2d;font-weight:700;font-size:15px}
+.sign.rl.arx .nbr{background:#4b4c50;padding:11px 16px;align-items:center;gap:12px}.sign.rl.arx .fr{margin-inline-start:auto;opacity:.6;text-align:right}.sign.rl.arx .fr .tx{align-items:flex-end}.sign.rl.arx .to .tx{align-items:flex-start}
+.sign.rl.sbn{background:#fff;border:4px solid var(--c);border-radius:4px;color:#15181c;font-family:var(--ui)}
+.sign.rl.sbn .main{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:12px 20px 14px}
+.sign.rl.sbn .no{font-size:17px;font-weight:300;color:#55585d;letter-spacing:.02em}.sign.rl.sbn .no.w{padding:0;align-self:flex-start;font-weight:500;font-size:14px}
+.sign.rl.sbn .nm{font-family:Jihacheol,"Gothic A1",sans-serif;font-size:42px;font-weight:400}.sign.rl.sbn.lng .nm{font-size:34px}
+.sign.rl.sbn .eh{display:flex;justify-content:space-between;align-items:baseline;gap:18px}.sign.rl.sbn .en{font-size:16px}
+.sign.rl.sbn .nbr{margin-top:10px;align-items:stretch}.sign.rl.sbn .bar0{width:1.5px;background:#9b9ea3}
+.sign.rl.sbn .nbr>div{flex:1}.sign.rl.sbn .fr{color:#8d9095}.sign.rl.sbn .fr .tx{align-items:flex-start}.sign.rl.sbn .to{align-items:flex-end;text-align:right}.sign.rl.sbn .to .tx{align-items:flex-end}
+.sign.rl.uin{--bd:#1b1d1c;background:var(--bd);border:3px solid #3a3d3c;border-radius:2px;color:#fff;font-family:SeoulNamsan,var(--ui)}
+.sign.rl.uin .main{padding:14px 16px 12px}.sign.rl.uin .top0{display:flex;justify-content:center;gap:10px}
+.sign.rl.uin .nl{display:flex;flex-direction:column;align-items:center;gap:3px}.sign.rl.uin .nl small{font:600 11px/1 var(--ui);opacity:.8}
+.sign.rl.uin .ui{width:36px;height:36px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#7fb52c;display:grid;place-items:center;font:italic 900 16px/1 Arial,var(--ui);letter-spacing:-.04em}
+.sign.rl.uin .tx0{align-items:center;text-align:center}.sign.rl.uin .nm{font-size:34px;font-weight:800}.sign.rl.uin.lng .nm{font-size:29px}
+.sign.rl.uin .trk{margin:6px 4px 3px}.sign.rl.uin .trk .arw{right:auto;left:0;transform:none}.sign.rl.uin .trk .ln0{left:10px;right:0}.sign.rl.uin .trk.end .ln0{right:50%;left:10px}
+.sign.rl.uin .trk .a{left:77%;color:#5d615f}.sign.rl.uin .trk .b{left:23%}
+.sign.rl.uin .nbr{display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));text-align:center}.sign.rl.uin .fr,.sign.rl.uin .to,.sign.rl.uin .go .tx{align-items:center}.sign.rl.uin .fr{color:#8b908d}
+.sign.rl.icn{background:#373c47;border:2px solid #d9dbdf;border-top:0;border-radius:2px;color:#fff;font-family:SeoulNamsan,var(--ui)}
+.sign.rl.icn .top0{display:flex;flex-direction:column;align-items:center;gap:4px;border-top:9px solid var(--c);border-bottom:4px solid var(--c);padding:13px 18px 14px}
+.sign.rl.icn .no{font-size:16px;font-weight:500}.sign.rl.icn .nm{font-size:36px;font-weight:800}.sign.rl.icn.lng .nm{font-size:29px}
+.sign.rl.icn .nbr{align-items:center;padding:12px 16px;gap:16px}.sign.rl.icn .nbr>div{flex:1}.sign.rl.icn .to .tx{align-items:flex-start}
+.sign.rl.icn .fr{color:#a3a8b2;align-items:flex-end;text-align:right}.sign.rl.icn .fr .tx{align-items:flex-end}
+.sign.rl.krn{background:#eceae5;border-radius:6px;font-family:KorailNew,var(--ui)}
+.sign.rl.krn .main{display:flex;align-items:center;justify-content:center;padding:12px 8px}
+.sign.rl.krn .fr,.sign.rl.krn .to{background:var(--c);color:var(--t);min-height:70px;box-sizing:border-box;justify-content:center;min-width:44px;flex:1 0 auto}
+.sign.rl.krn .fr{border-radius:35px 0 0 35px;padding:6px 24px 6px 13px;margin-inline-end:-16px}
+.sign.rl.krn .to{border-radius:0 35px 35px 0;padding:6px 36px 6px 24px;margin-inline-start:-16px;position:relative;background:color-mix(in srgb,var(--c) 86%,#000)}
+.sign.rl.krn .fr .go{color:inherit;opacity:.88}.sign.rl.krn .go .tx{align-items:center}.sign.rl.krn .go b{font-weight:600;font-size:16px}
+.sign.rl.krn .go .n{font:600 9px/1 var(--ui);background:#fff;color:#444;min-width:25px;height:25px;border-radius:13px;display:grid;place-items:center;box-sizing:border-box;padding:0 3px}
+.sign.rl.krn .to .arw{position:absolute;right:10px;top:50%;width:20px;height:18px;margin-top:-9px;transform:scaleX(-1)}
+.sign.rl.krn .pill{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:12px;min-height:98px;box-sizing:border-box;background:#fff;color:#141518;border:7px solid var(--c);outline:2px solid #eceae5;border-radius:49px;padding:6px 26px 6px 11px}
+.sign.rl.krn .no{min-width:50px;height:50px;box-sizing:border-box;border-radius:25px;padding:0 5px;background:var(--c);color:var(--t);display:grid;place-items:center;font-size:17px;font-weight:600}
+.sign.rl.krn .no.w{font-size:12px}.sign.rl.krn .tx0{align-items:center;text-align:center;min-width:76px}
+.sign.rl.krn .nm{font-size:30px;font-weight:600}.sign.rl.krn .nm.sp{letter-spacing:.3em;margin-inline-end:-.3em}.sign.rl.krn.lng .nm{font-size:23px}
+.sign.rl.krn .en{font-size:12.5px}.sign.rl.krn .hj{font-size:12px}.sign.rl.krn .sb{font-size:12.5px}
+.sign.rl.krn .tag{top:4px}
+/* 부산김해경전철·양산선: 코레일 판에 글씨만 부산교통공사 역명판 것 */
+.sign.rl.krn.krb,.sign.rl.krn.krb .nm,.sign.rl.krn.krb .go b{font-family:"Gothic A1",var(--ui);font-weight:800}.sign.rl.krn.krb .en,.sign.rl.krn.krb .no,.sign.rl.krn.krb .go .n{font-family:Arial,var(--ui)}
 .sign.bsn,.sign.dgn{background:#fff}
 .sign.bsn .go,.sign.dgn .go{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:1px;min-width:0}
 .sign.bsn .go:focus-visible,.sign.dgn .go:focus-visible{outline:2px solid currentColor}
@@ -656,13 +709,38 @@ const lName=(n,l)=>(REG?META.lname||{}:LNAME)[l+'|'+n]||n;
 const goB=(a,l='')=>a.map(n=>n.includes('(')?n:lName(n,l)).map((t,i)=>`<button class="go" data-go="${esc(a[i])}" aria-label="${esc(t)}역으로 이동">${esc(t)}</button>`).join(' · ');
 const nb=(a,b,l='')=>`<div class="nb"><span>${a.length?'<b class="ar">◀</b> '+goB(a,l):''}</span><span>${b.length?goB(b,l)+' <b class="ar">▶</b>':''}</span></div>`;
 const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return (0.2126*L(r)+0.7152*L(g)+0.0722*L(b))>0.36?'#1d1d1b':'#fff'};
+// 실물 사진을 따른 역명판(서울교통공사·9호선·공항철도·신분당선·우이신설선·인천 1호선·한국철도공사).
+// 화살표는 가는 방향(다음 역, 종점이면 되돌아가는 쪽)이고 지나온 역은 흐리게 적는다.
+const ARROW=`<svg class="arw" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 2 4 15l13 13M4 15h30" fill="none" stroke="currentColor" stroke-width="4"/></svg>`;
+function realSign(name,s,tag,c){
+  const k=s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.l==='인천 1호선'?'icn':'';
+  if(!k)return'';
+  const [from,to]=s.next.length?[s.prev,s.next]:[[],s.prev],nm=lName(name,s.l),sb=subOf(name,[s]),hj=HJ[s.l+'|'+name]||HJ[name]||'',L=[...nm].length;
+  const noOf=n=>((SIGNS[n]||[]).find(x=>x.l===s.l)||{}).no||'';
+  const go=(a,no)=>a.map(n=>`<button class="go" data-go="${esc(n)}">${no&&noOf(n)?`<i class="n">${esc(noOf(n))}</i>`:''}<span class="tx"><b>${esc(lName(n,s.l))}</b>${enOf(n,s.l)&&a.length<2?`<span>${esc(enOf(n,s.l))}</span>`:''}${HJ[n]&&a.length<2?`<span lang="ko-Hani">${esc(HJ[s.l+'|'+n]||HJ[n])}</span>`:''}</span></button>`).join('');
+  const N=`<span class="nm">${esc(nm)}</span>`,B=sb?`<span class="sb">(${esc(sb)})</span>`:'',E=s.en?`<span class="en">${esc(s.en)}</span>`:'',H=hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:'';
+  const no=s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no w">${lnB({l:s.l.replace(/호선.*/,'호선')})}</span>`;
+  const F=`<div class="fr">${go(from,k==='krn')}</div>`,T=`<div class="to">${go(to,k==='krn')}</div>`;
+  const track=`<div class="trk${from.length?'':' end'}"><i class="ln0"></i>${from.length?'<i class="d a"></i>':''}<i class="me"></i>${to.length?'<i class="d b"></i>':''}${ARROW}</div>`;
+  const M={
+    smn:()=>`<div class="top0">${no}${N}</div>${B}${E}${H}${track}<div class="nbr">${F}${T}</div>`,
+    nin:()=>`<div class="top0"><span class="nl">${no}<i class="tri"></i></span><span class="tx0">${N}${B}${E}${H}</span></div><div class="nbr">${T}${F}</div>`,
+    arx:()=>`<div class="top0">${no}${N}${B}${E}${H}</div><div class="nbr">${ARROW}${T}${F}</div>`,
+    sbn:()=>`${no}${N}${B}<div class="eh">${E}${H}</div><div class="nbr">${F}<i class="bar0"></i>${T}</div>`,
+    uin:()=>`<div class="top0"><span class="nl"><b class="ui">UI</b>${s.no?`<small>${esc(s.no)}</small>`:''}</span><span class="tx0">${N}${B}${E}${H}</span></div>${track}<div class="nbr">${T}${F}</div>`,
+    icn:()=>`<div class="top0">${no}${N}${B}${E}${H}</div><div class="nbr">${T}${ARROW}${F}</div>`,
+    krn:()=>`${F}<div class="pill">${no}<span class="tx0"><span class="nm${L<3?' sp':''}">${esc(nm)}</span>${B}${E}${H}</span></div>${T.replace('</div>',ARROW+'</div>')}`
+  };
+  return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${L>5?' lng':''}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
+}
 function signHTML(name,s){
   if(RETRO&&!s.plan&&s.op==='sm'&&s.l!=='9호선'&&!SM_NEW.has(s.l+'|'+name))return retroSM(name,s);
   if(RETRO&&!s.plan&&s.op==='kr'&&s.l==='3호선'&&!KR_NEW.has(name))return retroSM(name,s);
   if(RETRO&&!s.plan&&s.op==='kr'&&!KRN_LINE.has(s.l)&&!KR_NEW.has(name))return retroKR(name,s);
   const tag=s.plan?`<span class="tag">${s.plan==='계획'?'계획':'개통 예정 '+esc(s.plan)}</span>`:'';const c=`style="--c:${s.c};--t:${ink(s.c)}"`;
-  if(s.l==='김포골드라인'||(s.l==='공항철도'&&!s.plan))return `<div class="sign gg" ${c}>${tag}<div class="main"><span class="ggno">${esc(s.no||'G')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
-  if(s.op==='sm'||s.op==='slm'||s.op==='ic'||(s.l==='우이신설선'&&!s.plan))return `<div class="sign sm ls" ${c}>${tag}<div class="main">${s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no${s.l.endsWith('권 광역철도')?' two':''}">${lnB({l:s.l.replace(/호선.*/,'')})}</span>`}${nmB(lName(name,s.l),s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
+  const real=realSign(name,s,tag,c);if(real)return real;
+  if(s.l==='김포골드라인')return `<div class="sign gg" ${c}>${tag}<div class="main"><span class="ggno">${esc(s.no||'G')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
+  if(s.op==='slm'||s.op==='ic')return `<div class="sign sm ls" ${c}>${tag}<div class="main">${s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no${s.l.endsWith('권 광역철도')?' two':''}">${lnB({l:s.l.replace(/호선.*/,'')})}</span>`}${nmB(lName(name,s.l),s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
   if(s.op==='dj'){const sb=subOf(name,[s]),side=(a,l)=>`<div>${a.map(n=>`<button class="go" data-go="${esc(n)}"><b>${l?'<i>←</i> ':''}${esc(lName(n,s.l))}${l?'':' <i>→</i>'}</b><span>${esc(enOf(n,s.l))}</span><span>${esc(HJ[n]||'')}</span></button>`).join('')}</div>`;
     return `<div class="sign djs" ${c}>${tag}<div class="main">${s.no?`<span class="djn">${esc(s.no)}</span>`:''}<span class="nm">${esc(name)}${sb?`<small${sb.length>6?' class="br"':''}>(${esc(sb)})</small>`:''}</span><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div><div class="djb">${side(s.prev,1)}${side(s.next,0)}</div>${xpRow(s)}</div>`}
   // 부산·대구: 실물처럼 왼쪽이 가는 방향(종점이면 되돌아가는 쪽), 오른쪽이 지나온 역
@@ -672,9 +750,7 @@ function signHTML(name,s){
       return `<div class="sign bsn" ${c}>${tag}<div class="bsb"><div class="arm l">${go(L)}</div><div class="arm r">${go(Rt)}</div><div class="ring${s.en.length>28||name.length>9?' lg':''}"><span class="nm" style="font-size:${z<3?38:z<4?33:z<5?28:z<6?23:z<8?18:15}px">${br(name)}</span>${sb?`<span class="sb${sb.length>8?' s':''}">${br(sb)}</span>`:''}<span class="en"><i>${esc(s.no)}</i> ${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div></div>${xpRow(s)}</div>`}
     return `<div class="sign dgn" ${c}>${tag}<div class="dgb"><div class="to"><svg viewBox="0 0 34 30" width="30" height="26" aria-hidden="true"><path d="M17 2 4 15l13 13M4 15h30" fill="none" stroke="currentColor" stroke-width="4.5"/></svg>${go(L)}</div><div class="me${sb||name.length>4||s.en.length>13?' col':''}"><span class="nm" style="font-size:${name.length<4?34:name.length<5?30:name.length<6?26:name.length<7?22:19}px">${esc(name)}${sb?`<small>(${esc(sb)})</small>`:''}</span><span class="eh"><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></span></div><div class="fr">${go(Rt)}</div></div><div class="bar">${esc(s.l)} · ${esc(s.no)}</div>${xpRow(s)}</div>`}
   if(s.op==='gj')return `<div class="sign gj" ${c}>${tag}<div class="main"><span class="gjl">${esc(s.l)}<small>${esc(s.no)}</small></span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
-  if(s.op==='kr'||s.op==='gtx'||s.op==='shr'||s.op==='krb')return `<div class="sign kr ls${s.op!=='kr'?' '+s.op:''}" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${lnB(s)}</span>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
-  if(s.op==='sbd')return `<div class="sign sbd" ${c}>${tag}<div class="main"><span class="dx">${esc(s.no||'DX')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
-  if(s.op==='ic')return `<div class="sign ic" ${c}>${tag}<div class="side">${esc(s.l.replace('인천 ','인천<br>'))}${s.no?'<small>'+esc(s.no)+'</small>':''}</div><div class="main">${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`.replace(esc(s.l.replace('인천 ','인천<br>')),s.l.replace('인천 ','인천<br>'));
+  if(s.op==='gtx')return `<div class="sign kr ls gtx" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${lnB(s)}</span>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
   return `<div class="sign etc${s.plan?' plan':''}" ${c}>${tag}<div class="main"><div class="ln">${esc(s.l)}${s.no?' · '+esc(s.no):''}</div>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
 }
 let HJ={},SUB={},TT={};
@@ -761,20 +837,6 @@ const xpRow=(s)=>xpRow0(s)+ttRow(s);
 const xpRow0=(s)=>{if(!s.xp||!s.xp.length)return'';let L=s.xp.map(x=>{const q=(typeof XP!=='undefined'&&XP.find(e=>e.name===x));return{n:x,c:q&&q.xc||s.c}});
   if(s.l==='1호선'){const B=L.filter(x=>/\(B\)/.test(x.n)),O=L.filter(x=>!/\(B\)/.test(x.n));L=[];if(O.length)L.push({n:'급행 정차',c:s.c});B.forEach(x=>L.push({n:'경부 출퇴근 급행 (B)',c:x.c}))}
   return `<div class="xpr">${s.l==='1호선'?'':'<b>급행</b>'}${L.map(x=>`<span style="--c:${x.c};--t:${ink(x.c)}">${esc(x.n)}</span>`).join('')}</div>`};
-const nbRow0=(s)=>`<div class="nb" style="--c:${s.c};--t:${ink(s.c)}"><span>${s.prev.length?'<b class="ar">◀</b> '+goB(s.prev,s.l):''}</span><span>${s.next.length?goB(s.next,s.l)+' <b class="ar">▶</b>':''}</span></div>`;
-const nbRow=(s)=>nbRow0(s)+xpRow(s);
-function mergedHTML(name,g){
-  const op=g[0].op;
-  const n=Math.min(g.length,4),W=n==2?118:n==3?150:176,step=W/(n-1);const st=g.map((s,i)=>i==0?'0px':`calc(100% - ${Math.round(W-(i-1)*step)}px)`);st.push('100%');const mb=`linear-gradient(112deg,${g.map((s,i)=>`${s.c} ${st[i]} ${st[i+1]}`).join(',')})`;const mt=ink(g[0].c);const mv=`style="--c:${g[0].c};--mb:${mb};--mt:${mt};--pr:${W+26}px"`;
-  if(op==='sm'||op==='ic'){const badges=g.map(s=>`<span class="no${s.c!==g[0].c?' ring':''}" style="--c:${s.c}">${esc(s.no||s.l.replace(/호선.*/,''))}</span>`).join('');
-    return `<div class="sign sm ls multi" ${mv}><div class="main"><span class="nos">${badges}</span>${nmB(name,(g.find(x=>x.en)||{}).en,subOf(name,g))}</div>${g.map(s=>`<div class="row"><i style="background:${s.c}"></i>${nbRow(s)}</div>`).join('')}</div>`}
-  if(op==='kr'){const stripe=`linear-gradient(90deg,${g.map((s,i)=>`${s.c} ${i*100/g.length}% ${(i+1)*100/g.length}%`).join(',')})`;
-    const badges=g.map(s=>`<span class="badge${s.c!==g[0].c?' ring':''}" style="--c:${s.c};--t:${ink(s.c)}">${esc(s.no||s.l)}</span>`).join('');
-    return `<div class="sign kr ls multi" ${mv}><div class="main"><span class="badges">${badges}</span>${nmB(name,(g.find(x=>x.en)||{}).en,subOf(name,g))}</div>${g.map(s=>`<div class="row"><i style="background:${s.c}"></i>${nbRow(s)}</div>`).join('')}</div>`}
-  if(op==='ic'){const side=g.map(s=>`<div style="background:${s.c};color:${ink(s.c)}">${s.l.replace('인천 ','인천<br>')}${s.no?'<small>'+esc(s.no)+'</small>':''}</div>`).join('');
-    return `<div class="sign ic multi"><div class="side multi">${side}</div><div class="main">${nmB(name,(g.find(x=>x.en)||{}).en,subOf(name,g))}</div><div class="rows">${g.map(s=>`<div class="row"><i style="background:${s.c}"></i>${nbRow(s)}</div>`).join('')}</div></div>`}
-  return g.map(s=>signHTML(name,s)).join('');
-}
 // 기종점: 노선 끝이 아닌데 낮에도 열차가 꾸준히 시종착하는 역과 그 행선지(평일 하루 10회 안팎 이상, 적은 역은 5회 안팎까지).
 // 1~9호선은 서울교통공사 열차운행시각표(2025-09-30)에서 셌다. 행선지가 빈 노선은 그 시각표에 없어 '중간종착역'으로만 적는다.
 const MID={"1호선":{"광운대":"천안 신창 서동탄","구로":"동인천 인천 천안","동두천":"인천","동묘앞":"인천 서동탄","동인천":"용산 구로","부평":"용산","소요산":"인천","양주":"인천","영등포":"광명","용산":"동인천","의정부":"인천","천안":"청량리 광운대","청량리":"천안 신창 서동탄"},"2호선":{"성수":"순환 신설동","신도림":"까치산 성수"},"3호선":{"구파발":"오금 수서","삼송":"대화","수서":"구파발 대화"},"4호선":{"불암산":"오이도 사당 안산","사당":"진접 불암산","안산":"불암산"},"5호선":{"상일동":"방화"},"6호선":{"봉화산":"응암"},"7호선":{"도봉산":"석남 온수","온수":"장암 도봉산 석남"},"9호선":{"김포공항":"중앙보훈병원"},"경의·중앙선":{"문산":"","용산":"","덕소":"","팔당":"","용문":""},"경춘선":{"상봉":""},"서해선":{"대곡":""},"수인분당선":{"왕십리":"","죽전":"","고색":"","오이도":""}};
@@ -792,9 +854,7 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
   const kx=document.getElementById('sktx');kx.hidden=!inList(KTX,name);kx.innerHTML='KTX'+(!REG&&KTXOF[name]?`<small>${esc(KTXOF[name])}</small>`:'');
   document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:list.every(s=>s.plan==='계획')?'계획':'개통 예정';
   document.getElementById('smid').innerHTML=midTags(name,[...ops]);
-  const groups=[];const byOp={}; // 부역명이 다르면(종로3가 5호선만 탑골공원) 한 판에 합치지 않는다
-  for(const s of list){if(!s.plan&&(RETRO?(KR_NEW.has(name)?['ic','kr']:['ic']):['sm','kr','ic']).includes(s.op)){const k=s.op+'|'+(RETRO?'':subOf(name,[s]));if(!byOp[k]){byOp[k]=[];groups.push(byOp[k])}byOp[k].push(s)}else groups.push([s])}
-  signsEl.innerHTML=groups.map(g=>g.length>1?mergedHTML(name,g):signHTML(name,g[0])).join('');signsEl.scrollLeft=0;sheet.classList.add('open');
+  signsEl.innerHTML=list.map(x=>signHTML(name,x)).join('');signsEl.scrollLeft=0;sheet.classList.add('open');
 }
 document.getElementById('sclose').onclick=()=>sheet.classList.remove('open');
 function ping(x,y){svg.querySelectorAll('.ping').forEach(p=>p.remove());const p=document.createElementNS('http://www.w3.org/2000/svg','circle');p.setAttribute('class','ping');p.setAttribute('cx',x);p.setAttribute('cy',y);p.setAttribute('r',6);svg.appendChild(p)}
