@@ -104,7 +104,6 @@ h1 .home-link:hover{color:var(--ink)}
 #sheet .top span{font-size:12px;color:var(--mute)}
 #smid{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
 #sheet .top #smid .mid{padding:2px 8px;border:1px solid currentColor;border-radius:11px;font-size:11px;line-height:1.4;word-break:keep-all}
-body.nott #smid .last{display:none}
 #sheet .top #sname,#sheet .top #sinfo,#sheet .top button{flex:none}
 #sheet .top button{margin-inline-start:auto;min-height:36px}
 .signs{display:flex;gap:12px;overflow-x:auto;padding:4px 16px 6px;scroll-snap-type:x mandatory}
@@ -648,7 +647,7 @@ const MID={"1호선":{"광운대":"천안 신창 서동탄","구로":"동인천 
 const LAST={"1호선":{"서울":{"hol":"00:12","wk":"01:00"},"창동":{"wk":"","hol":""}},"2호선":{"도림천":{"wk":"01:14"},"삼성":{"wk":"01:00","hol":"00:00"},"서울대입구":{"wk":"01:00","hol":"00:00"},"을지로입구":{"wk":"01:00","hol":"00:00"},"홍대입구":{"wk":"01:00","hol":"00:00"}},"3호선":{"도곡":{"wk":"01:00","hol":"00:04"},"독립문":{"wk":"01:00","hol":"00:03"},"압구정":{"wk":"00:59","hol":"00:00"},"약수":{"wk":"01:00","hol":"00:00"}},"4호선":{"금정":{"wk":"00:38","hol":"00:00"},"노원":{"hol":"00:03"},"산본":{"hol":"00:29"},"서울":{"wk":"01:00","hol":"00:00"},"한성대입구":{"wk":"01:00","hol":"00:00"}},"5호선":{"강동":{"wk":"00:40","hol":"00:02"},"군자":{"wk":"00:59","hol":"00:05"},"애오개":{"wk":"01:01","hol":"00:03"},"여의도":{"wk":"00:47","hol":"23:59"},"왕십리":{"hol":"00:05","wk":"00:59"},"화곡":{"hol":"00:07","wk":"00:50"}},"6호선":{"공덕":{"wk":"00:59","hol":"00:06"},"대흥":{"hol":"23:57"},"새절":{"wk":"00:54","hol":"23:55"},"안암":{"hol":"00:05","wk":"01:01"},"한강진":{"wk":"00:59","hol":"00:07"}},"7호선":{"건대입구":{"wk":"00:59","hol":"00:12"},"내방":{"wk":"00:57","hol":"00:04"},"신풍":{"wk":"00:58","hol":"00:04"},"청담":{"hol":"00:05","wk":"00:46"},"태릉입구":{"wk":"00:59","hol":"00:07"}},"8호선":{"가락시장":{"wk":"00:59","hol":"23:56"},"암사":{"wk":"01:00","hol":"00:00"},"잠실":{"wk":"00:59","hol":"00:04"}},"9호선":{"가양":{"wk":"00:58","hol":"23:58"},"당산":{"wk":"00:58","hol":"23:57"},"동작":{"wk":"01:01","hol":"23:59"},"마곡나루":{"wk":"01:04"},"삼전":{"wk":"00:59","hol":"00:03"},"신논현":{"wk":"01:01","hol":"00:02"},"여의도":{"wk":"01:00","hol":"23:59"},"염창":{"wk":"01:02","hol":"00:00"}},"경의·중앙선":{"능곡":{"wk":"","hol":""},"청량리":{"wk":"","hol":""}},"경춘선":{"마석":{"wk":""},"평내호평":{"hol":"","wk":""}}};
 const midTags=(name,ls)=>ls.flatMap(l=>{const p=ls.length>1?l+' ':'',m=MID[l]&&MID[l][name],e=LAST[l]&&LAST[l][name];
   if(m!=null)return[`<span class="mid">${esc(p+(m?m.replaceAll(' ','·')+'행 기종점':'중간종착역'))}</span>`];
-  if(e&&e[TTDAY]!=null)return[`<span class="mid last">${esc(p)}막차 ${e[TTDAY]?e[TTDAY]+' ':''}종착</span>`];return[]}).join('');
+  if(e&&e[TTDAY]!=null)return[`<span class="mid">${esc(p)}막차 ${e[TTDAY]?e[TTDAY]+' ':''}종착</span>`];return[]}).join('');
 let curPlan;
 function showSign(name,plKey){curName=name;curPlan=plKey;
   let list=SIGNS[name]||[];if(plKey)list=list.filter(s=>s.k===plKey);
