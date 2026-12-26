@@ -233,13 +233,6 @@ body.city .sd,body.city .legendop{display:none}
 .nb .go{all:unset;cursor:pointer;border-radius:4px;padding:1px 3px;margin:-1px -3px}
 .nb .go:hover,.nb .go:focus-visible{background:rgba(0,0,0,.07);outline:none}
 .nb .go:active{background:rgba(0,0,0,.14)}
-.sign.gg{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;border:3px solid var(--c);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.sign.gg .main{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-top:10px solid var(--c)}
-.sign.gg .ggno{font-weight:800;background:var(--c);color:#fff;font-size:17px;min-width:44px;height:40px;padding:0 9px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none}
-.sign.gg .nm{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1;color:#111}
-.sign.gg .nmw .en{font-weight:500;letter-spacing:0}
-.sign.gg .nb{background:#fff;color:#111;border-top:1px solid #e2e2e2;padding:10px 14px;font-weight:600}
-.sign.gg .nb .ar{color:var(--c)}
 body.nott .tt{display:none}
 .sign.ls>.nb{border-bottom:1px solid #e6e6e6}
 .sign.ls .row{display:flex;align-items:center;border-top:1px solid #e6e6e6}
@@ -267,7 +260,7 @@ body.nott .tt{display:none}
 <section id="sheet" aria-live="polite" aria-label="역명판">
 <div class="top"><b id="sname"></b><span id="sktx" hidden></span><span id="sinfo"></span><div id="smid"></div><button id="sclose">닫기</button></div>
 <div class="signs" id="signs"></div>
-<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·GTX-A·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
+<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·인천교통공사·우이신설선은 서울남산체, 한국철도공사·GTX-A·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·신림선·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
 </section>
 
 <style>
@@ -433,7 +426,7 @@ body.nott .tt{display:none}
 .trk i{position:absolute;top:50%}.trk .ln0{left:0;right:10px;border-top:4px dotted currentColor;margin-top:-2px}
 .trk .d{width:12px;height:12px;border-radius:50%;background:currentColor;margin:-6px}.trk .a{left:23%}.trk .b{left:77%}
 .trk .me{left:50%;width:20px;height:20px;box-sizing:border-box;border:4px solid currentColor;border-radius:50%;background:var(--bd);margin:-10px}
-.trk .arw{position:absolute;right:0;top:1px;transform:scaleX(-1)}.trk.end .ln0{left:50%}
+.trk .arw{position:absolute;right:0;top:1px;transform:scaleX(-1)}.trk.first .ln0{left:50%}.trk.last .ln0{right:50%}
 .sign.rl.smn{--bd:#fbfbfc;background:var(--bd);border:5px solid var(--c);border-radius:3px;font-family:SeoulNamsan,var(--ui)}
 .sign.rl.smn .main{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 16px 12px;color:#1c1c1e}
 .sign.rl.smn .top0{display:flex;align-items:center;gap:10px}
@@ -442,19 +435,21 @@ body.nott .tt{display:none}
 .sign.rl.smn .trk{color:#55575b;margin:4px 6px 0}
 .sign.rl.smn .nbr{align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));gap:18px;text-align:center}
 .sign.rl.smn .fr,.sign.rl.smn .to,.sign.rl.smn .go,.sign.rl.smn .go .tx{align-items:center}.sign.rl.smn .fr{color:#6b6e73}
+/* 김포골드라인·신림선: 서울교통공사 양식에 고딕 */
+.sign.rl.smn.got{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}.sign.rl.smn.got .nm{letter-spacing:-.02em}
 .sign.rl.nin{background:#e6e4e3;border:1px solid #bdbbb9;border-radius:2px;font-family:SeoulNamsan,var(--ui);color:#1d2026}
 .sign.rl.nin .main{padding:16px 16px 12px}
 .sign.rl.nin .top0{display:flex;justify-content:center;gap:14px;padding:0 24px 0 8px}
 .sign.rl.nin .nl{display:flex;flex-direction:column;align-items:flex-end;gap:9px;font-size:18px;font-weight:500}
-.sign.rl.nin .no.w{padding:0;font-size:15px}.sign.rl.nin .tri{border:8px solid transparent;border-right:14px solid #1d2026;border-left:0;margin-inline-end:16px}
+.sign.rl.nin .no.w{padding:0;font-size:15px}.sign.rl.nin .tri{border:8px solid transparent;border-left:14px solid #1d2026;border-right:0;margin-inline-end:10px}
 .sign.rl.nin .nm{font-size:42px;font-weight:800}.sign.rl.nin.lng .nm{font-size:32px}
-.sign.rl.nin .nbr{margin-top:16px}.sign.rl.nin .to,.sign.rl.nin .to .go,.sign.rl.nin .to .tx{align-items:flex-start}
-.sign.rl.nin .fr{color:#8b8d98;text-align:right;align-items:flex-end}.sign.rl.nin .fr .tx{align-items:flex-end}
+.sign.rl.nin .nbr{margin-top:16px}.sign.rl.nin .fr,.sign.rl.nin .fr .tx{align-items:flex-start}
+.sign.rl.nin .fr{color:#8b8d98}.sign.rl.nin .to,.sign.rl.nin .to .tx{align-items:flex-end;text-align:right}
 .sign.rl.arx{background:#37383b;border-radius:2px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
 .sign.rl.arx .top0{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 18px 16px}
 .sign.rl.arx .no{width:50px;height:50px;box-sizing:border-box;border-radius:50%;background:#3f7fd6;border:2px solid #fff;display:grid;place-items:center;font-size:18px;font-weight:600}
 .sign.rl.arx .nm{font-size:36px;font-weight:800}.sign.rl.arx.lng .nm{font-size:31px}.sign.rl.arx .en{color:#f6ae2d;font-weight:700;font-size:15px}
-.sign.rl.arx .nbr{background:#4b4c50;padding:11px 16px;align-items:center;gap:12px}.sign.rl.arx .fr{margin-inline-start:auto;opacity:.6;text-align:right}.sign.rl.arx .fr .tx{align-items:flex-end}.sign.rl.arx .to .tx{align-items:flex-start}
+.sign.rl.arx .nbr{background:#4b4c50;padding:11px 16px;align-items:center;gap:12px}.sign.rl.arx .fr{opacity:.6}.sign.rl.arx .fr .tx{align-items:flex-start}.sign.rl.arx .to{margin-inline-start:auto;text-align:right}.sign.rl.arx .to .tx{align-items:flex-end}.sign.rl.arx .arw,.sign.rl.icn .arw{transform:scaleX(-1)}
 .sign.rl.sbn{background:#fff;border:4px solid var(--c);border-radius:4px;color:#15181c;font-family:var(--ui)}
 .sign.rl.sbn .main{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:12px 20px 14px}
 .sign.rl.sbn .no{font-size:17px;font-weight:300;color:#55585d;letter-spacing:.02em}.sign.rl.sbn .no.w{padding:0;align-self:flex-start;font-weight:500;font-size:14px}
@@ -467,14 +462,13 @@ body.nott .tt{display:none}
 .sign.rl.uin .nl{display:flex;flex-direction:column;align-items:center;gap:3px}.sign.rl.uin .nl small{font:600 11px/1 var(--ui);opacity:.8}
 .sign.rl.uin .ui{width:36px;height:36px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#7fb52c;display:grid;place-items:center;font:italic 900 16px/1 Arial,var(--ui);letter-spacing:-.04em}
 .sign.rl.uin .tx0{align-items:center;text-align:center}.sign.rl.uin .nm{font-size:34px;font-weight:800}.sign.rl.uin.lng .nm{font-size:29px}
-.sign.rl.uin .trk{margin:6px 4px 3px}.sign.rl.uin .trk .arw{right:auto;left:0;transform:none}.sign.rl.uin .trk .ln0{left:10px;right:0}.sign.rl.uin .trk.end .ln0{right:50%;left:10px}
-.sign.rl.uin .trk .a{left:77%;color:#5d615f}.sign.rl.uin .trk .b{left:23%}
+.sign.rl.uin .trk{margin:6px 4px 3px}.sign.rl.uin .trk .a{color:#5d615f}
 .sign.rl.uin .nbr{display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));text-align:center}.sign.rl.uin .fr,.sign.rl.uin .to,.sign.rl.uin .go .tx{align-items:center}.sign.rl.uin .fr{color:#8b908d}
 .sign.rl.icn{background:#373c47;border:2px solid #d9dbdf;border-top:0;border-radius:2px;color:#fff;font-family:SeoulNamsan,var(--ui)}
 .sign.rl.icn .top0{display:flex;flex-direction:column;align-items:center;gap:4px;border-top:9px solid var(--c);border-bottom:4px solid var(--c);padding:13px 18px 14px}
 .sign.rl.icn .no{font-size:16px;font-weight:500}.sign.rl.icn .nm{font-size:36px;font-weight:800}.sign.rl.icn.lng .nm{font-size:29px}
-.sign.rl.icn .nbr{align-items:center;padding:12px 16px;gap:16px}.sign.rl.icn .nbr>div{flex:1}.sign.rl.icn .to .tx{align-items:flex-start}
-.sign.rl.icn .fr{color:#a3a8b2;align-items:flex-end;text-align:right}.sign.rl.icn .fr .tx{align-items:flex-end}
+.sign.rl.icn .nbr{align-items:center;padding:12px 16px;gap:16px}.sign.rl.icn .nbr>div{flex:1}.sign.rl.icn .fr .tx{align-items:flex-start}
+.sign.rl.icn .fr{color:#a3a8b2}.sign.rl.icn .to,.sign.rl.icn .to .tx{align-items:flex-end;text-align:right}
 .sign.rl.krn{background:#eceae5;border-radius:6px;font-family:KorailNew,var(--ui)}
 .sign.rl.krn .main{display:flex;align-items:center;justify-content:center;padding:12px 8px}
 .sign.rl.krn .fr,.sign.rl.krn .to{background:var(--c);color:var(--t);min-height:70px;box-sizing:border-box;justify-content:center;min-width:62px;flex:1 0 auto}
@@ -512,6 +506,15 @@ body.nott .tt{display:none}
 .sign.rl.k1n .kl{text-align:center;font:italic 800 12px/1 Arial,var(--ui);letter-spacing:.03em;margin-top:-6px}
 .sign.rl.k1n .go .tx span,.sign.rl.krn .go .tx span{white-space:normal;max-width:96px;text-align:center;text-wrap:balance}
 .sign.rl.k1n .go .tx span:last-child:not(:nth-child(3)){max-width:none}
+/* 종점: 하나뿐인 이웃 역은 흐리게 하지 않는다 */
+.sign.rl.term .fr{opacity:1;color:inherit}.sign.rl.krn.term .fr{color:var(--t)}
+/* 4호선·수인분당선 공용 구간: 두 색 */
+.sign.rl.krn.two .to{background:var(--c)}
+.sign.rl.krn.two .pill{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--c) 50%,var(--c2) 50%) border-box}
+.sign.rl.krn.two .nos{display:flex;flex-direction:column;gap:4px}.sign.rl.krn.two .nos .no{min-width:46px;height:28px;border-radius:14px;font-size:14px}
+.sign.rl.krn.two .ns{display:flex;flex-direction:column;gap:3px}.sign.rl.krn.two .go .n{height:19px;min-width:29px}
+.lnrow{display:flex;align-items:center;background:#fff;color:#111;border-top:1px solid #e3e3e3;border-inline-start:6px solid var(--c);font-family:var(--ui)}
+.lnrow>b{flex:none;width:58px;padding-inline-start:8px;font-size:11.5px}.lnrow>.tt{flex:1}
 /* 부산김해경전철·양산선: 코레일 판에 글씨만 부산교통공사 역명판 것 */
 .sign.rl.krn.krb,.sign.rl.krn.krb .nm,.sign.rl.krn.krb .go b{font-family:"Gothic A1",var(--ui);font-weight:800}.sign.rl.krn.krb .en,.sign.rl.krn.krb .no,.sign.rl.krn.krb .go .n{font-family:Arial,var(--ui)}
 .sign.bsn,.sign.dgn{background:#fff}
@@ -521,8 +524,8 @@ body.nott .tt{display:none}
 .sign.bsn{width:min(384px,116vw);min-width:0;background:#e9e1cf}
 .bsb{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8px 6px}
 .bsb .arm{height:66px;background:var(--c);color:var(--t);display:flex;align-items:center;box-sizing:border-box}
-.bsb .arm.l{padding:0 86px 0 17px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
-.bsb .arm.r{padding:0 13px 0 87px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%)}
+.bsb .arm.l{padding:0 87px 0 17px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12px 50%)}
+.bsb .arm.r{padding:0 15px 0 87px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
 .bsb .go b{font:700 15px/1.15 "Gothic A1",var(--ui);word-break:keep-all}
 .sign .go.lg b{font-size:12px}
 .bsb .go span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -536,9 +539,10 @@ body.nott .tt{display:none}
 .bsb .hj{font-size:11.5px;line-height:1.15}
 .sign.dgn{background:#eff1f3;border:2px solid #a9aeb2;border-radius:3px;color:#22262a;width:min(400px,116vw);min-width:0}
 .dgb{display:flex;align-items:center;gap:12px;padding:22px 12px 16px}
-.dgb .to{display:flex;align-items:center;gap:8px;flex:none;border-inline-end:2px solid var(--c);padding:6px 14px 6px 0}
+.dgb .to{display:flex;align-items:center;gap:8px;flex:none;border-inline-start:2px solid var(--c);padding:6px 0 6px 14px}
+.dgb .arw{width:28px;height:25px;flex:none;transform:scaleX(-1)}.dgb.term .fr{opacity:1}
 .dgb .go b{font:700 15px/1.2 "Gothic A1",var(--ui);word-break:keep-all}.dgb .to .go,.dgb .fr .go{max-width:78px}
-.dgb .fr{flex:none;margin-inline-start:auto;text-align:center;opacity:.8}.dgb .fr .go b{font-weight:500;font-size:13px}
+.dgb .fr{flex:none;text-align:center;opacity:.8}.dgb .fr .go b{font-weight:500;font-size:13px}
 .dgb .me{display:flex;align-items:center;gap:3px 8px;min-width:0;flex:1 1 auto;justify-content:center;flex-wrap:wrap}
 .dgb .me.col{flex-direction:column;flex-wrap:nowrap;text-align:center}.dgb .me.col .eh{max-width:100%}
 .dgb .nm{font-family:"Gothic A1",var(--ui);font-weight:800;line-height:1.1;white-space:nowrap}.dgb .nm small{display:block;font-size:11.5px;font-weight:600;margin-top:3px;white-space:normal}
@@ -733,29 +737,37 @@ const goB=(a,l='')=>a.map(n=>n.includes('(')?n:lName(n,l)).map((t,i)=>`<button c
 const nb=(a,b,l='')=>`<div class="nb"><span>${a.length?'<b class="ar">◀</b> '+goB(a,l):''}</span><span>${b.length?goB(b,l)+' <b class="ar">▶</b>':''}</span></div>`;
 const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return (0.2126*L(r)+0.7152*L(g)+0.0722*L(b))>0.36?'#1d1d1b':'#fff'};
 // 실물 사진을 따른 역명판(서울교통공사·9호선·공항철도·신분당선·우이신설선·인천교통공사·한국철도공사).
-// 화살표는 가는 방향(다음 역, 종점이면 되돌아가는 쪽)이고 지나온 역은 흐리게 적는다.
+// 사진마다 가는 방향이 다르지만, 헷갈리지 않게 모두 왼쪽은 이전 역(흐리게), 오른쪽은 다음 역(화살표)으로 통일한다.
 const ARROW=`<svg class="arw" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 2 4 15l13 13M4 15h30" fill="none" stroke="currentColor" stroke-width="4"/></svg>`;
 function realSign(name,s,tag,c){
-  const k=s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
+  const k=s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
   if(!k)return'';
-  const [from,to]=s.next.length?[s.prev,s.next]:[[],s.prev],nm=lName(name,s.l),sb=subOf(name,[s]),hj=HJ[s.l+'|'+name]||HJ[name]||'',L=[...nm].length;
+  const from=s.prev,to=s.next,AR=to.length?ARROW:'',nm=lName(name,s.l),sb=subOf(name,[s]),hj=HJ[s.l+'|'+name]||HJ[name]||'',L=[...nm].length;
   const noOf=n=>((SIGNS[n]||[]).find(x=>x.l===s.l)||{}).no||'';
   const go=(a,no)=>a.map(n=>`<button class="go" data-go="${esc(n)}">${no&&noOf(n)?`<i class="n">${esc(noOf(n))}</i>`:''}<span class="tx"><b>${esc(lName(n,s.l))}</b>${enOf(n,s.l)&&a.length<2?`<span>${esc(enOf(n,s.l))}</span>`:''}${HJ[n]&&a.length<2?`<span lang="ko-Hani">${esc(HJ[s.l+'|'+n]||HJ[n])}</span>`:''}</span></button>`).join('');
   const N=`<span class="nm">${esc(nm)}</span>`,B=sb?`<span class="sb">(${esc(sb)})</span>`:'',E=s.en?`<span class="en">${esc(s.en)}</span>`:'',H=hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:'';
   const no=s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no w">${lnB({l:s.l.replace(/호선.*/,'호선')})}</span>`;
   const F=`<div class="fr">${go(from,k[0]==='k')}</div>`,T=`<div class="to">${go(to,k[0]==='k')}</div>`;
-  const track=`<div class="trk${from.length?'':' end'}"><i class="ln0"></i>${from.length?'<i class="d a"></i>':''}<i class="me"></i>${to.length?'<i class="d b"></i>':''}${ARROW}</div>`;
+  const track=`<div class="trk${from.length?'':' first'}${to.length?'':' last'}"><i class="ln0"></i>${from.length?'<i class="d a"></i>':''}<i class="me"></i>${to.length?'<i class="d b"></i>':''}${AR}</div>`;
   const M={
     smn:()=>`<div class="top0">${no}${N}</div>${B}${E}${H}${track}<div class="nbr">${F}${T}</div>`,
-    nin:()=>`<div class="top0"><span class="nl">${no}<i class="tri"></i></span><span class="tx0">${N}${B}${E}${H}</span></div><div class="nbr">${T}${F}</div>`,
-    arx:()=>`<div class="top0">${no}${N}${B}${E}${H}</div><div class="nbr">${ARROW}${T}${F}</div>`,
+    nin:()=>`<div class="top0"><span class="nl">${no}${to.length?'<i class="tri"></i>':''}</span><span class="tx0">${N}${B}${E}${H}</span></div><div class="nbr">${F}${T}</div>`,
+    arx:()=>`<div class="top0">${no}${N}${B}${E}${H}</div><div class="nbr">${F}${T}${AR}</div>`,
     sbn:()=>`${no}${N}${B}<div class="eh">${E}${H}</div><div class="nbr">${F}<i class="bar0"></i>${T}</div>`,
-    uin:()=>`<div class="top0"><span class="nl"><b class="ui">UI</b>${s.no?`<small>${esc(s.no)}</small>`:''}</span><span class="tx0">${N}${B}${E}${H}</span></div>${track}<div class="nbr">${T}${F}</div>`,
-    icn:()=>`<div class="top0">${no}${N}${B}${E}${H}</div><div class="nbr">${T}${ARROW}${F}</div>`,
-    k1n:()=>`<div class="nbr">${F}<div class="ctr"><div class="top0">${no}<span class="nm">${esc(nm)}</span></div>${B}<div class="eh">${E}${H}</div></div>${T}</div><svg class="yl" viewBox="0 0 400 24" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="M-2000 0H388L366 24H352L363 11H-2000Z"/></svg><div class="kl">KORAIL</div>`,
-    krn:()=>`${F}<div class="pill">${no}<span class="tx0"><span class="nm${L<3?' sp':''}">${esc(nm)}</span>${B}${E}${H}</span></div>${T.replace('</div>',ARROW+'</div>')}`
+    uin:()=>`<div class="top0"><span class="nl"><b class="ui">UI</b>${s.no?`<small>${esc(s.no)}</small>`:''}</span><span class="tx0">${N}${B}${E}${H}</span></div>${track}<div class="nbr">${F}${T}</div>`,
+    icn:()=>`<div class="top0">${no}${N}${B}${E}${H}</div><div class="nbr">${F}${AR}${T}</div>`,
+    k1n:()=>`<div class="nbr">${F}<div class="ctr"><div class="top0">${no}<span class="nm">${esc(nm)}</span></div>${B}<div class="eh">${E}${H}</div></div>${T}</div><svg class="yl" viewBox="0 0 400 24" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="${to.length?'M-2000 0H388L366 24H352L363 11H-2000Z':'M-2000 0H400V11H-2000Z'}"/></svg><div class="kl">KORAIL</div>`,
+    krn:()=>`${F}<div class="pill">${no}<span class="tx0"><span class="nm${L<3?' sp':''}">${esc(nm)}</span>${B}${E}${H}</span></div>${T.replace('</div>',AR+'</div>')}`
   };
-  return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${L>5?' lng':''}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
+  return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${s.l==='김포골드라인'||s.op==='slm'?' got':''}${L>5?' lng':''}${to.length?'':' term'}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
+}
+// 4호선과 수인분당선이 선로를 함께 쓰는 한대앞~오이도: 한 판에 두 색(왼쪽 4호선, 오른쪽 수인분당선)
+function sharedSign(name,a,b){
+  const sb=subOf(name,[a,b]),hj=HJ[name]||'',col=n=>`style="--c:${n.c};--t:${ink(n.c)}"`;
+  const side=k=>[...new Set([...a[k],...b[k]])].map((n,i,all)=>{const no=[a,b].filter(x=>x[k].includes(n)).map(x=>[x,((SIGNS[n]||[]).find(y=>y.l===x.l)||{}).no]).filter(x=>x[1]);
+    return `<button class="go" data-go="${esc(n)}"><span class="ns">${no.map(([x,v])=>`<i class="n">${esc(v)}</i>`).join('')}</span><span class="tx"><b>${esc(n)}</b>${all.length<2?`<span>${esc(enOf(n,a.l))}</span>${HJ[n]?`<span lang="ko-Hani">${esc(HJ[n])}</span>`:''}`:''}</span></button>`}).join('');
+  const arr=a.next.length||b.next.length?ARROW:'';
+  return `<div class="sign rl krn two" style="--c:${a.c};--c2:${b.c};--t:${ink(a.c)}"><div class="main"><div class="fr" ${col(a)}>${side('prev')}</div><div class="pill"><span class="nos">${[a,b].map(x=>`<span class="no" ${col(x)}>${esc(x.no)}</span>`).join('')}</span><span class="tx0"><span class="nm${[...name].length<3?' sp':''}">${esc(name)}</span>${sb?`<span class="sb">(${esc(sb)})</span>`:''}<span class="en">${esc(a.en||b.en)}</span>${hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:''}</span></div><div class="to" ${col(b)}>${side('next')}${arr}</div></div>${[a,b].map(x=>`<div class="lnrow" ${col(x)}><b>${esc(x.l)}</b>${xpRow(x)}</div>`).join('')}</div>`;
 }
 function signHTML(name,s){
   if(RETRO&&!s.plan&&s.op==='sm'&&s.l!=='9호선'&&!SM_NEW.has(s.l+'|'+name))return retroSM(name,s);
@@ -763,16 +775,14 @@ function signHTML(name,s){
   if(RETRO&&!s.plan&&s.op==='kr'&&!KRN_LINE.has(s.l)&&!KR_NEW.has(name))return retroKR(name,s);
   const tag=s.plan?`<span class="tag">${s.plan==='계획'?'계획':'개통 예정 '+esc(s.plan)}</span>`:'';const c=`style="--c:${s.c};--t:${ink(s.c)}"`;
   const real=realSign(name,s,tag,c);if(real)return real;
-  if(s.l==='김포골드라인')return `<div class="sign gg" ${c}>${tag}<div class="main"><span class="ggno">${esc(s.no||'G')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
-  if(s.op==='slm')return `<div class="sign sm ls" ${c}>${tag}<div class="main">${s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no${s.l.endsWith('권 광역철도')?' two':''}">${lnB({l:s.l.replace(/호선.*/,'')})}</span>`}${nmB(lName(name,s.l),s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
   if(s.op==='dj'){const sb=subOf(name,[s]),side=(a,l)=>`<div>${a.map(n=>`<button class="go" data-go="${esc(n)}"><b>${l?'<i>←</i> ':''}${esc(lName(n,s.l))}${l?'':' <i>→</i>'}</b><span>${esc(enOf(n,s.l))}</span><span>${esc(HJ[n]||'')}</span></button>`).join('')}</div>`;
     return `<div class="sign djs" ${c}>${tag}<div class="main">${s.no?`<span class="djn">${esc(s.no)}</span>`:''}<span class="nm">${esc(name)}${sb?`<small${sb.length>6?' class="br"':''}>(${esc(sb)})</small>`:''}</span><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div><div class="djb">${side(s.prev,1)}${side(s.next,0)}</div>${xpRow(s)}</div>`}
-  // 부산·대구: 실물처럼 왼쪽이 가는 방향(종점이면 되돌아가는 쪽), 오른쪽이 지나온 역
-  if(s.op==='bs'||s.op==='dg'){const L=s.next.length?s.next:s.prev,Rt=s.next.length?s.prev:[],sb=subOf(name,[s]);
+  // 부산·대구: 다른 판과 같이 왼쪽이 이전 역, 오른쪽이 다음 역
+  if(s.op==='bs'||s.op==='dg'){const L=s.prev,Rt=s.next,sb=subOf(name,[s]);
     const go=a=>a.map(n=>`<button class="go${n.length>5?' lg':''}" data-go="${esc(n)}"><b>${esc(lName(n,s.l)).replace(/·/g,'·<wbr>')}</b><span>${esc(enOf(n,s.l))}</span><span>${esc(HJ[n]||'')}</span></button>`).join('');
     if(s.op==='bs'){const z=Math.max(...name.split('·').map(x=>x.length)),br=t=>esc(t).replace(/·/g,'·<wbr>');
       return `<div class="sign bsn" ${c}>${tag}<div class="bsb"><div class="arm l">${go(L)}</div><div class="arm r">${go(Rt)}</div><div class="ring${s.en.length>28||name.length>9?' lg':''}"><span class="nm" style="font-size:${z<3?38:z<4?33:z<5?28:z<6?23:z<8?18:15}px">${br(name)}</span>${sb?`<span class="sb${sb.length>8?' s':''}">${br(sb)}</span>`:''}<span class="en"><i>${esc(s.no)}</i> ${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div></div>${xpRow(s)}</div>`}
-    return `<div class="sign dgn" ${c}>${tag}<div class="dgb"><div class="to"><svg viewBox="0 0 34 30" width="30" height="26" aria-hidden="true"><path d="M17 2 4 15l13 13M4 15h30" fill="none" stroke="currentColor" stroke-width="4.5"/></svg>${go(L)}</div><div class="me${sb||name.length>4||s.en.length>13?' col':''}"><span class="nm" style="font-size:${name.length<4?34:name.length<5?30:name.length<6?26:name.length<7?22:19}px">${esc(name)}${sb?`<small>(${esc(sb)})</small>`:''}</span><span class="eh"><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></span></div><div class="fr">${go(Rt)}</div></div><div class="bar">${esc(s.l)} · ${esc(s.no)}</div>${xpRow(s)}</div>`}
+    return `<div class="sign dgn" ${c}>${tag}<div class="dgb${Rt.length?'':' term'}"><div class="fr">${go(L)}</div><div class="me${sb||name.length>4||s.en.length>13?' col':''}"><span class="nm" style="font-size:${name.length<4?34:name.length<5?30:name.length<6?26:name.length<7?22:19}px">${esc(name)}${sb?`<small>(${esc(sb)})</small>`:''}</span><span class="eh"><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></span></div>${Rt.length?`<div class="to">${go(Rt)}${ARROW}</div>`:''}</div><div class="bar">${esc(s.l)} · ${esc(s.no)}</div>${xpRow(s)}</div>`}
   if(s.op==='gj')return `<div class="sign gj" ${c}>${tag}<div class="main"><span class="gjl">${esc(s.l)}<small>${esc(s.no)}</small></span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
   if(s.op==='gtx')return `<div class="sign kr ls gtx" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${lnB(s)}</span>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
   return `<div class="sign etc${s.plan?' plan':''}" ${c}>${tag}<div class="main"><div class="ln">${esc(s.l)}${s.no?' · '+esc(s.no):''}</div>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
@@ -878,7 +888,8 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
   const kx=document.getElementById('sktx');kx.hidden=!inList(KTX,name);kx.innerHTML='KTX'+(!REG&&KTXOF[name]?`<small>${esc(KTXOF[name])}</small>`:'');
   document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:list.every(s=>s.plan==='계획')?'계획':'개통 예정';
   document.getElementById('smid').innerHTML=midTags(name,[...ops]);
-  signsEl.innerHTML=list.map(x=>signHTML(name,x)).join('');signsEl.scrollLeft=0;sheet.classList.add('open');
+  const l4=list.find(x=>x.l==='4호선'),sb=list.find(x=>x.l==='수인분당선'),share=!RETRO&&l4&&sb&&l4.op==='kr'&&l4.prev.concat(l4.next).some(n=>sb.prev.concat(sb.next).includes(n));
+  signsEl.innerHTML=list.map(x=>share&&x===sb?'':share&&x===l4?sharedSign(name,l4,sb):signHTML(name,x)).join('');signsEl.scrollLeft=0;sheet.classList.add('open');
 }
 document.getElementById('sclose').onclick=()=>sheet.classList.remove('open');
 function ping(x,y){svg.querySelectorAll('.ping').forEach(p=>p.remove());const p=document.createElementNS('http://www.w3.org/2000/svg','circle');p.setAttribute('class','ping');p.setAttribute('cx',x);p.setAttribute('cy',y);p.setAttribute('r',6);svg.appendChild(p)}
