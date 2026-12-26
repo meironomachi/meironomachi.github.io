@@ -49,7 +49,7 @@
 <circle cx="-792.4" cy="-587.8" r="4" stroke="#007448" data-n="지족" data-l="0" data-ps=""/>
 <circle cx="-849.5" cy="-705.4" r="4" stroke="#007448" data-n="반석" data-l="0" data-ps=""/>
 <circle cx="1034.9" cy="498.9" r="3.6" stroke="#007448" data-n="식장산" data-l="" data-ps="pD1"/>
-<circle cx="178.7" cy="181.4" r="5.6" stroke="#1d1d1b" data-n="용두" data-l="" data-ps="pCC"/>
+<circle cx="178.7" cy="181.4" r="3.6" stroke="#0054A6" data-n="용두" data-l="" data-ps="pCC"/>
 <circle cx="228.2" cy="375.2" r="5.6" stroke="#1d1d1b" data-n="서대전역" data-l="" data-ps="pD2 pCC"/>
 <circle cx="393.0" cy="399.6" r="3.6" stroke="#98C971" data-n="대사" data-l="" data-ps="pD2"/>
 <circle cx="548.5" cy="393.5" r="3.6" stroke="#98C971" data-n="보문산공원" data-l="" data-ps="pD2"/>
@@ -123,7 +123,7 @@
 <text class="r" data-n="지족" x="-783.9" y="-584.0" text-anchor="start">지족</text>
 <text class="r" data-n="반석" x="-841.0" y="-701.7" text-anchor="start">반석</text>
 <text class="r" data-n="식장산" x="1043.4" y="502.7" text-anchor="start">식장산</text>
-<text class="i" data-n="용두" x="188.7" y="185.9" text-anchor="start">용두</text>
+<text class="r" data-n="용두" x="172.3" y="195.1" text-anchor="end">용두</text>
 <text class="i" data-n="서대전역" x="235.7" y="391.4" text-anchor="start">서대전역</text>
 <text class="r" data-n="대사" x="393.0" y="417.1" text-anchor="middle">대사</text>
 <text class="r" data-n="보문산공원" x="554.9" y="407.2" text-anchor="start">보문산공원</text>

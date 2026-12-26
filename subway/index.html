@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>수도권 전철 노선도 — MEIRO</title>
-<meta name="claude:search" content="수도권 전철 25개 노선과 659개 역, 대전·광주 도시철도(공사 중인 2호선과 충청권 광역철도 포함)를 담은 노선도. 실제 지형을 따른 버전과 2호선을 둥근 사각형으로 두고 선을 곧게 편 도식 버전을 오가며 볼 수 있고, 역을 검색하면 운영사별 서체로 만든 역명판이 나온다. 공사 중인 개통 예정 노선을 점선으로 겹쳐 볼 수 있고, 급행 버튼으로 노선별 급행 정차역만 골라 볼 수 있다. 서울 지하철 노선도, 역명판.">
+<meta name="claude:search" content="수도권 전철 25개 노선과 659개 역, 부산·대구·대전·광주·전북권 노선(공사 중인 구간 포함)를 담은 노선도. 실제 지형을 따른 버전과 2호선을 둥근 사각형으로 두고 선을 곧게 편 도식 버전을 오가며 볼 수 있고, 역을 검색하면 운영사별 서체로 만든 역명판이 나온다. 공사 중인 개통 예정 노선을 점선으로 겹쳐 볼 수 있고, 급행 버튼으로 노선별 급행 정차역만 골라 볼 수 있다. 서울 지하철 노선도, 역명판.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -44,7 +44,9 @@ h1 .home-link:hover{color:var(--ink)}
 #setbox{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 #setbox[hidden]{display:none}
 body.city .sd,body.city .legendop{display:none}
-@media(max-width:600px){#setbox{justify-content:flex-start}#regs{margin-inline-start:auto}}
+/* 좁은 화면: 권역 단추가 곧 제목이라 제목 글자는 화면에서 감춘다 */
+@media(max-width:600px){#setbox{justify-content:flex-start}#ttl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}h1 .home-link{margin:0}}
+@media(max-width:430px){#regs button{padding:0 8px;font-size:13px}header:has(#regs){gap:6px 8px}}
 #err{position:fixed;top:118px;left:14px;z-index:4;color:#c0392b;font-size:13px}
 @media(max-width:600px){#zin,#zout{display:none}h1 small{display:none}input{width:120px}.tools{margin-inline-start:0}header button{padding:0 11px}}
 /* 좁은 화면에서는 머리글이 세 줄까지 늘어나 지도를 많이 먹는다. 단추를 눌러 두 줄에 담는다 */
@@ -58,7 +60,7 @@ body.city .sd,body.city .legendop{display:none}
 </style>
 <header>
 <h1><a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a><span id="ttl">수도권 전철 노선도</span><small id="sub">25개 노선 · 659개 역</small></h1>
-<div class="seg" id="regs" role="group" aria-label="권역"><button data-r="" aria-pressed="true">수도권</button><button data-r="dj" aria-pressed="false">대전</button><button data-r="gj" aria-pressed="false">광주</button></div>
+<div class="seg" id="regs" role="group" aria-label="권역"><button data-r="" aria-pressed="true">수도권</button><button data-r="bs" aria-pressed="false">부산</button><button data-r="dg" aria-pressed="false">대구</button><button data-r="dj" aria-pressed="false">대전</button><button data-r="gj" aria-pressed="false">광주</button><button data-r="jb" aria-pressed="false">전북</button></div>
 <div class="tools">
 <input id="q" list="names" placeholder="역 찾기" aria-label="역 이름 검색" autocomplete="off"><datalist id="names"></datalist>
 <div class="seg" role="group" aria-label="지도 형태"><button id="mSchem" aria-pressed="true">도식</button><button id="mGeo" aria-pressed="false">지형</button></div>
@@ -92,6 +94,8 @@ body.city .sd,body.city .legendop{display:none}
 #stage .pl{display:none}
 #stage.planon .pl{display:inline}
 #stage .pl path{fill:none;stroke-width:6;stroke-dasharray:10 7;stroke-linecap:round;stroke-linejoin:round}
+#stage .ln path.soon:not(.op){stroke-dasharray:10 7}
+#stage .pl .op path{stroke-dasharray:none}
 #stage .pl circle{fill:var(--paper);stroke-width:2.4;cursor:pointer}
 #stage .pl text{font-size:10.5px;fill:var(--ink);font-style:italic;stroke-width:3px}
 #stage.hl .ln path:not(.on),#stage.hl .pl g:not(.on){opacity:.1}
@@ -177,10 +181,12 @@ body.city .sd,body.city .legendop{display:none}
 .sign.ls.multi .main{padding-right:30%}
 .sign.ls .no{background:#fff;color:#111;border:0;box-shadow:none;width:auto;min-width:40px;height:40px;padding:0 8px;border-radius:20px;display:flex;align-items:center;justify-content:center;line-height:1;padding-top:1px;box-sizing:border-box;font-variant-numeric:tabular-nums}
 .sign.ls .no{color:#111;font-weight:800}
+.sign.ls .no.two{height:auto;padding:6px 12px;font-size:13px;line-height:1.2;border-radius:18px;text-align:center}
+.sign.ls .badge{text-align:center}
 .sign.ls .badge{background:#fff;color:var(--c);font-weight:700}
 .sign.ls .no.ring,.sign.ls .badge.ring{box-shadow:inset 0 0 0 3px var(--c)}
 .sign.ls .badge{padding:6px 9px;min-width:44px;box-sizing:border-box}
-.sign.ls .badge{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.sign.ls .badge{display:inline-block;line-height:1.15}
 .sign.ls .nb{background:#fff;color:#222;border-top:0;padding:10px 14px;font-weight:600}
 .sign.ls .nb .ar{color:var(--c);font-weight:400}
 .sign .nb .ar{font-weight:inherit}
@@ -409,6 +415,21 @@ body.nott .tt{display:none}
 <div id="ostops"></div>
 </section>
 <style>
+.sign.djs{background:linear-gradient(100deg,#d3d7da,#eceeef 45%,#cfd3d6);color:#15181b;border-radius:4px}
+.sign.djs .main{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 18px 12px;gap:3px}
+.sign.djs .djn{width:46px;height:46px;border-radius:50%;background:#1c9a63;color:#fff;display:grid;place-items:center;font:700 21px/1 Arial,var(--ui);margin-bottom:4px}
+.sign.djs .nm{font:800 35px/1.1 "Gothic A1",var(--ui)}
+.sign.djs .nm small{font-size:23px;font-weight:700}
+.sign.djs .nm small.br{display:block;font-size:17px;margin-top:3px}
+.sign.djs .en{font:700 14px/1.2 Arial,var(--ui)}
+.sign.djs .hj{font-size:14px;font-weight:600}
+.sign.djs .djb{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#1d2f4c;color:#fff;padding:9px 14px 10px}
+.sign.djs .djb>div+div{text-align:right}
+.sign.djs .go{all:unset;cursor:pointer;display:inline-flex;flex-direction:column;gap:1px}
+.sign.djs .go:focus-visible{outline:2px solid #fff}
+.sign.djs .go b{font:700 17px/1.2 "Gothic A1",var(--ui)}.sign.djs .go i{font-style:normal}
+.sign.djs .go span{font-size:10.5px;line-height:1.25;opacity:.85}
+.sign.djs .tt{background:#fff}
 .sign.gj{background:#17191b;color:#fff;border-radius:9px}
 .sign.gj .main{display:flex;align-items:center;gap:14px;padding:20px 18px 16px}
 .sign.gj .gjl{flex:none;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 14px/1.15 var(--ui)}
@@ -474,21 +495,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
 function fitTo(cx,cy,w){const r=stage.clientHeight/stage.clientWidth;vb={x:cx-w/2,y:cy-w*r/2,w,h:w*r};setVB()}
 function zoomAt(f,px,py){const rect=stage.getBoundingClientRect();const fx=(px-rect.left)/rect.width,fy=(py-rect.top)/rect.height;const nw=Math.min(Math.max(vb.w*f,120),full.w*1.6);const k=nw/vb.w;vb.x+=(vb.w-nw)*fx;vb.y+=(vb.h-vb.h*k)*fy;vb.w=nw;vb.h*=k;setVB()}
-// 권역: ''=수도권, dj=대전, gj=광주. 자료는 그 이름의 폴더에 있다. 수도권 전용 표(MID·LAST·LNAME·레트로)는 다른 권역에 쓰지 않는다
-const REGS=['','dj','gj'],rdata={};let REG='';
+// 권역: ''=수도권, bs=부산, dg=대구, dj=대전, gj=광주, jb=전북. 자료는 그 이름의 폴더에 있다. 수도권 전용 표(MID·LAST·LNAME·레트로)는 다른 권역에 쓰지 않는다
+const REGS=['','bs','dg','dj','gj','jb'],rdata={};let REG='';
 try{const r=localStorage.getItem('subReg');if(REGS.includes(r))REG=r}catch(e){}
 const home=()=>REG?fitTo(...(mode==='schem'?META.home:META.homeg),Math.max(560,Math.min(full.w,stage.clientWidth*1.3))):fitTo(-20,40,Math.max(760,Math.min(1100,stage.clientWidth*1.3)));
 const RLN={'1호선':'국철/1호선','3호선':'3호선/국철(일산선)','4호선':'4호선/국철(과천·안산선)'};
 function renderChips(){
   const L=META.lines.map(([n,c],i)=>`<button class="chip" style="--c:${c};--t:${ink(c)}" data-i="${i}" aria-pressed="false"><i></i>${esc(RETRO&&RLN[n]||n)}</button>`);
-  const P=planOn?META.planned.map(([k,n,c,w])=>`<button class="chip p" style="--c:${c};--t:${ink(c)}" data-k="${k}" aria-pressed="false"><i></i>${esc(n)} <small>${esc(w)}</small></button>`):[];
+  const P=planOn?META.planned.map(([k,n,c,w,o])=>`<button class="chip${opened(o)?'':' p'}" style="--c:${c};--t:${ink(c)}" data-k="${k}" aria-pressed="false"><i></i>${esc(n)}${opened(o)?'':` <small>${esc(w)}</small>`}</button>`):[];
   chips.innerHTML=(REG?L.concat(P):P.concat(L)).join('');active=null;stage.classList.remove('hl');
 }
 async function load(m){
   const reg=REG,f=(reg?reg+'/':'')+m;if(!cache[f]){const r=await fetch(f+'.svg');if(!r.ok)throw new Error(r.status);cache[f]=await r.text()}
   if(reg!==REG||m!==mode)return; // 받는 사이에 다른 권역·지도로 바꿨다
   const keep=!REG&&svg&&vb?{cx:vb.x+vb.w/2,cy:vb.y+vb.h/2,w:vb.w}:null;
-  stage.innerHTML=cache[f];svg=stage.querySelector('svg');svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  stage.innerHTML=cache[f];svg=stage.querySelector('svg');svg.querySelectorAll('[data-open]').forEach(e=>e.classList.toggle('op',opened(e.dataset.open)));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
   const [x,y,w,h]=svg.getAttribute('viewBox').split(' ').map(Number);full={x,y,w,h};
   keep?fitTo(keep.cx,keep.cy,keep.w):home();
   stage.classList.toggle('planon',planOn);
@@ -496,6 +517,8 @@ async function load(m){
   // 지도를 새로 그렸으니 찾아 둔 길도 다시 그린다
   if(typeof WAYS!=='undefined'&&WAYS.length&&wsheet.classList.contains('open'))drawWay(WAYS[waySel]);
 }
+// 개통일(open)이 지난 노선은 그날부터 운행 중으로 다룬다
+const opened=d=>!!d&&d<=new Date(Date.now()+324e5).toISOString().slice(0,10);
 async function setRegion(r){
   REG=r;const city=!!r;try{localStorage.setItem('subReg',r)}catch(e){}
   document.querySelectorAll('#regs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===r)));
@@ -506,7 +529,8 @@ async function setRegion(r){
   document.body.classList.toggle('city',city);
   const dir=r?r+'/':'',opt=f=>fetch(dir+f+'.json').then(x=>x.json()).catch(()=>({}));
   try{
-    if(!rdata[r])rdata[r]=await Promise.all([fetch(dir+'meta.json').then(x=>x.json()),fetch(dir+'signs.json').then(x=>x.json()),opt('hanja'),opt('subname'),opt('tt')]);
+    if(!rdata[r]){const D=await Promise.all([fetch(dir+'meta.json').then(x=>x.json()),fetch(dir+'signs.json').then(x=>x.json()),opt('hanja'),opt('subname'),opt('tt')]);
+      Object.values(D[1]).flat().forEach(e=>{if(opened(e.open))delete e.plan});rdata[r]=D}
     if(REG!==r)return;
     [META,SIGNS,HJ,SUB,TT]=rdata[r];
     RETRO=!city&&retroOn();document.getElementById('rtBtn').setAttribute('aria-pressed',RETRO);
@@ -514,7 +538,7 @@ async function setRegion(r){
     const names=Object.keys(SIGNS).sort((a,b)=>a.localeCompare(b,'ko'));
     document.getElementById('names').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
     const T=META.title||'수도권 전철 노선도';document.getElementById('ttl').textContent=T;document.title=T+' — MEIRO';
-    document.getElementById('sub').textContent=city?`${new Set(META.lines.concat(META.planned.map(p=>[p[1].split(' 식장산')[0]])).map(x=>x[0])).size}개 노선 · ${names.length}개 역`:'25개 노선 · 659개 역';
+    document.getElementById('sub').textContent=city?`${META.n}개 노선 · ${names.length}개 역`:'25개 노선 · 659개 역';
     document.getElementById('note').innerHTML=city?META.note:NOTE0;
     await load(mode);
   }catch(e){if(REG===r)stage.innerHTML='<div id="loading">노선도를 불러오지 못했습니다. 새로고침해 주십시오.</div>'}
@@ -527,7 +551,7 @@ const setShow=on=>{setbox.hidden=!on;setBtn.setAttribute('aria-expanded',on);set
 setBtn.onclick=()=>setShow(setbox.hidden);
 stage.addEventListener('pointerdown',()=>setShow(false));
 // 화면을 여는 단추는 누르면 설정을 접는다
-setbox.addEventListener('click',e=>{if(e.target.closest('#wayBtn,#xpBtn,#opBtn,#all'))setShow(false)});
+setbox.addEventListener('click',e=>{if(e.target.closest('#wayBtn,#xpBtn,#opBtn,#all'))setShow(false)},true);
 
 const ptrs=new Map();let last=null,pinch=null,moved=0;
 stage.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});last={x:e.clientX,y:e.clientY};pinch=null;moved=0});
@@ -546,7 +570,7 @@ const mid=()=>{const r=stage.getBoundingClientRect();return [r.left+r.width/2,r.
 document.getElementById('zin').onclick=()=>svg&&zoomAt(0.7,...mid());
 document.getElementById('zout').onclick=()=>svg&&zoomAt(1.43,...mid());
 
-document.getElementById('all').onclick=()=>{if(!svg)return;const r=stage.clientHeight/stage.clientWidth;fitTo(full.x+full.w/2,full.y+full.h/2+20,Math.max(full.w,full.h/r)*1.02)};
+document.getElementById('all').onclick=()=>{if(!svg)return;const W=stage.clientWidth,t=document.querySelector('header').getBoundingClientRect().bottom,b=document.querySelector('footer').getBoundingClientRect().top,s=Math.max(full.w/W,full.h/(b-t))*1.01;fitTo(full.x+full.w/2,full.y+full.h/2+(stage.clientHeight/2-(t+b)/2)*s,s*W)}; // 머리글·바닥글에 가리지 않는 자리에 맞춘다
 const mS=document.getElementById('mSchem'),mG=document.getElementById('mGeo');
 function setMode(m){if(m===mode||!META)return;mode=m;mS.setAttribute('aria-pressed',m==='schem');mG.setAttribute('aria-pressed',m==='geo');const keepSel=null;load(m).then(()=>{renderChips();if(xpSel!==null)applyXP(xpSel);if(typeof opSel!=='undefined'&&opSel!==null)applyOP(opSel)}).catch(()=>{err.textContent='지도를 바꾸지 못했습니다'})}
 mS.onclick=()=>setMode('schem');mG.onclick=()=>setMode('geo');
@@ -581,11 +605,13 @@ function signHTML(name,s){
   if(RETRO&&!s.plan&&s.op==='sm'&&s.l!=='9호선'&&!SM_NEW.has(s.l+'|'+name))return retroSM(name,s);
   if(RETRO&&!s.plan&&s.op==='kr'&&s.l==='3호선'&&!KR_NEW.has(name))return retroSM(name,s);
   if(RETRO&&!s.plan&&s.op==='kr'&&!KRN_LINE.has(s.l)&&!KR_NEW.has(name))return retroKR(name,s);
-  const tag=s.plan?`<span class="tag">개통 예정 ${esc(s.plan)}</span>`:'';const c=`style="--c:${s.c};--t:${ink(s.c)}"`;
+  const tag=s.plan?`<span class="tag">${s.plan==='계획'?'계획':'개통 예정 '+esc(s.plan)}</span>`:'';const c=`style="--c:${s.c};--t:${ink(s.c)}"`;
   if(s.l==='김포골드라인'||(s.l==='공항철도'&&!s.plan))return `<div class="sign gg" ${c}>${tag}<div class="main"><span class="ggno">${esc(s.no||'G')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
-  if(s.op==='sm'||s.op==='slm'||s.op==='ic'||(s.l==='우이신설선'&&!s.plan))return `<div class="sign sm ls" ${c}>${tag}<div class="main">${s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no">${esc(s.l.replace(/호선.*/,''))}</span>`}${nmB(lName(name,s.l),s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
+  if(s.op==='sm'||s.op==='slm'||s.op==='ic'||(s.l==='우이신설선'&&!s.plan))return `<div class="sign sm ls" ${c}>${tag}<div class="main">${s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no${s.l.endsWith('권 광역철도')?' two':''}">${lnB({l:s.l.replace(/호선.*/,'')})}</span>`}${nmB(lName(name,s.l),s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
+  if(s.op==='dj'){const sb=subOf(name,[s]),side=(a,l)=>`<div>${a.map(n=>`<button class="go" data-go="${esc(n)}"><b>${l?'<i>←</i> ':''}${esc(lName(n,s.l))}${l?'':' <i>→</i>'}</b><span>${esc(enOf(n,s.l))}</span><span>${esc(HJ[n]||'')}</span></button>`).join('')}</div>`;
+    return `<div class="sign djs" ${c}>${tag}<div class="main">${s.no?`<span class="djn">${esc(s.no)}</span>`:''}<span class="nm">${esc(name)}${sb?`<small${sb.length>6?' class="br"':''}>(${esc(sb)})</small>`:''}</span><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div><div class="djb">${side(s.prev,1)}${side(s.next,0)}</div>${xpRow(s)}</div>`}
   if(s.op==='gj')return `<div class="sign gj" ${c}>${tag}<div class="main"><span class="gjl">${esc(s.l)}<small>${esc(s.no)}</small></span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
-  if(s.op==='kr'||s.op==='gtx'||s.op==='shr')return `<div class="sign kr ls${s.op!=='kr'?' '+s.op:''}" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${esc(s.no||s.l)}</span>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
+  if(s.op==='kr'||s.op==='gtx'||s.op==='shr')return `<div class="sign kr ls${s.op!=='kr'?' '+s.op:''}" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${lnB(s)}</span>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
   if(s.op==='sbd')return `<div class="sign sbd" ${c}>${tag}<div class="main"><span class="dx">${esc(s.no||'DX')}</span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
   if(s.op==='ic')return `<div class="sign ic" ${c}>${tag}<div class="side">${esc(s.l.replace('인천 ','인천<br>'))}${s.no?'<small>'+esc(s.no)+'</small>':''}</div><div class="main">${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`.replace(esc(s.l.replace('인천 ','인천<br>')),s.l.replace('인천 ','인천<br>'));
   return `<div class="sign etc${s.plan?' plan':''}" ${c}>${tag}<div class="main"><div class="ln">${esc(s.l)}${s.no?' · '+esc(s.no):''}</div>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
@@ -597,7 +623,7 @@ let RETRO=false;const RED1='#D6282F',KUKC='#0052A4';
 const RSEG=[['0','서울','청량리',RED1],['2','지축','대화',KUKC],['3','남태령','오이도',KUKC]];
 // 그 역을 지나는 노선 가운데 옛 이름이 적힌 것을 먼저 쓴다 (노선별 이름이 더 예전 것)
 const mapOld=(n)=>{for(const s of (SIGNS&&SIGNS[n])||[]){if(s.plan)continue;const o=OLDN[s.l+'|'+n];if(o)return o[0]}return OLDN[n]?OLDN[n][0]:n};
-function retroNames(on){if(!svg||!SIGNS)return;
+function retroNames(on){if(!svg||!SIGNS||REG)return;
   svg.querySelectorAll('.lbl text').forEach(t=>{if(!t.dataset.n)t.dataset.n=t.textContent;t.textContent=on?mapOld(t.dataset.n):t.dataset.n})}
 function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);retroNames(RETRO);
   if(!RETRO||svg.dataset.rtDone)return;svg.dataset.rtDone='1';
@@ -661,6 +687,8 @@ const KUK=new Set(['1호선','3호선','4호선']);
 const retroKR=(name,s)=>{const sub=rSub(name,s);const on=oName(name,s.l),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);const L_=[...on].length;const sp=L_<=2?['30px','.42em','.9em']:L_==3?['30px','.3em','.7em']:L_==4?['28px','.16em','.4em']:L_<=6?['26px','.06em','.18em']:['23px','0em','.05em'];const side=(a,arr)=>a.length?a.map((n,i)=>`<button class="go${a.length>1&&i<a.length-1?' one':''}" data-go="${esc(n)}"><span class="n">${esc(oName(n,s.l))}</span>${oHJ(n,s.l)?`<span class="h">${esc(oHJ(n,s.l))}</span>`:''}<span class="e">${esc(oEN(n,s.l,enOf(n,s.l)))}</span></button>`).join('')+`<span class="a">${arr}</span>`:'';
   const L=side(s.prev,'←'),Rr=side(s.next,'→');
   return `<div class="sign rkr" style="--fs:${sp[0]};--ls:${sp[1]};--hs:${sp[2]}"><div class="rlogo"><span>K<i></i>RAIL</span><span class="rln" style="--c:${KUK.has(s.l)?KUKC:s.c};--t:${ink(KUK.has(s.l)?KUKC:s.c)}">${esc(KUK.has(s.l)?'국철':s.l)}</span></div><div class="rule o"></div><div class="rmid"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</div><div class="rule b"></div><div class="rnb"><div>${L}</div><div>${Rr}</div></div>${oXp(s)}</div>`};
+// 배지 글자: '충청권 광역철도'처럼 긴 노선 이름은 두 줄로 나눈다
+const lnB=s=>esc(s.no||s.l).replace('권 광역철도','권<br>광역철도');
 const nmB=(name,en,sub,key=name,l='')=>`<span class="nmw"><span class="nm">${esc(name)}</span>${sub?`<span class="sub">(${esc(sub)})</span>`:''}${en?`<span class="en">${esc(en)}</span>`:''}${HJ[l+'|'+key]||HJ[key]?`<span class="hj" lang="ko-Hani">${esc(HJ[l+'|'+key]||HJ[key])}</span>`:''}</span>`;
 (()=>{try{RETRO=localStorage.getItem('retroOn')==='1'}catch(e){}const b=document.getElementById('rtBtn');b.setAttribute('aria-pressed',RETRO);b.onclick=()=>{RETRO=!RETRO;b.setAttribute('aria-pressed',RETRO);if(META)renderChips();retroMap();try{localStorage.setItem('retroOn',RETRO?'1':'0')}catch(e){}if(curName&&sheet.classList.contains('open'))showSign(curName,curPlan)}})();
 (()=>{let on=true;try{on=localStorage.getItem('ttOn')!=='0'}catch(e){}document.body.classList.toggle('nott',!on);const b=document.getElementById('ttBtn');b.setAttribute('aria-pressed',on);b.onclick=()=>{on=!on;document.body.classList.toggle('nott',!on);b.setAttribute('aria-pressed',on);try{localStorage.setItem('ttOn',on?'1':'0')}catch(e){}}})();
@@ -698,9 +726,9 @@ let curPlan;
 function showSign(name,plKey){curName=name;curPlan=plKey;
   let list=SIGNS[name]||[];if(plKey)list=list.filter(s=>s.k===plKey);
   if(!planOn)list=list.filter(s=>!s.plan).length?list.filter(s=>!s.plan):list;
-  document.getElementById('sname').textContent=/(정거장|역|역\(.+\))$/.test(name)?name:name+'역';
+  document.getElementById('sname').textContent=/(정거장|역|역\(.+\))$/.test(name)?name:name.replace(/(\(.+\))?$/,'역$1');
   const ops=new Set(list.filter(s=>!s.plan).map(s=>s.l));
-  document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:'개통 예정';
+  document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:list.every(s=>s.plan==='계획')?'계획':'개통 예정';
   document.getElementById('smid').innerHTML=midTags(name,[...ops]);
   const groups=[];const byOp={}; // 부역명이 다르면(종로3가 5호선만 탑골공원) 한 판에 합치지 않는다
   for(const s of list){if(!s.plan&&(RETRO?(KR_NEW.has(name)?['ic','kr']:['ic']):['sm','kr','ic']).includes(s.op)){const k=s.op+'|'+(RETRO?'':subOf(name,[s]));if(!byOp[k]){byOp[k]=[];groups.push(byOp[k])}byOp[k].push(s)}else groups.push([s])}
@@ -733,7 +761,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tt .ttd button'
    (6호선 응암순환이 그렇다). 같은 이름이라고 늘 갈아탈 수 있는 것은 아니라서 두 가지를 적어 둔다.
    노선도에서 점이 둘로 나뉜 역은 양평 하나뿐임을 확인하고 적었다. */
 const NOXFER=[['양평',['5호선','경의·중앙선']]];                 // 60km 떨어진 다른 역
-const WALK  =[['신촌',['2호선','경의·중앙선']]];                 // 역을 나와 걸어야 한다 (약 500m)
+const WALK  =[['신촌',['2호선','경의·중앙선']],['부전',['1호선','동해선']]];                 // 역을 나와 걸어야 한다 (약 500m)
 const pk=(st,a,b)=>st+'|'+[a,b].sort().join('|');
 const mkSet=L=>new Set(L.flatMap(([st,ls])=>ls.flatMap((a,i)=>ls.slice(i+1).map(b=>pk(st,a,b)))));
 const NOSET=mkSet(NOXFER),WKSET=mkSet(WALK);

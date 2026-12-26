@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-571 -240 1414 681">
-<path class="rv" style="stroke-width:24" d="M420.0,-620.0 C371.7,-571.7 210.0,-390.0 130.0,-330.0 C50.0,-270.0 -10.0,-295.0 -60.0,-260.0 C-110.0,-225.0 -148.3,-166.7 -170.0,-120.0 C-191.7,-73.3 -176.7,-28.3 -190.0,20.0 C-203.3,68.3 -226.7,118.3 -250.0,170.0 C-273.3,221.7 -301.7,280.0 -330.0,330.0 C-358.3,380.0 -371.7,375.0 -420.0,470.0 C-468.3,565.0 -586.7,828.3 -620.0,900.0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-571 -549 1414 989">
+<path class="rv" style="stroke-width:24" d="M40.0,-900.0 C36.7,-831.7 31.7,-581.7 20.0,-490.0 C8.3,-398.3 -3.3,-395.0 -30.0,-350.0 C-56.7,-305.0 -116.7,-258.3 -140.0,-220.0 C-163.3,-181.7 -161.7,-160.0 -170.0,-120.0 C-178.3,-80.0 -176.7,-28.3 -190.0,20.0 C-203.3,68.3 -226.7,118.3 -250.0,170.0 C-273.3,221.7 -301.7,280.0 -330.0,330.0 C-358.3,380.0 -371.7,375.0 -420.0,470.0 C-468.3,565.0 -586.7,828.3 -620.0,900.0"/>
 <path class="rv" style="stroke-width:11" d="M-165.0,-130.0 C-140.8,-135.3 -72.5,-165.3 -20.0,-162.0 C32.5,-158.7 96.7,-127.8 150.0,-110.0 C203.3,-92.2 255.3,-73.3 300.0,-55.0 C344.7,-36.7 381.3,-22.5 418.0,0.0 C454.7,22.5 491.3,53.3 520.0,80.0 C548.7,106.7 574.7,135.7 590.0,160.0 C605.3,184.3 595.3,202.7 612.0,226.0 C628.7,249.3 674.5,259.3 690.0,300.0 C705.5,340.7 700.0,370.0 705.0,470.0 C710.0,570.0 717.5,828.3 720.0,900.0"/>
 <path class="rv" style="stroke-width:15" d="M-760.0,-500.0 C-733.3,-436.7 -636.7,-206.7 -600.0,-120.0 C-563.3,-33.3 -558.0,-20.5 -540.0,20.0 C-522.0,60.5 -510.3,88.0 -492.0,123.0 C-473.7,158.0 -457.0,195.5 -430.0,230.0 C-403.0,264.5 -346.7,313.3 -330.0,330.0"/>
 <g class="ln">
@@ -8,6 +8,9 @@
 <g id="pl" class="pl">
 <g data-p="pG2">
 <path stroke="#0471C3" d="M-20.0,-195.0 L-20.0,220.0 Q-20.0,260.0 20.0,260.0 L540.0,260.0 Q580.0,260.0 608.3,231.7 L726.7,113.3 Q755.0,85.0 755.0,45.0 L755.0,-80.0 Q755.0,-120.0 715.0,-120.0 L560.0,-120.0"/>
+</g>
+<g data-p="pG3">
+<path stroke="#0471C3" d="M560.0,-120.0 L550.0,-120.0 Q540.0,-120.0 521.6,-138.4 L458.4,-201.6 Q440.0,-220.0 440.0,-246.0 L440.0,-404.0 Q440.0,-430.0 421.6,-448.4 L398.4,-471.6 Q380.0,-490.0 354.0,-490.0 L-204.0,-490.0 Q-230.0,-490.0 -248.4,-471.6 L-271.6,-448.4 Q-290.0,-430.0 -290.0,-404.0 L-290.0,-276.0 Q-290.0,-250.0 -271.6,-231.6 L-253.4,-213.4 Q-235.0,-195.0 -209.0,-195.0 L-20.0,-195.0"/>
 </g>
 </g>
 <g class="st">
@@ -31,7 +34,7 @@
 <circle cx="-410.0" cy="40.0" r="4" stroke="#009088" data-n="광주송정역" data-l="0" data-ps=""/>
 <circle cx="-465.0" cy="95.0" r="4" stroke="#009088" data-n="도산" data-l="0" data-ps=""/>
 <circle cx="-520.0" cy="150.0" r="4" stroke="#009088" data-n="평동" data-l="0" data-ps=""/>
-<circle cx="-20.0" cy="-195.0" r="3.6" stroke="#0471C3" data-n="유덕" data-l="" data-ps="pG2"/>
+<circle cx="-20.0" cy="-195.0" r="3.6" stroke="#0471C3" data-n="유덕" data-l="" data-ps="pG2 pG3"/>
 <circle cx="-20.0" cy="-130.0" r="3.6" stroke="#0471C3" data-n="시청" data-l="" data-ps="pG2"/>
 <circle cx="-20.0" cy="-65.0" r="3.6" stroke="#0471C3" data-n="치평" data-l="" data-ps="pG2"/>
 <circle cx="-20.0" cy="65.0" r="3.6" stroke="#0471C3" data-n="운천저수지" data-l="" data-ps="pG2"/>
@@ -48,7 +51,25 @@
 <circle cx="755.0" cy="50.0" r="3.6" stroke="#0471C3" data-n="법원입구" data-l="" data-ps="pG2"/>
 <circle cx="755.0" cy="-30.0" r="3.6" stroke="#0471C3" data-n="산수" data-l="" data-ps="pG2"/>
 <circle cx="660.0" cy="-120.0" r="3.6" stroke="#0471C3" data-n="교대" data-l="" data-ps="pG2"/>
-<circle cx="560.0" cy="-120.0" r="3.6" stroke="#0471C3" data-n="중흥삼거리" data-l="" data-ps="pG2"/>
+<circle cx="560.0" cy="-120.0" r="3.6" stroke="#0471C3" data-n="중흥삼거리" data-l="" data-ps="pG2 pG3"/>
+<circle cx="490.0" cy="-170.0" r="3.6" stroke="#0471C3" data-n="전남대" data-l="" data-ps="pG3"/>
+<circle cx="440.0" cy="-235.0" r="3.6" stroke="#0471C3" data-n="용봉" data-l="" data-ps="pG3"/>
+<circle cx="440.0" cy="-280.0" r="3.6" stroke="#0471C3" data-n="오치" data-l="" data-ps="pG3"/>
+<circle cx="440.0" cy="-325.0" r="3.6" stroke="#0471C3" data-n="매곡" data-l="" data-ps="pG3"/>
+<circle cx="440.0" cy="-370.0" r="3.6" stroke="#0471C3" data-n="삼각" data-l="" data-ps="pG3"/>
+<circle cx="440.0" cy="-415.0" r="3.6" stroke="#0471C3" data-n="일곡" data-l="" data-ps="pG3"/>
+<circle cx="340.0" cy="-490.0" r="3.6" stroke="#0471C3" data-n="본촌산단" data-l="" data-ps="pG3"/>
+<circle cx="270.0" cy="-490.0" r="3.6" stroke="#0471C3" data-n="양산공원" data-l="" data-ps="pG3"/>
+<circle cx="200.0" cy="-490.0" r="3.6" stroke="#0471C3" data-n="양산" data-l="" data-ps="pG3"/>
+<circle cx="130.0" cy="-490.0" r="3.6" stroke="#0471C3" data-n="용두" data-l="" data-ps="pG3"/>
+<circle cx="60.0" cy="-490.0" r="3.6" stroke="#0471C3" data-n="신용" data-l="" data-ps="pG3"/>
+<circle cx="-20.0" cy="-490.0" r="3.6" stroke="#0471C3" data-n="쌍암" data-l="" data-ps="pG3"/>
+<circle cx="-90.0" cy="-490.0" r="3.6" stroke="#0471C3" data-n="첨단" data-l="" data-ps="pG3"/>
+<circle cx="-160.0" cy="-490.0" r="3.6" stroke="#0471C3" data-n="응암공원" data-l="" data-ps="pG3"/>
+<circle cx="-290.0" cy="-415.0" r="3.6" stroke="#0471C3" data-n="장덕" data-l="" data-ps="pG3"/>
+<circle cx="-290.0" cy="-365.0" r="3.6" stroke="#0471C3" data-n="수완" data-l="" data-ps="pG3"/>
+<circle cx="-290.0" cy="-315.0" r="3.6" stroke="#0471C3" data-n="신가" data-l="" data-ps="pG3"/>
+<circle cx="-290.0" cy="-265.0" r="3.6" stroke="#0471C3" data-n="운남" data-l="" data-ps="pG3"/>
 </g>
 <g class="lbl">
 <text class="r" data-n="녹동" x="658.5" y="398.8" text-anchor="start">녹동</text>
@@ -89,4 +110,22 @@
 <text class="r" data-n="산수" x="763.5" y="-26.2" text-anchor="start">산수</text>
 <text class="r" data-n="교대" x="660.0" y="-130.0" text-anchor="middle">교대</text>
 <text class="r" data-n="중흥삼거리" x="560.0" y="-130.0" text-anchor="middle">중흥삼거리</text>
+<text class="r" data-n="전남대" x="496.4" y="-176.4" text-anchor="start">전남대</text>
+<text class="r" data-n="용봉" x="448.5" y="-231.2" text-anchor="start">용봉</text>
+<text class="r" data-n="오치" x="448.5" y="-276.2" text-anchor="start">오치</text>
+<text class="r" data-n="매곡" x="448.5" y="-321.2" text-anchor="start">매곡</text>
+<text class="r" data-n="삼각" x="448.5" y="-366.2" text-anchor="start">삼각</text>
+<text class="r" data-n="일곡" x="448.5" y="-411.2" text-anchor="start">일곡</text>
+<text class="r" data-n="본촌산단" x="340.0" y="-500.0" text-anchor="middle">본촌산단</text>
+<text class="r" data-n="양산공원" x="270.0" y="-500.0" text-anchor="middle">양산공원</text>
+<text class="r" data-n="양산" x="200.0" y="-500.0" text-anchor="middle">양산</text>
+<text class="r" data-n="용두" x="130.0" y="-500.0" text-anchor="middle">용두</text>
+<text class="r" data-n="신용" x="60.0" y="-500.0" text-anchor="middle">신용</text>
+<text class="r" data-n="쌍암" x="-20.0" y="-500.0" text-anchor="middle">쌍암</text>
+<text class="r" data-n="첨단" x="-90.0" y="-500.0" text-anchor="middle">첨단</text>
+<text class="r" data-n="응암공원" x="-160.0" y="-500.0" text-anchor="middle">응암공원</text>
+<text class="r" data-n="장덕" x="-281.5" y="-411.2" text-anchor="start">장덕</text>
+<text class="r" data-n="수완" x="-281.5" y="-361.2" text-anchor="start">수완</text>
+<text class="r" data-n="신가" x="-281.5" y="-311.2" text-anchor="start">신가</text>
+<text class="r" data-n="운남" x="-281.5" y="-261.2" text-anchor="start">운남</text>
 </g></svg>

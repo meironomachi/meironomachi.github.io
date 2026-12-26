@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1371 -3758 3578 4820">
+<path class="rv" style="stroke-width:9" d="M649.8,-1509.7 L602.5,-1538.2 L597.5,-1544.8 L590.2,-1545.0 L586.7,-1552.9 L577.1,-1553.2 L566.7,-1558.7 L533.8,-1539.2 L528.5,-1532.1 L528.9,-1522.5 L516.8,-1504.3 L501.0,-1504.4 L475.6,-1492.7 L458.6,-1463.9 L466.0,-1452.1 L466.6,-1445.0 L452.5,-1435.1 L449.5,-1429.6 L450.8,-1406.0 L444.3,-1393.1 L444.1,-1385.5 L451.0,-1369.7 L449.5,-1352.8 L439.1,-1338.8 L416.9,-1328.2 L399.1,-1275.0 L365.4,-1250.0 L354.4,-1213.0 L352.9,-1153.1 L345.3,-1136.7 L325.8,-1117.5 L321.8,-1108.1 L315.8,-1085.0 L315.4,-1061.1 L290.6,-1037.9 L285.3,-1025.8 L285.9,-1009.6 L319.6,-924.5 L358.6,-843.8 L383.8,-810.4 L382.0,-798.9 L358.2,-784.9 L348.7,-776.1 L342.9,-763.9 L344.6,-712.6 L349.4,-695.6 L364.4,-687.1 L414.7,-671.6 L425.1,-658.7 L416.2,-622.0 L404.8,-602.4 L391.9,-551.6"/>
+<path class="rv" style="stroke-width:14" d="M-422.9,-517.4 L-458.1,-521.8 L-482.6,-493.9 L-519.9,-473.8 L-563.0,-460.5 L-608.1,-454.1 L-728.6,-454.9 L-752.8,-457.1 L-769.0,-464.2 L-790.3,-463.1 L-805.8,-466.4 L-839.6,-462.2 L-848.9,-457.4 L-943.0,-373.2 L-965.2,-325.0 L-985.3,-301.7 L-1030.3,-266.3 L-1051.1,-243.6 L-1058.5,-209.6 L-1046.5,-154.0 L-1043.8,-120.9 L-1047.9,-83.7 L-1066.9,12.4 L-1079.4,156.2 L-1080.5,228.3 L-1067.2,335.1 L-1071.3,371.3 L-1104.4,412.3"/>
+<path class="rv" style="stroke-width:9" d="M391.9,-551.6 L397.0,-549.1 L401.8,-540.4 L401.5,-530.2 L404.7,-525.0 L420.4,-516.9 L441.6,-512.0 L447.8,-504.9 L449.1,-497.4 L445.3,-486.7 L411.2,-465.0 L395.0,-441.9 L392.3,-427.5 L393.6,-412.3 L419.2,-332.3 L411.2,-302.3 L378.9,-246.6 L373.9,-227.9 L370.5,-192.6 L385.0,-135.9 L399.1,-96.3 L406.1,-51.4 L423.0,-27.6 L450.8,27.3 L487.3,59.5 L519.4,103.1 L544.1,143.9"/>
+<path class="rv" style="stroke-width:9" d="M-90.3,-1756.3 L-97.9,-1725.7 L-100.2,-1699.9 L-123.0,-1659.4 L-150.7,-1585.7 L-186.2,-1511.5 L-191.4,-1485.5 L-205.1,-1460.7 L-235.0,-1424.1 L-263.0,-1368.7 L-275.1,-1220.3 L-284.5,-1153.3 L-315.2,-1035.5 L-316.0,-1002.1 L-321.3,-988.1 L-331.3,-974.9 L-336.6,-939.2 L-346.9,-924.5"/>
+<path class="rv" style="stroke-width:6" d="M200.4,-489.9 L192.9,-445.9 L179.6,-415.5 L165.1,-392.7 L146.6,-374.8 L138.7,-362.1"/>
+<path class="rv" style="stroke-width:9" d="M-31.6,-2007.2 L-32.1,-1966.6 L-27.1,-1927.1 L-29.6,-1913.2 L-59.6,-1892.8 L-68.2,-1861.6"/>
+<path class="rv" style="stroke-width:9" d="M-68.2,-1861.6 L-64.2,-1808.4 L-74.6,-1777.4 L-86.9,-1765.1 L-90.3,-1756.3"/>
+<path class="rv" style="stroke-width:6" d="M126.4,-275.9 L130.2,-256.6 L153.8,-225.4"/>
+<path class="rv" style="stroke-width:6" d="M126.3,-319.6 L126.4,-275.9"/>
+<path class="rv" style="stroke-width:6" d="M214.6,-656.9 L212.5,-620.9"/>
+<path class="rv" style="stroke-width:6" d="M224.7,-803.2 L228.8,-782.1 L218.6,-762.0 L216.6,-739.1 L218.7,-733.2 L229.1,-726.3 L235.3,-714.3 L219.2,-687.2 L214.6,-656.9"/>
+<path class="rv" style="stroke-width:30" d="M-3363.8,-1737.7 L-3317.7,-1741.4 L-3272.8,-1751.0 L-3241.6,-1778.0 L-3182.8,-1854.9 L-3163.1,-1866.8 L-3146.3,-1865.7 L-3127.3,-1857.8 L-3116.4,-1847.9 L-3070.4,-1797.0 L-3018.7,-1733.0 L-2987.8,-1710.5 L-2948.5,-1690.8 L-2900.3,-1687.7 L-2830.1,-1692.9 L-2733.7,-1691.3 L-2613.8,-1734.0 L-2580.1,-1743.3 L-2549.1,-1746.3 L-2524.4,-1742.8 L-2502.5,-1734.2 L-2366.0,-1641.7 L-2248.5,-1574.2 L-2157.2,-1515.0 L-2054.8,-1470.8 L-2034.0,-1466.5 L-1991.4,-1468.2 L-1956.0,-1478.7 L-1867.8,-1512.7 L-1839.2,-1527.8 L-1801.3,-1558.5 L-1784.9,-1579.7 L-1778.6,-1594.3 L-1756.6,-1697.0 L-1739.2,-1719.8 L-1710.9,-1742.9 L-1673.4,-1759.4 L-1605.8,-1768.9 L-1556.3,-1783.1 L-1526.8,-1796.6 L-1410.7,-1862.2 L-1372.6,-1872.4 L-1351.2,-1873.1 L-1319.8,-1863.1 L-1301.3,-1842.8 L-1295.5,-1829.9 L-1262.2,-1702.8 L-1248.2,-1680.7 L-1235.3,-1669.4 L-1180.6,-1642.2 L-1143.3,-1627.9 L-1114.4,-1625.5 L-1050.2,-1634.5 L-1016.4,-1626.0 L-986.3,-1610.6 L-973.4,-1601.8 L-894.3,-1519.4 L-846.2,-1459.7 L-807.9,-1421.8 L-784.2,-1404.3 L-690.3,-1368.9 L-634.1,-1335.5 L-623.3,-1325.3 L-612.1,-1303.1 L-605.4,-1274.9 L-594.8,-1195.4 L-585.9,-1162.8 L-531.5,-1066.4 L-496.1,-1037.0 L-421.5,-992.9 L-365.2,-942.9 L-346.9,-924.5 L-332.6,-901.7 L-323.5,-876.9 L-320.8,-855.1 L-331.1,-806.9 L-346.9,-754.5 L-418.2,-550.3 L-439.0,-405.3 L-449.7,-345.2 L-458.5,-315.4 L-480.5,-281.3 L-514.7,-242.6 L-564.3,-202.1 L-640.9,-152.6 L-662.6,-121.0 L-667.1,-88.5 L-656.6,-0.1 L-657.2,25.5 L-675.5,119.3 L-689.1,294.1 L-729.1,523.3"/>
+<path class="rv" style="stroke-width:6" d="M138.7,-362.1 L131.5,-349.2"/>
+<path class="rv" style="stroke-width:6" d="M131.5,-349.2 L126.9,-336.3 L126.3,-319.6"/>
+<path class="rv" style="stroke-width:6" d="M192.3,-575.9 L194.5,-561.1"/>
+<path class="rv" style="stroke-width:6" d="M212.5,-620.9 L209.7,-610.2 L194.8,-592.7 L192.3,-575.9"/>
+<path class="rv" style="stroke-width:6" d="M199.4,-505.6 L200.4,-489.9"/>
+<path class="rv" style="stroke-width:6" d="M194.5,-561.1 L202.2,-534.6 L199.4,-505.6"/>
+<g class="ln">
+<path data-l="0" stroke="#F06A00" stroke-width="6" d="M-641.4,1016.9 C-635.4,1003.6 -620.8,960.9 -605.2,937.1 C-589.6,913.3 -554.0,897.5 -547.8,874.2 C-541.6,850.8 -565.1,820.0 -567.8,796.9 C-570.4,773.9 -559.8,757.0 -563.8,735.8 C-567.9,714.7 -572.9,688.4 -591.9,669.8 C-610.9,651.3 -670.4,647.3 -677.8,624.4 C-685.2,601.5 -651.3,543.9 -636.3,532.4 C-621.4,520.9 -606.7,546.5 -588.1,555.4 C-569.5,564.3 -546.5,580.8 -524.9,585.8 C-503.2,590.7 -477.4,589.6 -458.2,585.0 C-439.0,580.4 -431.7,573.3 -409.9,558.1 C-388.1,542.9 -347.6,503.8 -327.3,493.8 C-307.0,483.7 -297.2,484.0 -288.3,498.1 C-279.4,512.1 -284.3,560.0 -274.1,578.1 C-263.8,596.1 -244.0,602.6 -226.8,606.6 C-209.6,610.5 -181.9,610.8 -171.0,601.8 C-160.1,592.7 -167.2,577.1 -161.6,552.3 C-155.9,527.6 -144.7,477.3 -137.2,453.1 C-129.6,429.0 -126.8,425.9 -116.2,407.4 C-105.6,388.9 -86.5,360.3 -73.6,342.1 C-60.6,323.8 -50.1,314.3 -38.6,297.8 C-27.0,281.2 -9.9,260.7 -4.3,242.6 C1.2,224.4 -5.3,212.1 -5.4,188.7 C-5.6,165.3 -9.4,123.2 -5.1,102.1 C-0.7,80.9 6.7,83.3 20.6,61.8 C34.4,40.4 62.5,-2.6 77.9,-26.5 C93.2,-50.4 101.3,-63.3 112.8,-81.4 C124.2,-99.5 142.8,-113.4 146.8,-134.9 C150.8,-156.4 140.2,-183.4 136.7,-210.5 C133.3,-237.7 126.5,-273.6 126.2,-297.9 C125.8,-322.1 125.7,-335.8 134.6,-356.1 C143.5,-376.4 168.8,-396.0 179.8,-419.7 C190.8,-443.3 198.4,-472.9 200.4,-497.9 C202.4,-522.9 189.6,-545.0 191.8,-569.5 C193.9,-594.0 209.7,-618.6 213.4,-644.8 C217.1,-671.0 212.8,-701.3 214.3,-726.6 C215.7,-751.9 220.8,-774.3 222.3,-796.7 C223.7,-819.1 220.1,-835.0 223.0,-860.8 C225.9,-886.6 236.9,-936.4 239.7,-951.6"/>
+<path data-l="1" stroke="#81BF48" stroke-width="6" d="M790.7,4.4 C781.6,8.3 755.2,19.8 735.8,27.8 C716.3,35.7 696.4,44.6 673.9,52.2 C651.5,59.7 624.0,80.2 601.2,73.1 C578.5,65.9 556.7,19.5 537.5,9.3 C518.3,-0.9 505.4,9.7 486.0,11.8 C466.7,13.8 440.0,17.3 421.2,21.7 C402.4,26.2 383.1,25.1 373.4,38.3 C363.6,51.5 366.8,79.1 362.5,100.9 C358.3,122.7 353.9,147.2 348.0,169.1 C342.0,191.1 338.5,215.8 326.6,232.8 C314.7,249.7 294.4,261.3 276.6,271.0 C258.7,280.7 237.4,287.2 219.5,291.1 C201.6,295.0 189.5,295.1 169.1,294.4 C148.7,293.7 116.9,292.9 97.0,286.8 C77.2,280.7 58.4,271.7 49.9,257.7 C41.3,243.7 47.9,221.8 45.7,202.7 C43.4,183.7 44.9,160.2 36.5,143.5 C28.0,126.7 11.8,108.5 -5.1,102.1 C-21.9,95.7 -46.1,102.3 -64.8,105.0 C-83.6,107.7 -96.6,113.5 -117.5,118.3 C-138.3,123.1 -164.7,130.3 -190.1,133.9 C-215.5,137.5 -247.4,136.1 -269.9,139.8 C-292.3,143.6 -305.0,152.6 -324.8,156.4 C-344.5,160.3 -363.6,169.1 -388.1,162.9 C-412.6,156.8 -450.8,135.8 -471.8,119.5 C-492.8,103.2 -506.1,90.4 -513.9,65.1 C-521.8,39.8 -519.9,-7.0 -518.9,-32.3 C-517.9,-57.6 -513.1,-65.1 -508.0,-86.6 C-503.0,-108.1 -499.2,-138.3 -488.5,-161.2 C-477.8,-184.1 -456.6,-205.2 -444.0,-224.0 C-431.3,-242.7 -424.6,-255.4 -412.8,-273.8 C-401.0,-292.2 -384.1,-305.7 -373.1,-334.3 C-362.1,-362.8 -356.4,-409.9 -346.8,-445.0 C-337.2,-480.1 -319.6,-512.6 -315.5,-544.8 C-311.3,-577.0 -320.2,-606.0 -321.7,-638.5 C-323.2,-671.0 -329.2,-710.7 -324.6,-739.8 C-320.1,-768.9 -299.9,-781.7 -294.2,-813.1 C-288.5,-844.4 -282.9,-870.8 -290.5,-927.8 C-298.0,-984.7 -335.7,-1105.0 -339.7,-1154.9 C-343.6,-1204.7 -324.7,-1202.9 -314.3,-1226.6 C-304.0,-1250.4 -291.5,-1267.1 -277.3,-1297.5 C-263.2,-1327.8 -237.3,-1390.3 -229.3,-1408.8"/>
+<path data-l="2" stroke="#BB8C00" stroke-width="6" d="M373.4,38.3 C365.2,29.5 345.9,-3.4 324.3,-14.6 C302.8,-25.8 268.7,-22.2 244.0,-29.0 C219.3,-35.8 192.5,-37.8 176.4,-55.4 C160.2,-73.1 160.4,-118.3 146.8,-134.9 C133.2,-151.5 110.5,-148.5 94.6,-155.1 C78.8,-161.7 61.6,-159.8 51.7,-174.4 C41.7,-189.0 33.5,-220.8 34.8,-242.6 C36.1,-264.4 92.2,-285.8 59.6,-305.2 C27.1,-324.6 -109.5,-349.6 -160.5,-359.1 C-211.4,-368.5 -218.9,-363.3 -245.9,-361.9 C-272.9,-360.5 -301.3,-355.2 -322.5,-350.6 C-343.6,-346.0 -354.4,-341.6 -373.1,-334.3 C-391.8,-326.9 -407.8,-304.7 -434.4,-306.4 C-461.0,-308.0 -502.0,-336.1 -532.7,-344.2 C-563.3,-352.3 -594.7,-351.8 -618.5,-354.7 C-642.2,-357.7 -665.6,-360.6 -675.1,-361.8"/>
+<path data-l="3" stroke="#217DCB" stroke-width="6" d="M59.6,-305.2 C70.7,-304.0 108.9,-304.5 126.2,-297.9 C143.4,-291.2 149.2,-273.2 163.2,-265.5 C177.3,-257.8 194.7,-254.6 210.3,-251.7 C226.0,-248.8 244.5,-240.8 257.0,-248.1 C269.4,-255.4 273.8,-276.7 285.1,-295.3 C296.3,-313.9 308.8,-345.0 324.2,-359.4 C339.7,-373.9 358.8,-375.5 377.5,-382.0 C396.2,-388.6 412.1,-395.4 436.5,-398.7 C461.0,-402.0 499.3,-390.8 524.5,-401.7 C549.7,-412.7 568.5,-444.3 587.8,-464.3 C607.2,-484.3 624.3,-507.1 640.7,-521.6 C657.0,-536.0 665.8,-544.2 686.1,-551.1 C706.5,-557.9 750.0,-560.7 762.8,-562.6"/>
+<path data-l="4" stroke="#8652A1" stroke-width="6" d="M-513.9,65.1 C-522.0,63.6 -528.6,61.9 -562.5,56.1 C-596.3,50.3 -684.1,42.1 -717.0,30.1 C-750.0,18.2 -759.3,6.1 -760.3,-15.6 C-761.3,-37.2 -740.0,-66.0 -723.0,-99.8 C-706.1,-133.6 -666.6,-174.7 -658.6,-218.4 C-650.6,-262.1 -660.4,-337.0 -675.1,-361.8 C-689.7,-386.7 -720.6,-361.4 -746.4,-367.5 C-772.2,-373.7 -804.1,-387.5 -830.0,-398.9 C-855.9,-410.2 -885.3,-422.1 -901.9,-435.6 C-918.5,-449.2 -915.6,-470.7 -929.6,-480.2 C-943.6,-489.7 -960.8,-491.8 -985.9,-492.6 C-1010.9,-493.3 -1051.2,-487.5 -1079.9,-484.9 C-1108.5,-482.2 -1137.3,-478.8 -1157.7,-476.6 C-1178.0,-474.3 -1183.7,-471.2 -1202.0,-471.4 C-1220.3,-471.6 -1254.1,-468.7 -1267.5,-477.6 C-1280.9,-486.5 -1279.6,-506.9 -1282.4,-524.7 C-1285.2,-542.5 -1281.0,-561.0 -1284.3,-584.5 C-1287.6,-607.9 -1296.9,-638.2 -1302.1,-665.2 C-1307.3,-692.1 -1310.6,-722.4 -1315.5,-746.3 C-1320.3,-770.2 -1328.6,-798.1 -1331.2,-808.4"/>
+<path data-l="5" stroke="#003DA5" stroke-width="6" d="M20.6,61.8 L11.6,41.3 L34.6,27.2 L45.1,12.2 L52.6,-64.1 L62.0,-95.3 L97.0,-162.4 L119.5,-188.3 L139.9,-202.9 L136.7,-210.5 L212.6,-227.5 L277.0,-217.4 L316.6,-215.2 L350.8,-201.2 L397.8,-190.8 L407.3,-177.8 L414.8,-119.2 L458.8,-51.3 L466.9,-42.9 L495.5,-28.9 L541.1,1.2 L537.5,9.3 L543.0,2.3 L562.7,5.0 L612.3,-10.4 L671.0,-78.0 L689.3,-92.7 L716.6,-104.2 L740.2,-108.2 L767.0,-107.2 L856.2,-78.4 L891.3,-75.4 L911.4,-78.4 L923.1,-83.2 L939.7,-95.4 L949.2,-108.0 L993.5,-195.3 L1022.4,-230.7 L1030.2,-247.1 L1031.5,-259.5 L1026.2,-317.5 L1027.8,-367.0 L1035.7,-403.6 L1032.3,-445.2 L1035.6,-457.8 L1048.2,-484.1 L1055.0,-538.7 L1082.2,-585.7 L1085.6,-651.4 L1094.9,-701.7 L1104.5,-723.6 L1114.3,-737.0 L1130.3,-753.2 L1164.0,-774.4 L1171.9,-784.3 L1176.7,-796.6 L1191.1,-858.4 L1183.2,-902.8 L1187.1,-954.5 L1211.3,-1054.0 L1210.5,-1109.6 L1215.9,-1129.1 L1227.7,-1146.8 L1324.3,-1243.3 L1350.2,-1255.4 L1418.1,-1273.2 L1436.6,-1280.1 L1451.5,-1289.7 L1515.0,-1360.5 L1568.3,-1400.1 L1576.4,-1410.3 L1582.1,-1423.9 L1594.8,-1492.2 L1595.0,-1509.4 L1590.0,-1523.2 L1549.1,-1589.2 L1534.5,-1627.4 L1531.3,-1662.1 L1529.6,-1780.6 L1536.4,-1848.0 L1535.6,-1978.2 L1545.8,-2008.6 L1545.9,-2022.1 L1498.1,-2123.5 L1491.8,-2145.0 L1498.5,-2174.4 L1504.4,-2228.8 L1520.6,-2262.6 L1533.2,-2326.4 L1569.3,-2439.1 L1579.1,-2456.2 L1603.9,-2479.8 L1611.5,-2495.7 L1616.6,-2518.8 L1631.5,-2642.2 L1689.1,-2773.0 L1700.6,-2787.9 L1759.9,-2811.4 L1836.9,-2846.2 L1879.5,-2853.4 L1898.6,-2866.8 L1957.9,-2968.3 L2006.6,-3079.2"/>
+<path class="soon" data-open="2026-12-31" data-l="1" stroke="#81BF48" stroke-width="6" d="M-229.3,-1408.8 L-178.8,-1451.1"/>
+<path class="soon" data-open="2026-12-31" data-l="5" stroke="#003DA5" stroke-width="6" d="M2006.6,-3079.2 L2128.0,-3712.8"/>
+</g>
+<g id="pl" class="pl">
+<g data-p="pYS" data-open="2026-12-31">
+<path stroke="#59C3B8" d="M239.7,-951.6 C221.1,-978.7 161.7,-1070.9 128.3,-1114.6 C95.0,-1158.3 88.7,-1170.1 39.6,-1213.9 C-9.6,-1257.8 -130.1,-1338.1 -166.5,-1377.6 C-202.9,-1417.1 -181.7,-1425.6 -178.8,-1451.1 C-176.0,-1476.5 -157.9,-1505.7 -149.5,-1530.4 C-141.0,-1555.0 -131.8,-1587.4 -128.3,-1598.8"/>
+</g>
+<g data-p="pB5">
+<path stroke="#F14C53" d="M-515.1,64.2 L-520.5,104.1 L-548.8,238.4 L-576.4,275.9 L-588.9,289.9 L-599.5,311.8 L-599.2,319.9 L-601.0,325.4 L-625.0,365.0 L-639.7,380.4 L-655.9,401.7 L-659.8,413.3 L-659.5,427.6 L-666.4,459.1 L-649.0,485.4 L-625.3,530.1 L-626.3,533.6"/>
+</g>
+</g>
+<g class="st">
+<circle cx="-641.4" cy="1016.9" r="4" stroke="#F06A00" data-n="다대포해수욕장" data-l="0" data-ps=""/>
+<circle cx="-605.2" cy="937.1" r="4" stroke="#F06A00" data-n="다대포항" data-l="0" data-ps=""/>
+<circle cx="-547.8" cy="874.2" r="4" stroke="#F06A00" data-n="낫개" data-l="0" data-ps=""/>
+<circle cx="-567.8" cy="796.9" r="4" stroke="#F06A00" data-n="신장림" data-l="0" data-ps=""/>
+<circle cx="-563.8" cy="735.8" r="4" stroke="#F06A00" data-n="장림" data-l="0" data-ps=""/>
+<circle cx="-591.9" cy="669.8" r="4" stroke="#F06A00" data-n="동매" data-l="0" data-ps=""/>
+<circle cx="-677.8" cy="624.4" r="4" stroke="#F06A00" data-n="신평" data-l="0" data-ps=""/>
+<circle cx="-636.3" cy="532.4" r="5.6" stroke="#1d1d1b" data-n="하단" data-l="0" data-ps="pB5"/>
+<circle cx="-588.1" cy="555.4" r="4" stroke="#F06A00" data-n="당리" data-l="0" data-ps=""/>
+<circle cx="-524.9" cy="585.8" r="4" stroke="#F06A00" data-n="사하" data-l="0" data-ps=""/>
+<circle cx="-458.2" cy="585.0" r="4" stroke="#F06A00" data-n="괴정" data-l="0" data-ps=""/>
+<circle cx="-409.9" cy="558.1" r="4" stroke="#F06A00" data-n="대티" data-l="0" data-ps=""/>
+<circle cx="-327.3" cy="493.8" r="4" stroke="#F06A00" data-n="서대신" data-l="0" data-ps=""/>
+<circle cx="-288.3" cy="498.1" r="4" stroke="#F06A00" data-n="동대신" data-l="0" data-ps=""/>
+<circle cx="-274.1" cy="578.1" r="4" stroke="#F06A00" data-n="토성" data-l="0" data-ps=""/>
+<circle cx="-226.8" cy="606.6" r="4" stroke="#F06A00" data-n="자갈치" data-l="0" data-ps=""/>
+<circle cx="-171.0" cy="601.8" r="4" stroke="#F06A00" data-n="남포" data-l="0" data-ps=""/>
+<circle cx="-161.6" cy="552.3" r="4" stroke="#F06A00" data-n="중앙" data-l="0" data-ps=""/>
+<circle cx="-137.2" cy="453.1" r="4" stroke="#F06A00" data-n="부산역" data-l="0" data-ps=""/>
+<circle cx="-116.2" cy="407.4" r="4" stroke="#F06A00" data-n="초량" data-l="0" data-ps=""/>
+<circle cx="-73.6" cy="342.1" r="4" stroke="#F06A00" data-n="부산진" data-l="0" data-ps=""/>
+<circle cx="-38.6" cy="297.8" r="4" stroke="#F06A00" data-n="좌천" data-l="0" data-ps=""/>
+<circle cx="-4.3" cy="242.6" r="4" stroke="#F06A00" data-n="범일" data-l="0" data-ps=""/>
+<circle cx="-5.4" cy="188.7" r="4" stroke="#F06A00" data-n="범내골" data-l="0" data-ps=""/>
+<circle cx="-5.1" cy="102.1" r="5.6" stroke="#1d1d1b" data-n="서면" data-l="0 1" data-ps=""/>
+<circle cx="20.6" cy="61.8" r="5.6" stroke="#1d1d1b" data-n="부전" data-l="0 5" data-ps=""/>
+<circle cx="77.9" cy="-26.5" r="4" stroke="#F06A00" data-n="양정" data-l="0" data-ps=""/>
+<circle cx="112.8" cy="-81.4" r="4" stroke="#F06A00" data-n="시청" data-l="0" data-ps=""/>
+<circle cx="146.8" cy="-134.9" r="5.6" stroke="#1d1d1b" data-n="연산" data-l="0 2" data-ps=""/>
+<circle cx="136.7" cy="-210.5" r="5.6" stroke="#1d1d1b" data-n="교대" data-l="0 5" data-ps=""/>
+<circle cx="126.2" cy="-297.9" r="5.6" stroke="#1d1d1b" data-n="동래" data-l="0 3" data-ps=""/>
+<circle cx="134.6" cy="-356.1" r="4" stroke="#F06A00" data-n="명륜" data-l="0" data-ps=""/>
+<circle cx="179.8" cy="-419.7" r="4" stroke="#F06A00" data-n="온천장" data-l="0" data-ps=""/>
+<circle cx="200.4" cy="-497.9" r="4" stroke="#F06A00" data-n="부산대" data-l="0" data-ps=""/>
+<circle cx="191.8" cy="-569.5" r="4" stroke="#F06A00" data-n="장전" data-l="0" data-ps=""/>
+<circle cx="213.4" cy="-644.8" r="4" stroke="#F06A00" data-n="구서" data-l="0" data-ps=""/>
+<circle cx="214.3" cy="-726.6" r="4" stroke="#F06A00" data-n="두실" data-l="0" data-ps=""/>
+<circle cx="222.3" cy="-796.7" r="4" stroke="#F06A00" data-n="남산" data-l="0" data-ps=""/>
+<circle cx="223.0" cy="-860.8" r="4" stroke="#F06A00" data-n="범어사" data-l="0" data-ps=""/>
+<circle cx="239.7" cy="-951.6" r="5.6" stroke="#1d1d1b" data-n="노포" data-l="0" data-ps="pYS"/>
+<circle cx="790.7" cy="4.4" r="4" stroke="#81BF48" data-n="장산" data-l="1" data-ps=""/>
+<circle cx="735.8" cy="27.8" r="4" stroke="#81BF48" data-n="중동" data-l="1" data-ps=""/>
+<circle cx="673.9" cy="52.2" r="4" stroke="#81BF48" data-n="해운대" data-l="1" data-ps=""/>
+<circle cx="601.2" cy="73.1" r="4" stroke="#81BF48" data-n="동백" data-l="1" data-ps=""/>
+<circle cx="537.5" cy="9.3" r="5.6" stroke="#1d1d1b" data-n="벡스코" data-l="1 5" data-ps=""/>
+<circle cx="486.0" cy="11.8" r="4" stroke="#81BF48" data-n="센텀시티" data-l="1" data-ps=""/>
+<circle cx="421.2" cy="21.7" r="4" stroke="#81BF48" data-n="민락" data-l="1" data-ps=""/>
+<circle cx="373.4" cy="38.3" r="5.6" stroke="#1d1d1b" data-n="수영" data-l="1 2" data-ps=""/>
+<circle cx="362.5" cy="100.9" r="4" stroke="#81BF48" data-n="광안" data-l="1" data-ps=""/>
+<circle cx="348.0" cy="169.1" r="4" stroke="#81BF48" data-n="금련산" data-l="1" data-ps=""/>
+<circle cx="326.6" cy="232.8" r="4" stroke="#81BF48" data-n="남천" data-l="1" data-ps=""/>
+<circle cx="276.6" cy="271.0" r="4" stroke="#81BF48" data-n="경성대·부경대" data-l="1" data-ps=""/>
+<circle cx="219.5" cy="291.1" r="4" stroke="#81BF48" data-n="대연" data-l="1" data-ps=""/>
+<circle cx="169.1" cy="294.4" r="4" stroke="#81BF48" data-n="못골" data-l="1" data-ps=""/>
+<circle cx="97.0" cy="286.8" r="4" stroke="#81BF48" data-n="지게골" data-l="1" data-ps=""/>
+<circle cx="49.9" cy="257.7" r="4" stroke="#81BF48" data-n="문현" data-l="1" data-ps=""/>
+<circle cx="45.7" cy="202.7" r="4" stroke="#81BF48" data-n="국제금융센터·부산은행" data-l="1" data-ps=""/>
+<circle cx="36.5" cy="143.5" r="4" stroke="#81BF48" data-n="전포" data-l="1" data-ps=""/>
+<circle cx="-64.8" cy="105.0" r="4" stroke="#81BF48" data-n="부암" data-l="1" data-ps=""/>
+<circle cx="-117.5" cy="118.3" r="4" stroke="#81BF48" data-n="가야" data-l="1" data-ps=""/>
+<circle cx="-190.1" cy="133.9" r="4" stroke="#81BF48" data-n="동의대" data-l="1" data-ps=""/>
+<circle cx="-269.9" cy="139.8" r="4" stroke="#81BF48" data-n="개금" data-l="1" data-ps=""/>
+<circle cx="-324.8" cy="156.4" r="4" stroke="#81BF48" data-n="냉정" data-l="1" data-ps=""/>
+<circle cx="-388.1" cy="162.9" r="4" stroke="#81BF48" data-n="주례" data-l="1" data-ps=""/>
+<circle cx="-471.8" cy="119.5" r="4" stroke="#81BF48" data-n="감전" data-l="1" data-ps=""/>
+<circle cx="-513.9" cy="65.1" r="5.6" stroke="#1d1d1b" data-n="사상" data-l="1 4" data-ps="pB5"/>
+<circle cx="-518.9" cy="-32.3" r="4" stroke="#81BF48" data-n="덕포" data-l="1" data-ps=""/>
+<circle cx="-508.0" cy="-86.6" r="4" stroke="#81BF48" data-n="모덕" data-l="1" data-ps=""/>
+<circle cx="-488.5" cy="-161.2" r="4" stroke="#81BF48" data-n="모라" data-l="1" data-ps=""/>
+<circle cx="-444.0" cy="-224.0" r="4" stroke="#81BF48" data-n="구남" data-l="1" data-ps=""/>
+<circle cx="-412.8" cy="-273.8" r="4" stroke="#81BF48" data-n="구명" data-l="1" data-ps=""/>
+<circle cx="-373.1" cy="-334.3" r="5.6" stroke="#1d1d1b" data-n="덕천" data-l="1 2" data-ps=""/>
+<circle cx="-346.8" cy="-445.0" r="4" stroke="#81BF48" data-n="수정" data-l="1" data-ps=""/>
+<circle cx="-315.5" cy="-544.8" r="4" stroke="#81BF48" data-n="화명" data-l="1" data-ps=""/>
+<circle cx="-321.7" cy="-638.5" r="4" stroke="#81BF48" data-n="율리" data-l="1" data-ps=""/>
+<circle cx="-324.6" cy="-739.8" r="4" stroke="#81BF48" data-n="동원" data-l="1" data-ps=""/>
+<circle cx="-294.2" cy="-813.1" r="4" stroke="#81BF48" data-n="금곡" data-l="1" data-ps=""/>
+<circle cx="-290.5" cy="-927.8" r="4" stroke="#81BF48" data-n="호포" data-l="1" data-ps=""/>
+<circle cx="-339.7" cy="-1154.9" r="4" stroke="#81BF48" data-n="증산" data-l="1" data-ps=""/>
+<circle cx="-314.3" cy="-1226.6" r="4" stroke="#81BF48" data-n="부산대양산캠퍼스" data-l="1" data-ps=""/>
+<circle cx="-277.3" cy="-1297.5" r="4" stroke="#81BF48" data-n="남양산" data-l="1" data-ps=""/>
+<circle cx="-229.3" cy="-1408.8" r="4" stroke="#81BF48" data-n="양산" data-l="1" data-ps=""/>
+<circle cx="-178.8" cy="-1451.1" r="5.6" stroke="#1d1d1b" data-n="양산중앙" data-l="1" data-ps="pYS"/>
+<circle cx="324.3" cy="-14.6" r="4" stroke="#BB8C00" data-n="망미" data-l="2" data-ps=""/>
+<circle cx="244.0" cy="-29.0" r="4" stroke="#BB8C00" data-n="배산" data-l="2" data-ps=""/>
+<circle cx="176.4" cy="-55.4" r="4" stroke="#BB8C00" data-n="물만골" data-l="2" data-ps=""/>
+<circle cx="94.6" cy="-155.1" r="5.6" stroke="#1d1d1b" data-n="거제" data-l="2 5" data-ps=""/>
+<circle cx="51.7" cy="-174.4" r="4" stroke="#BB8C00" data-n="종합운동장" data-l="2" data-ps=""/>
+<circle cx="34.8" cy="-242.6" r="4" stroke="#BB8C00" data-n="사직" data-l="2" data-ps=""/>
+<circle cx="59.6" cy="-305.2" r="5.6" stroke="#1d1d1b" data-n="미남" data-l="2 3" data-ps=""/>
+<circle cx="-160.5" cy="-359.1" r="4" stroke="#BB8C00" data-n="만덕" data-l="2" data-ps=""/>
+<circle cx="-245.9" cy="-361.9" r="4" stroke="#BB8C00" data-n="남산정" data-l="2" data-ps=""/>
+<circle cx="-322.5" cy="-350.6" r="4" stroke="#BB8C00" data-n="숙등" data-l="2" data-ps=""/>
+<circle cx="-434.4" cy="-306.4" r="4" stroke="#BB8C00" data-n="구포" data-l="2" data-ps=""/>
+<circle cx="-532.7" cy="-344.2" r="4" stroke="#BB8C00" data-n="강서구청" data-l="2" data-ps=""/>
+<circle cx="-618.5" cy="-354.7" r="4" stroke="#BB8C00" data-n="체육공원" data-l="2" data-ps=""/>
+<circle cx="-675.1" cy="-361.8" r="5.6" stroke="#1d1d1b" data-n="대저" data-l="2 4" data-ps=""/>
+<circle cx="163.2" cy="-265.5" r="4" stroke="#217DCB" data-n="수안" data-l="3" data-ps=""/>
+<circle cx="210.3" cy="-251.7" r="4" stroke="#217DCB" data-n="낙민" data-l="3" data-ps=""/>
+<circle cx="257.0" cy="-248.1" r="4" stroke="#217DCB" data-n="충렬사" data-l="3" data-ps=""/>
+<circle cx="285.1" cy="-295.3" r="4" stroke="#217DCB" data-n="명장" data-l="3" data-ps=""/>
+<circle cx="324.2" cy="-359.4" r="4" stroke="#217DCB" data-n="서동" data-l="3" data-ps=""/>
+<circle cx="377.5" cy="-382.0" r="4" stroke="#217DCB" data-n="금사" data-l="3" data-ps=""/>
+<circle cx="436.5" cy="-398.7" r="4" stroke="#217DCB" data-n="반여농산물시장" data-l="3" data-ps=""/>
+<circle cx="524.5" cy="-401.7" r="4" stroke="#217DCB" data-n="석대" data-l="3" data-ps=""/>
+<circle cx="587.8" cy="-464.3" r="4" stroke="#217DCB" data-n="영산대" data-l="3" data-ps=""/>
+<circle cx="640.7" cy="-521.6" r="4" stroke="#217DCB" data-n="윗반송" data-l="3" data-ps=""/>
+<circle cx="686.1" cy="-551.1" r="4" stroke="#217DCB" data-n="고촌" data-l="3" data-ps=""/>
+<circle cx="762.8" cy="-562.6" r="4" stroke="#217DCB" data-n="안평" data-l="3" data-ps=""/>
+<circle cx="-562.5" cy="56.1" r="4" stroke="#8652A1" data-n="괘법르네시떼" data-l="4" data-ps=""/>
+<circle cx="-717.0" cy="30.1" r="4" stroke="#8652A1" data-n="서부산유통지구" data-l="4" data-ps=""/>
+<circle cx="-760.3" cy="-15.6" r="4" stroke="#8652A1" data-n="공항" data-l="4" data-ps=""/>
+<circle cx="-723.0" cy="-99.8" r="4" stroke="#8652A1" data-n="덕두" data-l="4" data-ps=""/>
+<circle cx="-658.6" cy="-218.4" r="4" stroke="#8652A1" data-n="등구" data-l="4" data-ps=""/>
+<circle cx="-746.4" cy="-367.5" r="4" stroke="#8652A1" data-n="평강" data-l="4" data-ps=""/>
+<circle cx="-830.0" cy="-398.9" r="4" stroke="#8652A1" data-n="대사" data-l="4" data-ps=""/>
+<circle cx="-901.9" cy="-435.6" r="4" stroke="#8652A1" data-n="불암" data-l="4" data-ps=""/>
+<circle cx="-929.6" cy="-480.2" r="4" stroke="#8652A1" data-n="지내" data-l="4" data-ps=""/>
+<circle cx="-985.9" cy="-492.6" r="4" stroke="#8652A1" data-n="김해대학" data-l="4" data-ps=""/>
+<circle cx="-1079.9" cy="-484.9" r="4" stroke="#8652A1" data-n="인제대" data-l="4" data-ps=""/>
+<circle cx="-1157.7" cy="-476.6" r="4" stroke="#8652A1" data-n="김해시청" data-l="4" data-ps=""/>
+<circle cx="-1202.0" cy="-471.4" r="4" stroke="#8652A1" data-n="부원" data-l="4" data-ps=""/>
+<circle cx="-1267.5" cy="-477.6" r="4" stroke="#8652A1" data-n="봉황" data-l="4" data-ps=""/>
+<circle cx="-1282.4" cy="-524.7" r="4" stroke="#8652A1" data-n="수로왕릉" data-l="4" data-ps=""/>
+<circle cx="-1284.3" cy="-584.5" r="4" stroke="#8652A1" data-n="박물관" data-l="4" data-ps=""/>
+<circle cx="-1302.1" cy="-665.2" r="4" stroke="#8652A1" data-n="연지공원" data-l="4" data-ps=""/>
+<circle cx="-1315.5" cy="-746.3" r="4" stroke="#8652A1" data-n="장신대" data-l="4" data-ps=""/>
+<circle cx="-1331.2" cy="-808.4" r="4" stroke="#8652A1" data-n="가야대" data-l="4" data-ps=""/>
+<circle cx="62.0" cy="-95.3" r="4" stroke="#003DA5" data-n="거제해맞이" data-l="5" data-ps=""/>
+<circle cx="212.6" cy="-227.5" r="4" stroke="#003DA5" data-n="동래(동해선)" data-l="5" data-ps=""/>
+<circle cx="277.0" cy="-217.4" r="4" stroke="#003DA5" data-n="안락" data-l="5" data-ps=""/>
+<circle cx="369.6" cy="-197.2" r="4" stroke="#003DA5" data-n="부산원동" data-l="5" data-ps=""/>
+<circle cx="410.2" cy="-150.6" r="4" stroke="#003DA5" data-n="재송" data-l="5" data-ps=""/>
+<circle cx="440.3" cy="-78.9" r="4" stroke="#003DA5" data-n="센텀" data-l="5" data-ps=""/>
+<circle cx="797.3" cy="-98.0" r="4" stroke="#003DA5" data-n="신해운대" data-l="5" data-ps=""/>
+<circle cx="969.6" cy="-148.0" r="4" stroke="#003DA5" data-n="송정" data-l="5" data-ps=""/>
+<circle cx="1012.2" cy="-219.4" r="4" stroke="#003DA5" data-n="오시리아" data-l="5" data-ps=""/>
+<circle cx="1084.3" cy="-621.5" r="4" stroke="#003DA5" data-n="기장" data-l="5" data-ps=""/>
+<circle cx="1182.7" cy="-820.5" r="4" stroke="#003DA5" data-n="일광" data-l="5" data-ps=""/>
+<circle cx="1263.9" cy="-1183.6" r="4" stroke="#003DA5" data-n="좌천(동해선)" data-l="5" data-ps=""/>
+<circle cx="1478.0" cy="-1319.8" r="4" stroke="#003DA5" data-n="월내" data-l="5" data-ps=""/>
+<circle cx="1589.9" cy="-1470.5" r="4" stroke="#003DA5" data-n="서생" data-l="5" data-ps=""/>
+<circle cx="1518.3" cy="-2081.1" r="4" stroke="#003DA5" data-n="남창" data-l="5" data-ps=""/>
+<circle cx="1555.0" cy="-2392.2" r="4" stroke="#003DA5" data-n="망양" data-l="5" data-ps=""/>
+<circle cx="1659.3" cy="-2705.6" r="4" stroke="#003DA5" data-n="덕하" data-l="5" data-ps=""/>
+<circle cx="1782.1" cy="-2821.1" r="4" stroke="#003DA5" data-n="개운포" data-l="5" data-ps=""/>
+<circle cx="2006.6" cy="-3079.2" r="4" stroke="#003DA5" data-n="태화강" data-l="5" data-ps=""/>
+<circle cx="2128.0" cy="-3712.8" r="4" stroke="#003DA5" data-n="북울산" data-l="5" data-ps=""/>
+<circle cx="128.3" cy="-1114.6" r="3.6" stroke="#59C3B8" data-n="사송" data-l="" data-ps="pYS"/>
+<circle cx="39.6" cy="-1213.9" r="3.6" stroke="#59C3B8" data-n="내송" data-l="" data-ps="pYS"/>
+<circle cx="-166.5" cy="-1377.6" r="3.6" stroke="#59C3B8" data-n="양산시청" data-l="" data-ps="pYS"/>
+<circle cx="-149.5" cy="-1530.4" r="3.6" stroke="#59C3B8" data-n="신기" data-l="" data-ps="pYS"/>
+<circle cx="-128.3" cy="-1598.8" r="3.6" stroke="#59C3B8" data-n="북정" data-l="" data-ps="pYS"/>
+<circle cx="-532.6" cy="159.5" r="3.6" stroke="#F14C53" data-n="새벽시장" data-l="" data-ps="pB5"/>
+<circle cx="-542.6" cy="211.8" r="3.6" stroke="#F14C53" data-n="사상스마트시티" data-l="" data-ps="pB5"/>
+<circle cx="-569.2" cy="265.1" r="3.6" stroke="#F14C53" data-n="학장" data-l="" data-ps="pB5"/>
+<circle cx="-611.1" cy="341.0" r="3.6" stroke="#F14C53" data-n="엄궁" data-l="" data-ps="pB5"/>
+<circle cx="-659.9" cy="468.3" r="3.6" stroke="#F14C53" data-n="동아대" data-l="" data-ps="pB5"/>
+</g>
+<g class="lbl">
+<text class="r" data-n="다대포해수욕장" x="-632.9" y="1020.7" text-anchor="start">다대포해수욕장</text>
+<text class="r" data-n="다대포항" x="-613.7" y="940.9" text-anchor="end">다대포항</text>
+<text class="r" data-n="낫개" x="-539.3" y="877.9" text-anchor="start">낫개</text>
+<text class="r" data-n="신장림" x="-559.3" y="800.7" text-anchor="start">신장림</text>
+<text class="r" data-n="장림" x="-555.3" y="739.6" text-anchor="start">장림</text>
+<text class="r" data-n="동매" x="-583.4" y="673.6" text-anchor="start">동매</text>
+<text class="r" data-n="신평" x="-686.3" y="628.2" text-anchor="end">신평</text>
+<text class="i" data-n="하단" x="-646.3" y="536.9" text-anchor="end">하단</text>
+<text class="r" data-n="당리" x="-588.1" y="545.4" text-anchor="middle">당리</text>
+<text class="r" data-n="사하" x="-524.9" y="603.3" text-anchor="middle">사하</text>
+<text class="r" data-n="괴정" x="-458.2" y="602.5" text-anchor="middle">괴정</text>
+<text class="r" data-n="대티" x="-403.5" y="571.8" text-anchor="start">대티</text>
+<text class="r" data-n="서대신" x="-327.3" y="483.8" text-anchor="middle">서대신</text>
+<text class="r" data-n="동대신" x="-279.8" y="501.8" text-anchor="start">동대신</text>
+<text class="r" data-n="토성" x="-282.6" y="581.8" text-anchor="end">토성</text>
+<text class="r" data-n="자갈치" x="-226.8" y="624.1" text-anchor="middle">자갈치</text>
+<text class="r" data-n="남포" x="-162.5" y="605.5" text-anchor="start">남포</text>
+<text class="r" data-n="중앙" x="-153.1" y="556.1" text-anchor="start">중앙</text>
+<text class="r" data-n="부산역" x="-128.7" y="456.9" text-anchor="start">부산역</text>
+<text class="r" data-n="초량" x="-107.7" y="411.2" text-anchor="start">초량</text>
+<text class="r" data-n="부산진" x="-65.1" y="345.9" text-anchor="start">부산진</text>
+<text class="r" data-n="좌천" x="-30.1" y="301.5" text-anchor="start">좌천</text>
+<text class="r" data-n="범일" x="4.2" y="246.3" text-anchor="start">범일</text>
+<text class="r" data-n="범내골" x="3.1" y="192.5" text-anchor="start">범내골</text>
+<text class="i" data-n="서면" x="-12.6" y="94.6" text-anchor="end">서면</text>
+<text class="i" data-n="부전" x="30.6" y="66.3" text-anchor="start">부전</text>
+<text class="r" data-n="양정" x="86.4" y="-22.7" text-anchor="start">양정</text>
+<text class="r" data-n="시청" x="121.3" y="-77.6" text-anchor="start">시청</text>
+<text class="i" data-n="연산" x="156.8" y="-130.4" text-anchor="start">연산</text>
+<text class="i" data-n="교대" x="126.7" y="-206.0" text-anchor="end">교대</text>
+<text class="i" data-n="동래" x="133.7" y="-305.4" text-anchor="start">동래</text>
+<text class="r" data-n="명륜" x="143.1" y="-352.3" text-anchor="start">명륜</text>
+<text class="r" data-n="온천장" x="188.3" y="-415.9" text-anchor="start">온천장</text>
+<text class="r" data-n="부산대" x="208.9" y="-494.1" text-anchor="start">부산대</text>
+<text class="r" data-n="장전" x="200.3" y="-565.7" text-anchor="start">장전</text>
+<text class="r" data-n="구서" x="221.9" y="-641.0" text-anchor="start">구서</text>
+<text class="r" data-n="두실" x="222.8" y="-722.8" text-anchor="start">두실</text>
+<text class="r" data-n="남산" x="230.8" y="-792.9" text-anchor="start">남산</text>
+<text class="r" data-n="범어사" x="231.5" y="-857.0" text-anchor="start">범어사</text>
+<text class="i" data-n="노포" x="249.7" y="-947.1" text-anchor="start">노포</text>
+<text class="r" data-n="장산" x="799.2" y="8.2" text-anchor="start">장산</text>
+<text class="r" data-n="중동" x="735.8" y="17.8" text-anchor="middle">중동</text>
+<text class="r" data-n="해운대" x="673.9" y="69.7" text-anchor="middle">해운대</text>
+<text class="r" data-n="동백" x="601.2" y="90.6" text-anchor="middle">동백</text>
+<text class="i" data-n="벡스코" x="530.0" y="25.5" text-anchor="end">벡스코</text>
+<text class="r" data-n="센텀시티" x="486.0" y="1.8" text-anchor="middle">센텀시티</text>
+<text class="r" data-n="민락" x="421.2" y="11.7" text-anchor="middle">민락</text>
+<text class="i" data-n="수영" x="380.9" y="54.5" text-anchor="start">수영</text>
+<text class="r" data-n="광안" x="371.0" y="104.7" text-anchor="start">광안</text>
+<text class="r" data-n="금련산" x="356.5" y="172.9" text-anchor="start">금련산</text>
+<text class="r" data-n="남천" x="335.1" y="236.5" text-anchor="start">남천</text>
+<text class="r" data-n="경성대·부경대" x="282.9" y="284.7" text-anchor="start">경성대·부경대</text>
+<text class="r" data-n="대연" x="219.5" y="281.1" text-anchor="middle">대연</text>
+<text class="r" data-n="못골" x="169.1" y="284.4" text-anchor="middle">못골</text>
+<text class="r" data-n="지게골" x="97.0" y="304.3" text-anchor="middle">지게골</text>
+<text class="r" data-n="문현" x="41.4" y="261.5" text-anchor="end">문현</text>
+<text class="r" data-n="국제금융센터·부산은행" x="54.2" y="206.5" text-anchor="start">국제금융센터·부산은행</text>
+<text class="r" data-n="전포" x="45.0" y="147.2" text-anchor="start">전포</text>
+<text class="r" data-n="부암" x="-64.8" y="95.0" text-anchor="middle">부암</text>
+<text class="r" data-n="가야" x="-117.5" y="108.3" text-anchor="middle">가야</text>
+<text class="r" data-n="동의대" x="-190.1" y="123.9" text-anchor="middle">동의대</text>
+<text class="r" data-n="개금" x="-269.9" y="129.8" text-anchor="middle">개금</text>
+<text class="r" data-n="냉정" x="-324.8" y="146.4" text-anchor="middle">냉정</text>
+<text class="r" data-n="주례" x="-388.1" y="152.9" text-anchor="middle">주례</text>
+<text class="r" data-n="감전" x="-471.8" y="137.0" text-anchor="middle">감전</text>
+<text class="i" data-n="사상" x="-506.4" y="57.6" text-anchor="start">사상</text>
+<text class="r" data-n="덕포" x="-510.4" y="-28.5" text-anchor="start">덕포</text>
+<text class="r" data-n="모덕" x="-499.5" y="-82.8" text-anchor="start">모덕</text>
+<text class="r" data-n="모라" x="-480.0" y="-157.4" text-anchor="start">모라</text>
+<text class="r" data-n="구남" x="-435.5" y="-220.2" text-anchor="start">구남</text>
+<text class="r" data-n="구명" x="-404.3" y="-270.0" text-anchor="start">구명</text>
+<text class="i" data-n="덕천" x="-365.6" y="-318.0" text-anchor="start">덕천</text>
+<text class="r" data-n="수정" x="-338.3" y="-441.2" text-anchor="start">수정</text>
+<text class="r" data-n="화명" x="-307.0" y="-541.0" text-anchor="start">화명</text>
+<text class="r" data-n="율리" x="-313.2" y="-634.7" text-anchor="start">율리</text>
+<text class="r" data-n="동원" x="-316.1" y="-736.1" text-anchor="start">동원</text>
+<text class="r" data-n="금곡" x="-285.7" y="-809.3" text-anchor="start">금곡</text>
+<text class="r" data-n="호포" x="-282.0" y="-924.0" text-anchor="start">호포</text>
+<text class="r" data-n="증산" x="-331.2" y="-1151.1" text-anchor="start">증산</text>
+<text class="r" data-n="부산대양산캠퍼스" x="-305.8" y="-1222.9" text-anchor="start">부산대양산캠퍼스</text>
+<text class="r" data-n="남양산" x="-268.8" y="-1293.7" text-anchor="start">남양산</text>
+<text class="r" data-n="양산" x="-237.8" y="-1405.1" text-anchor="end">양산</text>
+<text class="i" data-n="양산중앙" x="-168.8" y="-1446.6" text-anchor="start">양산중앙</text>
+<text class="r" data-n="망미" x="324.3" y="-24.6" text-anchor="middle">망미</text>
+<text class="r" data-n="배산" x="244.0" y="-39.0" text-anchor="middle">배산</text>
+<text class="r" data-n="물만골" x="176.4" y="-37.9" text-anchor="middle">물만골</text>
+<text class="i" data-n="거제" x="84.6" y="-150.6" text-anchor="end">거제</text>
+<text class="r" data-n="종합운동장" x="43.2" y="-170.6" text-anchor="end">종합운동장</text>
+<text class="r" data-n="사직" x="43.3" y="-238.8" text-anchor="start">사직</text>
+<text class="i" data-n="미남" x="59.6" y="-316.7" text-anchor="middle">미남</text>
+<text class="r" data-n="만덕" x="-160.5" y="-369.1" text-anchor="middle">만덕</text>
+<text class="r" data-n="남산정" x="-245.9" y="-371.9" text-anchor="middle">남산정</text>
+<text class="r" data-n="숙등" x="-322.5" y="-360.6" text-anchor="middle">숙등</text>
+<text class="r" data-n="구포" x="-434.4" y="-316.4" text-anchor="middle">구포</text>
+<text class="r" data-n="강서구청" x="-532.7" y="-354.2" text-anchor="middle">강서구청</text>
+<text class="r" data-n="체육공원" x="-618.5" y="-364.7" text-anchor="middle">체육공원</text>
+<text class="i" data-n="대저" x="-675.1" y="-373.3" text-anchor="middle">대저</text>
+<text class="r" data-n="수안" x="163.2" y="-248.0" text-anchor="middle">수안</text>
+<text class="r" data-n="낙민" x="210.3" y="-261.7" text-anchor="middle">낙민</text>
+<text class="r" data-n="충렬사" x="265.5" y="-244.3" text-anchor="start">충렬사</text>
+<text class="r" data-n="명장" x="293.6" y="-291.5" text-anchor="start">명장</text>
+<text class="r" data-n="서동" x="324.2" y="-369.4" text-anchor="middle">서동</text>
+<text class="r" data-n="금사" x="377.5" y="-392.0" text-anchor="middle">금사</text>
+<text class="r" data-n="반여농산물시장" x="436.5" y="-408.7" text-anchor="middle">반여농산물시장</text>
+<text class="r" data-n="석대" x="524.5" y="-384.2" text-anchor="middle">석대</text>
+<text class="r" data-n="영산대" x="594.2" y="-450.6" text-anchor="start">영산대</text>
+<text class="r" data-n="윗반송" x="647.0" y="-507.8" text-anchor="start">윗반송</text>
+<text class="r" data-n="고촌" x="686.1" y="-561.1" text-anchor="middle">고촌</text>
+<text class="r" data-n="안평" x="771.3" y="-558.9" text-anchor="start">안평</text>
+<text class="r" data-n="괘법르네시떼" x="-568.8" y="69.8" text-anchor="end">괘법르네시떼</text>
+<text class="r" data-n="서부산유통지구" x="-717.0" y="47.7" text-anchor="middle">서부산유통지구</text>
+<text class="r" data-n="공항" x="-768.8" y="-11.8" text-anchor="end">공항</text>
+<text class="r" data-n="덕두" x="-714.5" y="-96.0" text-anchor="start">덕두</text>
+<text class="r" data-n="등구" x="-650.1" y="-214.6" text-anchor="start">등구</text>
+<text class="r" data-n="평강" x="-746.4" y="-377.5" text-anchor="middle">평강</text>
+<text class="r" data-n="대사" x="-830.0" y="-381.3" text-anchor="middle">대사</text>
+<text class="r" data-n="불암" x="-910.4" y="-431.8" text-anchor="end">불암</text>
+<text class="r" data-n="지내" x="-921.1" y="-476.4" text-anchor="start">지내</text>
+<text class="r" data-n="김해대학" x="-985.9" y="-502.6" text-anchor="middle">김해대학</text>
+<text class="r" data-n="인제대" x="-1079.9" y="-494.9" text-anchor="middle">인제대</text>
+<text class="r" data-n="김해시청" x="-1157.7" y="-486.6" text-anchor="middle">김해시청</text>
+<text class="r" data-n="부원" x="-1202.0" y="-481.4" text-anchor="middle">부원</text>
+<text class="r" data-n="봉황" x="-1267.5" y="-460.1" text-anchor="middle">봉황</text>
+<text class="r" data-n="수로왕릉" x="-1273.9" y="-520.9" text-anchor="start">수로왕릉</text>
+<text class="r" data-n="박물관" x="-1275.8" y="-580.7" text-anchor="start">박물관</text>
+<text class="r" data-n="연지공원" x="-1293.6" y="-661.4" text-anchor="start">연지공원</text>
+<text class="r" data-n="장신대" x="-1307.0" y="-742.5" text-anchor="start">장신대</text>
+<text class="r" data-n="가야대" x="-1322.7" y="-804.7" text-anchor="start">가야대</text>
+<text class="r" data-n="거제해맞이" x="53.5" y="-91.5" text-anchor="end">거제해맞이</text>
+<text class="r" data-n="동래(동해선)" x="212.6" y="-237.5" text-anchor="middle">동래</text>
+<text class="r" data-n="안락" x="277.0" y="-227.4" text-anchor="middle">안락</text>
+<text class="r" data-n="부산원동" x="369.6" y="-207.2" text-anchor="middle">부산원동</text>
+<text class="r" data-n="재송" x="418.7" y="-146.8" text-anchor="start">재송</text>
+<text class="r" data-n="센텀" x="431.8" y="-75.2" text-anchor="end">센텀</text>
+<text class="r" data-n="신해운대" x="803.7" y="-104.4" text-anchor="start">신해운대</text>
+<text class="r" data-n="송정" x="978.1" y="-144.2" text-anchor="start">송정</text>
+<text class="r" data-n="오시리아" x="1018.6" y="-205.7" text-anchor="start">오시리아</text>
+<text class="r" data-n="기장" x="1092.8" y="-617.7" text-anchor="start">기장</text>
+<text class="r" data-n="일광" x="1191.2" y="-816.8" text-anchor="start">일광</text>
+<text class="r" data-n="좌천(동해선)" x="1270.2" y="-1169.8" text-anchor="start">좌천</text>
+<text class="r" data-n="월내" x="1484.4" y="-1306.1" text-anchor="start">월내</text>
+<text class="r" data-n="서생" x="1598.4" y="-1466.7" text-anchor="start">서생</text>
+<text class="r" data-n="남창" x="1526.8" y="-2077.4" text-anchor="start">남창</text>
+<text class="r" data-n="망양" x="1563.5" y="-2388.4" text-anchor="start">망양</text>
+<text class="r" data-n="덕하" x="1667.8" y="-2701.9" text-anchor="start">덕하</text>
+<text class="r" data-n="개운포" x="1788.5" y="-2807.4" text-anchor="start">개운포</text>
+<text class="r" data-n="태화강" x="2015.1" y="-3075.4" text-anchor="start">태화강</text>
+<text class="r" data-n="북울산" x="2136.5" y="-3709.0" text-anchor="start">북울산</text>
+<text class="r" data-n="사송" x="134.7" y="-1121.0" text-anchor="start">사송</text>
+<text class="r" data-n="내송" x="46.0" y="-1220.3" text-anchor="start">내송</text>
+<text class="r" data-n="양산시청" x="-175.0" y="-1373.8" text-anchor="end">양산시청</text>
+<text class="r" data-n="신기" x="-141.0" y="-1526.6" text-anchor="start">신기</text>
+<text class="r" data-n="북정" x="-119.8" y="-1595.1" text-anchor="start">북정</text>
+<text class="r" data-n="새벽시장" x="-524.1" y="163.3" text-anchor="start">새벽시장</text>
+<text class="r" data-n="사상스마트시티" x="-534.1" y="215.6" text-anchor="start">사상스마트시티</text>
+<text class="r" data-n="학장" x="-577.7" y="268.9" text-anchor="end">학장</text>
+<text class="r" data-n="엄궁" x="-619.6" y="344.8" text-anchor="end">엄궁</text>
+<text class="r" data-n="동아대" x="-668.4" y="472.1" text-anchor="end">동아대</text>
+</g></svg>

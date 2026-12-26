@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-890 -885 2139 1454">
+<path class="rv" style="stroke-width:24" d="M1500.0,-120.0 C1400.0,-128.3 1056.7,-160.8 900.0,-170.0 C743.3,-179.2 635.5,-161.7 560.0,-175.0 C484.5,-188.3 477.0,-222.5 447.0,-250.0 C417.0,-277.5 429.5,-311.7 380.0,-340.0 C330.5,-368.3 238.3,-405.0 150.0,-420.0 C61.7,-435.0 -59.2,-442.5 -150.0,-430.0 C-240.8,-417.5 -316.7,-373.3 -395.0,-345.0 C-473.3,-316.7 -565.8,-295.8 -620.0,-260.0 C-674.2,-224.2 -698.0,-173.3 -720.0,-130.0 C-742.0,-86.7 -733.7,-43.3 -752.0,0.0 C-770.3,43.3 -817.0,108.3 -830.0,130.0"/>
+<path class="rv" style="stroke-width:36" d="M-640.0,-1200.0 C-653.3,-1133.3 -693.3,-916.7 -720.0,-800.0 C-746.7,-683.3 -760.0,-591.7 -800.0,-500.0 C-840.0,-408.3 -938.3,-333.3 -960.0,-250.0 C-981.7,-166.7 -953.3,-71.7 -930.0,0.0 C-906.7,71.7 -833.3,110.0 -820.0,180.0 C-806.7,250.0 -828.3,316.7 -850.0,420.0 C-871.7,523.3 -933.3,736.7 -950.0,800.0"/>
+<path class="rv" style="stroke-width:12" d="M240.0,700.0 C226.7,650.0 182.5,501.7 160.0,400.0 C137.5,298.3 112.5,156.7 105.0,90.0 C97.5,23.3 110.0,56.7 115.0,0.0 C120.0,-56.7 130.8,-180.0 135.0,-250.0 C139.2,-320.0 139.2,-391.7 140.0,-420.0"/>
+<g class="ln">
+<path data-l="0" stroke="#D93F5C" stroke-width="6" d="M-710.0,510.0 L-418.4,218.4 Q-400.0,200.0 -374.0,200.0 L-116.0,200.0 Q-90.0,200.0 -71.6,181.6 L-18.4,128.4 Q0.0,110.0 0.0,84.0 L0.0,-193.0 Q0.0,-200.0 4.9,-204.9 L31.6,-231.6 Q50.0,-250.0 76.0,-250.0 L1054.0,-250.0 Q1080.0,-250.0 1098.4,-268.4 L1180.0,-350.0"/>
+<path data-l="1" stroke="#00AA80" stroke-width="6" d="M-850.0,-150.0 L-850.0,-125.0 Q-850.0,-100.0 -831.6,-81.6 L-768.4,-18.4 Q-750.0,0.0 -724.0,0.0 L950.0,0.0"/>
+<path data-l="2" stroke="#FFB100" stroke-width="6" d="M-430.0,-840.0 L-430.0,-396.0 Q-430.0,-370.0 -411.6,-351.6 L-408.4,-348.4 Q-390.0,-330.0 -364.0,-330.0 L-156.0,-330.0 Q-130.0,-330.0 -111.6,-311.6 L-108.4,-308.4 Q-90.0,-290.0 -90.0,-264.0 L-90.0,-7.0 Q-90.0,0.0 -85.1,4.9 L-4.9,85.1 Q0.0,90.0 7.0,90.0 L264.0,90.0 Q290.0,90.0 308.4,108.4 L321.6,121.6 Q340.0,140.0 340.0,166.0 L340.0,264.0 Q340.0,290.0 358.4,308.4 L465.0,415.0"/>
+<path data-l="3" stroke="#0054A6" stroke-width="6" d="M-560.0,-750.0 L-560.0,-286.0 Q-560.0,-260.0 -541.6,-241.6 L-518.4,-218.4 Q-500.0,-200.0 -474.0,-200.0 L204.0,-200.0 Q230.0,-200.0 248.4,-218.4 L275.1,-245.1 Q280.0,-250.0 284.9,-245.1 L681.6,151.6 Q700.0,170.0 726.0,170.0 L800.0,170.0"/>
+</g>
+<g id="pl" class="pl">
+</g>
+<g class="st">
+<circle cx="-710.0" cy="510.0" r="4" stroke="#D93F5C" data-n="설화명곡" data-l="0" data-ps=""/>
+<circle cx="-670.0" cy="470.0" r="4" stroke="#D93F5C" data-n="화원" data-l="0" data-ps=""/>
+<circle cx="-630.0" cy="430.0" r="4" stroke="#D93F5C" data-n="대곡" data-l="0" data-ps=""/>
+<circle cx="-590.0" cy="390.0" r="4" stroke="#D93F5C" data-n="진천" data-l="0" data-ps=""/>
+<circle cx="-550.0" cy="350.0" r="4" stroke="#D93F5C" data-n="월배" data-l="0" data-ps=""/>
+<circle cx="-510.0" cy="310.0" r="4" stroke="#D93F5C" data-n="상인" data-l="0" data-ps=""/>
+<circle cx="-470.0" cy="270.0" r="4" stroke="#D93F5C" data-n="월촌" data-l="0" data-ps=""/>
+<circle cx="-430.0" cy="230.0" r="4" stroke="#D93F5C" data-n="송현" data-l="0" data-ps=""/>
+<circle cx="-360.0" cy="200.0" r="4" stroke="#D93F5C" data-n="서부정류장" data-l="0" data-ps=""/>
+<circle cx="-290.0" cy="200.0" r="4" stroke="#D93F5C" data-n="대명" data-l="0" data-ps=""/>
+<circle cx="-230.0" cy="200.0" r="4" stroke="#D93F5C" data-n="안지랑" data-l="0" data-ps=""/>
+<circle cx="-170.0" cy="200.0" r="4" stroke="#D93F5C" data-n="현충로" data-l="0" data-ps=""/>
+<circle cx="-110.0" cy="200.0" r="4" stroke="#D93F5C" data-n="영대병원" data-l="0" data-ps=""/>
+<circle cx="-45.0" cy="155.0" r="4" stroke="#D93F5C" data-n="교대" data-l="0" data-ps=""/>
+<circle cx="0.0" cy="90.0" r="5.6" stroke="#1d1d1b" data-n="명덕" data-l="0 2" data-ps=""/>
+<circle cx="0.0" cy="0.0" r="5.6" stroke="#1d1d1b" data-n="반월당" data-l="0 1" data-ps=""/>
+<circle cx="0.0" cy="-75.0" r="4" stroke="#D93F5C" data-n="중앙로" data-l="0" data-ps=""/>
+<circle cx="0.0" cy="-200.0" r="5.6" stroke="#1d1d1b" data-n="대구역" data-l="0 3" data-ps=""/>
+<circle cx="90.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="칠성시장" data-l="0" data-ps=""/>
+<circle cx="180.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="신천" data-l="0" data-ps=""/>
+<circle cx="280.0" cy="-250.0" r="5.6" stroke="#1d1d1b" data-n="동대구역" data-l="0 3" data-ps=""/>
+<circle cx="350.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="동구청" data-l="0" data-ps=""/>
+<circle cx="415.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="아양교" data-l="0" data-ps=""/>
+<circle cx="480.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="동촌" data-l="0" data-ps=""/>
+<circle cx="540.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="해안" data-l="0" data-ps=""/>
+<circle cx="600.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="방촌" data-l="0" data-ps=""/>
+<circle cx="660.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="용계" data-l="0" data-ps=""/>
+<circle cx="720.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="율하" data-l="0" data-ps=""/>
+<circle cx="780.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="신기" data-l="0" data-ps=""/>
+<circle cx="840.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="반야월" data-l="0" data-ps=""/>
+<circle cx="900.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="각산" data-l="0" data-ps=""/>
+<circle cx="960.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="안심" data-l="0" data-ps=""/>
+<circle cx="1035.0" cy="-250.0" r="4" stroke="#D93F5C" data-n="대구한의대병원" data-l="0" data-ps=""/>
+<circle cx="1120.0" cy="-290.0" r="4" stroke="#D93F5C" data-n="부호" data-l="0" data-ps=""/>
+<circle cx="1180.0" cy="-350.0" r="4" stroke="#D93F5C" data-n="하양" data-l="0" data-ps=""/>
+<circle cx="-850.0" cy="-150.0" r="4" stroke="#00AA80" data-n="문양" data-l="1" data-ps=""/>
+<circle cx="-825.0" cy="-75.0" r="4" stroke="#00AA80" data-n="다사" data-l="1" data-ps=""/>
+<circle cx="-785.0" cy="-35.0" r="4" stroke="#00AA80" data-n="대실" data-l="1" data-ps=""/>
+<circle cx="-715.0" cy="0.0" r="4" stroke="#00AA80" data-n="강창" data-l="1" data-ps=""/>
+<circle cx="-655.0" cy="0.0" r="4" stroke="#00AA80" data-n="계명대" data-l="1" data-ps=""/>
+<circle cx="-590.0" cy="0.0" r="4" stroke="#00AA80" data-n="성서산업단지" data-l="1" data-ps=""/>
+<circle cx="-520.0" cy="0.0" r="4" stroke="#00AA80" data-n="이곡" data-l="1" data-ps=""/>
+<circle cx="-460.0" cy="0.0" r="4" stroke="#00AA80" data-n="용산" data-l="1" data-ps=""/>
+<circle cx="-400.0" cy="0.0" r="4" stroke="#00AA80" data-n="죽전" data-l="1" data-ps=""/>
+<circle cx="-340.0" cy="0.0" r="4" stroke="#00AA80" data-n="감삼" data-l="1" data-ps=""/>
+<circle cx="-280.0" cy="0.0" r="4" stroke="#00AA80" data-n="두류" data-l="1" data-ps=""/>
+<circle cx="-220.0" cy="0.0" r="4" stroke="#00AA80" data-n="내당" data-l="1" data-ps=""/>
+<circle cx="-160.0" cy="0.0" r="4" stroke="#00AA80" data-n="반고개" data-l="1" data-ps=""/>
+<circle cx="-90.0" cy="0.0" r="5.6" stroke="#1d1d1b" data-n="청라언덕" data-l="1 2" data-ps=""/>
+<circle cx="80.0" cy="0.0" r="4" stroke="#00AA80" data-n="경대병원" data-l="1" data-ps=""/>
+<circle cx="150.0" cy="0.0" r="4" stroke="#00AA80" data-n="대구은행" data-l="1" data-ps=""/>
+<circle cx="220.0" cy="0.0" r="4" stroke="#00AA80" data-n="범어" data-l="1" data-ps=""/>
+<circle cx="290.0" cy="0.0" r="4" stroke="#00AA80" data-n="수성구청" data-l="1" data-ps=""/>
+<circle cx="360.0" cy="0.0" r="4" stroke="#00AA80" data-n="만촌" data-l="1" data-ps=""/>
+<circle cx="430.0" cy="0.0" r="4" stroke="#00AA80" data-n="담티" data-l="1" data-ps=""/>
+<circle cx="495.0" cy="0.0" r="4" stroke="#00AA80" data-n="연호" data-l="1" data-ps=""/>
+<circle cx="580.0" cy="0.0" r="4" stroke="#00AA80" data-n="수성알파시티" data-l="1" data-ps=""/>
+<circle cx="650.0" cy="0.0" r="4" stroke="#00AA80" data-n="고산" data-l="1" data-ps=""/>
+<circle cx="710.0" cy="0.0" r="4" stroke="#00AA80" data-n="신매" data-l="1" data-ps=""/>
+<circle cx="770.0" cy="0.0" r="4" stroke="#00AA80" data-n="사월" data-l="1" data-ps=""/>
+<circle cx="830.0" cy="0.0" r="4" stroke="#00AA80" data-n="정평" data-l="1" data-ps=""/>
+<circle cx="890.0" cy="0.0" r="4" stroke="#00AA80" data-n="임당" data-l="1" data-ps=""/>
+<circle cx="950.0" cy="0.0" r="4" stroke="#00AA80" data-n="영남대" data-l="1" data-ps=""/>
+<circle cx="-430.0" cy="-840.0" r="4" stroke="#FFB100" data-n="칠곡경대병원" data-l="2" data-ps=""/>
+<circle cx="-430.0" cy="-790.0" r="4" stroke="#FFB100" data-n="학정" data-l="2" data-ps=""/>
+<circle cx="-430.0" cy="-740.0" r="4" stroke="#FFB100" data-n="팔거" data-l="2" data-ps=""/>
+<circle cx="-430.0" cy="-690.0" r="4" stroke="#FFB100" data-n="동천" data-l="2" data-ps=""/>
+<circle cx="-430.0" cy="-640.0" r="4" stroke="#FFB100" data-n="칠곡운암" data-l="2" data-ps=""/>
+<circle cx="-430.0" cy="-590.0" r="4" stroke="#FFB100" data-n="구암" data-l="2" data-ps=""/>
+<circle cx="-430.0" cy="-540.0" r="4" stroke="#FFB100" data-n="태전" data-l="2" data-ps=""/>
+<circle cx="-430.0" cy="-490.0" r="4" stroke="#FFB100" data-n="매천" data-l="2" data-ps=""/>
+<circle cx="-430.0" cy="-440.0" r="4" stroke="#FFB100" data-n="매천시장" data-l="2" data-ps=""/>
+<circle cx="-430.0" cy="-390.0" r="4" stroke="#FFB100" data-n="팔달" data-l="2" data-ps=""/>
+<circle cx="-355.0" cy="-330.0" r="4" stroke="#FFB100" data-n="공단" data-l="2" data-ps=""/>
+<circle cx="-290.0" cy="-330.0" r="4" stroke="#FFB100" data-n="만평" data-l="2" data-ps=""/>
+<circle cx="-225.0" cy="-330.0" r="4" stroke="#FFB100" data-n="팔달시장" data-l="2" data-ps=""/>
+<circle cx="-160.0" cy="-330.0" r="4" stroke="#FFB100" data-n="원대" data-l="2" data-ps=""/>
+<circle cx="-90.0" cy="-260.0" r="4" stroke="#FFB100" data-n="북구청" data-l="2" data-ps=""/>
+<circle cx="-90.0" cy="-140.0" r="4" stroke="#FFB100" data-n="달성공원" data-l="2" data-ps=""/>
+<circle cx="-90.0" cy="-70.0" r="4" stroke="#FFB100" data-n="서문시장" data-l="2" data-ps=""/>
+<circle cx="-45.0" cy="45.0" r="4" stroke="#FFB100" data-n="남산" data-l="2" data-ps=""/>
+<circle cx="70.0" cy="90.0" r="4" stroke="#FFB100" data-n="건들바위" data-l="2" data-ps=""/>
+<circle cx="140.0" cy="90.0" r="4" stroke="#FFB100" data-n="대봉교" data-l="2" data-ps=""/>
+<circle cx="210.0" cy="90.0" r="4" stroke="#FFB100" data-n="수성시장" data-l="2" data-ps=""/>
+<circle cx="280.0" cy="90.0" r="4" stroke="#FFB100" data-n="수성구민운동장" data-l="2" data-ps=""/>
+<circle cx="340.0" cy="170.0" r="4" stroke="#FFB100" data-n="어린이세상" data-l="2" data-ps=""/>
+<circle cx="340.0" cy="225.0" r="4" stroke="#FFB100" data-n="황금" data-l="2" data-ps=""/>
+<circle cx="340.0" cy="280.0" r="4" stroke="#FFB100" data-n="수성못" data-l="2" data-ps=""/>
+<circle cx="385.0" cy="335.0" r="4" stroke="#FFB100" data-n="지산" data-l="2" data-ps=""/>
+<circle cx="425.0" cy="375.0" r="4" stroke="#FFB100" data-n="범물" data-l="2" data-ps=""/>
+<circle cx="465.0" cy="415.0" r="4" stroke="#FFB100" data-n="용지" data-l="2" data-ps=""/>
+<circle cx="-560.0" cy="-750.0" r="4" stroke="#0054A6" data-n="구미" data-l="3" data-ps=""/>
+<circle cx="-560.0" cy="-640.0" r="4" stroke="#0054A6" data-n="사곡" data-l="3" data-ps=""/>
+<circle cx="-560.0" cy="-530.0" r="4" stroke="#0054A6" data-n="북삼" data-l="3" data-ps=""/>
+<circle cx="-560.0" cy="-400.0" r="4" stroke="#0054A6" data-n="왜관" data-l="3" data-ps=""/>
+<circle cx="-250.0" cy="-200.0" r="4" stroke="#0054A6" data-n="서대구" data-l="3" data-ps=""/>
+<circle cx="800.0" cy="170.0" r="4" stroke="#0054A6" data-n="경산" data-l="3" data-ps=""/>
+</g>
+<g class="lbl">
+<text class="r" data-n="설화명곡" x="-710.0" y="527.5" text-anchor="middle">설화명곡</text>
+<text class="r" data-n="화원" x="-663.6" y="483.7" text-anchor="start">화원</text>
+<text class="r" data-n="대곡" x="-623.6" y="443.7" text-anchor="start">대곡</text>
+<text class="r" data-n="진천" x="-583.6" y="403.7" text-anchor="start">진천</text>
+<text class="r" data-n="월배" x="-543.6" y="363.7" text-anchor="start">월배</text>
+<text class="r" data-n="상인" x="-503.6" y="323.7" text-anchor="start">상인</text>
+<text class="r" data-n="월촌" x="-463.6" y="283.7" text-anchor="start">월촌</text>
+<text class="r" data-n="송현" x="-423.6" y="243.7" text-anchor="start">송현</text>
+<text class="r" data-n="서부정류장" x="-360.0" y="190.0" text-anchor="middle">서부정류장</text>
+<text class="r" data-n="대명" x="-290.0" y="190.0" text-anchor="middle">대명</text>
+<text class="r" data-n="안지랑" x="-230.0" y="190.0" text-anchor="middle">안지랑</text>
+<text class="r" data-n="현충로" x="-170.0" y="190.0" text-anchor="middle">현충로</text>
+<text class="r" data-n="영대병원" x="-110.0" y="190.0" text-anchor="middle">영대병원</text>
+<text class="r" data-n="교대" x="-38.6" y="168.7" text-anchor="start">교대</text>
+<text class="i" data-n="명덕" x="7.5" y="106.2" text-anchor="start">명덕</text>
+<text class="i" data-n="반월당" x="7.5" y="-7.5" text-anchor="start">반월당</text>
+<text class="r" data-n="중앙로" x="8.5" y="-71.2" text-anchor="start">중앙로</text>
+<text class="i" data-n="대구역" x="-7.5" y="-183.8" text-anchor="end">대구역</text>
+<text class="r" data-n="칠성시장" x="90.0" y="-260.0" text-anchor="middle">칠성시장</text>
+<text class="r" data-n="신천" x="180.0" y="-260.0" text-anchor="middle">신천</text>
+<text class="i" data-n="동대구역" x="280.0" y="-261.5" text-anchor="middle">동대구역</text>
+<text class="r" data-n="동구청" x="350.0" y="-260.0" text-anchor="middle">동구청</text>
+<text class="r" data-n="아양교" x="415.0" y="-260.0" text-anchor="middle">아양교</text>
+<text class="r" data-n="동촌" x="480.0" y="-260.0" text-anchor="middle">동촌</text>
+<text class="r" data-n="해안" x="540.0" y="-260.0" text-anchor="middle">해안</text>
+<text class="r" data-n="방촌" x="600.0" y="-260.0" text-anchor="middle">방촌</text>
+<text class="r" data-n="용계" x="660.0" y="-260.0" text-anchor="middle">용계</text>
+<text class="r" data-n="율하" x="720.0" y="-260.0" text-anchor="middle">율하</text>
+<text class="r" data-n="신기" x="780.0" y="-260.0" text-anchor="middle">신기</text>
+<text class="r" data-n="반야월" x="840.0" y="-260.0" text-anchor="middle">반야월</text>
+<text class="r" data-n="각산" x="900.0" y="-260.0" text-anchor="middle">각산</text>
+<text class="r" data-n="안심" x="960.0" y="-260.0" text-anchor="middle">안심</text>
+<text class="r" data-n="대구한의대병원" x="1035.0" y="-260.0" text-anchor="middle">대구한의대병원</text>
+<text class="r" data-n="부호" x="1126.4" y="-276.3" text-anchor="start">부호</text>
+<text class="r" data-n="하양" x="1188.5" y="-346.2" text-anchor="start">하양</text>
+<text class="r" data-n="문양" x="-841.5" y="-146.2" text-anchor="start">문양</text>
+<text class="r" data-n="다사" x="-818.6" y="-81.4" text-anchor="start">다사</text>
+<text class="r" data-n="대실" x="-793.5" y="-31.2" text-anchor="end">대실</text>
+<text class="r" data-n="강창" x="-715.0" y="-10.0" text-anchor="middle">강창</text>
+<text class="r" data-n="계명대" x="-655.0" y="-10.0" text-anchor="middle">계명대</text>
+<text class="r" data-n="성서산업단지" x="-590.0" y="-10.0" text-anchor="middle">성서산업단지</text>
+<text class="r" data-n="이곡" x="-520.0" y="-10.0" text-anchor="middle">이곡</text>
+<text class="r" data-n="용산" x="-460.0" y="-10.0" text-anchor="middle">용산</text>
+<text class="r" data-n="죽전" x="-400.0" y="-10.0" text-anchor="middle">죽전</text>
+<text class="r" data-n="감삼" x="-340.0" y="-10.0" text-anchor="middle">감삼</text>
+<text class="r" data-n="두류" x="-280.0" y="-10.0" text-anchor="middle">두류</text>
+<text class="r" data-n="내당" x="-220.0" y="-10.0" text-anchor="middle">내당</text>
+<text class="r" data-n="반고개" x="-160.0" y="-10.0" text-anchor="middle">반고개</text>
+<text class="i" data-n="청라언덕" x="-97.5" y="-7.5" text-anchor="end">청라언덕</text>
+<text class="r" data-n="경대병원" x="80.0" y="-10.0" text-anchor="middle">경대병원</text>
+<text class="r" data-n="대구은행" x="150.0" y="-10.0" text-anchor="middle">대구은행</text>
+<text class="r" data-n="범어" x="220.0" y="-10.0" text-anchor="middle">범어</text>
+<text class="r" data-n="수성구청" x="290.0" y="-10.0" text-anchor="middle">수성구청</text>
+<text class="r" data-n="만촌" x="360.0" y="-10.0" text-anchor="middle">만촌</text>
+<text class="r" data-n="담티" x="430.0" y="-10.0" text-anchor="middle">담티</text>
+<text class="r" data-n="연호" x="495.0" y="-10.0" text-anchor="middle">연호</text>
+<text class="r" data-n="수성알파시티" x="580.0" y="-10.0" text-anchor="middle">수성알파시티</text>
+<text class="r" data-n="고산" x="650.0" y="-10.0" text-anchor="middle">고산</text>
+<text class="r" data-n="신매" x="710.0" y="-10.0" text-anchor="middle">신매</text>
+<text class="r" data-n="사월" x="770.0" y="-10.0" text-anchor="middle">사월</text>
+<text class="r" data-n="정평" x="830.0" y="-10.0" text-anchor="middle">정평</text>
+<text class="r" data-n="임당" x="890.0" y="-10.0" text-anchor="middle">임당</text>
+<text class="r" data-n="영남대" x="958.5" y="3.8" text-anchor="start">영남대</text>
+<text class="r" data-n="칠곡경대병원" x="-421.5" y="-836.2" text-anchor="start">칠곡경대병원</text>
+<text class="r" data-n="학정" x="-421.5" y="-786.2" text-anchor="start">학정</text>
+<text class="r" data-n="팔거" x="-421.5" y="-736.2" text-anchor="start">팔거</text>
+<text class="r" data-n="동천" x="-421.5" y="-686.2" text-anchor="start">동천</text>
+<text class="r" data-n="칠곡운암" x="-421.5" y="-636.2" text-anchor="start">칠곡운암</text>
+<text class="r" data-n="구암" x="-421.5" y="-586.2" text-anchor="start">구암</text>
+<text class="r" data-n="태전" x="-421.5" y="-536.2" text-anchor="start">태전</text>
+<text class="r" data-n="매천" x="-421.5" y="-486.2" text-anchor="start">매천</text>
+<text class="r" data-n="매천시장" x="-421.5" y="-436.2" text-anchor="start">매천시장</text>
+<text class="r" data-n="팔달" x="-421.5" y="-386.2" text-anchor="start">팔달</text>
+<text class="r" data-n="공단" x="-355.0" y="-340.0" text-anchor="middle">공단</text>
+<text class="r" data-n="만평" x="-290.0" y="-340.0" text-anchor="middle">만평</text>
+<text class="r" data-n="팔달시장" x="-225.0" y="-340.0" text-anchor="middle">팔달시장</text>
+<text class="r" data-n="원대" x="-160.0" y="-340.0" text-anchor="middle">원대</text>
+<text class="r" data-n="북구청" x="-81.5" y="-256.2" text-anchor="start">북구청</text>
+<text class="r" data-n="달성공원" x="-81.5" y="-136.2" text-anchor="start">달성공원</text>
+<text class="r" data-n="서문시장" x="-81.5" y="-66.2" text-anchor="start">서문시장</text>
+<text class="r" data-n="남산" x="-38.6" y="38.6" text-anchor="start">남산</text>
+<text class="r" data-n="건들바위" x="70.0" y="80.0" text-anchor="middle">건들바위</text>
+<text class="r" data-n="대봉교" x="140.0" y="80.0" text-anchor="middle">대봉교</text>
+<text class="r" data-n="수성시장" x="210.0" y="80.0" text-anchor="middle">수성시장</text>
+<text class="r" data-n="수성구민운동장" x="280.0" y="80.0" text-anchor="middle">수성구민운동장</text>
+<text class="r" data-n="어린이세상" x="348.5" y="173.8" text-anchor="start">어린이세상</text>
+<text class="r" data-n="황금" x="348.5" y="228.8" text-anchor="start">황금</text>
+<text class="r" data-n="수성못" x="348.5" y="283.8" text-anchor="start">수성못</text>
+<text class="r" data-n="지산" x="391.4" y="328.6" text-anchor="start">지산</text>
+<text class="r" data-n="범물" x="431.4" y="368.6" text-anchor="start">범물</text>
+<text class="r" data-n="용지" x="473.5" y="418.8" text-anchor="start">용지</text>
+<text class="r" data-n="구미" x="-551.5" y="-746.2" text-anchor="start">구미</text>
+<text class="r" data-n="사곡" x="-551.5" y="-636.2" text-anchor="start">사곡</text>
+<text class="r" data-n="북삼" x="-551.5" y="-526.2" text-anchor="start">북삼</text>
+<text class="r" data-n="왜관" x="-551.5" y="-396.2" text-anchor="start">왜관</text>
+<text class="r" data-n="서대구" x="-250.0" y="-210.0" text-anchor="middle">서대구</text>
+<text class="r" data-n="경산" x="808.5" y="173.8" text-anchor="start">경산</text>
+</g></svg>

@@ -5,17 +5,15 @@
 원자료: OpenStreetMap(Overpass) 좌표·선형 json, 대전교통공사 열차운행시각표 xlsx(2026.3.30.).
 도식 지도의 좌표는 아래에 손으로 적은 꼭짓점이다. 역은 'S' 표에 적은 자리에 그대로 놓는다.
 """
-import json, math, re, sys, html
-from pathlib import Path
+import re, html, math
+from citylib import *
 
-RAW = Path(sys.argv[1]); OUT = Path(__file__).resolve().parents[1]
-jl = lambda f: json.loads((RAW / f).read_bytes().decode('utf-8', 'replace'))['elements']
-J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+BIG.add('용두')  # 대전 1호선·충청권 광역철도
 
 # ── 역 자료 ── (번호, 키, 영문, 한자, 부역명)
 DJ1 = [(101,'판암','Panam','板岩','대전대'),(102,'신흥','Sinheung','新興',''),(103,'대동','Daedong','大洞','우송대'),
- (104,'대전역','Daejeon Station','大田驛',''),(105,'중앙로','Jungangno','中央路',''),(106,'중구청','Jung-gu Office','中區廳',''),
- (107,'서대전네거리','Seodaejeonnegeori(Jct.)','西大田네거리',''),(108,'오룡','Oryong','五龍',''),(109,'용문','Yongmun','龍汶',''),
+ (104,'대전역','Daejeon Station','大田驛',''),(105,'중앙로','Jungangno','中央路',''),(106,'중구청','Jung-gu District Office','中區廳',''),
+ (107,'서대전네거리','Seodaejeon Negeori(Jct.)','西大田四街',''),(108,'오룡','Oryong','五龍',''),(109,'용문','Yongmun','龍汶',''),
  (110,'탄방','Tanbang','炭坊',''),(111,'시청','City Hall','市廳',''),(112,'정부청사','Government Complex Daejeon','政府廳舍','신협중앙회'),
  (113,'갈마','Galma','葛馬',''),(114,'월평','Wolpyeong','月坪','한국과학기술원·방위사업청'),(115,'갑천','Gapcheon','甲川',''),
  (116,'유성온천','Yuseong Spa','儒城溫泉','충남대·목원대'),(117,'구암','Guam','九岩','유성복합터미널'),(118,'현충원','National Cemetery','顯忠院','한밭대'),
@@ -47,101 +45,12 @@ GJ2 = [(238,'유덕','Yudeok','柳德',''),(201,'시청','City Hall','市廳',''
  (209,'금당산입구','Geumdangsan','金堂山入口',''),(210,'무등시장','Mudeung Market','無等市場',''),(211,'백운광장','Baegun Square','白雲廣場',''),(212,'기독병원입구','Kwangju Christian Hospital','基督病院入口',''),
  (213,'방림','Bangnim','芳林','양림역사문화마을'),(214,'남광주','Namgwangju','南光州',''),(215,'조선대','Chosun Univ.','朝鮮大',''),(216,'법원입구','Court','法院入口',''),(217,'산수','Sansu','山水',''),
  (218,'교대',"Gwangju Nat'l Univ. of Education",'敎大',''),(219,'중흥삼거리','Jungheungsamgeori','中興삼거리','')]
+BIG.clear()
+# 2호선 2단계: 역명은 가칭. (번호, 키, 영문, 한자, 유덕부터의 누적 km)
+GJ3 = [(220,'전남대',"Chonnam Nat'l Univ.",'全南大',17.2),(221,'용봉','Yongbong','龍鳳',18),(222,'오치','Ochi','梧峙',18.8),(223,'매곡','Maegok','梅谷',19.6),(224,'삼각','Samgak','三角',20.3),
+ (225,'일곡','Ilgok','日谷',21.3),(226,'본촌산단','Bonchon Industrial Complex','本村産團',22.7),(227,'양산공원','Yangsan Park','陽山公園',23.5),(228,'양산','Yangsan','陽山',24.3),(229,'용두','Yongdu','龍頭',25),
+ (230,'신용','Sinyong','臣龍',25.9),(231,'쌍암','Ssangam','雙岩',27.3),(232,'첨단','Cheomdan','尖端',28),(233,'응암공원','Eungam Park','鷹巖公園',28.7),(234,'장덕','Jangdeok','長德',30.9),(235,'수완','Suwan','水莞',32.2),(236,'신가','Singa','新街',33.4),(237,'운남','Unnam','雲南',34.3)]
 C1, C2, CK, G1, G2 = '#007448', '#98C971', '#0054A6', '#009088', '#0471C3'
-
-# ── 공통 그리기 ──
-def rounded(pts, r=26, at=()):
-    """at: 역이 놓인 꼭짓점. 점이 선에서 벗어나지 않게 조금만 굴린다"""
-    R = r
-    d = f'M{pts[0][0]:.1f},{pts[0][1]:.1f}'
-    for a, b, c in zip(pts, pts[1:], pts[2:]):
-        r = 7 if tuple(b) in at else R
-        def to(p, q, k):
-            L = math.dist(p, q); t = min(k, L / 2) / L; return p[0] + (q[0]-p[0])*t, p[1] + (q[1]-p[1])*t
-        u, v = to(b, a, r), to(b, c, r)
-        d += f' L{u[0]:.1f},{u[1]:.1f} Q{b[0]:.1f},{b[1]:.1f} {v[0]:.1f},{v[1]:.1f}'
-    return d + f' L{pts[-1][0]:.1f},{pts[-1][1]:.1f}'
-def spline(p):
-    d = f'M{p[0][0]:.1f},{p[0][1]:.1f}'; q = [p[0]] + list(p) + [p[-1]]
-    for i in range(1, len(q) - 2):
-        a, b, c, e = q[i-1], q[i], q[i+1], q[i+2]
-        d += ' C' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in ((b[0]+(c[0]-a[0])/6, b[1]+(c[1]-a[1])/6), (c[0]-(e[0]-b[0])/6, c[1]-(e[1]-b[1])/6), c))
-    return d
-def flat(pts, step=5):
-    o = []
-    for a, b in zip(pts, pts[1:]):
-        n = max(1, int(math.dist(a, b) / step)); o += [(a[0]+(b[0]-a[0])*i/n, a[1]+(b[1]-a[1])*i/n) for i in range(n)]
-    return o + [pts[-1]]
-def simplify(p, e):
-    if len(p) < 3: return p
-    a, b = p[0], p[-1]; L = math.dist(a, b) or 1e-9
-    ds = [abs((b[0]-a[0])*(a[1]-q[1]) - (a[0]-q[0])*(b[1]-a[1])) / L if L > 1e-6 else math.dist(a, q) for q in p[1:-1]]
-    i = max(range(len(ds)), key=ds.__getitem__)
-    return [a, b] if ds[i] < e else simplify(p[:i+2], e)[:-1] + simplify(p[i+1:], e)
-def width(s, fs): return sum(fs * (.92 if ord(c) > 0x2e80 else .36 if c in '·()' else .58) for c in s)
-
-def place(pos, big, lines, label, prefer):
-    """이름표를 선·점·다른 이름과 겹치지 않는 자리에 놓는다. prefer 로 자리를 못 박을 수 있다."""
-    dense = [q for l in lines for q in flat(l)]; done = {}; boxes = []
-    order = sorted(pos, key=lambda n: (n not in prefer, n not in big, -len(label(n))))
-    for n in order:
-        x, y = pos[n]; fs = 12.5 if n in big else 10.5; w = width(label(n), fs); g = 10 if n in big else 8.5; best = None
-        for k, (dx, dy, an, cost) in {'r': (g, fs*.36, 'start', 0), 'l': (-g, fs*.36, 'end', .3), 't': (0, -g-1.5, 'middle', .2), 'b': (0, g+fs*.86, 'middle', .2),
-               'tr': (g*.75, -g*.75, 'start', .5), 'br': (g*.75, g*.75+fs*.7, 'start', .5), 'tl': (-g*.75, -g*.75, 'end', .6), 'bl': (-g*.75, g*.75+fs*.7, 'end', .6)}.items():
-            if n in prefer and k != prefer[n]: continue
-            tx, ty = x+dx, y+dy; x0 = tx if an == 'start' else tx-w if an == 'end' else tx-w/2; B = (x0-1, ty-fs*.82, x0+w+1, ty+fs*.2)
-            hit = sum(B[0]-3 < q[0] < B[2]+3 and B[1]-3 < q[1] < B[3]+3 for q in dense)
-            pts = sum(B[0]-5 < p[0] < B[2]+5 and B[1]-5 < p[1] < B[3]+5 for m, p in pos.items() if m != n)
-            lap = sum(max(0, min(B[2], b[2])-max(B[0], b[0])) * max(0, min(B[3], b[3])-max(B[1], b[1])) for b in boxes)
-            c = cost + hit*.8 + pts*8 + lap*.6
-            if best is None or c < best[0]: best = (c, tx, ty, an, B)
-        if best[0] > 5: print('  이름표 확인:', label(n), round(best[0], 1))
-        boxes.append(best[4]); done[n] = (best[1], best[2], best[3], fs)
-    return done, boxes
-
-def svg(pos, st, pl, rivers, curves, lines, label, prefer={}, rail_w=6):
-    """st: 이미 다니는 노선 [(번호, 색, 길들, 역들)], pl: 공사 중 [(키, 색, 길들, 역들)]"""
-    on = {}
-    for i, c, _, names in st:
-        for n in names: on.setdefault(n, []).append((i, c))
-    plan = {}
-    for k, c, _, names in pl:
-        for n in names: plan.setdefault(n, []).append((k, c))
-    big = {n for n in pos if len({c for _, c in on.get(n, []) + plan.get(n, [])}) > 1 or n == '용두'}
-    T, boxes = place(pos, big, lines, label, prefer); e = html.escape
-    txt = lambda n, cls: f'<text class="{cls}" data-n="{e(n)}" x="{T[n][0]:.1f}" y="{T[n][1]:.1f}" text-anchor="{T[n][2]}">{e(label(n))}</text>'
-    xs = [b[0] for b in boxes] + [b[2] for b in boxes] + [p[0] for p in pos.values()]; ys = [b[1] for b in boxes] + [b[3] for b in boxes] + [p[1] for p in pos.values()]
-    x0, y0, x1, y1 = min(xs)-40, min(ys)-40, max(xs)+40, max(ys)+40
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.0f} {y0:.0f} {x1-x0:.0f} {y1-y0:.0f}">']
-    o += [f'<path class="rv" style="stroke-width:{w}" d="{d}"/>' for w, d in rivers]
-    o += ['<g class="ln">'] + [f'<path data-l="{i}" stroke="{c}" stroke-width="{rail_w}" d="{d}"/>' for i, c, ds, _ in st for d in ds] + ['</g>', '<g id="pl" class="pl">']
-    for k, c, ds, names in pl: o += [f'<g data-p="{k}">'] + [f'<path stroke="{c}" d="{d}"/>' for d in ds] + ['</g>']
-    o += ['</g>', '<g class="st">']
-    for n, (x, y) in pos.items():
-        if n in on: o.append(f'<circle{" class=x" if False else ""} cx="{x:.1f}" cy="{y:.1f}" r="{5.6 if n in big else 4}" stroke="{"#1d1d1b" if n in big else on[n][0][1]}" data-n="{e(n)}" data-l="{" ".join(str(i) for i, _ in on[n])}" data-ps="{" ".join(k for k, _ in plan.get(n, []))}"/>')
-        else: o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{5.6 if n in big else 3.6}" stroke="{"#1d1d1b" if n in big else plan[n][0][1]}" data-n="{e(n)}" data-l="" data-ps="{" ".join(k for k, _ in plan[n])}"/>')
-    o += ['</g>', '<g class="lbl">'] + [txt(n, 'i' if n in big else 'r') for n in pos] + ['</g></svg>']
-    return '\n'.join(o)
-
-def chain(names, loop=False):
-    m = len(names); return {n: ([names[i-1]] if i or loop else [], [names[(i+1) % m]] if i < m-1 or loop else []) for i, n in enumerate(names)}
-
-def proj(lat0, lon0, k):
-    c = math.cos(math.radians(lat0)); return lambda lat, lon: ((lon-lon0)*c*111.32*k, -(lat-lat0)*111.32*k)
-def snap(p, line):
-    return min(line, key=lambda q: math.dist(p, q))
-def ways(f, P, ok, eps=1.2):
-    out = []
-    for w in jl(f):
-        if ok(w['tags']): out.append((w, [P(g['lat'], g['lon']) for g in w['geometry']]))
-    return out
-def dline(p, e=1.2): return 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in simplify(p, e))
-
-def write(city, meta, signs, hj, sub, tt, sch, geo):
-    d = OUT / city; d.mkdir(exist_ok=True)
-    for f, o in (('meta', meta), ('signs', signs), ('hanja', hj), ('subname', sub), ('tt', tt)): (d / f'{f}.json').write_text(J(o), encoding='utf-8')
-    (d / 'schem.svg').write_text(sch, encoding='utf-8'); (d / 'geo.svg').write_text(geo, encoding='utf-8')
-    print(city, len(signs), '역', {l: sum(any(s['l'] == l for s in v) for v in signs.values()) for l in dict.fromkeys(s['l'] for v in signs.values() for s in v)})
 
 # ── 대전 ──
 KM = 135  # 지형 지도 1km
@@ -265,26 +174,7 @@ for n in ('서대전역', '도마·복수', '오정'):
     m = min(c); print('  갈아타는 자리', n, '선 사이 m', round(m[0]/KM*1000), '옮긴 m', round(math.dist(m[1], pt[n])/KM*1000)); pt[n] = m[1]
 krpt = [pt[n] for n in ('신탄진','덕암','회덕','오정','중촌','용두','서대전역','문화','도마·복수','가수원','흑석리','계룡')]
 # 광역철도는 실제 경부선·호남선 선로를 따라 최단 경로로 잇는다
-import heapq
-key = lambda q: (round(q[0], 1), round(q[1], 1)); adj = {}; ends = {key(q) for l in kl for q in (l[0], l[-1])}; kl = [flat(l, 6) for l in kl]
-for l in kl:
-    for a, b in zip(l, l[1:]): adj.setdefault(key(a), []).append((key(b), math.dist(a, b))); adj.setdefault(key(b), []).append((key(a), math.dist(a, b)))
-nodes = list(adj)
-for a in ends:  # 끊긴 조각 사이(역 구내 등 30m 안쪽)는 건너뛸 수 있게 한다
-    for b in nodes:
-        if a != b and abs(a[0]-b[0]) < 6 and abs(a[1]-b[1]) < 6: w = 3 * math.dist(a, b) + 3; adj[a].append((b, w)); adj[b].append((a, w))
-def follow(a, b):
-    s, t = snap(a, nodes), snap(b, nodes); D = {s: 0}; pv = {}; h = [(0, s)]
-    while h:
-        x, u = heapq.heappop(h)
-        if u == t: break
-        if x > D[u]: continue
-        for v, w in adj[u]:
-            if x + w < D.get(v, 1e18): D[v] = x + w; pv[v] = u; heapq.heappush(h, (x + w, v))
-    if t not in D or D[t] > 1.8 * math.dist(a, b): print('  선로를 못 찾아 곧게 이음', [n for n in pt if pt[n] in (a, b)], round(D.get(t, -1)), round(math.dist(a, b))); return []
-    o = [t]
-    while o[-1] != s: o.append(pv[o[-1]])
-    return o[::-1][1:-1]
+follow = railway(kl)
 kg = [krpt[0]]
 for a, b in zip(krpt, krpt[1:]): kg += follow(a, b) + [b]
 kg = simplify(kg, 2.5)
@@ -292,7 +182,7 @@ pt['관저네거리'] = min(((math.dist(a, b), a) for a in flat(ring, 2) for b i
 geo = svg({n: pt[n] for n in order}, [(0, C1, [spline(geo1)], names1)],
   [('pD1', C1, [dline([pt['판암'], pt['식장산']])], ['식장산', '판암']), ('pD2', C2, [dline(ring), dline(yb), dline(jb)], P2), ('pCC', CK, [dline(kg, .1)], [r[0] for r in CC])],
   [(RW[e['tags']['name']], dline(l, 3)) for e, l in rv], [], [geo1, simplify(ring, 1), simplify(yb, 1), jb, kg], lambda n: n)
-write('dj', {'title': '대전 도시철도 노선도', 'last': {'1호선': {'정부청사': {'wk': '00:00', 'hol': '00:00'}}}, 'lines': [['1호선', C1]], 'planned': [['pD2', '2호선 트램', C2, '2030~2031'], ['pCC', '충청권 광역철도', CK, '2029'], ['pD1', '1호선 식장산', C1, '2027']], 'home': [540, 130], 'homeg': [0, 60], 'note': '역 위치: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a> · 시각표: 대전교통공사(2026-03-30)',
+write('dj', {'title': '대전 도시철도 노선도', 'n': 3, 'last': {'1호선': {'정부청사': {'wk': '00:00', 'hol': '00:00'}}}, 'lines': [['1호선', C1]], 'planned': [['pD2', '2호선 트램', C2, '2030~2031'], ['pCC', '충청권 광역철도', CK, '2029'], ['pD1', '1호선 식장산', C1, '2027']], 'home': [540, 130], 'homeg': [0, 60], 'note': '역 위치: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a> · 시각표: 대전교통공사(2026-03-30)',
   'lname': {'2호선|대전역(혁신도시)': '대전역', '충청권 광역철도|서대전역': '서대전', '충청권 광역철도|도마·복수': '도마'}}, signs, hj, sub, dj_tt(), sch, geo)
 
 # ── 광주 ──
@@ -305,32 +195,46 @@ for L, l, c, op, k in ((GJ1, '1호선', G1, 'gj', None), (GJ2, '2호선', G2, 'e
         if k: e.update(plan='2028', k=k)
         signs.setdefault(n, []).append(e); hj[n] = h or hj.get(n, '')
         if s: sub.setdefault(n, {})[l] = s
+n3 = [r[1] for r in GJ3]; ch = chain(['중흥삼거리'] + n3 + ['유덕'])
+for no, n, en, h, _ in GJ3:
+    signs.setdefault(n, []).append(dict(l='2호선', c=G2, op='etc', no=str(no), prev=ch[n][0], next=ch[n][1], en=en, plan='2035', k='pG3')); hj[n] = h
+signs['중흥삼거리'][0]['next'] = ['전남대']; signs['유덕'][0]['prev'] = ['운남']
 S = {'평동': (-520,150),'도산': (-465,95),'광주송정역': (-410,40),'송정공원': (-340,0),'공항': (-250,0),'김대중컨벤션센터': (-130,0),'상무': (-20,0)}
 for i, n in enumerate(['운천','쌍촌','화정','농성','돌고개','양동시장','금남로5가','금남로4가']): S[n] = (55 + 66*i, 0)
 S.update({'문화전당': (600,58),'남광주': (650,190),'학동·증심사입구': (650,265),'소태': (650,330),'녹동': (650,395),
   '유덕': (-20,-195),'시청': (-20,-130),'치평': (-20,-65),'운천저수지': (-20,65),'금호': (-20,125),'풍금사거리': (-20,185),'월드컵경기장': (60,260),'풍암호수공원': (150,260),'금당산입구': (236,260),'무등시장': (314,260),'백운광장': (388,260),'기독병원입구': (464,260),'방림': (536,260),
   '조선대': (700,140),'법원입구': (755,50),'산수': (755,-30),'교대': (660,-120),'중흥삼거리': (560,-120)})
+S.update({'전남대': (490,-170),'용봉': (440,-235),'오치': (440,-280),'매곡': (440,-325),'삼각': (440,-370),'일곡': (440,-415),'본촌산단': (340,-490),'양산공원': (270,-490),'양산': (200,-490),'용두': (130,-490),'신용': (60,-490),
+  '쌍암': (-20,-490),'첨단': (-90,-490),'응암공원': (-160,-490),'장덕': (-290,-415),'수완': (-290,-365),'신가': (-290,-315),'운남': (-290,-265)})
+L3 = [S['중흥삼거리'],(540,-120),(440,-220),(440,-430),(380,-490),(-230,-490),(-290,-430),(-290,-250),(-235,-195),S['유덕']]
 L1 = [S['평동'],(-370,0),(542,0),(650,108),S['녹동']]
 L2 = [S['유덕'],(-20,260),(580,260),(755,85),(755,-120),S['중흥삼거리']]
-rivers = [(24, spline([(420,-620),(130,-330),(-60,-260),(-170,-120),(-190,20),(-250,170),(-330,330),(-420,470),(-620,900)])),
+rivers = [(24, spline([(40,-900),(20,-490),(-30,-350),(-140,-220),(-170,-120),(-190,20),(-250,170),(-330,330),(-420,470),(-620,900)])),
           (11, spline([(-165,-130),(-20,-162),(150,-110),(300,-55),(418,0),(520,80),(590,160),(612,226),(690,300),(705,470),(720,900)])),
           (15, spline([(-760,-500),(-600,-120),(-540,20),(-492,123),(-430,230),(-330,330)]))]
 pre = {'상무':'tr','남광주':'r','김대중컨벤션센터':'b','녹동':'r','중흥삼거리':'t'}
-gorder = n1 + [n for n in n2 if n not in n1]
-sch = svg({n: S[n] for n in gorder}, [(0, G1, [rounded(L1)], n1)], [('pG2', G2, [rounded(L2, 40)], n2)], rivers, [], [L1, L2], lambda n: n, pre)
+gorder = n1 + [n for n in n2 if n not in n1] + n3
+sch = svg({n: S[n] for n in gorder}, [(0, G1, [rounded(L1)], n1)], [('pG2', G2, [rounded(L2, 40)], n2), ('pG3', G2, [rounded(L3)], n3 + ['중흥삼거리', '유덕'])], rivers, [], [L1, L2, L3], lambda n: n, pre)
 P = proj(35.146, 126.86, 105); pt = {}
 al = {'광주송정': '광주송정역', '김대중컨벤션센터(마륵)': '김대중컨벤션센터'}
 for e in jl('o_gj.json'):
     t = e.get('tags', {}); n = al.get(t.get('name'), t.get('name')); q = e.get('center', e)
     if e['type'] == 'way' or 'lat' not in q: continue
     if n in n1 and t.get('station') == 'subway': pt[n] = P(q['lat'], q['lon'])
-    elif n in n2 and n not in n1 and n not in pt: pt[n] = P(q['lat'], q['lon'])
+    elif n in n2 and n not in n3 and n not in n1 and n not in pt: pt[n] = P(q['lat'], q['lon'])
+w = {e['id']: [P(g['lat'], g['lon']) for g in e['geometry']] for e in jl('g_gj.json')}
+g3 = [pt['중흥삼거리']] + w[727511347] + w[545403844][1:] + w[705506750][1:] + w[1434887138][1:] + [pt['유덕']]
+L = sum(math.dist(a, b) for a, b in zip(g3, g3[1:])); print('  2단계 길이 km', round(L / 105, 2), '(자료 20.9)')
+for no, n, _, _, km in GJ3:
+    t = (km - 16.2) / 20.9 * L
+    for a, b in zip(g3, g3[1:]):
+        d = math.dist(a, b)
+        if t <= d: pt[n] = (a[0]+(b[0]-a[0])*t/d, a[1]+(b[1]-a[1])*t/d); break
+        t -= d
 print('  광주 좌표 없음', set(gorder) - set(pt))
-g2 = ways('g_gj.json', P, lambda t: t.get('railway') == 'construction' and '2호선' in t.get('name', ''))
-near = [(e['id'], len(l), min(math.dist(q, pt['유덕']) for q in l)) for e, l in g2]
 rv = ways('r_gj.json', P, lambda t: t['name'] in ('영산강', '광주천', '황룡강')); RW = {'영산강': 26, '광주천': 10, '황룡강': 16}
 geo1 = [pt[n] for n in n1]; geo2 = [pt[n] for n in n2]
-geo = svg({n: pt[n] for n in gorder}, [(0, G1, [spline(geo1)], n1)], [('pG2', G2, [spline(geo2)], n2)], [(RW[e['tags']['name']], dline(l, 3)) for e, l in rv], [], [geo1, geo2], lambda n: n)
+geo = svg({n: pt[n] for n in gorder}, [(0, G1, [spline(geo1)], n1)], [('pG2', G2, [spline(geo2)], n2), ('pG3', G2, [dline(g3)], n3 + ['중흥삼거리', '유덕'])], [(RW[e['tags']['name']], dline(l, 3)) for e, l in rv], [], [geo1, geo2, simplify(g3, 1)], lambda n: n)
 def rows(t):  # (역, 첫차 평동, 첫차 반대, 막차 평동, 막차 반대)
     return re.findall(r'(\S+) (\d\d:\d\d) (\d\d:\d\d) (\d\d:\d\d) (\d\d:\d\d)', t)
 def page(f):
@@ -346,4 +250,4 @@ for n in n1:
     elif n != '녹동': d['dn'] = [[b[1], '녹동'], [z(a[3]), '소태']]
     if n == '녹동': d = {'up': [[b[0], '평동'], [b[2], '평동']]}
     tt[n] = {'1호선': {'wk': d}}
-write('gj', {'title': '광주 도시철도 노선도', 'lines': [['1호선', G1]], 'planned': [['pG2', '2호선', G2, '2028']], 'home': [130, 60], 'homeg': [0, 60], 'note': '역 위치: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a> · 시각표: 광주교통공사', 'mid': {'1호선': {'소태': '평동'}}}, signs, hj, sub, tt, sch, geo)
+write('gj', {'title': '광주 도시철도 노선도', 'n': 2, 'lines': [['1호선', G1]], 'planned': [['pG2', '2호선 1단계', G2, '2028'], ['pG3', '2호선 2단계', G2, '2035']], 'home': [100, -40], 'homeg': [0, -60], 'note': '역 위치: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a> · 시각표: 광주교통공사', 'mid': {'1호선': {'소태': '평동'}}}, signs, hj, sub, tt, sch, geo)
