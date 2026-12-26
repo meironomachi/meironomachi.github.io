@@ -260,7 +260,7 @@ body.nott .tt{display:none}
 <section id="sheet" aria-live="polite" aria-label="역명판">
 <div class="top"><b id="sname"></b><span id="sktx" hidden></span><span id="sinfo"></span><div id="smid"></div><button id="sclose">닫기</button></div>
 <div class="signs" id="signs"></div>
-<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·인천교통공사·우이신설선은 서울남산체, 한국철도공사·GTX-A·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·신림선·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
+<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·인천교통공사·우이신설선은 서울남산체, 한국철도공사·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·신림선·GTX·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
 </section>
 
 <style>
@@ -522,7 +522,8 @@ body.nott .tt{display:none}
 /* GTX-A 수서~동탄: 코레일 판에 짙은 회색 날개 */
 .sign.rl.krn.gts .fr,.sign.rl.krn.gts .to{background:#3f464e;color:#fff}
 /* GTX-A 운정중앙~서울: 검은 띠에 말풍선(꼬리는 다음 역 쪽) */
-.sign.rl.gtn{background:#dcdad7;border-radius:4px;font-family:KorailNew,var(--ui)}
+.sign.rl.gtn{background:#dcdad7;border-radius:4px}
+.sign.gtx,.sign.rl.gtn,.sign.rl.krn.gts{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}.sign.rl.gtn .nm,.sign.rl.krn.gts .nm{font-weight:700}
 .sign.rl.gtn .main{display:flex;align-items:center;justify-content:center;padding:12px 8px 26px}
 .sign.rl.gtn .fr,.sign.rl.gtn .to{flex:1 0 auto;min-width:56px;height:92px;box-sizing:border-box;background:#26292b;color:#fff;justify-content:center;align-items:center;position:relative;padding:0 16px}
 .sign.rl.gtn .to{padding-inline-end:42px}.sign.rl.gtn .fr .go{opacity:.62}.sign.rl.gtn.term .fr .go{opacity:1}
