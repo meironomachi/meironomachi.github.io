@@ -60,9 +60,9 @@ def busan():
     for v in r[1]:
         if v[1] == '부산진': v[4] = '해양수산부·동구청'  # 2025-12 개정
     key = {'동래': '동래(동해선)', '좌천': '좌천(동해선)'}
-    for i in r: X.line(f'{i}호선', C[f'{i}호선'], 'etc', r[i])
+    for i in r: X.line(f'{i}호선', C[f'{i}호선'], 'bs', r[i])
     X.line('부산김해경전철', C['B'], 'etc', bg); X.line('동해선', C['K'], 'kr', dh, key)
-    X.line('양산선', C['Y'], 'etc', ys, plan='2026.12.31', open=OPEN, k='pYS'); X.line('5호선', C['5'], 'etc', l5, plan='2029', k='pB5')
+    X.line('양산선', C['Y'], 'etc', ys, plan='2026.12.31', open=OPEN, k='pYS'); X.line('5호선', C['5'], 'bs', l5, plan='2029', k='pB5')
     X.fix('양산중앙', '2호선', plan='2026.12.31', open=OPEN); X.fix('북울산', '동해선', plan='2026.12.31', open=OPEN); X.sub.setdefault('양산중앙', {})['2호선'] = '종합운동장'; X.fix('양산중앙', '2호선', en='Yangsan Jungang')
     n1, n2, n3, n4 = (X.names[f'{i}호선'] for i in (1, 2, 3, 4)); nb, nk, ny, n5 = (X.names[k] for k in ('부산김해경전철', '동해선', '양산선', '5호선'))
     S = {}; W = lambda y, xs: [(x, y) for x in xs]; V = lambda x, ys_: [(x, y) for y in ys_]
@@ -117,7 +117,7 @@ def daegu():
     X = City(); C = {'1호선': '#D93F5C', '2호선': '#00AA80', '3호선': '#FFB100', 'K': '#0054A6'}
     r = {i: table(f'대구_도시철도_{i}호선', r'\d{3}', (0, 1, 2, 3, 0)) for i in (1, 2, 3)}; dk = [v for v in table('대경선', r'K\d{3}', (0, 1, 2, 3, 0)) if not v[1].startswith(('왜관공단', '원대'))]
     assert [len(v) for v in r.values()] == [35, 29, 30] and len(dk) == 8, ([len(v) for v in r.values()], dk)
-    for i in r: X.line(f'{i}호선', C[f'{i}호선'], 'etc', r[i])
+    for i in r: X.line(f'{i}호선', C[f'{i}호선'], 'dg', r[i])
     X.line('대경선', C['K'], 'kr', dk, {'대구': '대구역', '동대구': '동대구역'}); n1, n2, n3, nk = (X.names[l] for l in ('1호선', '2호선', '3호선', '대경선')); X.hj.update({'대경선|대구역': '大邱', '대경선|동대구역': '東大邱'})
     S = {}; W = lambda y, xs: [(x, y) for x in xs]; V = lambda x, ys_: [(x, y) for y in ys_]
     put(S, n1, [(-710, 510), (-670, 470), (-630, 430), (-590, 390), (-550, 350), (-510, 310), (-470, 270), (-430, 230)] + W(200, (-360, -290, -230, -170, -110)) + [(-45, 155), (0, 90), (0, 0), (0, -75), (0, -200)] + W(-250, (90, 180, 280, 350, 415, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1035)) + [(1120, -290), (1180, -350)])
