@@ -398,6 +398,7 @@ body.nott .tt{display:none}
 .sign.djs{background:linear-gradient(100deg,#d3d7da,#eceeef 45%,#cfd3d6);color:#15181b;border-radius:4px}
 .sign.djs .main{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 18px 12px;gap:3px}
 .sign.djs .djn{width:46px;height:46px;border-radius:50%;background:#1c9a63;color:#fff;display:grid;place-items:center;font:700 21px/1 Arial,var(--ui);margin-bottom:4px}
+.sign.djs.l2 .djn{background:var(--c);color:var(--t)}
 .sign.djs .nm{font:800 35px/1.1 "Gothic A1",var(--ui)}
 .sign.djs .nm small{font-size:23px;font-weight:700}
 .sign.djs .nm small.br{display:block;font-size:17px;margin-top:3px}
@@ -406,6 +407,7 @@ body.nott .tt{display:none}
 .sign.djs .djb{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#1d2f4c;color:#fff;padding:9px 14px 10px}
 .sign.djs .djb>div+div{text-align:right}
 .sign.djs .go{all:unset;cursor:pointer;display:inline-flex;flex-direction:column;gap:1px}
+.sign.djs .go+.go{margin-inline-start:12px}
 .sign.djs .go:focus-visible{outline:2px solid #fff}
 .sign.djs .go b{font:700 17px/1.2 "Gothic A1",var(--ui)}.sign.djs .go i{font-style:normal}
 .sign.djs .go span{font-size:10.5px;line-height:1.25;opacity:.85}
@@ -574,15 +576,22 @@ body.nott .tt{display:none}
 .dgb .eh{display:flex;flex-direction:column;font:600 13px/1.25 var(--ui);max-width:120px}
 .sign.dgn .bar{background:var(--c);color:var(--t);font:600 10.5px/1 var(--ui);padding:4px 12px}
 .sign.dgn .tag{top:4px;right:4px}
-.sign.gj{background:#17191b;color:#fff;border-radius:9px}
-.sign.gj .main{display:flex;align-items:center;gap:14px;padding:20px 18px 16px}
-.sign.gj .gjl{flex:none;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 14px/1.15 var(--ui)}
-.sign.gj .gjl small{font-size:11px;font-weight:600}
-.sign.gj .nm{font:900 36px/1.05 "Gothic A1",var(--ui)}
-.sign.gj .nmw .en,.sign.gj .nmw .hj{color:#d6d9dc}
-.sign.gj .nb{background:var(--c);color:var(--t);padding:9px 14px;font-weight:600}
-.sign.gj .tt{background:#17191b;color:#eee}
-.sign.gj .tt .ttd button{background:#2f2f34;color:#ddd;border-color:#555}
+.sign.gjs{background:#f6f7f6;color:#17191b;border-radius:4px}
+.sign.gjs .main{position:relative;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);grid-template-rows:minmax(54px,auto) 54px minmax(54px,auto);align-items:center;padding:8px 0}
+.sign.gjs .oval{grid-area:1/2/4/3;align-self:stretch;margin:0 -14px;border-radius:50%;background:#e3e6e4;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.sign.gjs .band{grid-area:2/1/3/4;align-self:stretch;background:var(--c);z-index:1}
+.sign.gjs .up,.sign.gjs .dn{grid-column:2;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:0 26px;white-space:nowrap}
+.sign.gjs .up{grid-row:1;padding-top:12px;align-self:end;padding-bottom:5px}.sign.gjs .dn{grid-row:3;align-self:start;padding:5px 30px 12px}
+.sign.gjs .nm{font-family:"Gothic A1",var(--ui);font-weight:900;line-height:1.1}.sign.gjs .up small{font-size:12px;font-weight:700;line-height:1.1}
+.sign.gjs .en{font:700 14.5px/1.15 Arial,var(--ui)}.sign.gjs .hj{font-size:13px;line-height:1.15}
+.sign.gjs .no{grid-area:2/2/3/3;justify-self:center;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font:700 21px/1 Arial,var(--ui)}
+.sign.gjs .fr,.sign.gjs .to{grid-row:2;z-index:2;color:var(--t);display:flex;align-items:center;gap:10px;min-width:70px}
+.sign.gjs .fr{grid-column:1;padding:0 24px 0 14px;opacity:.75}.sign.gjs .to{grid-column:3;justify-content:flex-end;text-align:right;padding:0 12px 0 24px}
+.sign.gjs .go{all:unset;cursor:pointer}.sign.gjs .go:focus-visible{outline:2px solid #fff}
+.sign.gjs .go .tx{display:flex;flex-direction:column;gap:1px;white-space:nowrap}
+.sign.gjs .go b{font:800 16px/1.15 "Gothic A1",var(--ui)}.sign.gjs .go .tx span{font-size:9.5px;line-height:1.2}
+.sign.gjs .arw{flex:none;width:21px;height:19px;transform:scaleX(-1)}
+.sign.gjs .tag~.main{padding-top:24px}
 #osheet{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:62vh;display:flex;flex-direction:column;background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .25s}
 #osheet.open{transform:none}
 #osheet .top{display:flex;align-items:center;gap:8px;padding:12px 16px 8px}
@@ -803,15 +812,18 @@ function signHTML(name,s){
   if(RETRO&&!s.plan&&s.op==='kr'&&!KRN_LINE.has(s.l)&&!KR_NEW.has(name))return retroKR(name,s);
   const tag=s.plan?`<span class="tag">${s.plan==='계획'?'계획':'개통 예정 '+esc(s.plan)}</span>`:'';const c=`style="--c:${s.c};--t:${ink(s.c)}"`;
   const real=realSign(name,s,tag,c);if(real)return real;
-  if(s.op==='dj'){const sb=subOf(name,[s]),side=(a,l)=>`<div>${a.map(n=>`<button class="go" data-go="${esc(n)}"><b>${l?'<i>←</i> ':''}${esc(lName(n,s.l))}${l?'':' <i>→</i>'}</b><span>${esc(enOf(n,s.l))}</span><span>${esc(HJ[n]||'')}</span></button>`).join('')}</div>`;
-    return `<div class="sign djs" ${c}>${tag}<div class="main">${s.no?`<span class="djn">${esc(s.no)}</span>`:''}<span class="nm">${esc(name)}${sb?`<small${sb.length>6?' class="br"':''}>(${esc(sb)})</small>`:''}</span><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div><div class="djb">${side(s.prev,1)}${side(s.next,0)}</div>${xpRow(s)}</div>`}
+  // 대전 1·2호선은 같은 양식(번호 동그라미만 노선 색)
+  if(s.op==='dj'||REG==='dj'&&s.l==='2호선'){const sb=subOf(name,[s]),side=(a,l)=>`<div>${a.map(n=>`<button class="go" data-go="${esc(n)}"><b>${l?'<i>←</i> ':''}${esc(lName(n,s.l))}${l?'':' <i>→</i>'}</b><span>${esc(enOf(n,s.l))}</span><span>${esc(HJ[n]||'')}</span></button>`).join('')}</div>`;
+    return `<div class="sign djs${s.op==='dj'?'':' l2'}" ${c}>${tag}<div class="main">${s.no?`<span class="djn">${esc(s.no)}</span>`:''}<span class="nm">${esc(lName(name,s.l))}${sb?`<small${sb.length>6?' class="br"':''}>(${esc(sb)})</small>`:''}</span><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div><div class="djb">${side(s.prev,1)}${side(s.next,0)}</div>${xpRow(s)}</div>`}
   // 부산·대구: 다른 판과 같이 왼쪽이 이전 역, 오른쪽이 다음 역
   if(s.op==='bs'||s.op==='dg'){const L=s.prev,Rt=s.next,sb=subOf(name,[s]);
     const go=a=>a.map(n=>`<button class="go${n.length>5?' lg':''}" data-go="${esc(n)}"><b>${esc(lName(n,s.l)).replace(/·/g,'·<wbr>')}</b><span>${esc(enOf(n,s.l))}</span><span>${esc(HJ[n]||'')}</span></button>`).join('');
     if(s.op==='bs'){const z=Math.max(...name.split('·').map(x=>x.length)),br=t=>esc(t).replace(/·/g,'·<wbr>');
       return `<div class="sign bsn" ${c}>${tag}<div class="bsb"><div class="arm l">${go(L)}</div><div class="arm r">${go(Rt)}</div><div class="ring${s.en.length>28||name.length>9?' lg':''}"><span class="nm" style="font-size:${z<3?38:z<4?33:z<5?28:z<6?23:z<8?18:15}px">${br(name)}</span>${sb?`<span class="sb${sb.length>8?' s':''}">${br(sb)}</span>`:''}<span class="en"><i>${esc(s.no)}</i> ${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div></div>${xpRow(s)}</div>`}
     return `<div class="sign dgn" ${c}>${tag}<div class="dgb${Rt.length?'':' term'}"><div class="fr">${go(L)}</div><div class="me${sb||name.length>4||s.en.length>13?' col':''}"><span class="nm" style="font-size:${name.length<4?34:name.length<5?30:name.length<6?26:name.length<7?22:19}px">${esc(name)}${sb?`<small>(${esc(sb)})</small>`:''}</span><span class="eh"><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></span></div>${Rt.length?`<div class="to">${go(Rt)}${ARROW}</div>`:''}</div><div class="bar">${esc(s.l)} · ${esc(s.no)}</div>${xpRow(s)}</div>`}
-  if(s.op==='gj')return `<div class="sign gj" ${c}>${tag}<div class="main"><span class="gjl">${esc(s.l)}<small>${esc(s.no)}</small></span>${nmB(name,s.en,subOf(name,[s]))}</div>${nb(s.prev,s.next)}${xpRow(s)}</div>`;
+  // 광주 1·2호선: 노선 색 띠 가운데 타원, 띠 위에 역번호
+  if(s.op==='gj'||REG==='gj'&&s.l==='2호선'){const sb=subOf(name,[s]),side=(a,k)=>`<div class="${k}">${a.map(n=>`<button class="go" data-go="${esc(n)}"><span class="tx"><b>${esc(lName(n,s.l))}</b><span>${esc(enOf(n,s.l))}</span><span lang="ko-Hani">${esc(HJ[n]||'')}</span></span></button>`).join('')}${k==='to'&&a.length?ARROW:''}</div>`;
+    return `<div class="sign gjs" ${c}>${tag}<div class="main"><i class="oval"></i><i class="band"></i><div class="up"><span class="nm" style="font-size:${name.length<5?31:name.length<7?27:22}px">${esc(name)}</span>${sb?`<small>(${esc(sb)})</small>`:''}</div>${side(s.prev,'fr')}<span class="no">${esc(s.no)}</span>${side(s.next,'to')}<div class="dn"><span class="en">${esc(s.en)}</span><span class="hj" lang="ko-Hani">${esc(HJ[name]||'')}</span></div></div>${xpRow(s)}</div>`}
   if(s.op==='gtx')return `<div class="sign kr ls gtx" ${c}>${tag}<div class="stripe"></div><div class="main"><span class="badge">${lnB(s)}</span>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
   return `<div class="sign etc${s.plan?' plan':''}" ${c}>${tag}<div class="main"><div class="ln">${esc(s.l)}${s.no?' · '+esc(s.no):''}</div>${nmB(lName(name,s.l),s.en,subOf(name,[s]),name,s.l)}</div>${nb(s.prev,s.next,s.l)}${xpRow(s)}</div>`;
 }
@@ -923,7 +935,7 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
 function fitSigns(){const E=[...signsEl.children];if(!E.length||!sheet.classList.contains('open'))return;
   const wide=innerWidth>700,H=Math.max(innerHeight*.2,140)-36,W=signsEl.clientWidth-(wide?32:24);
   const Z=E.map(e=>{let z=.8;const m=e.querySelector('.main,.bsb,.dgb');e.style.zoom='1';
-    for(let i=0;i<3;i++){e.style.setProperty('--z',z);const h=m?m.offsetHeight+10:0,w=e.offsetWidth;z=Math.min(z,W/w,h?Math.max(.56,H/h):z)}
+    for(let i=0;i<3;i++){e.style.setProperty('--z',z);const nx=m&&m.nextElementSibling,h=m?m.offsetHeight+(nx&&nx.className==='djb'?nx.offsetHeight:0)+10:0,w=e.offsetWidth;z=Math.min(z,W/w,h?Math.max(.56,H/h):z)}
     e.style.zoom='';return Math.floor(z*1000)/1000});
   const row=()=>Math.abs(E[0].getBoundingClientRect().top-E[E.length-1].getBoundingClientRect().top)<4;
   for(let c=.8;c>=.5;c-=.03){E.forEach((e,i)=>e.style.setProperty('--z',Math.min(Z[i],c)));if(!wide||row())return}
