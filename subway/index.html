@@ -519,6 +519,21 @@ body.nott .tt{display:none}
 .sign.rl.krn.two .ns{display:flex;flex-direction:column;gap:3px}.sign.rl.krn.two .go .n{height:19px;min-width:29px}
 .lnrow{display:flex;align-items:center;background:#fff;color:#111;border-top:1px solid #e3e3e3;border-inline-start:6px solid var(--c);font-family:var(--ui)}
 .lnrow>b{flex:none;width:58px;padding-inline-start:8px;font-size:11.5px}.lnrow>.tt{flex:1}
+/* GTX-A 수서~동탄: 코레일 판에 짙은 회색 날개 */
+.sign.rl.krn.gts .fr,.sign.rl.krn.gts .to{background:#3f464e;color:#fff}
+/* GTX-A 운정중앙~서울: 검은 띠에 말풍선(꼬리는 다음 역 쪽) */
+.sign.rl.gtn{background:#dcdad7;border-radius:4px;font-family:KorailNew,var(--ui)}
+.sign.rl.gtn .main{display:flex;align-items:center;justify-content:center;padding:12px 8px 26px}
+.sign.rl.gtn .fr,.sign.rl.gtn .to{flex:1 0 auto;min-width:56px;height:92px;box-sizing:border-box;background:#26292b;color:#fff;justify-content:center;align-items:center;position:relative;padding:0 16px}
+.sign.rl.gtn .to{padding-inline-end:42px}.sign.rl.gtn .fr .go{opacity:.62}.sign.rl.gtn.term .fr .go{opacity:1}
+.sign.rl.gtn .to .arw{position:absolute;right:12px;top:50%;width:22px;height:20px;margin-top:-10px;transform:scaleX(-1)}
+.sign.rl.gtn .go,.sign.rl.gtn .go .tx{flex-direction:column;align-items:center;text-align:center;gap:3px}
+.sign.rl.gtn .go .n{font:600 9.5px/1 var(--ui);background:#fff;color:#26292b;border-radius:4px;padding:3px 5px}
+.sign.rl.gtn .bub{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:118px;min-height:104px;box-sizing:border-box;background:#fff;color:#1b1d1f;border:5px solid var(--c);border-radius:4px;padding:8px 16px}
+.sign.rl.gtn .bub svg{position:absolute;right:-5px;top:100%;width:32px;height:24px;overflow:visible;fill:#fff}.sign.rl.gtn .bub .o{fill:var(--c)}
+.sign.rl.gtn.term .bub svg{right:auto;left:-5px;transform:scaleX(-1)}
+.sign.rl.gtn .no{background:#26292b;color:#fff;border-radius:6px;padding:4px 9px;font-size:13px;font-weight:600;line-height:1}
+.sign.rl.gtn .nm{font-size:30px;font-weight:600}
 /* 부산김해경전철·양산선: 코레일 판에 글씨만 부산교통공사 역명판 것 */
 .sign.rl.krn.krb,.sign.rl.krn.krb .nm,.sign.rl.krn.krb .go b{font-family:"Gothic A1",var(--ui);font-weight:800}.sign.rl.krn.krb .en,.sign.rl.krn.krb .no,.sign.rl.krn.krb .go .n{font-family:Arial,var(--ui)}
 .sign.bsn,.sign.dgn{background:#fff}
@@ -746,17 +761,18 @@ const ARROW=`<svg class="arw" viewBox="0 0 34 30" aria-hidden="true"><path d="M1
 // 9호선 급행이 서는 역: 실물처럼 역번호 옆에 빨간 딱지
 const xpBadge=s=>s.l==='9호선'&&s.xp&&s.xp.length?`<span class="xb0">급행<small>Express</small></span>`:'';
 function realSign(name,s,tag,c){
-  const k=s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
+  const k=s.l==='GTX-A'?(s.no>='X108'?'krn':'gtn'):s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
   if(!k)return'';
   const from=s.prev,to=s.next,AR=to.length?ARROW:'',nm=lName(name,s.l),sb=subOf(name,[s]),hj=HJ[s.l+'|'+name]||HJ[name]||'',L=[...nm].length;
   const noOf=n=>((SIGNS[n]||[]).find(x=>x.l===s.l)||{}).no||'';
   const go=(a,no)=>a.map(n=>`<button class="go" data-go="${esc(n)}">${no&&noOf(n)?`<i class="n">${esc(noOf(n))}</i>`:''}<span class="tx"><b>${esc(lName(n,s.l))}</b>${enOf(n,s.l)&&a.length<2?`<span>${esc(enOf(n,s.l))}</span>`:''}${HJ[n]&&a.length<2?`<span lang="ko-Hani">${esc(HJ[s.l+'|'+n]||HJ[n])}</span>`:''}</span></button>`).join('');
   const N=`<span class="nm">${esc(nm)}</span>`,B=sb?`<span class="sb">(${esc(sb)})</span>`:'',E=s.en?`<span class="en">${esc(s.en)}</span>`:'',H=hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:'';
   const no0=s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no w">${lnB({l:s.l.replace(/호선.*/,'호선')})}</span>`,X=xpBadge(s),no=X?`<span class="nx">${no0}${X}</span>`:no0;
-  const F=`<div class="fr">${go(from,k[0]==='k')}</div>`,T=`<div class="to">${go(to,k[0]==='k')}</div>`;
+  const F=`<div class="fr">${go(from,k[0]==='k'||k==='gtn')}</div>`,T=`<div class="to">${go(to,k[0]==='k'||k==='gtn')}</div>`;
   const track=`<div class="trk${from.length?'':' first'}${to.length?'':' last'}"><i class="ln0"></i>${from.length?'<i class="d a"></i>':''}<i class="me"></i>${to.length?'<i class="d b"></i>':''}${AR}</div>`;
   const M={
     smn:()=>`<div class="top0">${no}${N}</div>${B}${E}${H}${track}<div class="nbr">${F}${T}</div>`,
+    gtn:()=>`${F}<div class="bub">${no}${N}${B}${E}${H}<svg viewBox="0 0 32 24" aria-hidden="true"><path class="o" d="M0 0H32V24Z"/><path d="M8-1H27V14Z"/></svg></div>${T.replace('</div>',AR+'</div>')}`,
     nin:()=>`<div class="top0"><span class="nl">${no}${to.length?'<i class="tri"></i>':''}</span><span class="tx0">${N}${B}${E}${H}</span></div><div class="nbr">${F}${T}</div>`,
     arx:()=>`<div class="top0">${no}${N}${B}${E}${H}</div><div class="nbr">${F}${T}${AR}</div>`,
     sbn:()=>`${no}${N}${B}<div class="eh">${E}${H}</div><div class="nbr">${F}<i class="bar0"></i>${T}</div>`,
@@ -765,7 +781,7 @@ function realSign(name,s,tag,c){
     k1n:()=>`<div class="nbr">${F}<div class="ctr"><div class="top0">${no}<span class="nm">${esc(nm)}</span></div>${B}<div class="eh">${E}${H}</div></div>${T}</div><svg class="yl" viewBox="0 0 400 24" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="${to.length?'M-2000 0H388L366 24H352L363 11H-2000Z':'M-2000 0H400V11H-2000Z'}"/></svg><div class="kl">KORAIL</div>`,
     krn:()=>`${F}<div class="pill">${no}<span class="tx0"><span class="nm${L<3?' sp':''}">${esc(nm)}</span>${B}${E}${H}</span></div>${T.replace('</div>',AR+'</div>')}`
   };
-  return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${s.l==='김포골드라인'||s.op==='slm'?' got':''}${L>5?' lng':''}${to.length?'':' term'}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
+  return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${k==='krn'&&s.op==='gtx'?' gts':''}${s.l==='김포골드라인'||s.op==='slm'?' got':''}${L>5?' lng':''}${to.length?'':' term'}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
 }
 // 4호선과 수인분당선이 선로를 함께 쓰는 한대앞~오이도: 한 판에 두 색(왼쪽 4호선, 오른쪽 수인분당선)
 function sharedSign(name,a,b){
