@@ -115,7 +115,13 @@ body.city .sd,body.city .legendop{display:none}
 #sheet .top span{font-size:12px;color:var(--mute)}
 #smid{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
 #sheet .top #smid .mid{padding:2px 8px;border:1px solid currentColor;border-radius:11px;font-size:11px;line-height:1.4;word-break:keep-all}
-#sheet .top #sname,#sheet .top #sinfo,#sheet .top button{flex:none}
+#sheet .top #sktx{background:#0054a6;color:#fff;border-radius:4px;padding:3px 7px;font:italic 800 12px/1.2 Arial,var(--ui);letter-spacing:.02em}
+#sheet .top #sktx small{color:#fff;font:600 10.5px/1 var(--ui);letter-spacing:0;margin-inline-start:4px}
+#sheet .top #sktx[hidden]{display:none}
+#stage .lbl .air{fill:#1a6fb5;stroke:var(--paper);stroke-width:3;paint-order:stroke;pointer-events:none}
+#stage.hl .lbl .air,#stage.dim .lbl .air{opacity:.3}
+#stage.xp .lbl .air{display:none}
+#sheet .top #sname,#sheet .top #sktx,#sheet .top #sinfo,#sheet .top button{flex:none}
 #sheet .top button{margin-inline-start:auto;min-height:36px}
 .signs{display:flex;gap:12px;overflow-x:auto;padding:4px 16px 6px;scroll-snap-type:x mandatory}
 .sign{flex:none;width:min(330px,82vw);scroll-snap-align:start;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.12);color:#111;position:relative}
@@ -283,7 +289,7 @@ body.nott .tt{display:none}
 .legendop p{margin:5px 0 0;line-height:1.55}
 </style>
 <section id="sheet" aria-live="polite" aria-label="역명판">
-<div class="top"><b id="sname"></b><span id="sinfo"></span><div id="smid"></div><button id="sclose">닫기</button></div>
+<div class="top"><b id="sname"></b><span id="sktx" hidden></span><span id="sinfo"></span><div id="smid"></div><button id="sclose">닫기</button></div>
 <div class="signs" id="signs"></div>
 <details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·GTX-A·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
 </section>
@@ -539,6 +545,19 @@ function renderChips(){
   const P=planOn?META.planned.map(([k,n,c,w,o])=>`<button class="chip${opened(o)?'':' p'}" style="--c:${c};--t:${ink(c)}" data-k="${k}" aria-pressed="false"><i></i>${esc(n)}${opened(o)?'':` <small>${esc(w)}</small>`}</button>`):[];
   chips.innerHTML=(REG?L.concat(P):P.concat(L)).join('');active=null;stage.classList.remove('hl');
 }
+// 공항이 있는 역(노선도에 비행기)과 KTX가 서는 역(역명 옆 KTX). 2026년 12월 운행 기준, 권역별.
+// 인천발 KTX(송도·초지·어천)는 개통하면 '' 목록에 더한다.
+const AIRPORT={'':'김포공항 인천공항1터미널 인천공항2터미널',bs:'공항',gj:'공항',jb:'공항'};
+const KTX={'':'서울 용산 영등포 수원 행신 광명 청량리 상봉 덕소 양평 아산 판교 부발 수서 동탄 평택지제',bs:'부산역 구포 부전 센텀 신해운대 기장 남창 태화강 북울산',dg:'서대구 동대구역 경산',dj:'대전역 서대전역 계룡',gj:'광주송정역',jb:'익산 전주'};
+const KTXOF={양평:'경의·중앙선',아산:'천안아산역'}; // 같은 이름의 5호선 양평역이 따로 있고, 아산역은 KTX 역 이름이 다르다
+const inList=(o,n)=>(o[REG]||'').split(' ').includes(n);
+function airMarks(){if(!svg)return;svg.querySelectorAll('.air').forEach(e=>e.remove());
+  svg.querySelectorAll('.lbl text').forEach(t=>{if(!inList(AIRPORT,t.dataset.n||t.textContent))return;
+    const b=t.getBBox(),z=b.height*1.15,left=t.getAttribute('text-anchor')==='end',x=left?b.x-z-1:b.x+b.width+1,y=b.y+(b.height-z)/2;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','air');
+    p.setAttribute('d','M21 16v-2l-8-5V3.5C13 2.67 12.33 2 11.5 2S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z');
+    p.setAttribute('transform',`translate(${x} ${y}) scale(${z/24}) rotate(45 12 12)`);t.after(p)})}
+document.fonts.ready.then(airMarks);
 async function load(m){
   const reg=REG,f=(reg?reg+'/':'')+m;if(!cache[f]){const r=await fetch(f+'.svg');if(!r.ok)throw new Error(r.status);cache[f]=await r.text()}
   if(reg!==REG||m!==mode)return; // 받는 사이에 다른 권역·지도로 바꿨다
@@ -548,6 +567,7 @@ async function load(m){
   keep?fitTo(keep.cx,keep.cy,keep.w):home();
   stage.classList.toggle('planon',planOn);
   if(typeof retroMap==='function')retroMap();
+  airMarks();
   // 지도를 새로 그렸으니 찾아 둔 길도 다시 그린다
   if(typeof WAYS!=='undefined'&&WAYS.length&&wsheet.classList.contains('open'))drawWay(WAYS[waySel]);
 }
@@ -768,6 +788,7 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
   if(!planOn)list=list.filter(s=>!s.plan).length?list.filter(s=>!s.plan):list;
   document.getElementById('sname').textContent=/(정거장|역|역\(.+\))$/.test(name)?name:name.replace(/(\(.+\))?$/,'역$1');
   const ops=new Set(list.filter(s=>!s.plan).map(s=>s.l));
+  const kx=document.getElementById('sktx');kx.hidden=!inList(KTX,name);kx.innerHTML='KTX'+(!REG&&KTXOF[name]?`<small>${esc(KTXOF[name])}</small>`:'');
   document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:list.every(s=>s.plan==='계획')?'계획':'개통 예정';
   document.getElementById('smid').innerHTML=midTags(name,[...ops]);
   const groups=[];const byOp={}; // 부역명이 다르면(종로3가 5호선만 탑골공원) 한 판에 합치지 않는다
