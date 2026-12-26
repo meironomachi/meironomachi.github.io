@@ -245,9 +245,9 @@ body.nott .tt{display:none}
 .signs{--z:.8}.signs .sign{zoom:var(--z)}
 #sheet{max-height:58vh;overflow-y:auto;overscroll-behavior:contain;padding:0 0 10px}
 #sheet .top{position:sticky;top:0;z-index:4;background:var(--paper);padding:8px 16px 7px}
-/* 지도를 가리지 않게 화면 아래 20%만 쓴다. 제목은 한 줄, 역명과 이웃 역이 먼저 보이고 첫차·막차는 내려 본다.
+/* 지도를 가리지 않게 화면 아래 25%만 쓴다. 제목은 한 줄, 역명과 이웃 역이 먼저 보이고 첫차·막차는 내려 본다.
    넓은 화면: 판을 한 줄에 나란히. 좁은 화면: 가운데로 모아 세로로 */
-#sheet{max-height:max(20vh,140px);max-height:max(20svh,140px);padding-bottom:6px;scroll-snap-type:y proximity;scroll-padding-top:32px}
+#sheet{max-height:max(25vh,160px);max-height:max(25svh,160px);padding-bottom:6px;scroll-snap-type:y proximity;scroll-padding-top:32px}
 #sheet .top{padding:2px 16px;gap:7px;height:32px;box-sizing:border-box}
 #sheet .top #smid{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sheet .top #smid .mid{flex:none;white-space:nowrap}
 #sheet .top button{min-height:28px;padding:2px 11px;font-size:13px}
@@ -933,7 +933,7 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
 }
 // 판 크기 맞추기: 판마다 역명과 이웃 역이 시트 높이 안에 들어오게 하고, 좁은 화면은 화면 너비에, 넓은 화면은 모든 판이 한 줄에 담기게 줄인다
 function fitSigns(){const E=[...signsEl.children];if(!E.length||!sheet.classList.contains('open'))return;
-  const wide=innerWidth>700,H=Math.max(innerHeight*.2,140)-36,W=signsEl.clientWidth-(wide?32:24);
+  const wide=innerWidth>700,H=Math.max(innerHeight*.25,160)-36,W=signsEl.clientWidth-(wide?32:24);
   const Z=E.map(e=>{let z=.8;const m=e.querySelector('.main,.bsb,.dgb');e.style.zoom='1';
     for(let i=0;i<3;i++){e.style.setProperty('--z',z);const nx=m&&m.nextElementSibling,h=m?m.offsetHeight+(nx&&nx.className==='djb'?nx.offsetHeight:0)+10:0,w=e.offsetWidth;z=Math.min(z,W/w,h?Math.max(.56,H/h):z)}
     e.style.zoom='';return Math.floor(z*1000)/1000});
