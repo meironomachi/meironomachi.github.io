@@ -242,12 +242,14 @@ body.nott .tt{display:none}
 .sign.ls .xpr,.sign.ls .tt{background:#fff}
 /* 역명판이 화면을 많이 가려서, 좁고 낮은 화면일수록 판을 고르게 줄인다.
    zoom 은 판 전체를 비율 그대로 줄일 뿐이라 서체 설정은 건드리지 않는다. */
-.signs{--z:.8;zoom:var(--z)}
+.signs{--z:.8}.signs .sign{zoom:var(--z)}
 @media (max-height:820px){.signs{--z:.74}}
 @media (max-height:700px){.signs{--z:.68}}
-#sheet{max-height:58vh;overflow-y:auto;overscroll-behavior:contain;padding:8px 0 10px}
-#sheet .top{padding:0 16px 7px}
-.signs{padding:2px 16px 4px}
+#sheet{max-height:58vh;overflow-y:auto;overscroll-behavior:contain;padding:0 0 10px}
+#sheet .top{position:sticky;top:0;z-index:4;background:var(--paper);padding:8px 16px 7px}
+/* 넓은 화면: 옆으로 밀지 않고 줄을 바꿔 한눈에. 좁은 화면: 가운데로 모아 세로로 내려 본다 */
+.signs{padding:2px 16px 4px;overflow:visible;flex-wrap:wrap}.signs .sign{min-width:330px}
+@media(max-width:700px){#sheet{max-height:52vh}.signs{flex-direction:column;flex-wrap:nowrap;align-items:center;padding:2px 12px 6px}}
 
 /* 서체 안내는 늘 읽을 것이 아니라 접어 둔다 */
 .legendop{padding:4px 16px 0;font-size:11.5px;color:var(--mute)}
@@ -441,7 +443,7 @@ body.nott .tt{display:none}
 .sign.rl.smn .fr,.sign.rl.smn .to,.sign.rl.smn .go,.sign.rl.smn .go .tx{align-items:center}.sign.rl.smn .fr{color:#6b6e73}
 /* 김포골드라인·신림선: 서울교통공사 양식에 고딕 */
 .sign.rl.smn.got{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}.sign.rl.smn.got .nm{letter-spacing:-.02em}
-.sign.rl.nin{background:#e6e4e3;border:5px solid var(--c);border-radius:2px;font-family:SeoulNamsan,var(--ui);color:#1d2026}
+.sign.rl.nin{background:#f4f3f2;border:5px solid var(--c);border-radius:2px;font-family:SeoulNamsan,var(--ui);color:#1d2026}
 .sign.rl.nin .main{padding:16px 16px 12px}
 .sign.rl.nin .top0{display:flex;justify-content:center;gap:14px;padding:0 24px 0 8px}
 .sign.rl.nin .nl{display:flex;flex-direction:column;align-items:flex-end;gap:9px;font-size:18px;font-weight:500}
@@ -599,7 +601,7 @@ body.nott .tt{display:none}
 .tt .ttd{grid-column:2;grid-row:1/3;display:flex;flex-direction:row;align-items:center;gap:4px}
 .tt .ttd button{min-height:24px;padding:1px 8px;font-size:11.5px;border-radius:999px}
 /* 판을 zoom 으로 줄이면 이 단추도 같이 줄어 누르기 어려워진다. 되돌려 키운다
-   (--z 는 .signs 의 zoom 과 같은 값으로 둔다) */
+   (--z 는 판마다 fitSigns 가 정한다) */
 .tt .ttd button{zoom:calc(1 / var(--z,.8));min-height:30px;padding:2px 9px;font-size:11px}
 .tt .ttd button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .sign .row>.tt{flex:1 0 100%;padding-left:20px}
@@ -752,8 +754,8 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!svg
 const sheet=document.getElementById('sheet'),signsEl=document.getElementById('signs');
 // 같은 역이라도 노선에 따라 정식 역명이 다른 곳: 4호선은 총신대입구(이수), 7호선은 이수(총신대입구)
 const LNAME={'4호선|이수':'총신대입구'};
-const lName=(n,l)=>(REG?META.lname||{}:LNAME)[l+'|'+n]||n;
-const goB=(a,l='')=>a.map(n=>n.includes('(')?n:lName(n,l)).map((t,i)=>`<button class="go" data-go="${esc(a[i])}" aria-label="${esc(t)}역으로 이동">${esc(t)}</button>`).join(' · ');
+const lName=(n,l)=>(REG?META.lname||{}:LNAME)[l+'|'+n]||(!REG&&n==='서울'?'서울역':n); // 서울역은 역명판에도 '역'을 붙여 적는다
+const goB=(a,l='')=>a.map(n=>n.includes('(')?n:lName(n,l)).map((t,i)=>`<button class="go" data-go="${esc(a[i])}" aria-label="${esc(t.replace(/역$/,''))}역으로 이동">${esc(t)}</button>`).join(' · ');
 const nb=(a,b,l='')=>`<div class="nb"><span>${a.length?'<b class="ar">◀</b> '+goB(a,l):''}</span><span>${b.length?goB(b,l)+' <b class="ar">▶</b>':''}</span></div>`;
 const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const L=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return (0.2126*L(r)+0.7152*L(g)+0.0722*L(b))>0.36?'#1d1d1b':'#fff'};
 // 실물 사진을 따른 역명판(서울교통공사·9호선·공항철도·신분당선·우이신설선·인천교통공사·한국철도공사).
@@ -846,7 +848,7 @@ const RSUB={"2호선|구의": "광진구청", "강변": "동서울터미널", "2
 const rSub=(name,s)=>RSUB[s.l+'|'+name]||RSUB[name]||'';
 // 1호선 색이 빨강에서 남색으로 바뀐 뒤(2000년) 문을 연 1호선 역: 빨간 역명판을 단 적이 없다. 동묘앞 1호선은 2005.12.
 const NORED=new Set(['동묘앞']);
-const retroSM=(name,s0)=>{const s=s0.l==='1호선'&&!NORED.has(name)?{...s0,c:RED1}:s0;const sub=rSub(name,s);const no=s.no||s.l.replace(/호선.*/,'');const go=a=>a.map(n=>`<button class="go" data-go="${esc(n)}">${esc(oName(n,s.l))}</button>`).join(' · ');const on=oName(name,s.l),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);
+const retroSM=(name,s0)=>{const s=s0.l==='1호선'&&!NORED.has(name)?{...s0,c:RED1}:s0;const sub=rSub(name,s);const no=s.no||s.l.replace(/호선.*/,'');const go=a=>a.map(n=>`<button class="go" data-go="${esc(n)}">${esc(lName(oName(n,s.l),''))}</button>`).join(' · ');const on=lName(oName(name,s.l),''),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);
   return `<div class="sign rsm${s.op==='kr'?' ko':''}" style="--c:${s.c};--t:${ink(s.c)}"><div class="rtop"><span class="rno${no.length>3?' long':''}">${esc(no)}</span><span class="rnmw"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</span></div><div class="rbar"><span>${s.prev.length?'◀ '+go(s.prev):''}</span><span>${s.next.length?go(s.next)+' ▶':''}</span></div>${oXp(s)}</div>`};
 // 서울교통공사 옛 양식 역명판을 단 적이 없는 역(2005년 이후 개통): 레트로에서도 지금 역명판.
 // 3호선 오금(2010)과 5호선 오금(1996)처럼 노선마다 개통 때가 다르므로 '노선|역' 으로 적는다.
@@ -878,7 +880,7 @@ const KRN_LINE=new Set(['서해선']);
 const KR_NEW=new Set('구리 녹양 양주 덕계 지행 동두천중앙 보산 동두천 청산 세마 오산대 진위 송탄 평택지제 두정 봉명 쌍용 아산 탕정 배방 서동탄 도화 원흥 수리산 홍대입구 서강대 공덕 효창공원앞 디지털미디어시티 곡산 야당 운정 금릉 운천 풍산 중랑 양원 양정 도심 운길산 오빈 상봉 신내 별내 평내호평 천마산 굴봉산 판교 삼동 경기광주 초월 곤지암 신둔도예촌 이천 부발 세종대왕릉 여주 성남 서울숲 압구정로데오 강남구청 선정릉 죽전 보정 구성 신갈 기흥 상갈 청명 영통 망포 매탄권선 수원시청 매교 고색 오목천 어천 야목 사리 달월 월곶 소래포구 인천논현 호구포 남동인더스파크 원인재 연수 송도 인하대 숭의 신포'.split(' '));
 // 코레일이 운영하는 1호선 구간, 일산선(3호선), 과천선·안산선(4호선)은 레트로에서 '국철'로 표기
 const KUK=new Set(['1호선','3호선','4호선']);
-const retroKR=(name,s)=>{const sub=rSub(name,s);const on=oName(name,s.l),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);const L_=[...on].length;const sp=L_<=2?['30px','.42em','.9em']:L_==3?['30px','.3em','.7em']:L_==4?['28px','.16em','.4em']:L_<=6?['26px','.06em','.18em']:['23px','0em','.05em'];const side=(a,arr)=>a.length?a.map((n,i)=>`<button class="go${a.length>1&&i<a.length-1?' one':''}" data-go="${esc(n)}"><span class="n">${esc(oName(n,s.l))}</span>${oHJ(n,s.l)?`<span class="h">${esc(oHJ(n,s.l))}</span>`:''}<span class="e">${esc(oEN(n,s.l,enOf(n,s.l)))}</span></button>`).join('')+`<span class="a">${arr}</span>`:'';
+const retroKR=(name,s)=>{const sub=rSub(name,s);const on=lName(oName(name,s.l),''),oh=oHJ(name,s.l),oe=oEN(name,s.l,s.en);const L_=[...on].length;const sp=L_<=2?['30px','.42em','.9em']:L_==3?['30px','.3em','.7em']:L_==4?['28px','.16em','.4em']:L_<=6?['26px','.06em','.18em']:['23px','0em','.05em'];const side=(a,arr)=>a.length?a.map((n,i)=>`<button class="go${a.length>1&&i<a.length-1?' one':''}" data-go="${esc(n)}"><span class="n">${esc(oName(n,s.l))}</span>${oHJ(n,s.l)?`<span class="h">${esc(oHJ(n,s.l))}</span>`:''}<span class="e">${esc(oEN(n,s.l,enOf(n,s.l)))}</span></button>`).join('')+`<span class="a">${arr}</span>`:'';
   const L=side(s.prev,'←'),Rr=side(s.next,'→');
   return `<div class="sign rkr" style="--fs:${sp[0]};--ls:${sp[1]};--hs:${sp[2]}"><div class="rlogo"><span>K<i></i>RAIL</span><span class="rln" style="--c:${KUK.has(s.l)?KUKC:s.c};--t:${ink(KUK.has(s.l)?KUKC:s.c)}">${esc(KUK.has(s.l)?'국철':s.l)}</span></div><div class="rule o"></div><div class="rmid"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</div><div class="rule b"></div><div class="rnb"><div>${L}</div><div>${Rr}</div></div>${oXp(s)}</div>`};
 // 배지 글자: '충청권 광역철도'처럼 긴 노선 이름은 두 줄로 나눈다
@@ -912,8 +914,17 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
   document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:list.every(s=>s.plan==='계획')?'계획':'개통 예정';
   document.getElementById('smid').innerHTML=midTags(name,[...ops]);
   const l4=list.find(x=>x.l==='4호선'),sb=list.find(x=>x.l==='수인분당선'),share=!RETRO&&l4&&sb&&l4.op==='kr'&&l4.prev.concat(l4.next).some(n=>sb.prev.concat(sb.next).includes(n));
-  signsEl.innerHTML=list.map(x=>share&&x===sb?'':share&&x===l4?sharedSign(name,l4,sb):signHTML(name,x)).join('');signsEl.scrollLeft=0;sheet.classList.add('open');
+  signsEl.innerHTML=list.map(x=>share&&x===sb?'':share&&x===l4?sharedSign(name,l4,sb):signHTML(name,x)).join('');sheet.scrollTop=0;sheet.classList.add('open');fitSigns();
 }
+// 판 크기 맞추기: 좁은 화면은 판마다 화면 너비 안에, 넓은 화면은 모든 판이 시트 안에 한꺼번에 들어오게 줄인다
+function fitSigns(){const E=[...signsEl.children];if(!E.length||!sheet.classList.contains('open'))return;
+  E.forEach(e=>{e.style.removeProperty('--z');e.style.zoom=''});const base=+getComputedStyle(signsEl).getPropertyValue('--z')||.8;
+  if(innerWidth<=700){const W=signsEl.clientWidth-24;
+    E.forEach(e=>{let z=base;for(let i=0;i<3;i++){e.style.zoom='1';e.style.setProperty('--z',z);const w=e.offsetWidth;if(w*z<=W)break;z=Math.floor(W/w*1000)/1000}e.style.setProperty('--z',z);e.style.zoom=''});return}
+  const fits=()=>sheet.scrollHeight<=sheet.clientHeight+1,row=()=>Math.abs(E[0].getBoundingClientRect().top-E[E.length-1].getBoundingClientRect().top)<4;
+  const tryZ=(lo,ok)=>{for(let z=base;z>=lo;z-=.03){E.forEach(e=>e.style.setProperty('--z',z.toFixed(2)));if(ok())return true}return false};
+  tryZ(.62,()=>row()&&fits())||tryZ(.5,fits)} // 조금 줄여 한 줄에 담기면 한 줄로, 아니면 줄을 바꾼다
+addEventListener('resize',fitSigns);if(document.fonts)document.fonts.addEventListener('loadingdone',fitSigns);
 document.getElementById('sclose').onclick=()=>sheet.classList.remove('open');
 function ping(x,y){svg.querySelectorAll('.ping').forEach(p=>p.remove());const p=document.createElementNS('http://www.w3.org/2000/svg','circle');p.setAttribute('class','ping');p.setAttribute('cx',x);p.setAttribute('cy',y);p.setAttribute('r',6);svg.appendChild(p)}
 const q=document.getElementById('q');
@@ -929,13 +940,13 @@ function goTo(name,from){if(!SIGNS[name])return;
   if(SIGNS[name].every(s=>s.plan)&&!planOn)setPlan(true);
   const sel=`circle[data-n="${CSS.escape(name)}"]`;const c=svg.querySelector('.st '+sel)||svg.querySelector('.pl '+sel);
   showSign(name,c&&c.dataset.pl);
-  if(from){const t=[...signsEl.querySelectorAll('.sign')].find(el=>el.querySelector(`.go[data-go="${CSS.escape(from)}"]`));if(t)signsEl.scrollLeft=Math.max(0,t.offsetLeft-signsEl.offsetLeft-16)}
+  if(from){const t=[...signsEl.querySelectorAll('.sign')].find(el=>el.querySelector(`.go[data-go="${CSS.escape(from)}"]`));if(t)sheet.scrollTop+=t.getBoundingClientRect().top-sheet.getBoundingClientRect().top-sheet.querySelector('.top').offsetHeight-2}
   if(c){const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');fitTo(x,y+130*(420/stage.clientWidth),420);ping(x,y)}}
 signsEl.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;e.preventDefault();goTo(b.dataset.go,curName)});
 q.addEventListener('change',find);q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();find();q.blur()}});
 q.addEventListener('input',()=>{err.textContent=''});
 
-document.addEventListener('click',e=>{const b=e.target.closest('.tt .ttd button');if(!b)return;e.stopPropagation();TTDAY=b.dataset.d;const sl=signsEl.scrollLeft;showSign(curName,curPlan);signsEl.scrollLeft=sl},true);
+document.addEventListener('click',e=>{const b=e.target.closest('.tt .ttd button');if(!b)return;e.stopPropagation();TTDAY=b.dataset.d;const sl=sheet.scrollTop;showSign(curName,curPlan);sheet.scrollTop=sl},true);
 /* ───────── 길찾기 ─────────
    이웃은 signs.json 의 prev·next 를 합쳐 본다. 되돌아오는 쪽이 없으면 한쪽 방향만 둔다
    (6호선 응암순환이 그렇다). 같은 이름이라고 늘 갈아탈 수 있는 것은 아니라서 두 가지를 적어 둔다.
