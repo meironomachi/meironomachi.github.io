@@ -1,11 +1,11 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612240409";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
   isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxByAccount, safeboxInterestRows, safeboxInterestTotal, effectiveKind, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612240409";
+} from "./money.js?v=202612260343";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -188,7 +188,6 @@ function renderLogin() {
   document.title = "로그인 — $TDL";
   app.innerHTML = `<a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>${themeButton("corner")}<main class="auth"><div class="paper">
     <h1 class="money-mark" style="text-align:center"><a href="#/"><span>$</span>TDL</a></h1>
-    <p class="muted small" style="text-align:center;margin:8px 0 0">일기장과 같은 계정으로 들어갑니다</p>
     <form id="auth-form">
       <label class="field">이메일<input class="input" id="email" type="email" required autocomplete="email"></label>
       <label class="field">비밀번호<input class="input" id="pw" type="password" minlength="6" required autocomplete="current-password"></label>
@@ -314,7 +313,7 @@ async function renderMonth(params) {
           <div class="bt-line"><b>${won(s.expense)}</b><span class="muted"> / ${won(totalAmt)}</span><span class="bt-left ${tb.state}">${tb.state === "over" ? `${won(s.expense - totalAmt)} 넘음` : `${won(totalAmt - s.expense)} 남음`}</span></div>
           <div class="meter ${tb.state}"><span style="width:${Math.min(100, tb.ratio * 100)}%"></span></div>
           ${daysLeft > 0 && tb.state !== "over" ? `<p class="muted small">남은 ${daysLeft}일 동안 하루 ${won(Math.floor((totalAmt - s.expense) / daysLeft))}씩 쓸 수 있습니다</p>` : ""}
-        </div>` : '<p class="empty-hint">한 달 예산을 정하면 얼마나 남았는지 보여 드립니다.</p>'}
+        </div>` : '<p class="empty-hint">아직 정한 예산이 없습니다.</p>'}
     </section>
 
     ${debt.count && m === thisMonth() ? `<section class="paper budget-card debt-card">
@@ -638,7 +637,7 @@ async function txDialog(tx) {
       <label class="field">어디서 · 누구<input class="input" id="t-place" value="${esc(tx?.place ?? "")}" placeholder="예: 스타벅스, 엄마"></label>
       <label class="field">메모<input class="input" id="t-memo" value="${esc(tx?.memo ?? "")}"></label>
     </div>
-    <label class="check planned-check"><input type="checkbox" id="t-planned" ${tx?.planned ? "checked" : ""} ${tx?.source === "import" ? "disabled" : ""}> 예정 내역 <span class="muted small">(아직 안 오간 돈 · 합계·잔액에 안 넣고 표시만, 나중에 고쳐서 확정)</span></label>
+    <label class="check planned-check"><input type="checkbox" id="t-planned" ${tx?.planned ? "checked" : ""} ${tx?.source === "import" ? "disabled" : ""}> 예정 내역 <span class="muted small">(합계·잔액에 안 넣음)</span></label>
     <label class="check" id="rule-wrap" hidden><input type="checkbox" id="t-rule" checked> <span id="rule-text"></span></label>
     ${tx?.source === "import" ? `<p class="muted small">은행 파일에서 가져온 내역이에요${tx.tx_type ? ` (${esc(tx.tx_type)})` : ""}. 금액·계좌·시각은 파일 기준이라 고칠 수 없습니다.</p>` : ""}
     <div class="actions">${editing ? '<button class="btn ghost danger" type="button" id="t-del">삭제</button><span style="flex:1"></span>' : ""}${tx?.planned ? '<button class="btn outline" type="button" id="t-confirm">확정</button>' : ""}<button class="btn primary" type="submit" id="t-save">저장</button></div>
@@ -821,8 +820,8 @@ async function renderAccounts(params) {
             <label class="field">이름<input class="input" name="name" value="${esc(a.name)}" required></label>
             <label class="field">은행<select class="input" name="bank">${BANKS.map((b) => `<option value="${b.id}" ${b.id === a.bank ? "selected" : ""}>${b.name}</option>`).join("")}</select></label>
             <label class="field">시작 잔액 <span class="muted">(파일 잔액이 없을 때)</span><input class="input" name="opening" inputmode="numeric" value="${a.opening_balance ?? 0}"></label>
-            ${hasFileBal(a.id) ? "" : `<label class="field">지금 실제 잔액 <span class="muted">(적으면 시작 잔액을 알아서 맞춤)</span><input class="input" name="real" inputmode="numeric" placeholder="은행 앱의 지금 잔액"></label>`}
-            <label class="field full">적금·예금 입금 이름 <span class="muted">(이 이름의 저축 분류·내역이 이 계좌로 들어온 돈으로 잡힙니다. 비우면 일반 계좌)</span><input class="input" name="match" value="${esc(a.saving_match ?? "")}" placeholder="예: 청년미래적금"></label>
+            ${hasFileBal(a.id) ? "" : `<label class="field">지금 실제 잔액<input class="input" name="real" inputmode="numeric" placeholder="은행 앱의 지금 잔액"></label>`}
+            <label class="field full">적금·예금 입금 이름 <span class="muted">(비우면 일반 계좌)</span><input class="input" name="match" value="${esc(a.saving_match ?? "")}" placeholder="예: 청년미래적금"></label>
             <div class="add-as"><button class="btn primary sm" type="submit">저장</button></div>
           </form></details>
       </li>`;
@@ -884,17 +883,7 @@ async function renderSafebox() {
   const d = (x) => kstDay(x).replaceAll("-", ".").slice(5);
   const accName = (id) => accOf(id)?.name ?? "(지운 계좌)";
   fill(`${accTabs("safebox")}
-    <p class="total-balance"><span class="muted">세이프박스에 모인 돈</span><b>${won(safeboxBalance(all))}</b>
-      <span class="planned-note small">넣은 돈에서 꺼낸 돈을 뺀 금액입니다</span></p>
-    <section class="paper sbox-what">
-      <h3>세이프박스는 지출이 아닙니다</h3>
-      <p class="muted small">카카오뱅크 세이프박스는 통장 안의 저금통이라, 돈이 밖으로 나간 것이 아니라
-        같은 통장 안에서 자리만 옮긴 것입니다. 그래서 이번 달 지출·수입 합계에서는 빼고,
-        저축으로 셈합니다. 도로 꺼낸 돈은 모은 돈에서 뺍니다.
-        다만 <b>이자는 꺼낸 돈이 아닙니다</b>. 새로 생긴 돈이라 수입으로 셈하고, 모인 돈에서 빼지 않습니다.</p>
-      <p class="muted small">예전에 가져와 지출로 저장돼 있는 줄이 있어도 그대로 둡니다.
-        합계를 낼 때마다 세이프박스 줄을 다시 보고 빼므로, 저장된 내역을 건드리지 않아도 숫자는 맞습니다.</p>
-    </section>
+    <p class="total-balance"><span class="muted">세이프박스에 모인 돈</span><b>${won(safeboxBalance(all))}</b> </p>
     ${interest.length ? `<section class="paper sbox-int">
       <div class="section-head"><h3>이자로 받은 돈</h3><b class="in">${won(interestSum)}</b></div>
       <p class="muted small">${interest.length}건 · 마지막 ${kstDay(interest[0].occurred_at).replaceAll("-", ".")} · 수입으로 셈합니다</p>
@@ -912,7 +901,7 @@ async function renderSafebox() {
         <span class="sbox-p">${esc(accName(t.account_id))}</span>
         <b class="${t.amount < 0 ? "in" : "out"}">${t.amount < 0 ? `넣음 ${won(-t.amount)}` : `꺼냄 ${won(t.amount)}`}</b>
       </li>`).join("")}</ul>
-    </section>` : `<p class="empty-hint">아직 세이프박스로 오간 내역이 없습니다. 거래내역 파일을 가져오면 '세이프박스'라고 적힌 줄을 여기로 모읍니다.</p>`}`);
+    </section>` : `<p class="empty-hint">아직 세이프박스로 오간 내역이 없습니다.</p>`}`);
 }
 
 /* ---------- 적금 계산 ---------- */
@@ -955,7 +944,7 @@ async function renderSaving(params) {
         <div class="add-as"><button class="btn primary sm" type="submit">저장</button></div>
       </form></details>
     <form class="paper saving-add" id="dep-add">
-      <div class="section-head"><h3>입금 추가</h3><span class="muted small">은행 파일에 없는 달은 여기서 직접 넣습니다</span></div>
+      <div class="section-head"><h3>입금 추가</h3> </div>
       <div class="grid2">
         <label class="field">입금일<input class="input" type="date" name="date" value="${today}" required></label>
         <label class="field">금액<input class="input" name="amount" inputmode="numeric" value="${r.rows.length ? Math.round(r.rows.at(-1).amount).toLocaleString("ko-KR") : ""}" placeholder="500,000" required></label>
@@ -965,13 +954,13 @@ async function renderSaving(params) {
       <div class="actions"><button class="btn primary" type="submit">추가</button></div>
     </form>
     <section class="paper saving-table">
-      <div class="section-head"><h3>입금 내역</h3><span class="muted small">흐린 줄은 직접 적어 둔 예정 내역 (아직 안 넣음)</span></div>
+      <div class="section-head"><h3>입금 내역</h3><span class="muted small">흐린 줄은 예정 내역</span></div>
       <div class="table-scroll"><table class="import-table">
         <thead><tr><th>입금일</th><th class="r">입금액</th><th>기여금 적립일</th><th class="r">기여금</th><th class="r">원금이자</th><th class="r">기여금이자</th><th class="r">합계</th></tr></thead>
         <tbody>${r.rows.map((x, i) => `<tr class="dep ${x.planned ? "planned" : ""}" data-i="${i}" title="눌러서 고치거나 지우기"><td data-l="입금일">${d(x.date)}${x.planned ? " <small>예정 내역</small>" : ""}</td><td class="r" data-l="입금액">${w(x.amount)}</td><td data-l="기여금 적립일">${d(x.matchDate)}</td><td class="r" data-l="기여금">${w(x.matchAmt)}</td><td class="r" data-l="원금이자">${w(x.interest)}</td><td class="r" data-l="기여금이자">${w(x.matchInterest)}</td><td class="r sum" data-l="합계"><b>${w(x.amount + x.matchAmt + x.interest + x.matchInterest)}</b></td></tr>`).join("")}</tbody>
         <tfoot><tr><td>합계</td><td class="r" data-l="입금액">${w(r.end.principal)}</td><td class="empty"></td><td class="r" data-l="기여금">${w(r.end.match)}</td><td class="r" data-l="원금이자">${w(r.end.interest)}</td><td class="r" data-l="기여금이자">${w(r.end.matchInterest)}</td><td class="r sum" data-l="합계">${w(r.end.total)}</td></tr></tfoot>
       </table></div>
-      <p class="muted small">이자는 단리(입금일부터 만기까지 일수 ÷ 365 × 금액 × 금리)로 계산한 예상치입니다. 기여금은 입금한 다음 달 15일에 적립되는 것으로 셈합니다. 실제 금리·기여금 조건과 세금은 은행 안내를 확인해 주십시오.</p>
+      <p class="muted small">단리로 계산한 예상치입니다. 실제 금액은 은행 안내를 확인해 주십시오.</p>
     </section>`);
   $$("tr.dep").forEach((tr) => tr.onclick = () => { const t = r.rows[Number(tr.dataset.i)].tx; if (t) txDialog(t); });
   $("[name=amount]", $("#dep-add")).addEventListener("input", (e) => { const n = parseAmount(e.target.value.replace(/[^\d]/g, "")); e.target.value = n ? n.toLocaleString("ko-KR") : ""; });
@@ -1065,7 +1054,7 @@ async function renderDebts() {
         const sum = got.reduce((a, g) => a + g.amount, 0);
         const asIncome = got.filter((g) => g.kind === "income");
         return `<p class="muted small auto-note">거래내역에서 <b>들어온 돈</b> ${got.length}건 · ${won(sum)}
-            <span class="muted">(${got.map((g) => dd(g.on)).join(", ")})</span> — 이 합계를 빌린 금액으로 씁니다</p>
+            <span class="muted">(${got.map((g) => dd(g.on)).join(", ")})</span></p>
           ${asIncome.length ? `<p class="borrow-warn">그중 ${asIncome.length}건이 <b>수입</b>으로 잡혀 있습니다.
             빌린 돈은 수입이 아니라서, 그 달 수입 합계가 ${won(asIncome.reduce((a, g) => a + g.amount, 0))} 부풉니다.
             <button class="btn ghost sm" type="button" data-borrow="${x.id}">이체로 바꾸기</button></p>` : ""}`;
@@ -1114,10 +1103,9 @@ async function renderDebts() {
   };
   fill(`<p class="total-balance"><span class="muted">남은 부채</span><b>${won(totalLeft)}</b>${monthPaid ? `<span class="planned-note small">이번 달 상환 ${won(monthPaid)}</span>` : ""}</p>
     <section class="paper debt-cands">
-      <div class="section-head"><h3>거래내역에서 찾기</h3><span class="muted small">거래 ${txs.length.toLocaleString("ko-KR")}건을 훑었습니다</span></div>
+      <div class="section-head"><h3>거래내역에서 찾기</h3> </div>
       ${txLoadFailed ? '<p class="muted small">거래내역을 읽지 못했습니다. 잠시 뒤 다시 열어 보십시오.</p>' : ""}
-      ${cands.length ? "" : `<p class="muted small">부채 같아 보이는 곳을 못 찾았습니다. '대출·상환·융자·원리금·학자금·전세자금·카드론' 같은 말이
-        거래에 안 적혀 있으면 못 알아봅니다. 아래에 곳 이름을 직접 넣어 찾아 보십시오.</p>`}
+      ${cands.length ? "" : `<p class="muted small">부채 같아 보이는 곳을 못 찾았습니다.</p>`}
       <form class="cand-find" id="cand-find">
         <label class="field full">곳 이름으로 직접 찾기
           <input class="input" name="q" placeholder="예: 한국장학재단, 국민은행, 엄마" autocomplete="off"></label>
@@ -1148,7 +1136,6 @@ async function renderDebts() {
         <label class="field">빌린 날 <span class="muted">(선택)</span><input class="input" type="date" name="started"></label>
         <label class="field">만기 <span class="muted">(선택)</span><input class="input" type="date" name="due"></label>
       </div>
-      <p class="muted small">상환을 기록할 때 돈이 나간 계좌를 고르면 그 계좌 잔액에서도 빠집니다. 상환은 지출 합계에는 안 들어가요(내 계좌 사이 이체처럼 셈).</p>
       <div><button class="btn outline" type="submit">추가</button></div>
     </form>`);
   const num = (v) => parseAmount(String(v ?? "").replace(/[^\d]/g, ""));
@@ -1337,7 +1324,7 @@ async function renderBudget(params = new URLSearchParams()) {
   const months = [-1, 0, 1, 2, 3].map((k) => shiftMonth(thisMonth(), k));
   fill(`<form class="paper budget-form" id="budget-form">
       <div class="section-head"><h3>${bm ? `${bm.replace("-", ".")} 예산` : "한 달 예산"}</h3>
-        <span class="muted small">${bm ? "이 달에만 적용됩니다. 비우면 기본 예산을 따라갑니다" : "매달 같은 금액이 적용됩니다. 비워 두면 예산 없음"}</span></div>
+        <span class="muted small">${bm ? "비우면 기본 예산" : "비우면 예산 없음"}</span></div>
       <div class="budget-months">
         <a class="${bm ? "" : "on"}" href="#/budget">기본</a>
         ${months.map((x) => `<a class="${bm === x ? "on" : ""}" href="#/budget?m=${x}">${x.replace("-", ".")}${base.budgets.some((b) => b.month === x) ? " ·" : ""}</a>`).join("")}
@@ -1346,19 +1333,19 @@ async function renderBudget(params = new URLSearchParams()) {
       ${base.categories.filter((c) => c.kind === "expense").map((c) => `<label class="budget-row"><span><i class="dot" style="background:${c.color}"></i>${esc(c.name)}</span>
         <span class="money-input"><input class="input" inputmode="numeric" data-b="${c.id}" value="${fmt(budgetOf(c.id))}" placeholder="${ph(c.id)}"><span>원</span></span></label>`).join("")}
       <p class="muted small" id="b-sum"></p>
-      ${["income", "saving"].map((k) => `<div class="section-head goal-head"><h3>${k === "income" ? "한 달 수입 목표" : "한 달 저축 목표"}</h3><span class="muted small">채울수록 막대가 찹니다</span></div>
+      ${["income", "saving"].map((k) => `<div class="section-head goal-head"><h3>${k === "income" ? "한 달 수입 목표" : "한 달 저축 목표"}</h3> </div>
         ${base.categories.filter((c) => c.kind === k).map((c) => `<label class="budget-row"><span><i class="dot" style="background:${c.color}"></i>${esc(c.name)}</span>
           <span class="money-input"><input class="input" inputmode="numeric" data-g="${c.id}" value="${fmt(budgetOf(c.id))}" placeholder="${ph(c.id)}"><span>원</span></span></label>`).join("") || '<p class="empty-hint">아래 분류에서 먼저 분류를 만들어 주십시오.</p>'}`).join("")}
       <div class="actions"><button class="btn primary" type="submit">예산·목표 저장</button></div>
     </form>
 
     <section class="paper fixed-manage" id="fixed">
-      <div class="section-head"><h3>고정 수입·지출</h3><span class="muted small">매월 정한 날이 되면 내역이 자동으로 들어갑니다</span></div>
+      <div class="section-head"><h3>고정 수입·지출</h3> </div>
       ${base.recurring.length ? `<ul class="fixed-list">${base.recurring.map((r) => `<li data-r="${r.id}">
         <span class="tag ${r.kind}">${kindName(r.kind)}</span>
         <span class="fx-name"><b>${esc(r.name)}</b><span class="muted small">매월 ${r.day}일 · ${esc(accOf(r.account_id)?.name ?? "")} · ${esc(catOf(r.category_id)?.name ?? "분류 없음")} · ${r.start_month.replace("-", ".")}~${r.end_month ? r.end_month.replace("-", ".") : "계속"}</span></span>
         <span class="fx-amt ${r.kind}">${won(r.amount)}</span>
-        <button class="btn ghost sm danger" type="button">그만두기</button></li>`).join("")}</ul>` : '<p class="empty-hint">아직 고정 항목이 없습니다. 용돈, 월세, 구독료처럼 매달 같은 돈을 넣어 보십시오.</p>'}
+        <button class="btn ghost sm danger" type="button">그만두기</button></li>`).join("")}</ul>` : '<p class="empty-hint">아직 고정 항목이 없습니다.</p>'}
       <form class="fixed-add" id="fixed-add">
         <div class="grid2">
           <label class="field">이름<input class="input" name="name" placeholder="예: 용돈, 월세" required></label>
@@ -1370,13 +1357,12 @@ async function renderBudget(params = new URLSearchParams()) {
           <label class="field">시작 월<input class="input" name="start" type="month" value="${thisMonth()}" required></label>
           <label class="field">끝 월 <span class="muted">(비우면 계속)</span><input class="input" name="end" type="month"></label>
         </div>
-        <p class="muted small">31일처럼 그 달에 없는 날은 그 달 마지막 날에 들어갑니다. 은행 파일을 가져올 때 같은 금액이 이틀 안에 있으면 하나로 합쳐집니다.</p>
         <div><button class="btn outline" type="submit">고정 항목 추가</button></div>
       </form>
     </section>
 
     <section class="paper cats-manage">
-      <div class="section-head"><h3>분류</h3><span class="muted small">이름과 색을 바꾸면 바로 저장됩니다</span></div>
+      <div class="section-head"><h3>분류</h3> </div>
       ${KINDS.filter((k) => !["cancel", "carry"].includes(k.id)).map((k) => `<h4>${k.name}</h4><ul class="label-list">${base.categories.filter((c) => c.kind === k.id).map((c) => `<li data-id="${c.id}">
         <input type="color" value="${c.color}" aria-label="${esc(c.name)} 색"><input class="input" value="${esc(c.name)}" aria-label="분류 이름"><button class="btn ghost sm danger" type="button">삭제</button></li>`).join("")}</ul>`).join("")}
       <form class="label-add" id="cat-add"><input type="color" value="#5c7cfa" aria-label="새 분류 색"><select class="input" style="width:auto;min-width:96px" aria-label="새 분류 종류">${KINDS.filter((k) => !["cancel", "carry"].includes(k.id)).map((k) => `<option value="${k.id}">${k.name}</option>`).join("")}</select><input class="input" placeholder="새 분류 이름" aria-label="새 분류 이름" required><button class="btn primary" type="submit">추가</button></form>
@@ -1389,8 +1375,6 @@ async function renderBudget(params = new URLSearchParams()) {
   $$("[data-b]").forEach((i) => i.addEventListener("input", () => { const n = parseAmount(i.value.replace(/[^\d]/g, "")); i.value = n ? n.toLocaleString("ko-KR") : ""; sumDraw(); }));
   sumDraw();
   if (params.get("to") === "fixed") $("#fixed").scrollIntoView();
-  if (bm) $(".budget-form").insertAdjacentHTML("beforeend",
-    `<p class="muted small">이 달 예산을 지우고 싶으면 칸을 비우고 저장하십시오. 기본 예산으로 돌아갑니다.</p>`);
   $$("[data-g]").forEach((i) => i.addEventListener("input", () => { const n = parseAmount(i.value.replace(/[^\d]/g, "")); i.value = n ? n.toLocaleString("ko-KR") : ""; }));
   // 고정 항목: 종류에 맞는 분류만
   const fa = $("#fixed-add");
@@ -1467,7 +1451,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612240409");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612260343");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
@@ -1540,21 +1524,20 @@ async function renderImport() {
   const def = base.accounts.find((a) => a.bank === "kakao") ?? base.accounts[0];
   fill(`<section class="paper import-card">
       <h3>은행 거래내역 파일 올리기</h3>
-      <p class="muted small">은행 앱이나 인터넷뱅킹에서 거래내역을 엑셀(xlsx)·CSV·PDF로 받아 올려 주십시오. 비밀번호가 걸린 엑셀·PDF는 올릴 때 비밀번호를 물어봅니다. 파일은 이 브라우저 안에서만 읽고, 날짜·금액·잔액·거래구분·내용만 저장합니다. 계좌번호는 저장하지 않습니다.</p>
+      <p class="muted small">엑셀(xlsx)·CSV·PDF. 계좌번호는 저장하지 않습니다.</p>
       <div class="grid2">
         <label class="field">어느 계좌의 파일입니까?<select class="input" id="i-acc">${base.accounts.filter((a) => a.bank !== "cash").map((a) => `<option value="${a.id}" ${a.id === def?.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>
         <label class="field">파일<input class="input" type="file" id="i-file" accept=".xlsx,.xls,.csv,.pdf,application/pdf"></label>
       </div>
-      <p class="muted small">같은 파일이나 기간이 겹치는 파일을 다시 올려도, 이미 있는 내역은 건너뜁니다.</p>
     </section>
     <section class="paper import-card">
       <h3>거래내역 캡처 글자 붙여넣기</h3>
-      <p class="muted small">아이폰 사진 앱에서 거래내역 캡처를 열고, 글자를 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 아래에 붙여 넣어 주십시오. 하나원큐·NH 화면을 읽을 수 있습니다. 여러 장은 이어서 붙여도 되고, 겹친 줄은 하나로 합칩니다. 위에서 고른 계좌로 들어갑니다.</p>
+      <p class="muted small">하나원큐·NH 화면을 읽습니다. 위에서 고른 계좌로 들어갑니다.</p>
       <textarea class="input" id="i-paste" rows="6" placeholder="2026.10.16 15:11&#10;김도현&#10;-34,000원&#10;0원"></textarea>
       <div class="actions"><button class="btn primary" type="button" id="i-read">읽기</button></div>
       <details class="shot-ai"><summary class="muted small">캡처 이미지로 바로 읽기 (Anthropic API 키를 넣었을 때만)</summary>
         <label class="field">캡처 (여러 장 가능)<input class="input" type="file" id="i-shot" accept="image/*" multiple></label>
-        <p class="muted small">Claude가 캡처를 읽습니다. 캡처는 읽는 데만 쓰고 저장하지 않습니다.</p>
+        <p class="muted small">캡처를 Claude로 보내 읽고, 저장하지 않습니다.</p>
       </details>
     </section>
     <div id="preview"></div>`);
@@ -1644,7 +1627,7 @@ function reviewShots(box, accountId, rows) {
   const noDate = rows.filter((r) => !r.date).length;
   box.innerHTML = `<section class="paper import-card">
     <h3>읽은 내역 확인 <span class="muted small">${rows.length}건</span></h3>
-    <p class="muted small">캡처와 비교해 보고 틀린 곳은 고쳐 주십시오. 나가는 돈은 −, 들어오는 돈은 +입니다. 체크를 끈 줄은 빼고 넘어갑니다.</p>
+    <p class="muted small">나가는 돈은 −, 들어오는 돈은 +입니다.</p>
     ${noDate ? `<p class="s-msg small">날짜 줄이 캡처 위로 잘려서 날짜를 모르는 줄이 ${noDate}건 있습니다. 날짜를 채워 주십시오.</p>` : ""}
     <div class="table-scroll"><table class="import-table shot-table"><thead><tr><th></th><th>날짜</th><th>시각</th><th>누구·어디</th><th class="r">금액</th></tr></thead><tbody>
       ${rows.map((t, i) => `<tr data-i="${i}"><td><input type="checkbox" class="s-on" checked aria-label="이 줄 넣기"></td>
@@ -1727,7 +1710,6 @@ async function previewImport(box, accountId, items) {
       ${show.slice(0, 80).map((t) => `<tr><td>${kstDay(t.occurred_at).slice(5).replace("-", ".")} ${kstTime(t.occurred_at)}</td><td>${esc(t.place)}</td><td class="muted">${esc(t.tx_type)}</td>
         <td>${tag(t)}${effectiveKind(t) === "expense" || effectiveKind(t) === "income" ? esc(catOf(t.category_id)?.name ?? "분류 없음") : ""}</td><td class="r ${effectiveKind(t)}">${signedWon(t.amount)}</td></tr>`).join("")}
     </tbody></table></div>${show.length > 80 ? `<p class="muted small">외 ${show.length - 80}건</p>` : ""}` : ""}
-    <p class="muted small">분류 없는 내역은 저장한 뒤 내역 화면에서 한 번 분류해 두면, 다음부터 같은 곳은 자동으로 분류됩니다.</p>
     ${fixes.length ? `<p class="muted small">이미 있는 내역 ${fixes.length}건은 거래 상대를 이번에 읽은 대로 고칩니다. (예: ${esc(fixes.slice(0, 3).map((f) => f.place).join(", "))})</p>` : ""}
     <div class="actions"><button class="btn primary" type="button" id="i-save" ${fresh.length + merges.length + fixes.length ? "" : "disabled"}>${[fresh.length + merges.length ? `${fresh.length + merges.length}건 저장` : "", fixes.length ? `${fixes.length}건 고치기` : ""].filter(Boolean).join(" · ") || "새로 저장할 내역이 없습니다"}</button></div>
   </section>`;

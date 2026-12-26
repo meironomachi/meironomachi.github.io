@@ -1,9 +1,9 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612251742";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
 import {
   MIN_WAGE_2026, RATES, TAX_TYPES, DAILY_TAX_TYPES, taxName, taxTypesOf, isDaily, NO_TIME, hasTime, won, hoursText, hoursShort, isDay, isMonth, shiftMonth, monthCells, dow,
   shiftPay, monthSummary, compare, dayTotals, weeklyPlan, weeklyPick, addDays, bonusWhen,
-} from "./pay.js?v=202612251742";
+} from "./pay.js?v=202612260343";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -102,7 +102,6 @@ function renderLogin() {
   const draw = () => {
     app.innerHTML = `<a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>${themeButton("corner")}<main class="auth"><div class="paper">
       <h1 class="pay-mark" style="text-align:center"><a href="#/">${brand()}</a></h1>
-      <p class="muted small" style="text-align:center;margin:8px 0 0">${mode === "in" ? "일기장과 같은 계정으로 들어갑니다" : "새 계정을 만듭니다"}</p>
       <form id="auth-form">
         ${mode === "up" ? '<label class="field">닉네임<input class="input" id="nick" required autocomplete="nickname"></label>' : ""}
         <label class="field">이메일<input class="input" id="email" type="email" required autocomplete="email"></label>
@@ -138,7 +137,6 @@ function renderCalendar(params) {
   document.title = `${monthName(month)} — MEIROPAY`;
   if (!state.places.length) {
     app.innerHTML = shell("/", `<div class="paper notice"><h2>먼저 일하는 곳을 만들어 주십시오</h2>
-      <p>시급이나 일당, 세금 방식(원천징수 · 4대보험 · 세금 없음)을 정해 두면, 달력에서 날짜를 눌러 근무를 적을 수 있습니다.</p>
       <p style="margin-top:20px"><a class="btn primary" href="#/places?new=1">일하는 곳 만들기</a></p></div>`);
     bindShell();
     return;
@@ -165,7 +163,6 @@ function renderCalendar(params) {
           </button>`;
         }).join("")}
       </div>
-      <p class="cal-note">날짜를 누르면 근무를 적거나 고칠 수 있습니다. 칸의 금액은 그날의 세전 금액(주휴수당 빼고)입니다.</p>
     </section>
     <aside class="summary" id="summary"></aside>
   </div>`);
@@ -231,9 +228,7 @@ function drawSummary(month) {
         <div class="strong net"><dt>세후</dt><dd>${won(x.net)}</dd></div>
       </dl>
     </section>`).join("")}
-    ${cur.byPlace.some((x) => x.place.tax_type === "insured" && isDaily(x.place) && !x.manual) ? '<p class="fine">일용직 세금은 하루마다 (일당 − 15만 원) × 2.7%를 떼고, 1,000원이 안 되면 떼지 않습니다. 고용보험은 0.9%입니다.</p>' : ""}
-    ${cur.byPlace.some((x) => x.place.tax_type === "insured" && !isDaily(x.place)) ? `<p class="fine">4대보험은 ${RATES.year}년 근로자 부담 요율로, 근로소득세는 간이세액표 공식(본인 1명)으로 계산한 근사치입니다. 실제 급여명세서와 몇백 원~몇천 원 다를 수 있습니다.</p>` : ""}
-    <p class="fine">주휴수당은 월~일 한 주에 15시간 이상 일했을 때, 그 주의 일요일이 있는 달에 넣습니다.</p>`;
+    ${cur.byPlace.some((x) => x.place.tax_type === "insured" && !isDaily(x.place)) ? `<p class="fine">4대보험과 근로소득세는 근사치라 실제 급여명세서와 조금 다를 수 있습니다.</p>` : ""} `;
   $$("[data-manual]").forEach((b) => b.onclick = () => monthDialog(month, b.dataset.manual || null));
   $$("[data-bonus]").forEach((b) => b.onclick = () => bonusDialog(month, b.dataset.bonus || null));
 }
@@ -248,13 +243,12 @@ function monthDialog(month, placeId) {
     const m = has(id), p = placeOf(id);
     dlg.innerHTML = `<form method="dialog" class="place-form">
       <h2>${monthName(month)} 급여 직접 적기</h2>
-      <p class="muted small" style="margin:0">급여명세서나 통장에 찍힌 금액을 적습니다. 적어 두면 그 곳은 이 달 근무 기록으로 계산하지 않고 이 금액을 씁니다.</p>
       <div class="place-pick" role="radiogroup" aria-label="일하는 곳">${state.places.map((x) => `<label style="--c:${x.color}"><input type="radio" name="place" value="${x.id}" ${x.id === id ? "checked" : ""}><span><i></i>${esc(x.name)}${has(x.id) ? " ✓" : ""}</span></label>`).join("")}</div>
       <div class="time-row two">
         <label class="field">세전 금액<input class="input" name="gross" required inputmode="numeric" value="${m ? m.gross.toLocaleString("ko-KR") : ""}" placeholder="0"></label>
         <label class="field"><span>세후 금액 <span class="muted">(선택)</span></span><input class="input" name="net" inputmode="numeric" value="${m?.net != null ? m.net.toLocaleString("ko-KR") : ""}" placeholder="비우면 계산"></label>
       </div>
-      <p class="muted small" style="margin:-6px 0 0">세후를 비우면 ${esc(p.name)}의 세금 방식(${esc(taxName(p.tax_type, p, month))})대로 계산합니다.${isDaily(p) && p.tax_type === "insured" ? " 일용직 세금은 하루 단위라 한 달 금액으로는 정확히 계산할 수 없어서, 세후도 적어 주십시오." : ""}</p>
+      ${isDaily(p) && p.tax_type === "insured" ? '<p class="muted small" style="margin:-6px 0 0">일용직은 세후 금액도 적어 주십시오.</p>' : ""}
       <label class="field">메모<input class="input" name="memo" maxlength="80" value="${esc(m?.memo ?? "")}" placeholder="선택"></label>
       <div class="actions">${m ? '<button class="btn ghost danger" type="button" id="del-month">지우기</button><span class="spacer"></span>' : ""}<button class="btn ghost" type="button" value="cancel">취소</button><button class="btn primary" type="submit">저장</button></div>
     </form>`;
@@ -294,7 +288,6 @@ function bonusDialog(month, bonusId = null) {
     const every = b ? b.every_month !== false : true;
     dlg.innerHTML = `<form method="dialog" class="place-form">
       <h2>${b ? "보너스 고치기" : "보너스 추가"}</h2>
-      <p class="muted small" style="margin:0">근무 시간과 상관없이 그달 세전에 더하는 돈입니다. 세금도 같이 매깁니다. 매달 받는 보너스면 한 번만 적어 두면 됩니다.</p>
       <div class="place-pick" role="radiogroup" aria-label="일하는 곳">${state.places.map((x) => `<label style="--c:${x.color}"><input type="radio" name="place" value="${x.id}" ${x.id === p.id ? "checked" : ""}><span><i></i>${esc(x.name)}</span></label>`).join("")}</div>
       <div class="time-row two">
         <label class="field">이름<input class="input" name="name" maxlength="20" required value="${esc(b?.name ?? "보너스")}" placeholder="보너스"></label>
@@ -376,7 +369,6 @@ function dayDialog(day, editId = null) {
       <form class="shift-form" id="shift-form">
         <p class="form-title">${e ? "근무 고치기" : "근무 추가"}</p>
         <div class="place-pick" role="radiogroup" aria-label="일하는 곳">${state.places.map((p) => `<label style="--c:${p.color}"><input type="radio" name="place" value="${p.id}" ${p.id === place0.id ? "checked" : ""}><span><i></i>${esc(p.name)}</span></label>`).join("")}</div>
-        <p class="muted small daily-only" style="margin:0">일당은 금액만 적으면 됩니다. 시간은 적고 싶을 때만 적습니다.</p>
         <div class="time-row">
           <label class="field"><span>시작<span class="daily-only muted"> (선택)</span></span><input class="input" type="time" name="start" value="${timeOf(e, "start_time", place0, "09:00")}"></label>
           <label class="field"><span>끝<span class="daily-only muted"> (선택)</span></span><input class="input" type="time" name="end" value="${timeOf(e, "end_time", place0, "18:00")}"></label>
@@ -488,7 +480,7 @@ function bulkDialog(month) {
     dlg.innerHTML = `<form method="dialog" class="shift-form bulk-form">
       <h2>반복 근무</h2>
       ${modeTabs()}
-      <p class="muted small" style="margin:-6px 0 0">고른 기간 안에서 그 일하는 곳의 근무를 한 번에 지웁니다. 요일을 꺼 두면 그 요일은 남겨 둡니다. 지운 건 되돌릴 수 없습니다.</p>
+      <p class="muted small" style="margin:-6px 0 0">지운 근무는 되돌릴 수 없습니다.</p>
       <div class="place-pick" role="radiogroup" aria-label="일하는 곳">${state.places.map((x) => `<label style="--c:${x.color}"><input type="radio" name="place" value="${x.id}" ${x.id === placeId ? "checked" : ""}><span><i></i>${esc(x.name)}</span></label>`).join("")}</div>
       <div class="time-row two">
         <label class="field">시작 날짜<input class="input" type="date" name="from" required value="${from}"></label>
@@ -542,7 +534,6 @@ function bulkDialog(month) {
     dlg.innerHTML = `<form method="dialog" class="shift-form bulk-form">
       <h2>반복 근무</h2>
       ${modeTabs()}
-      <p class="muted small" style="margin:-6px 0 0">요일마다 시간을 정하면 고른 기간에 한 번에 넣습니다. 이미 같은 날·같은 시작 시각 근무가 있으면 건너뜁니다.</p>
       <div class="place-pick" role="radiogroup" aria-label="일하는 곳">${state.places.map((x) => `<label style="--c:${x.color}"><input type="radio" name="place" value="${x.id}" ${x.id === placeId ? "checked" : ""}><span><i></i>${esc(x.name)}</span></label>`).join("")}</div>
       <div class="bulk-rows">${rows.map((r, i) => `<div class="bulk-row" data-i="${i}">
         <label class="field">요일<select class="input" name="dow">${DOW.map((d, k) => `<option value="${k}" ${Number(r.dow) === k ? "selected" : ""}>${d}요일</option>`).join("")}</select></label>
@@ -643,12 +634,11 @@ function placeDialog(p) {
       <label class="field">색<input type="color" name="color" value="${color}"></label>
     </div>
     <p class="muted small wage-hint" style="margin:-6px 0 0"></p>
-    <fieldset class="tax-pick"><legend>세금 방식 <span class="muted">(급여명세서·계약서에 적힌 대로)</span></legend><div class="tax-opts"></div></fieldset>
+    <fieldset class="tax-pick"><legend>세금 방식</legend><div class="tax-opts"></div></fieldset>
     <div class="hourly-only">
     <label class="check"><input type="checkbox" name="weekly" ${p?.weekly ?? true ? "checked" : ""}><span><span><b>주휴수당</b> 계산</span><small>한 주에 15시간 이상 일하면 하루치를 더 받습니다</small></span></label>
     <label class="check"><input type="checkbox" name="extra" ${p?.extra ? "checked" : ""}><span><span><b>연장수당</b> 계산</span><small>하루 8시간을 넘게 일한 시간에 시급의 0.5배를 더 받습니다</small></span></label>
     <label class="check"><input type="checkbox" name="night" ${(p?.night ?? p?.extra) ? "checked" : ""}><span><span><b>야간수당</b> 계산</span><small>밤 10시~아침 6시에 일한 시간에 시급의 0.5배를 더 받습니다</small></span></label>
-    <p class="muted small" style="margin:0">연장·야간수당은 법으로는 상시 5명 이상 일하는 곳에서 줍니다. 실제로 받는 대로 켜 주십시오.</p>
     </div>
     <div class="actions">${p ? '<button class="btn ghost danger" type="button" id="del-place">삭제</button><span class="spacer"></span>' : ""}<button class="btn ghost" type="button" value="cancel">취소</button><button class="btn primary" type="submit">저장</button></div>
   </form>`;
@@ -660,7 +650,7 @@ function placeDialog(p) {
   const setKind = (daily, first = false) => {
     const types = daily ? DAILY_TAX_TYPES : TAX_TYPES;
     $(".wage-label", f).textContent = daily ? "일당" : "시급";
-    $(".wage-hint", f).textContent = daily ? "하루에 받는 금액입니다. 날마다 다르면 근무를 적을 때 바꿀 수 있습니다." : `2026년 최저시급은 ${won(MIN_WAGE_2026)}입니다.`;
+    $(".wage-hint", f).textContent = daily ? "" : `2026년 최저시급은 ${won(MIN_WAGE_2026)}입니다.`;
     if (!first && !p) f.wage.value = (daily ? 100000 : MIN_WAGE_2026).toLocaleString("ko-KR");
     $(".tax-opts", f).innerHTML = types.map((t) => `<label><input type="radio" name="tax" value="${t.id}" ${tax === t.id ? "checked" : ""}><span><b>${t.name}</b><small>${t.long}</small></span></label>`).join("");
     $$('input[name="tax"]', f).forEach((r) => r.onchange = () => { tax = r.value; });

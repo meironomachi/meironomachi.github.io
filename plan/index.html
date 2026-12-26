@@ -13,7 +13,7 @@
   // 저장된 테마를 먼저 적용해서 깜빡이지 않게
   try { const s = JSON.parse(localStorage.getItem("haru-eolma:v1") || "{}"); if (s.theme && s.theme !== "auto") document.documentElement.dataset.theme = s.theme; } catch (e) {}
 </script>
-<script type="module" src="js/app.js?v=10"></script>
+<script type="module" src="js/app.js?v=11"></script>
 </head>
 <body>
 <div id="app" aria-live="polite"><p id="boot">불러오는 중…</p></div>

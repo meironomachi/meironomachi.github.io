@@ -101,13 +101,12 @@ async function drawTodos(today) {
   const body = document.getElementById("todo-body");
   if (!body) return;
   if (!tm.isConnected()) {
-    body.innerHTML = `<p class="tmuted">투두메이트에 적은 오늘 할 일을 여기서 볼 수 있습니다.</p>
-      <details class="tm-connect"><summary>투두메이트 연결하기</summary>
+    body.innerHTML = `<details class="tm-connect"><summary>투두메이트 연결하기</summary>
         <form id="tm-form">
           <input name="email" type="email" autocomplete="username" placeholder="투두메이트 이메일" required>
           <input name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required>
           <button type="submit">연결</button>
-          <p class="tnote">비밀번호는 이 브라우저에서 Google(투두메이트 로그인 서버)로만 보내고 저장하지 않습니다. 이 기기에만 로그인이 유지됩니다. 투두메이트의 공식 기능이 아니라서 앱이 바뀌면 안 될 수 있습니다.</p>
+          <p class="tnote">비밀번호는 투두메이트 로그인 서버(Google)로만 보내고 저장하지 않습니다.</p>
           <p class="terr" id="tm-err" role="alert"></p>
         </form></details>`;
     document.getElementById("tm-form").onsubmit = async (e) => {
@@ -141,7 +140,7 @@ async function draw() {
   try { sb = await client(); session = (await sb.auth.getSession()).data.session; } catch { /* 연결 실패 → 할 일만 */ }
   box.querySelector(".tgrid").innerHTML = session
     ? '<p class="tmuted">불러오는 중…</p>'
-    : `${todoCard()}<article class="tcard"><h3><span>🔒 로그인</span></h3><p class="tmuted">로그인하면 오늘 쓴 돈, 근무, 일기를 여기서 한눈에 볼 수 있습니다.</p></article>`;
+    : todoCard();
   if (session) {
     const parts = await Promise.all([
       moneyCard(sb, today).catch(() => failed("💵", "돈", "/money/")),

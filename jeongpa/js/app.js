@@ -59,14 +59,13 @@ function viewTree() {
   app.innerHTML = `
     <header class="hero wrap">
       <h1>학생운동 정파 계보</h1>
-      <p>무림과 학림에서 갈라져 MC·MT를 거쳐 자민투와 민민투로, 다시 NL과 CA·PD의 여러 갈래로 뻗어 나가 민주노동당과 통합진보당까지 이어진 1980–2010년대 한국 변혁운동의 계보입니다. 정파를 누르면 주요 주장과 노선, 성립과 소멸, 그 정파의 특징을 읽을 수 있습니다.</p>
+      <p>무림과 학림에서 갈라져 MC·MT를 거쳐 자민투와 민민투로, 다시 NL과 CA·PD의 여러 갈래로 뻗어 나가 민주노동당과 통합진보당까지 이어진 1980–2010년대 한국 변혁운동의 계보입니다.</p>
       <p class="legend">
         <span><i class="mc"></i>무림 — MC — NL 쪽</span>
         <span><i class="mt"></i>학림 — MT — CA·PD 쪽</span>
         <span><i></i>이어지는 흐름</span>
         <span><i class="soft"></i>자료에 따라 갈리거나 진영 차원에서만 이어지는 흐름</span>
       </p>
-      <p class="hint">칸이 좁으면 계보도를 옆으로 밀어서 볼 수 있습니다.</p>
     </header>
     <div class="wrap"><div class="treescroll"><div class="tree">${bands}</div></div></div>
     <div class="wrap">
@@ -119,7 +118,7 @@ function viewDetail(n) {
 /* ---------- 지역연합 ---------- */
 function regionGrid() {
   return `<section class="sec regions"><h2>지역연합 하나하나</h2>
-    <p class="lead">자료에 이름이 나오는 ${REGIONS.length}곳입니다. 목록도 표기도 자료마다 달라서, 나온 이름을 모두 실었습니다. 누르면 각각을 읽을 수 있습니다.</p>
+    <p class="lead">자료에 이름이 나오는 ${REGIONS.length}곳입니다. 목록도 표기도 자료마다 달라서, 나온 이름을 모두 실었습니다.</p>
     <div class="rgrid">${REGIONS.map((r) => `<a class="rcard ${r.weight === "big" ? "big" : ""}" href="#/r/${r.id}">
       <b>${esc(r.name)}</b>
       <span class="area">${esc(r.area)}</span>

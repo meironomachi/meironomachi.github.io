@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231934";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
 import {
   STATUSES, statusName, COLORS, colorOf, GENRES, QUESTIONS, parseHighlights, shelve, doneInYear,
   progressText, progressRatio, bigCover, spineHue, plainText, ymd,
   sessionMs, isPaused, minutesByDay, streak, readingLevel, clockOf, durationOf, dayKey, dayStartMs,
-} from "./library.js?v=202612231934";
-import { richEditor, toHtml } from "./richtext.js?v=202612231934";
+} from "./library.js?v=202612260343";
+import { richEditor, toHtml } from "./richtext.js?v=202612260343";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const app = document.getElementById("app");
@@ -144,7 +144,6 @@ function renderLogin() {
   const draw = () => {
     app.innerHTML = `<a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>${themeButton("corner")}<main class="auth"><div class="paper">
       <h1 class="lib-mark" style="text-align:center"><a href="#/">MEIRO<span>BOOK</span></a></h1>
-      <p class="muted small" style="text-align:center;margin:8px 0 0">${mode === "in" ? "일기장과 같은 계정으로 들어갑니다" : "새 계정을 만듭니다"}</p>
       <form id="auth-form">
         ${mode === "up" ? '<label class="field">닉네임<input class="input" id="nick" required autocomplete="nickname"></label>' : ""}
         <label class="field">이메일<input class="input" id="email" type="email" required autocomplete="email"></label>
@@ -207,7 +206,7 @@ async function renderShelf() {
   $("main").insertAdjacentHTML("beforeend", `
     <div class="year-head">
       <p class="year-count"><b>${year}년</b>에 읽은 책 <b class="num">${doneInYear(books, year)}</b>권</p>
-      <p class="year-stats">${days ? `<span class="streak"><b>${days}일</b>째 읽는 중</span>` : `<span class="muted">오늘 읽으면 연속 기록이 시작됩니다</span>`}${yearMin ? `<span class="muted">올해 독서 ${durationOf(yearMin * 60000)}</span>` : ""}</p>
+      <p class="year-stats">${days ? `<span class="streak"><b>${days}일</b>째 읽는 중</span>` : ` `}${yearMin ? `<span class="muted">올해 독서 ${durationOf(yearMin * 60000)}</span>` : ""}</p>
     </div>
     ${readingCalendar(byDay, year)}
     ${books.length ? "" : `<div class="paper notice"><h2>서재가 비어 있습니다</h2><p>첫 책을 추가해 보십시오.</p><p style="margin-top:20px"><a class="btn primary" href="#/add">${icon("plus")}책 추가</a></p></div>`}
@@ -352,7 +351,7 @@ async function timerCard(el, b, params) {
           <span class="s-actions"><button class="btn ghost sm" type="button" data-edit>고치기</button><button class="btn ghost sm danger" type="button" data-del>삭제</button></span>
         </li>`).join("") || '<li class="muted">아직 기록이 없습니다.</li>'}</ul>
       <form class="manual-session" id="t-manual">
-        <p class="small" style="margin:0;font-weight:700">직접 입력 <span class="muted" style="font-weight:400">타이머를 못 켰을 때</span></p>
+        <p class="small" style="margin:0;font-weight:700">직접 입력</p>
         <div class="grid2">
           <label class="field">시작<input class="input" type="datetime-local" id="m-start" value="${toLocalInput(Date.now() - 30 * 60000)}" required></label>
           <label class="field">읽은 시간(분)<input class="input" type="number" id="m-min" min="1" max="1440" value="30" required></label>
@@ -508,7 +507,7 @@ async function renderBook(id, params = new URLSearchParams()) {
             <p>${esc(h.text)}</p>
             <div class="hl-meta"><span>${h.page ? `${h.page}p` : ""}${h.page && h.highlighted_at ? " · " : ""}${kstStamp(h.highlighted_at)}</span>
               <button class="btn ghost sm" type="button" data-del="${h.id}">삭제</button></div></li>`).join("")}</ul>`
-          : `<p class="empty-hint">밀리의 서재 하이라이트를 복사해서 <a href="#/book/${b.id}/highlights">한꺼번에 붙여 넣을</a> 수 있습니다.</p>`}
+          : `<p class="empty-hint">아직 밑줄이 없습니다. <a href="#/book/${b.id}/highlights">밑줄 추가</a></p>`}
       </section>
     </article>`);
   bindCovers();
@@ -659,7 +658,7 @@ async function renderHighlights(id) {
   $("main").insertAdjacentHTML("beforeend", `
     <a class="back" href="#/book/${b.id}">${icon("left")}${esc(b.title)}</a>
     <div class="paper edit">
-      <div class="edit-head">${cover(b, "sm")}<div><h2>밑줄 추가</h2><p class="muted small">밀리의 서재 하이라이트를 복사해서 붙여 넣으십시오. 여러 개를 한꺼번에 넣어도 됩니다.</p></div></div>
+      <div class="edit-head">${cover(b, "sm")}<div><h2>밑줄 추가</h2> </div></div>
       <textarea class="input paste" id="paste" rows="8" placeholder="가족주의는 남한뿐만 아니라 북한과 해외동포 사회에서도 나타난다.&#10;24p · 2026.10.23 18:16&#10;&#10;쪽수·시각 줄이 없으면 한 줄에 한 문장으로 나눕니다."></textarea>
       <div class="field-block"><span class="label">색</span>
         <div class="chips" id="colors">${COLORS.map((c) => `<button type="button" class="hl-dot big" data-c="${c.id}" aria-pressed="${c.id === color}" style="--c:${c.value}" aria-label="${c.name}"><span>${c.name}</span></button>`).join("")}</div></div>

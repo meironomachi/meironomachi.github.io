@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231934";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 // meiro.kr의 로그인하는 사이트(일기장, MEIROBOOK, $TDL, MEIRONOTE, MEIROPAY)가 함께 쓰는 회원 관리
@@ -102,7 +102,6 @@ function renderLogin() {
   document.title = "로그인 — 회원 관리";
   app.innerHTML = `<a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>${themeButton("corner")}<main class="auth"><div class="paper">
     <h1 class="acc-mark" style="text-align:center"><a href="#/">회원 관리</a></h1>
-    <p class="muted small" style="text-align:center;margin:8px 0 0">일기장과 같은 계정으로 들어갑니다</p>
     <form id="auth-form">
       <label class="field">이메일<input class="input" id="email" type="email" required autocomplete="email"></label>
       <label class="field">비밀번호<input class="input" id="pw" type="password" minlength="6" required autocomplete="current-password"></label>
@@ -140,13 +139,12 @@ async function renderMe() {
     <section class="paper card">
       <h2>닉네임</h2>
       <form id="nick-form" class="row-form"><input class="input" id="nick" required maxlength="40" value="${esc(p.nickname)}" aria-label="닉네임"><button class="btn primary" type="submit">바꾸기</button></form>
-      <p class="hint">아이디(이메일) 찾기에 쓰입니다.</p>
     </section>
     <section class="paper card">
       <h2>이메일 (로그인 아이디)</h2>
       ${user.new_email ? `<p class="notice-line">확인을 기다리는 새 이메일: <b>${esc(user.new_email)}</b> · 메일의 링크를 누르면 바뀝니다.</p>` : ""}
       <form id="email-form" class="row-form"><input class="input" id="new-email" type="email" required placeholder="새 이메일" autocomplete="email" aria-label="새 이메일"><button class="btn primary" type="submit">확인 메일 보내기</button></form>
-      <p class="hint">새 이메일로 확인 메일이 갑니다. 메일의 링크를 <b>이 브라우저</b>에서 눌러야 바뀝니다. 메일이 안 보이면 스팸함도 확인해 주십시오.</p>
+      <p class="hint">확인 메일의 링크를 <b>이 브라우저</b>에서 눌러야 바뀝니다.</p>
     </section>
     <section class="paper card">
       <h2>비밀번호</h2>
@@ -280,7 +278,7 @@ async function renderFeedback() {
       <p class="fb-text">${esc(f.content)}</p>
       <div class="person-acts"><button class="btn ghost sm" type="button" data-read="${f.id}" data-v="${!f.is_read}">${f.is_read ? "안 읽음으로" : "읽음으로"}</button>
         <button class="btn ghost sm danger" type="button" data-del="${f.id}">삭제</button></div>
-    </li>`).join("")}</ul>` : '<div class="paper notice"><h2>아직 피드백이 없습니다</h2><p>사이트 맨 아래 FEEDBACK 칸으로 보낸 의견이 여기에 모입니다.</p></div>'}`, counts);
+    </li>`).join("")}</ul>` : '<div class="paper notice"><h2>아직 피드백이 없습니다</h2> </div>'}`, counts);
   bindShell();
   $$("[data-read]").forEach((b) => b.onclick = async () => {
     await sb.from("feedback").update({ is_read: b.dataset.v === "true" }).eq("id", b.dataset.read);
@@ -305,9 +303,9 @@ function editMember(p) {
     <label class="field">닉네임<input class="input" id="m-nick" required maxlength="40" value="${esc(p.nickname)}"></label>
     <label class="field">이메일 (로그인 아이디)<input class="input" id="m-email" type="email" required value="${esc(p.email)}"></label>
     <label class="field"><span>새 비밀번호 <span class="muted">(비워 두면 그대로)</span></span><input class="input" id="m-pw" type="text" minlength="6" autocomplete="off" placeholder="6자 이상"></label>
-    ${p.self ? '<p class="muted small" style="margin:0">내 승인과 관리자 권한은 여기서 끌 수 없습니다.</p>' : `<label class="check"><input type="checkbox" id="m-approved" ${p.approved ? "checked" : ""}> 승인됨 (사이트를 쓸 수 있음)</label>
+    ${p.self ? ' ' : `<label class="check"><input type="checkbox" id="m-approved" ${p.approved ? "checked" : ""}> 승인됨 (사이트를 쓸 수 있음)</label>
     <label class="check"><input type="checkbox" id="m-admin" ${p.isAdmin ? "checked" : ""}> 관리자 (회원을 관리할 수 있음)</label>`}
-    <p class="muted small" style="margin:0">이메일과 비밀번호는 확인 메일 없이 바로 바뀝니다. 바꾼 뒤 본인에게 알려 주십시오.</p>
+    <p class="muted small" style="margin:0">이메일과 비밀번호는 확인 메일 없이 바로 바뀝니다.</p>
     <div class="actions"><button class="btn ghost" type="button" value="cancel">취소</button><button class="btn primary" type="submit" id="m-save">저장</button></div>
   </form>`;
   document.body.append(dlg);

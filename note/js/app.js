@@ -1,9 +1,9 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612231934";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
 import {
   KIND_NAME, safeColor, kstDay, isDay, isMonth, shiftMonth, plainText, textStats, num,
   postFields, sameFields, isBlank, draftKey, readLocalDraft, pickResume, filterPosts, monthReport,
-} from "./note.js?v=202612231934";
-import { richEditor, toHtml } from "./richtext.js?v=202612231934";
+} from "./note.js?v=202612260343";
+import { richEditor, toHtml } from "./richtext.js?v=202612260343";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const BUCKET = "diary-photos"; // 일기장과 같은 사진 저장소 (내 폴더 안 note/ 아래)
@@ -129,7 +129,6 @@ function renderLogin() {
   const draw = () => {
     app.innerHTML = `<a class="home-link" href="/" title="meiro.kr 처음으로">← MEIRO</a>${themeButton("corner")}<main class="auth"><div class="paper">
       <h1 class="note-mark" style="text-align:center"><a href="#/">${brand()}</a></h1>
-      <p class="muted small" style="text-align:center;margin:8px 0 0">${mode === "in" ? "일기장과 같은 계정으로 들어갑니다" : "새 계정을 만듭니다"}</p>
       <form id="auth-form">
         ${mode === "up" ? '<label class="field">닉네임<input class="input" id="nick" required autocomplete="nickname"></label>' : ""}
         <label class="field">이메일<input class="input" id="email" type="email" required autocomplete="email"></label>
@@ -221,7 +220,6 @@ function folderManager(onDone) {
   const dlg = document.createElement("dialog");
   dlg.innerHTML = `<h2>폴더 관리</h2>
     <button class="btn ghost sm dialog-close" type="button" aria-label="닫기">닫기</button>
-    <p class="muted small" style="margin:-8px 0 12px">폴더를 지우면 안에 있던 글은 '폴더 없음'으로 옮겨집니다.</p>
     <ul class="label-list"></ul>
     <form class="label-add"><input type="color" value="#0031b0" aria-label="새 폴더 색"><input class="input" placeholder="예: 에세이" aria-label="새 폴더 이름"><button class="btn primary" type="submit">추가</button></form>`;
   document.body.append(dlg);
@@ -359,7 +357,6 @@ async function versionsDialog(postId, onLoad) {
   dlg.className = "versions";
   dlg.innerHTML = `<h2>버전 기록</h2>
     <button class="btn ghost sm dialog-close" type="button" aria-label="닫기">닫기</button>
-    <p class="muted small" style="margin:-8px 0 12px">자동 저장은 고치는 동안 계속 덮어써지고, 임시저장과 올림은 누를 때마다 하나씩 남습니다.</p>
     ${list.length ? `<div class="v-layout"><ol class="v-list">${list.map((v, i) => {
       const f = postFields(v.fields);
       return `<li><button type="button" data-v="${v.id}" aria-pressed="${i === 0}">
@@ -518,7 +515,7 @@ async function renderEdit(id, params) {
     const published = post?.status === "published";
     $("main").lastElementChild.outerHTML = `<section class="paper entry editing">
       <div class="save-bar">
-        <p class="status" id="save-status">${message || (published ? "올린 글을 고치는 중입니다. 올리기 전까지는 버전 기록에만 남습니다." : "입력하면 자동으로 저장됩니다")}</p>
+        <p class="status" id="save-status">${message || (published ? "올린 글을 고치는 중입니다" : "")}</p>
         <p class="status counts" id="counts"></p>
       </div>
       <div class="stack">
@@ -608,7 +605,6 @@ async function renderReports(params) {
       <div class="month-nav"><button class="btn outline sm" type="button" data-m="-1" aria-label="이전 달">${icon("left")}</button>
         <input class="input" type="month" id="month" value="${month}" aria-label="리포트 월">
         <button class="btn outline sm" type="button" data-m="1" aria-label="다음 달">${icon("right")}</button></div>
-      <p class="muted small" style="margin:0">올린 글만 셉니다. 임시저장 중인 글은 빠집니다.</p>
     </div><div class="report"></div>`;
   const draw = () => {
     history.replaceState(null, "", `#/reports?month=${month}`);

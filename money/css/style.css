@@ -488,9 +488,7 @@ details.cat-section .cat-rows { margin-bottom: 12px; }
 .acc-tabs a.on { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); font-weight: 600; }
 
 /* 세이프박스 */
-.sbox-what, .sbox-list { padding: 18px 20px; margin-bottom: 16px; display: grid; gap: 8px; }
-.sbox-what h3 { margin: 0; font-size: 15px; }
-.sbox-what p { margin: 0; }
+.sbox-list { padding: 18px 20px; margin-bottom: 16px; display: grid; gap: 8px; }
 .sbox-int { padding: 18px 20px; margin-bottom: 16px; display: grid; gap: 4px; }
 .sbox-int .section-head { margin: 0; }
 .sbox-int b.in { color: var(--income); font-variant-numeric: tabular-nums; }
@@ -523,7 +521,7 @@ details.cat-section .cat-rows { margin-bottom: 12px; }
 .debt-mini li span { color: var(--muted-fg); }
 
 /* 거래내역에서 찾은 부채 후보 */
-.debt-cands { margin-bottom: 16px; }
+.debt-cands { margin-bottom: 16px; padding: 18px 20px; }
 .cand-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .cand-list li { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
 .cand-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }

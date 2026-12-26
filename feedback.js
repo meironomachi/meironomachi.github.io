@@ -7,7 +7,6 @@ const css = `
 .meiro-fb{max-width:960px;margin:56px auto 0;padding:32px max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left));
   border-top:1px solid var(--border,var(--line,#e3e5ec));color:var(--fg,var(--ink,#1d2230));font-family:inherit}
 .meiro-fb h2{margin:0;font-size:15px;font-weight:800;letter-spacing:.24em;color:var(--primary,var(--g700,#0031b0))}
-.meiro-fb .fb-desc{margin:6px 0 16px;font-size:14px;color:var(--muted-fg,var(--muted,#6b7180))}
 .meiro-fb form{display:grid;gap:10px}
 .meiro-fb .fb-who{font-size:13px;color:var(--muted-fg,var(--muted,#6b7180));margin:0}
 .meiro-fb .fb-who b{color:var(--fg,var(--ink,#1d2230))}
@@ -39,7 +38,7 @@ async function mount() {
   const box = document.createElement("footer");
   box.className = "meiro-fb";
   box.setAttribute("aria-labelledby", "meiro-fb-title");
-  box.innerHTML = `<h2 id="meiro-fb-title">FEEDBACK</h2><p class="fb-desc">이 웹사이트에 필요한 점이 있다면 알려 주십시오.</p><div class="fb-body"><p class="fb-who">불러오는 중…</p></div>`;
+  box.innerHTML = `<h2 id="meiro-fb-title">FEEDBACK</h2><div class="fb-body"><p class="fb-who">불러오는 중…</p></div>`;
   // 알림(토스트) 칸보다 앞, 본문 맨 끝에
   const toasts = document.getElementById("toasts");
   if (toasts) toasts.before(box); else document.body.append(box);
