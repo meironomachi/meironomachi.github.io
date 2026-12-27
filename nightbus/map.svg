@@ -1,0 +1,781 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1742 -1131 3508 2667"><path class="rv" d="M-1944,-756 C-1899,-722 -1746,-608 -1674,-551 C-1602,-493 -1566,-461 -1512,-410 C-1458,-360 -1408,-308 -1350,-248 C-1292,-189 -1229,-114 -1166,-54 C-1103,6 -1035,56 -972,113 C-909,171 -851,230 -788,292 C-725,354 -662,430 -594,486 C-526,542 -454,594 -378,626 C-302,659 -221,672 -140,680 C-59,688 22,677 108,675 C194,673 297,665 378,670 C459,674 531,703 594,702 C657,701 702,652 756,664 C810,676 871,764 918,772 C965,780 1002,742 1037,713 C1072,683 1109,639 1129,594 C1148,549 1128,486 1156,443 C1183,400 1228,356 1296,335 C1364,313 1458,328 1566,313 C1674,298 1881,255 1944,243"/><text class="rvn" x="464" y="688">한강</text><g class="ln">
+<path data-r="N13" stroke="#E4572E" d="M969.4,-896.4 L969.4,-417.4 Q969.4,-410.4 962.4,-410.4 L887.2,-410.4 Q880.2,-410.4 875.3,-405.5 L837.8,-368.0 Q820.8,-351.0 820.8,-327.0 L820.8,-7.0 Q820.8,0.0 813.8,0.0 L643.4,0.0 Q636.4,0.0 629.9,2.5 L622.9,5.3 Q616.4,7.8 609.4,7.8 L535.4,7.8 Q528.4,7.8 521.5,8.7 L515.3,9.5 Q508.4,10.4 501.4,10.4 L422.6,10.4 Q415.6,10.4 415.6,17.4 L415.6,91.0 Q415.6,98.0 413.8,104.8 L412.2,111.2 Q410.4,118.0 410.4,125.0 L410.4,299.1 Q410.4,306.1 405.5,311.0 L231.7,484.7 Q226.8,489.7 231.7,494.6 L245.0,507.9 Q262.0,524.9 262.0,548.9 L262.0,577.0 Q262.0,584.0 262.9,590.9 L263.7,597.1 Q264.6,604.0 264.6,611.0 L264.6,825.4 Q264.6,832.4 265.5,839.3 L266.3,845.5 Q267.2,852.4 267.2,859.4 L267.2,967.6 Q267.2,974.6 274.2,974.6 L344.8,974.6 Q351.8,974.6 358.7,975.5 L364.9,976.3 Q371.8,977.2 378.8,977.2 L544.6,977.2 Q551.6,977.2 558.5,976.3 L564.7,975.5 Q571.6,974.6 578.6,974.6 L913.6,974.6 Q920.6,974.6 925.5,979.5 L1131.7,1185.7 Q1136.6,1190.6 1136.6,1197.6 L1136.6,1447.2"/>
+<path data-r="N15" stroke="#2E9E5B" d="M270.0,-961.2 L429.7,-801.5 Q434.6,-796.6 434.6,-789.6 L434.6,-297.8 Q434.6,-290.8 433.7,-283.9 L432.9,-277.7 Q432.0,-270.8 432.0,-263.8 L432.0,-218.4 Q432.0,-194.4 449.0,-177.4 L618.9,-7.5 Q623.8,-2.6 616.8,-2.6 L535.4,-2.6 Q528.4,-2.6 521.5,-1.7 L515.3,-0.9 Q508.4,0.0 501.4,0.0 L427.4,0.0 Q420.4,0.0 413.6,1.8 L407.2,3.4 Q400.4,5.2 393.4,5.2 L50.2,5.2 Q43.2,5.2 43.2,12.2 L43.2,97.3 Q43.2,104.3 38.3,109.3 L-48.9,196.4 Q-65.9,213.4 -89.9,213.4 L-133.4,213.4 Q-140.4,213.4 -140.4,220.4 L-140.4,307.0 Q-140.4,314.0 -139.5,320.9 L-138.7,327.1 Q-137.8,334.0 -137.8,341.0 L-137.8,469.0 Q-137.8,476.0 -138.7,482.9 L-139.5,489.1 Q-140.4,496.0 -140.4,503.0 L-140.4,673.4 Q-140.4,680.4 -145.3,685.3 L-232.7,772.7 Q-237.6,777.6 -244.6,777.6 L-345.7,777.6 Q-352.7,777.6 -357.7,782.5 L-450.5,875.4 Q-455.5,880.4 -461.0,884.6 L-465.9,888.4 Q-471.5,892.7 -476.4,897.6 L-643.1,1064.3 Q-648.0,1069.2 -648.0,1076.2 L-648.0,1181.0 Q-648.0,1188.0 -641.0,1188.0 L-223.0,1188.0 Q-216.0,1188.0 -216.0,1195.0 L-216.0,1285.2"/>
+<path data-r="N16" stroke="#2F6FDE" d="M518.4,-1058.4 L518.4,-892.6 Q518.4,-885.6 513.5,-880.7 L434.3,-801.5 Q429.4,-796.6 429.4,-789.6 L429.4,-281.5 Q429.4,-274.5 424.5,-269.6 L287.6,-132.7 Q282.6,-127.8 287.6,-122.8 L322.8,-87.6 Q327.7,-82.7 333.3,-78.4 L338.2,-74.6 Q343.7,-70.4 348.7,-65.4 L400.3,-13.8 Q405.2,-8.9 405.2,-1.9 L405.2,106.2 Q405.2,113.2 400.3,118.1 L253.3,265.1 Q248.4,270.0 241.4,270.0 L-62.4,270.0 Q-86.4,270.0 -103.4,287.0 L-135.5,319.1 Q-140.4,324.0 -147.4,324.0 L-425.0,324.0 Q-432.0,324.0 -436.9,328.9 L-771.4,663.4 Q-788.4,680.4 -788.4,704.4 L-788.4,774.3 Q-788.4,781.3 -793.3,786.2 L-931.0,923.9 Q-935.9,928.8 -942.9,928.8 L-1343.0,928.8 Q-1350.0,928.8 -1354.9,933.7 L-1544.4,1123.2"/>
+<path data-r="N16" class="br" stroke="#2F6FDE" d="M-21.6,270.0 L-58.6,233.0 Q-75.6,216.0 -99.6,216.0 L-138.6,216.0 Q-145.6,216.0 -145.6,209.0 L-145.6,119.0 Q-145.6,112.0 -151.1,116.3 L-191.6,147.4 Q-210.6,162.0 -210.6,186.0 L-210.6,246.0 Q-210.6,270.0 -191.6,284.6 L-140.4,324.0"/>
+<path data-r="N16" class="br" stroke="#2F6FDE" d="M-140.4,108.0 L-140.4,0.0"/>
+<path data-r="N26" stroke="#D4148C" d="M-1644.2,-388.8 L-1644.2,-308.6 Q-1644.2,-301.6 -1643.3,-294.7 L-1642.5,-288.5 Q-1641.6,-281.6 -1641.6,-274.6 L-1641.6,-115.0 Q-1641.6,-108.0 -1636.7,-103.1 L-1545.6,-12.0 Q-1540.7,-7.1 -1535.1,-2.8 L-1530.2,1.0 Q-1524.7,5.2 -1519.7,10.2 L-1468.2,61.7 Q-1463.2,66.7 -1459.0,72.2 L-1455.2,77.1 Q-1450.9,82.7 -1446.0,87.6 L-1249.5,284.1 Q-1244.6,289.0 -1237.6,289.0 L-1068.0,289.0 Q-1061.0,289.0 -1056.1,293.9 L-979.5,370.5 Q-974.6,375.4 -974.6,368.4 L-974.6,222.2 Q-974.6,215.2 -975.5,208.3 L-976.3,202.1 Q-977.2,195.2 -977.2,188.2 L-977.2,-3.4 Q-977.2,-10.4 -970.2,-10.4 L-881.0,-10.4 Q-874.0,-10.4 -867.1,-11.3 L-860.9,-12.1 Q-854.0,-13.0 -847.0,-13.0 L-783.8,-13.0 Q-776.8,-13.0 -769.9,-13.9 L-763.7,-14.7 Q-756.8,-15.6 -749.8,-15.6 L-686.6,-15.6 Q-679.6,-15.6 -672.7,-14.7 L-666.5,-13.9 Q-659.6,-13.0 -652.6,-13.0 L-438.2,-13.0 Q-431.2,-13.0 -424.7,-10.5 L-417.7,-7.7 Q-411.2,-5.2 -404.2,-5.2 L-341.0,-5.2 Q-334.0,-5.2 -327.1,-4.3 L-320.9,-3.5 Q-314.0,-2.6 -307.0,-2.6 L-157.4,-2.6 Q-150.4,-2.6 -143.5,-1.7 L-137.3,-0.9 Q-130.4,0.0 -123.4,0.0 L26.2,0.0 Q33.2,0.0 39.4,-3.2 L47.0,-7.2 Q53.2,-10.4 60.2,-10.4 L285.4,-10.4 Q292.4,-10.4 299.2,-8.6 L305.6,-7.0 Q312.4,-5.2 319.4,-5.2 L393.4,-5.2 Q400.4,-5.2 407.2,-7.0 L413.6,-8.6 Q420.4,-10.4 427.4,-10.4 L501.4,-10.4 Q508.4,-10.4 515.3,-11.3 L521.5,-12.1 Q528.4,-13.0 535.4,-13.0 L609.4,-13.0 Q616.4,-13.0 622.9,-10.5 L629.9,-7.7 Q636.4,-5.2 643.4,-5.2 L819.0,-5.2 Q826.0,-5.2 830.9,-10.1 L944.2,-123.4 Q961.2,-140.4 985.2,-140.4 L1192.6,-140.4 Q1199.6,-140.4 1206.5,-141.3 L1212.7,-142.1 Q1219.6,-143.0 1226.6,-143.0 L1313.2,-143.0 Q1320.2,-143.0 1325.1,-147.9 L1408.6,-231.4 Q1425.6,-248.4 1441.8,-248.4 L1458.0,-248.4"/>
+<path data-r="N30" stroke="#8A6D1D" d="M1620.0,488.6 L1400.2,488.6 Q1393.2,488.6 1393.2,495.6 L1393.2,662.6 Q1393.2,669.6 1388.3,674.5 L1322.5,740.3 Q1317.6,745.2 1310.6,745.2 L1151.8,745.2 Q1144.8,745.2 1139.9,740.3 L1075.4,675.8 Q1058.4,658.8 1058.4,634.8 L1058.4,456.0 Q1058.4,432.0 1041.4,415.0 L633.9,7.5 Q629.0,2.6 622.0,2.6 L535.4,2.6 Q528.4,2.6 521.5,3.5 L515.3,4.3 Q508.4,5.2 501.4,5.2 L417.4,5.2 Q410.4,5.2 410.4,12.2 L410.4,103.6 Q410.4,110.6 403.4,110.6 L51.3,110.6 Q44.3,110.6 39.3,115.5 L-46.8,201.6 Q-63.7,218.6 -87.7,218.6 L-128.2,218.6 Q-135.2,218.6 -135.2,225.6 L-135.2,324.0"/>
+<path data-r="N31" stroke="#0E9AA7" d="M1620.0,483.4 L1410.2,483.4 Q1403.2,483.4 1396.3,484.3 L1390.1,485.1 Q1383.2,486.0 1376.2,486.0 L1330.8,486.0 Q1306.8,486.0 1289.8,503.0 L1237.4,555.4 Q1220.4,572.4 1220.4,596.4 L1220.4,645.6 Q1220.4,669.6 1203.4,686.6 L925.5,964.5 Q920.6,969.4 913.6,969.4 L578.6,969.4 Q571.6,969.4 564.7,968.5 L558.5,967.7 Q551.6,966.8 544.6,966.8 L378.8,966.8 Q371.8,966.8 364.9,965.9 L358.7,965.1 Q351.8,964.2 344.8,964.2 L279.4,964.2 Q272.4,964.2 272.4,957.2 L272.4,859.4 Q272.4,852.4 271.5,845.5 L270.7,839.3 Q269.8,832.4 269.8,825.4 L269.8,611.0 Q269.8,604.0 268.9,597.1 L268.1,590.9 Q267.2,584.0 267.2,577.0 L267.2,546.7 Q267.2,522.7 250.2,505.8 L238.0,493.5 Q233.1,488.6 226.1,488.6 L96.0,488.6 Q89.0,488.6 84.1,483.7 L60.2,459.8 Q43.2,442.8 43.2,418.8 L43.2,125.0 Q43.2,118.0 45.0,111.2 L46.6,104.8 Q48.4,98.0 48.4,91.0 L48.4,17.4 Q48.4,10.4 55.4,10.4 L209.0,10.4 Q216.0,10.4 216.0,3.4 L216.0,-40.8 Q216.0,-64.8 233.0,-81.8 L268.8,-117.6 Q273.7,-122.5 278.0,-128.1 L281.8,-133.0 Q286.0,-138.5 291.0,-143.5 L425.2,-277.7 Q430.2,-282.6 425.2,-287.6 L183.6,-529.2"/>
+<path data-r="N31" class="br" stroke="#0E9AA7" d="M216.0,10.4 L295.4,10.4 Q302.4,10.4 302.4,3.4 L302.4,-84.0 Q302.4,-108.0 291.6,-118.8 L280.8,-129.6"/>
+<path data-r="N37" stroke="#7B4FD0" d="M-721.8,-671.4 L-561.0,-510.7 Q-556.0,-505.7 -551.8,-500.2 L-548.0,-495.3 Q-543.7,-489.7 -538.8,-484.8 L-328.9,-274.9 Q-324.0,-270.0 -324.0,-263.0 L-324.0,-14.8 Q-324.0,-7.8 -317.0,-7.8 L-157.4,-7.8 Q-150.4,-7.8 -143.5,-6.9 L-137.3,-6.1 Q-130.4,-5.2 -123.4,-5.2 L31.0,-5.2 Q38.0,-5.2 42.9,-0.3 L139.6,96.4 Q156.6,113.4 156.6,137.4 L156.6,462.0 Q156.6,486.0 173.6,503.0 L254.5,583.9 Q259.4,588.8 259.4,595.8 L259.4,825.4 Q259.4,832.4 260.3,839.3 L261.1,845.5 Q262.0,852.4 262.0,859.4 L262.0,955.0 Q262.0,962.0 262.9,968.9 L263.7,975.1 Q264.6,982.0 264.6,989.0 L264.6,1154.0 Q264.6,1161.0 271.6,1161.0 L619.4,1161.0 Q626.4,1161.0 631.3,1165.9 L707.9,1242.5 Q712.8,1247.4 719.8,1247.4 L1050.6,1247.4 Q1074.6,1247.4 1091.6,1230.4 L1126.5,1195.5 Q1131.4,1190.6 1131.4,1197.6 L1131.4,1447.2"/>
+<path data-r="N51" stroke="#5B8C1A" d="M-939.6,1468.8 L-939.6,932.1 Q-939.6,925.1 -934.7,920.2 L-797.0,782.5 Q-792.1,777.6 -797.0,772.7 L-869.9,699.8 Q-874.8,694.9 -874.8,687.9 L-874.8,499.2 Q-874.8,475.2 -891.8,458.2 L-964.5,385.5 Q-969.4,380.6 -969.4,373.6 L-969.4,222.2 Q-969.4,215.2 -970.3,208.3 L-971.1,202.1 Q-972.0,195.2 -972.0,188.2 L-972.0,7.0 Q-972.0,0.0 -965.0,0.0 L-881.0,0.0 Q-874.0,0.0 -867.1,-0.9 L-860.9,-1.7 Q-854.0,-2.6 -847.0,-2.6 L-783.8,-2.6 Q-776.8,-2.6 -769.9,-1.7 L-763.7,-0.9 Q-756.8,0.0 -749.8,0.0 L-686.6,0.0 Q-679.6,0.0 -672.7,0.9 L-666.5,1.7 Q-659.6,2.6 -652.6,2.6 L-418.2,2.6 Q-411.2,2.6 -406.3,7.5 L-328.0,85.8 Q-311.0,102.8 -287.0,102.8 L-142.2,102.8 Q-135.2,102.8 -135.2,95.8 L-135.2,1.8 Q-135.2,-5.2 -130.3,-10.1 L-69.7,-70.7 Q-64.8,-75.6 -57.8,-75.6 L324.1,-75.6 Q331.1,-75.6 336.1,-70.7 L396.6,-10.1 Q401.5,-5.2 408.5,-5.2 L501.4,-5.2 Q508.4,-5.2 515.3,-6.1 L521.5,-6.9 Q528.4,-7.8 535.4,-7.8 L619.4,-7.8 Q626.4,-7.8 626.4,-14.8 L626.4,-241.4 Q626.4,-248.4 631.3,-253.3 L675.5,-297.5 Q680.4,-302.4 687.4,-302.4 L813.8,-302.4 Q820.8,-302.4 815.9,-307.3 L773.0,-350.2 Q756.0,-367.2 756.0,-391.2 L756.0,-533.0 Q756.0,-540.0 760.9,-544.9 L803.8,-587.8 Q820.8,-604.8 844.8,-604.8 L972.0,-604.8"/>
+<path data-r="N51" class="br" stroke="#5B8C1A" d="M-421.2,0.0 L-421.2,67.8 Q-421.2,91.8 -404.2,108.8 L-314.0,199.0 Q-297.0,216.0 -273.0,216.0 L-142.2,216.0 Q-135.2,216.0 -135.2,209.0 L-135.2,108.0"/>
+<path data-r="N61" stroke="#C62839" d="M-1458.0,723.6 L-1458.0,813.8 Q-1458.0,820.8 -1453.1,825.7 L-1107.8,1171.0 Q-1090.8,1188.0 -1066.8,1188.0 L-665.0,1188.0 Q-658.0,1188.0 -651.2,1186.2 L-644.8,1184.6 Q-638.0,1182.8 -631.0,1182.8 L-233.0,1182.8 Q-226.0,1182.8 -219.1,1183.7 L-212.9,1184.5 Q-206.0,1185.4 -199.0,1185.4 L-30.5,1185.4 Q-6.5,1185.4 10.5,1168.4 L95.1,1083.9 Q100.0,1078.9 100.0,1071.9 L100.0,973.8 Q100.0,966.8 107.0,966.8 L247.6,966.8 Q254.6,966.8 261.5,967.7 L267.7,968.5 Q274.6,969.4 281.6,969.4 L344.8,969.4 Q351.8,969.4 358.7,970.3 L364.9,971.1 Q371.8,972.0 378.8,972.0 L554.6,972.0 Q561.6,972.0 561.6,965.0 L561.6,860.2 Q561.6,853.2 566.5,848.3 L906.0,508.8 Q910.9,503.9 915.2,498.3 L919.0,493.4 Q923.2,487.9 928.2,482.9 L952.4,458.7 Q969.4,441.7 969.4,417.7 L969.4,362.6 Q969.4,355.6 970.3,348.7 L971.1,342.5 Q972.0,335.6 972.0,328.6 L972.0,-393.4 Q972.0,-400.4 972.9,-407.3 L973.7,-413.5 Q974.6,-420.4 974.6,-427.4 L974.6,-896.4"/>
+<path data-r="N62" stroke="#F08A00" d="M-1458.0,723.6 L-1458.0,601.0 Q-1458.0,594.0 -1453.1,589.1 L-1352.3,488.3 Q-1347.4,483.4 -1340.4,483.4 L-1249.0,483.4 Q-1242.0,483.4 -1242.0,476.4 L-1242.0,301.2 Q-1242.0,294.2 -1235.0,294.2 L-1068.0,294.2 Q-1061.0,294.2 -1056.1,289.3 L-971.7,204.9 Q-966.8,200.0 -966.8,193.0 L-966.8,12.2 Q-966.8,5.2 -959.8,5.2 L-881.0,5.2 Q-874.0,5.2 -867.1,6.1 L-860.9,6.9 Q-854.0,7.8 -847.0,7.8 L-783.8,7.8 Q-776.8,7.8 -769.9,8.7 L-763.7,9.5 Q-756.8,10.4 -749.8,10.4 L-686.6,10.4 Q-679.6,10.4 -672.7,11.3 L-666.5,12.1 Q-659.6,13.0 -652.6,13.0 L-422.6,13.0 Q-415.6,13.0 -410.6,17.9 L-332.3,96.2 Q-315.4,113.2 -291.4,113.2 L-157.4,113.2 Q-150.4,113.2 -143.5,112.3 L-137.3,111.5 Q-130.4,110.6 -123.4,110.6 L31.0,110.6 Q38.0,110.6 38.0,103.6 L38.0,7.0 Q38.0,0.0 45.0,0.0 L295.4,0.0 Q302.4,0.0 307.3,4.9 L402.9,100.5 Q407.8,105.4 414.8,105.4 L555.7,105.4 Q562.7,105.4 567.6,110.3 L688.9,231.6 Q693.8,236.5 693.8,243.5 L693.8,402.3 Q693.8,409.3 698.7,414.3 L773.7,489.3 Q778.7,494.2 785.7,494.2 L917.3,494.2 Q924.3,494.2 929.2,489.3 L957.6,460.8 Q974.6,443.9 974.6,419.9 L974.6,350.0 Q974.6,343.0 979.5,338.1 L1118.3,199.3 Q1123.2,194.4 1123.2,187.4 L1123.2,0.0"/>
+<path data-r="N62" class="br" stroke="#F08A00" d="M-426.4,0.0 L-426.4,70.0 Q-426.4,94.0 -409.4,110.9 L-316.1,204.2 Q-299.2,221.2 -275.2,221.2 L-137.0,221.2 Q-130.0,221.2 -130.0,214.2 L-130.0,108.0"/>
+<path data-r="N64" stroke="#1F8FE0" d="M-1639.0,-388.8 L-1639.0,-295.9 Q-1639.0,-288.9 -1634.2,-283.8 L-1538.4,-183.3 Q-1533.6,-178.2 -1533.6,-171.2 L-1533.6,-3.3 Q-1533.6,3.7 -1528.7,8.6 L-1462.9,74.3 Q-1458.0,79.3 -1458.0,86.3 L-1458.0,371.0 Q-1458.0,378.0 -1453.1,382.9 L-1352.3,483.7 Q-1347.4,488.6 -1340.4,488.6 L-1259.0,488.6 Q-1252.0,488.6 -1245.1,487.7 L-1238.9,486.9 Q-1232.0,486.0 -1225.0,486.0 L-1087.0,486.0 Q-1080.0,486.0 -1075.1,490.9 L-886.8,679.2 Q-881.9,684.1 -876.3,688.4 L-871.4,692.2 Q-865.9,696.4 -860.9,701.4 L-789.7,772.7 Q-784.7,777.6 -777.7,777.6 L-367.1,777.6 Q-360.1,777.6 -365.0,782.5 L-463.1,880.7 Q-468.1,885.6 -461.1,885.6 L-374.2,885.6 Q-367.2,885.6 -367.2,892.6 L-367.2,965.0 Q-367.2,972.0 -362.3,976.9 L-296.5,1042.7 Q-291.6,1047.6 -284.6,1047.6 L-82.6,1047.6 Q-75.6,1047.6 -70.7,1042.7 L-4.9,976.9 Q0.0,972.0 7.0,972.0 L85.6,972.0 Q92.6,972.0 99.4,973.8 L105.8,975.4 Q112.6,977.2 119.6,977.2 L247.6,977.2 Q254.6,977.2 261.5,978.1 L267.7,978.9 Q274.6,979.8 281.6,979.8 L354.8,979.8 Q361.8,979.8 361.8,986.8 L361.8,1296.0"/>
+<path data-r="N72" stroke="#B5479B" d="M-1198.8,-421.2 L-1198.8,-320.2 Q-1198.8,-313.2 -1193.9,-308.3 L-1052.5,-166.9 Q-1047.6,-162.0 -1047.6,-155.0 L-1047.6,-82.6 Q-1047.6,-75.6 -1042.7,-70.7 L-966.5,5.5 Q-961.6,10.4 -954.6,10.4 L-881.0,10.4 Q-874.0,10.4 -867.1,11.3 L-860.9,12.1 Q-854.0,13.0 -847.0,13.0 L-783.8,13.0 Q-776.8,13.0 -769.9,13.9 L-763.7,14.7 Q-756.8,15.6 -749.8,15.6 L-676.6,15.6 Q-669.6,15.6 -669.6,22.6 L-669.6,79.4 Q-669.6,86.4 -664.7,91.3 L-287.0,469.0 Q-270.0,486.0 -246.0,486.0 L-157.4,486.0 Q-150.4,486.0 -143.5,485.1 L-137.3,484.3 Q-130.4,483.4 -123.4,483.4 L-38.6,483.4 Q-31.6,483.4 -24.7,484.3 L-18.5,485.1 Q-11.6,486.0 -4.6,486.0 L69.4,486.0 Q76.4,486.0 83.3,485.1 L89.5,484.3 Q96.4,483.4 103.4,483.4 L218.7,483.4 Q225.7,483.4 230.7,478.5 L396.5,312.6 Q401.5,307.6 407.0,303.4 L411.9,299.6 Q417.5,295.3 422.4,290.4 L501.4,211.4 Q518.4,194.4 518.4,170.4 L518.4,20.0 Q518.4,13.0 525.4,13.0 L609.4,13.0 Q616.4,13.0 622.9,10.5 L629.9,7.7 Q636.4,5.2 643.4,5.2 L819.0,5.2 Q826.0,5.2 830.9,10.1 L880.7,59.9 Q885.6,64.8 892.6,64.8 L1202.6,64.8 Q1209.6,64.8 1209.6,57.8 L1209.6,-130.8 Q1209.6,-137.8 1216.6,-137.8 L1300.6,-137.8 Q1307.6,-137.8 1314.5,-138.7 L1320.7,-139.5 Q1327.6,-140.4 1334.6,-140.4 L1451.0,-140.4 Q1458.0,-140.4 1458.0,-147.4 L1458.0,-248.4"/>
+<path data-r="N73" stroke="#00877A" d="M-777.6,-507.6 L-698.7,-428.7 Q-693.8,-423.8 -693.8,-416.8 L-693.8,-339.2 Q-693.8,-332.2 -698.7,-327.3 L-847.0,-179.0 Q-864.0,-162.0 -864.0,-138.0 L-864.0,-4.4 Q-864.0,2.6 -857.0,2.6 L-783.8,2.6 Q-776.8,2.6 -769.9,3.5 L-763.7,4.3 Q-756.8,5.2 -749.8,5.2 L-686.6,5.2 Q-679.6,5.2 -672.7,6.1 L-666.5,6.9 Q-659.6,7.8 -652.6,7.8 L-420.4,7.8 Q-413.4,7.8 -408.5,12.7 L-330.2,91.0 Q-313.2,108.0 -289.2,108.0 L-157.4,108.0 Q-150.4,108.0 -143.5,107.1 L-137.3,106.3 Q-130.4,105.4 -123.4,105.4 L393.4,105.4 Q400.4,105.4 407.2,107.2 L413.6,108.8 Q420.4,110.6 427.4,110.6 L553.5,110.6 Q560.5,110.6 565.5,115.5 L683.7,233.7 Q688.6,238.7 688.6,245.7 L688.6,404.5 Q688.6,411.5 693.5,416.4 L771.6,494.5 Q776.5,499.4 783.5,499.4 L911.0,499.4 Q918.0,499.4 918.0,506.4 L918.0,965.0 Q918.0,972.0 925.0,972.0 L1051.4,972.0 Q1058.4,972.0 1063.3,976.9 L1323.5,1237.1 Q1328.4,1242.0 1328.4,1249.0 L1328.4,1343.0 Q1328.4,1350.0 1323.5,1354.9 L1248.2,1430.2 Q1231.2,1447.2 1207.2,1447.2 L1134.0,1447.2"/>
+<path data-r="N73" class="br" stroke="#00877A" d="M-416.0,0.0 L-416.0,65.6 Q-416.0,89.6 -399.0,106.6 L-311.8,193.8 Q-294.8,210.8 -270.8,210.8 L-147.4,210.8 Q-140.4,210.8 -140.4,203.8 L-140.4,108.0"/>
+<path data-r="N75" stroke="#4A5BC4" d="M-725.4,-667.8 L-559.4,-501.7 Q-554.5,-496.8 -561.5,-496.8 L-591.6,-496.8 Q-615.6,-496.8 -632.6,-479.8 L-683.7,-428.7 Q-688.6,-423.8 -688.6,-416.8 L-688.6,-351.8 Q-688.6,-344.8 -689.5,-337.9 L-690.3,-331.7 Q-691.2,-324.8 -691.2,-317.8 L-691.2,-99.6 Q-691.2,-75.6 -708.2,-58.6 L-756.7,-10.1 Q-761.6,-5.2 -754.6,-5.2 L-686.6,-5.2 Q-679.6,-5.2 -672.7,-4.3 L-666.5,-3.5 Q-659.6,-2.6 -652.6,-2.6 L-438.2,-2.6 Q-431.2,-2.6 -424.7,-0.1 L-417.7,2.7 Q-411.2,5.2 -404.2,5.2 L-341.0,5.2 Q-334.0,5.2 -327.1,6.1 L-320.9,6.9 Q-314.0,7.8 -307.0,7.8 L-152.6,7.8 Q-145.6,7.8 -145.6,14.8 L-145.6,91.0 Q-145.6,98.0 -147.4,104.8 L-149.0,111.2 Q-150.8,118.0 -150.8,125.0 L-150.8,199.0 Q-150.8,206.0 -149.0,212.8 L-147.4,219.2 Q-145.6,226.0 -145.6,233.0 L-145.6,307.0 Q-145.6,314.0 -144.7,320.9 L-143.9,327.1 Q-143.0,334.0 -143.0,341.0 L-143.0,481.6 Q-143.0,488.6 -136.0,488.6 L-28.6,488.6 Q-21.6,488.6 -21.6,495.6 L-21.6,835.4 Q-21.6,842.4 -14.6,842.4 L249.8,842.4 Q256.8,842.4 256.8,849.4 L256.8,965.0 Q256.8,972.0 249.8,972.0 L112.2,972.0 Q105.2,972.0 105.2,979.0 L105.2,1074.1 Q105.2,1081.1 100.3,1086.0 L12.6,1173.6 Q-4.3,1190.6 -28.3,1190.6 L-199.0,1190.6 Q-206.0,1190.6 -212.9,1191.5 L-219.1,1192.3 Q-226.0,1193.2 -233.0,1193.2 L-641.0,1193.2 Q-648.0,1193.2 -648.0,1200.2 L-648.0,1447.2"/>
+<path data-r="심야A21" stroke="#7A8290" d="M-972.0,-5.2 L-881.0,-5.2 Q-874.0,-5.2 -867.1,-6.1 L-860.9,-6.9 Q-854.0,-7.8 -847.0,-7.8 L-783.8,-7.8 Q-776.8,-7.8 -769.9,-8.7 L-763.7,-9.5 Q-756.8,-10.4 -749.8,-10.4 L-686.6,-10.4 Q-679.6,-10.4 -672.7,-9.5 L-666.5,-8.7 Q-659.6,-7.8 -652.6,-7.8 L-438.2,-7.8 Q-431.2,-7.8 -424.7,-5.3 L-417.7,-2.5 Q-411.2,0.0 -404.2,0.0 L-341.0,0.0 Q-334.0,0.0 -327.1,0.9 L-320.9,1.7 Q-314.0,2.6 -307.0,2.6 L-157.4,2.6 Q-150.4,2.6 -143.5,3.5 L-137.3,4.3 Q-130.4,5.2 -123.4,5.2 L26.2,5.2 Q33.2,5.2 39.4,2.0 L47.0,-2.0 Q53.2,-5.2 60.2,-5.2 L285.4,-5.2 Q292.4,-5.2 299.2,-3.4 L305.6,-1.8 Q312.4,0.0 319.4,0.0 L410.4,0.0"/>
+</g><g class="st">
+<g data-n="상계주공7단지" class="" tabindex="0" role="button" aria-label="상계주공7단지"><circle class="hit" cx="972.0" cy="-896.4" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(972.0 -896.4) rotate(0.0)"/></g>
+<g data-n="노원" class="" tabindex="0" role="button" aria-label="노원"><circle class="hit" cx="972.0" cy="-799.2" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(972.0 -799.2) rotate(0.0)"/></g>
+<g data-n="중계" class="" tabindex="0" role="button" aria-label="중계"><circle class="hit" cx="972.0" cy="-702.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(972.0 -702.0) rotate(0.0)"/></g>
+<g data-n="하계" class="" tabindex="0" role="button" aria-label="하계"><circle class="hit" cx="972.0" cy="-604.8" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(972.0 -604.8) rotate(0.0)"/></g>
+<g data-n="공릉" class="" tabindex="0" role="button" aria-label="공릉"><circle class="hit" cx="972.0" cy="-507.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(972.0 -507.6) rotate(0.0)"/></g>
+<g data-n="태릉입구" class="" tabindex="0" role="button" aria-label="태릉입구"><circle class="hit" cx="972.0" cy="-410.4" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(972.0 -410.4) rotate(0.0)"/></g>
+<g data-n="석계" class="" tabindex="0" role="button" aria-label="석계"><circle class="hit" cx="880.2" cy="-410.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(880.2 -410.4) rotate(0.0)"/></g>
+<g data-n="돌곶이" class="" tabindex="0" role="button" aria-label="돌곶이"><circle class="hit" cx="820.8" cy="-302.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(820.8 -302.4) rotate(0.0)"/></g>
+<g data-n="한예종" class="" tabindex="0" role="button" aria-label="한국예술종합학교"><circle class="hit" cx="820.8" cy="-210.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(820.8 -210.6) rotate(0.0)"/></g>
+<g data-n="외대앞" class="" tabindex="0" role="button" aria-label="외대앞"><circle class="hit" cx="820.8" cy="-118.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(820.8 -118.8) rotate(0.0)"/></g>
+<g data-n="청량리" class="" tabindex="0" role="button" aria-label="청량리"><circle class="hit" cx="820.8" cy="0.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(820.8 0.0) rotate(90.0)"/></g>
+<g data-n="제기동" class="hub" tabindex="0" role="button" aria-label="제기동"><circle class="hit" cx="723.6" cy="0.0" r="22"/><rect x="-11.7" y="-6.5" width="23.4" height="13.0" rx="6.5" transform="translate(723.6 0.0) rotate(90.0)"/></g>
+<g data-n="신설동" class="" tabindex="0" role="button" aria-label="신설동"><circle class="hit" cx="626.4" cy="0.0" r="22"/><rect x="-18.0" y="-5" width="36.0" height="10" rx="5" transform="translate(626.4 0.0) rotate(90.0)"/></g>
+<g data-n="동묘앞" class="hub" tabindex="0" role="button" aria-label="동묘앞"><circle class="hit" cx="518.4" cy="0.0" r="22"/><rect x="-19.5" y="-6.5" width="39.0" height="13.0" rx="6.5" transform="translate(518.4 0.0) rotate(90.0)"/></g>
+<g data-n="동대문" class="hub" tabindex="0" role="button" aria-label="동대문"><circle class="hit" cx="410.4" cy="0.0" r="22"/><rect x="-16.9" y="-6.5" width="33.8" height="13.0" rx="6.5" transform="translate(410.4 0.0) rotate(-90.0)"/></g>
+<g data-n="DDP" class="" tabindex="0" role="button" aria-label="DDP"><circle class="hit" cx="410.4" cy="108.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(410.4 108.0) rotate(180.0)"/></g>
+<g data-n="동대입구" class="" tabindex="0" role="button" aria-label="동대입구"><circle class="hit" cx="410.4" cy="205.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(410.4 205.2) rotate(0.0)"/></g>
+<g data-n="약수" class="" tabindex="0" role="button" aria-label="약수"><circle class="hit" cx="410.4" cy="302.4" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(410.4 302.4) rotate(-135.0)"/></g>
+<g data-n="버티고개" class="" tabindex="0" role="button" aria-label="버티고개"><circle class="hit" cx="313.2" cy="399.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(313.2 399.6) rotate(-135.0)"/></g>
+<g data-n="한강진" class="" tabindex="0" role="button" aria-label="한강진"><circle class="hit" cx="226.8" cy="486.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(226.8 486.0) rotate(-90.0)"/></g>
+<g data-n="한남오거리" class="" tabindex="0" role="button" aria-label="한남오거리"><circle class="hit" cx="264.6" cy="594.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(264.6 594.0) rotate(180.0)"/></g>
+<g data-n="신사" class="hub" tabindex="0" role="button" aria-label="신사"><circle class="hit" cx="264.6" cy="756.0" r="22"/><rect x="-11.7" y="-6.5" width="23.4" height="13.0" rx="6.5" transform="translate(264.6 756.0) rotate(180.0)"/></g>
+<g data-n="논현" class="hub" tabindex="0" role="button" aria-label="논현"><circle class="hit" cx="264.6" cy="842.4" r="22"/><rect x="-14.3" y="-6.5" width="28.6" height="13.0" rx="6.5" transform="translate(264.6 842.4) rotate(180.0)"/></g>
+<g data-n="강남" class="hub" tabindex="0" role="button" aria-label="강남"><circle class="hit" cx="264.6" cy="972.0" r="22"/><rect x="-14.3" y="-6.5" width="28.6" height="13.0" rx="6.5" transform="translate(264.6 972.0) rotate(180.0)"/></g>
+<g data-n="역삼" class="" tabindex="0" role="button" aria-label="역삼"><circle class="hit" cx="361.8" cy="972.0" r="22"/><rect x="-12.8" y="-5" width="25.6" height="10" rx="5" transform="translate(361.8 972.0) rotate(90.0)"/></g>
+<g data-n="선릉" class="" tabindex="0" role="button" aria-label="선릉"><circle class="hit" cx="459.0" cy="972.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(459.0 972.0) rotate(-90.0)"/></g>
+<g data-n="삼성" class="" tabindex="0" role="button" aria-label="삼성"><circle class="hit" cx="561.6" cy="972.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(561.6 972.0) rotate(-90.0)"/></g>
+<g data-n="종합운동장" class="" tabindex="0" role="button" aria-label="종합운동장"><circle class="hit" cx="680.4" cy="972.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(680.4 972.0) rotate(-90.0)"/></g>
+<g data-n="잠실새내" class="" tabindex="0" role="button" aria-label="잠실새내"><circle class="hit" cx="793.8" cy="972.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(793.8 972.0) rotate(-90.0)"/></g>
+<g data-n="잠실" class="" tabindex="0" role="button" aria-label="잠실"><circle class="hit" cx="918.0" cy="972.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(918.0 972.0) rotate(-90.0)"/></g>
+<g data-n="석촌" class="" tabindex="0" role="button" aria-label="석촌"><circle class="hit" cx="988.2" cy="1042.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(988.2 1042.2) rotate(0.0)"/></g>
+<g data-n="송파" class="" tabindex="0" role="button" aria-label="송파"><circle class="hit" cx="1058.4" cy="1112.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1058.4 1112.4) rotate(0.0)"/></g>
+<g data-n="가락시장" class="" tabindex="0" role="button" aria-label="가락시장"><circle class="hit" cx="1134.0" cy="1188.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(1134.0 1188.0) rotate(180.0)"/></g>
+<g data-n="문정" class="" tabindex="0" role="button" aria-label="문정"><circle class="hit" cx="1134.0" cy="1274.4" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(1134.0 1274.4) rotate(180.0)"/></g>
+<g data-n="장지" class="" tabindex="0" role="button" aria-label="장지"><circle class="hit" cx="1134.0" cy="1360.8" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(1134.0 1360.8) rotate(180.0)"/></g>
+<g data-n="복정" class="" tabindex="0" role="button" aria-label="복정"><circle class="hit" cx="1134.0" cy="1447.2" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(1134.0 1447.2) rotate(180.0)"/></g>
+<g data-n="우이동" class="" tabindex="0" role="button" aria-label="우이동"><circle class="hit" cx="270.0" cy="-961.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(270.0 -961.2) rotate(0.0)"/></g>
+<g data-n="방학사거리" class="" tabindex="0" role="button" aria-label="방학사거리"><circle class="hit" cx="356.4" cy="-874.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(356.4 -874.8) rotate(0.0)"/></g>
+<g data-n="쌍문" class="" tabindex="0" role="button" aria-label="쌍문"><circle class="hit" cx="432.0" cy="-799.2" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(432.0 -799.2) rotate(180.0)"/></g>
+<g data-n="수유" class="hub" tabindex="0" role="button" aria-label="수유"><circle class="hit" cx="432.0" cy="-712.8" r="22"/><rect x="-9.1" y="-6.5" width="18.2" height="13.0" rx="6.5" transform="translate(432.0 -712.8) rotate(180.0)"/></g>
+<g data-n="미아" class="hub" tabindex="0" role="button" aria-label="미아"><circle class="hit" cx="432.0" cy="-626.4" r="22"/><rect x="-9.1" y="-6.5" width="18.2" height="13.0" rx="6.5" transform="translate(432.0 -626.4) rotate(180.0)"/></g>
+<g data-n="미아사거리" class="hub" tabindex="0" role="button" aria-label="미아사거리"><circle class="hit" cx="432.0" cy="-540.0" r="22"/><rect x="-9.1" y="-6.5" width="18.2" height="13.0" rx="6.5" transform="translate(432.0 -540.0) rotate(180.0)"/></g>
+<g data-n="길음" class="hub" tabindex="0" role="button" aria-label="길음"><circle class="hit" cx="432.0" cy="-453.6" r="22"/><rect x="-9.1" y="-6.5" width="18.2" height="13.0" rx="6.5" transform="translate(432.0 -453.6) rotate(180.0)"/></g>
+<g data-n="미아리고개" class="hub" tabindex="0" role="button" aria-label="미아리고개"><circle class="hit" cx="432.0" cy="-367.2" r="22"/><rect x="-9.1" y="-6.5" width="18.2" height="13.0" rx="6.5" transform="translate(432.0 -367.2) rotate(180.0)"/></g>
+<g data-n="성신여대입구" class="hub" tabindex="0" role="button" aria-label="성신여대입구"><circle class="hit" cx="432.0" cy="-280.8" r="22"/><rect x="-9.1" y="-6.5" width="18.2" height="13.0" rx="6.5" transform="translate(432.0 -280.8) rotate(180.0)"/></g>
+<g data-n="보문" class="" tabindex="0" role="button" aria-label="보문"><circle class="hit" cx="513.0" cy="-113.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(513.0 -113.4) rotate(0.0)"/></g>
+<g data-n="종로5가" class="hub" tabindex="0" role="button" aria-label="종로5가"><circle class="hit" cx="302.4" cy="0.0" r="22"/><rect x="-16.9" y="-6.5" width="33.8" height="13.0" rx="6.5" transform="translate(302.4 0.0) rotate(90.0)"/></g>
+<g data-n="종로4가" class="hub" tabindex="0" role="button" aria-label="종로4가"><circle class="hit" cx="216.0" cy="0.0" r="22"/><rect x="-16.9" y="-6.5" width="33.8" height="13.0" rx="6.5" transform="translate(216.0 0.0) rotate(90.0)"/></g>
+<g data-n="종로3가" class="hub" tabindex="0" role="button" aria-label="종로3가"><circle class="hit" cx="129.6" cy="0.0" r="22"/><rect x="-16.9" y="-6.5" width="33.8" height="13.0" rx="6.5" transform="translate(129.6 0.0) rotate(90.0)"/></g>
+<g data-n="종로2가" class="hub" tabindex="0" role="button" aria-label="종로2가"><circle class="hit" cx="43.2" cy="0.0" r="22"/><rect x="-16.9" y="-6.5" width="33.8" height="13.0" rx="6.5" transform="translate(43.2 0.0) rotate(90.0)"/></g>
+<g data-n="을지로입구" class="hub" tabindex="0" role="button" aria-label="을지로입구"><circle class="hit" cx="43.2" cy="108.0" r="22"/><rect x="-11.7" y="-6.5" width="23.4" height="13.0" rx="6.5" transform="translate(43.2 108.0) rotate(180.0)"/></g>
+<g data-n="숭례문" class="hub" tabindex="0" role="button" aria-label="숭례문"><circle class="hit" cx="-140.4" cy="216.0" r="22"/><rect x="-16.9" y="-6.5" width="33.8" height="13.0" rx="6.5" transform="translate(-140.4 216.0) rotate(180.0)"/></g>
+<g data-n="서울역" class="hub" tabindex="0" role="button" aria-label="서울역"><circle class="hit" cx="-140.4" cy="324.0" r="22"/><rect x="-11.7" y="-6.5" width="23.4" height="13.0" rx="6.5" transform="translate(-140.4 324.0) rotate(180.0)"/></g>
+<g data-n="숙대입구" class="hub" tabindex="0" role="button" aria-label="숙대입구"><circle class="hit" cx="-140.4" cy="405.0" r="22"/><rect x="-9.1" y="-6.5" width="18.2" height="13.0" rx="6.5" transform="translate(-140.4 405.0) rotate(180.0)"/></g>
+<g data-n="삼각지" class="" tabindex="0" role="button" aria-label="삼각지"><circle class="hit" cx="-140.4" cy="486.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-140.4 486.0) rotate(90.0)"/></g>
+<g data-n="신용산" class="hub" tabindex="0" role="button" aria-label="신용산"><circle class="hit" cx="-140.4" cy="572.4" r="22"/><rect x="-6.5" y="-6.5" width="13.0" height="13.0" rx="6.5" transform="translate(-140.4 572.4) rotate(0.0)"/></g>
+<g data-n="노들섬" class="" tabindex="0" role="button" aria-label="노들섬"><circle class="hit" cx="-140.4" cy="680.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-140.4 680.4) rotate(0.0)"/></g>
+<g data-n="노들" class="hub" tabindex="0" role="button" aria-label="노들"><circle class="hit" cx="-237.6" cy="777.6" r="22"/><rect x="-6.5" y="-6.5" width="13.0" height="13.0" rx="6.5" transform="translate(-237.6 777.6) rotate(0.0)"/></g>
+<g data-n="노량진" class="" tabindex="0" role="button" aria-label="노량진"><circle class="hit" cx="-356.4" cy="777.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-356.4 777.6) rotate(-135.0)"/></g>
+<g data-n="장승배기" class="" tabindex="0" role="button" aria-label="장승배기"><circle class="hit" cx="-464.4" cy="885.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-464.4 885.6) rotate(-135.0)"/></g>
+<g data-n="신대방삼거리" class="" tabindex="0" role="button" aria-label="신대방삼거리"><circle class="hit" cx="-550.8" cy="972.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-550.8 972.0) rotate(0.0)"/></g>
+<g data-n="당곡" class="" tabindex="0" role="button" aria-label="당곡"><circle class="hit" cx="-648.0" cy="1069.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-648.0 1069.2) rotate(0.0)"/></g>
+<g data-n="신림" class="" tabindex="0" role="button" aria-label="신림"><circle class="hit" cx="-648.0" cy="1188.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(-648.0 1188.0) rotate(90.0)"/></g>
+<g data-n="봉천" class="" tabindex="0" role="button" aria-label="봉천"><circle class="hit" cx="-540.0" cy="1188.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(-540.0 1188.0) rotate(90.0)"/></g>
+<g data-n="서울대입구" class="" tabindex="0" role="button" aria-label="서울대입구"><circle class="hit" cx="-432.0" cy="1188.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(-432.0 1188.0) rotate(90.0)"/></g>
+<g data-n="낙성대" class="" tabindex="0" role="button" aria-label="낙성대"><circle class="hit" cx="-324.0" cy="1188.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(-324.0 1188.0) rotate(90.0)"/></g>
+<g data-n="사당" class="" tabindex="0" role="button" aria-label="사당"><circle class="hit" cx="-216.0" cy="1188.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(-216.0 1188.0) rotate(90.0)"/></g>
+<g data-n="남태령" class="" tabindex="0" role="button" aria-label="남태령"><circle class="hit" cx="-216.0" cy="1285.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-216.0 1285.2) rotate(0.0)"/></g>
+<g data-n="도봉산" class="" tabindex="0" role="button" aria-label="도봉산"><circle class="hit" cx="518.4" cy="-1058.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(518.4 -1058.4) rotate(0.0)"/></g>
+<g data-n="도봉" class="" tabindex="0" role="button" aria-label="도봉"><circle class="hit" cx="518.4" cy="-972.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(518.4 -972.0) rotate(0.0)"/></g>
+<g data-n="방학" class="" tabindex="0" role="button" aria-label="방학"><circle class="hit" cx="518.4" cy="-885.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(518.4 -885.6) rotate(0.0)"/></g>
+<g data-n="한성대입구" class="hub" tabindex="0" role="button" aria-label="한성대입구"><circle class="hit" cx="356.4" cy="-205.2" r="22"/><rect x="-9.1" y="-6.5" width="18.2" height="13.0" rx="6.5" transform="translate(356.4 -205.2) rotate(-135.0)"/></g>
+<g data-n="혜화" class="hub" tabindex="0" role="button" aria-label="혜화"><circle class="hit" cx="280.8" cy="-129.6" r="22"/><rect x="-9.1" y="-6.5" width="18.2" height="13.0" rx="6.5" transform="translate(280.8 -129.6) rotate(-135.0)"/></g>
+<g data-n="이화동" class="" tabindex="0" role="button" aria-label="이화동"><circle class="hit" cx="334.8" cy="-75.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(334.8 -75.6) rotate(135.0)"/></g>
+<g data-n="충무로" class="" tabindex="0" role="button" aria-label="충무로"><circle class="hit" cx="248.4" cy="270.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(248.4 270.0) rotate(0.0)"/></g>
+<g data-n="명동" class="" tabindex="0" role="button" aria-label="명동"><circle class="hit" cx="97.2" cy="270.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(97.2 270.0) rotate(0.0)"/></g>
+<g data-n="회현" class="" tabindex="0" role="button" aria-label="회현"><circle class="hit" cx="-21.6" cy="270.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-21.6 270.0) rotate(0.0)"/></g>
+<g data-n="공덕" class="" tabindex="0" role="button" aria-label="공덕"><circle class="hit" cx="-432.0" cy="324.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-432.0 324.0) rotate(0.0)"/></g>
+<g data-n="마포" class="" tabindex="0" role="button" aria-label="마포"><circle class="hit" cx="-518.4" cy="410.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-518.4 410.4) rotate(0.0)"/></g>
+<g data-n="여의도" class="" tabindex="0" role="button" aria-label="여의도환승센터"><circle class="hit" cx="-669.6" cy="561.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-669.6 561.6) rotate(0.0)"/></g>
+<g data-n="영등포" class="" tabindex="0" role="button" aria-label="영등포"><circle class="hit" cx="-788.4" cy="777.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-788.4 777.6) rotate(-135.0)"/></g>
+<g data-n="신도림" class="" tabindex="0" role="button" aria-label="신도림"><circle class="hit" cx="-939.6" cy="928.8" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-939.6 928.8) rotate(-135.0)"/></g>
+<g data-n="구로" class="" tabindex="0" role="button" aria-label="구로"><circle class="hit" cx="-1090.8" cy="928.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1090.8 928.8) rotate(0.0)"/></g>
+<g data-n="고척돔" class="" tabindex="0" role="button" aria-label="고척스카이돔"><circle class="hit" cx="-1220.4" cy="928.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1220.4 928.8) rotate(0.0)"/></g>
+<g data-n="개봉" class="" tabindex="0" role="button" aria-label="개봉"><circle class="hit" cx="-1350.0" cy="928.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1350.0 928.8) rotate(0.0)"/></g>
+<g data-n="오류동" class="" tabindex="0" role="button" aria-label="오류동"><circle class="hit" cx="-1447.2" cy="1026.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1447.2 1026.0) rotate(0.0)"/></g>
+<g data-n="온수" class="" tabindex="0" role="button" aria-label="온수"><circle class="hit" cx="-1544.4" cy="1123.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1544.4 1123.2) rotate(0.0)"/></g>
+<g data-n="시청" class="hub" tabindex="0" role="button" aria-label="시청"><circle class="hit" cx="-140.4" cy="108.0" r="22"/><rect x="-16.9" y="-6.5" width="33.8" height="13.0" rx="6.5" transform="translate(-140.4 108.0) rotate(180.0)"/></g>
+<g data-n="광화문" class="hub" tabindex="0" role="button" aria-label="광화문"><circle class="hit" cx="-140.4" cy="0.0" r="22"/><rect x="-14.3" y="-6.5" width="28.6" height="13.0" rx="6.5" transform="translate(-140.4 0.0) rotate(90.0)"/></g>
+<g data-n="개화" class="" tabindex="0" role="button" aria-label="개화"><circle class="hit" cx="-1641.6" cy="-388.8" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-1641.6 -388.8) rotate(0.0)"/></g>
+<g data-n="개화산" class="" tabindex="0" role="button" aria-label="개화산"><circle class="hit" cx="-1641.6" cy="-291.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-1641.6 -291.6) rotate(0.0)"/></g>
+<g data-n="공항시장" class="" tabindex="0" role="button" aria-label="공항시장"><circle class="hit" cx="-1641.6" cy="-199.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1641.6 -199.8) rotate(0.0)"/></g>
+<g data-n="송정" class="" tabindex="0" role="button" aria-label="송정"><circle class="hit" cx="-1641.6" cy="-108.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1641.6 -108.0) rotate(0.0)"/></g>
+<g data-n="마곡" class="" tabindex="0" role="button" aria-label="마곡"><circle class="hit" cx="-1533.6" cy="0.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-1533.6 0.0) rotate(135.0)"/></g>
+<g data-n="발산" class="" tabindex="0" role="button" aria-label="발산"><circle class="hit" cx="-1458.0" cy="75.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-1458.0 75.6) rotate(135.0)"/></g>
+<g data-n="등촌" class="" tabindex="0" role="button" aria-label="등촌"><circle class="hit" cx="-1242.0" cy="291.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-1242.0 291.6) rotate(90.0)"/></g>
+<g data-n="염창" class="" tabindex="0" role="button" aria-label="염창"><circle class="hit" cx="-1155.6" cy="291.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-1155.6 291.6) rotate(90.0)"/></g>
+<g data-n="선유도" class="" tabindex="0" role="button" aria-label="선유도공원입구"><circle class="hit" cx="-1058.4" cy="291.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-1058.4 291.6) rotate(90.0)"/></g>
+<g data-n="당산" class="" tabindex="0" role="button" aria-label="당산"><circle class="hit" cx="-972.0" cy="378.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-972.0 378.0) rotate(0.0)"/></g>
+<g data-n="합정" class="" tabindex="0" role="button" aria-label="합정"><circle class="hit" cx="-972.0" cy="0.0" r="22"/><rect x="-15.4" y="-5" width="30.8" height="10" rx="5" transform="translate(-972.0 0.0) rotate(90.0)"/></g>
+<g data-n="홍대입구" class="hub" tabindex="0" role="button" aria-label="홍대입구"><circle class="hit" cx="-864.0" cy="0.0" r="22"/><rect x="-19.5" y="-6.5" width="39.0" height="13.0" rx="6.5" transform="translate(-864.0 0.0) rotate(90.0)"/></g>
+<g data-n="동교동" class="hub" tabindex="0" role="button" aria-label="동교동삼거리"><circle class="hit" cx="-766.8" cy="0.0" r="22"/><rect x="-22.1" y="-6.5" width="44.2" height="13.0" rx="6.5" transform="translate(-766.8 0.0) rotate(90.0)"/></g>
+<g data-n="신촌" class="hub" tabindex="0" role="button" aria-label="신촌"><circle class="hit" cx="-669.6" cy="0.0" r="22"/><rect x="-22.1" y="-6.5" width="44.2" height="13.0" rx="6.5" transform="translate(-669.6 0.0) rotate(90.0)"/></g>
+<g data-n="이대" class="hub" tabindex="0" role="button" aria-label="이대"><circle class="hit" cx="-583.2" cy="0.0" r="22"/><rect x="-19.5" y="-6.5" width="39.0" height="13.0" rx="6.5" transform="translate(-583.2 0.0) rotate(90.0)"/></g>
+<g data-n="아현" class="hub" tabindex="0" role="button" aria-label="아현"><circle class="hit" cx="-502.2" cy="0.0" r="22"/><rect x="-19.5" y="-6.5" width="39.0" height="13.0" rx="6.5" transform="translate(-502.2 0.0) rotate(90.0)"/></g>
+<g data-n="충정로" class="hub" tabindex="0" role="button" aria-label="충정로"><circle class="hit" cx="-421.2" cy="0.0" r="22"/><rect x="-19.5" y="-6.5" width="39.0" height="13.0" rx="6.5" transform="translate(-421.2 0.0) rotate(90.0)"/></g>
+<g data-n="서대문" class="" tabindex="0" role="button" aria-label="서대문"><circle class="hit" cx="-324.0" cy="0.0" r="22"/><rect x="-12.8" y="-5" width="25.6" height="10" rx="5" transform="translate(-324.0 0.0) rotate(90.0)"/></g>
+<g data-n="경희궁" class="hub" tabindex="0" role="button" aria-label="경희궁"><circle class="hit" cx="-232.2" cy="0.0" r="22"/><rect x="-14.3" y="-6.5" width="28.6" height="13.0" rx="6.5" transform="translate(-232.2 0.0) rotate(90.0)"/></g>
+<g data-n="종각" class="hub" tabindex="0" role="button" aria-label="종각"><circle class="hit" cx="-48.6" cy="0.0" r="22"/><rect x="-11.7" y="-6.5" width="23.4" height="13.0" rx="6.5" transform="translate(-48.6 0.0) rotate(90.0)"/></g>
+<g data-n="중랑" class="" tabindex="0" role="button" aria-label="중랑"><circle class="hit" cx="1090.8" cy="-140.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1090.8 -140.4) rotate(0.0)"/></g>
+<g data-n="상봉" class="" tabindex="0" role="button" aria-label="상봉"><circle class="hit" cx="1209.6" cy="-140.4" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(1209.6 -140.4) rotate(90.0)"/></g>
+<g data-n="망우" class="" tabindex="0" role="button" aria-label="망우"><circle class="hit" cx="1317.6" cy="-140.4" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(1317.6 -140.4) rotate(90.0)"/></g>
+<g data-n="신내" class="" tabindex="0" role="button" aria-label="신내"><circle class="hit" cx="1458.0" cy="-248.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1458.0 -248.4) rotate(0.0)"/></g>
+<g data-n="강동공영차고지" class="" tabindex="0" role="button" aria-label="강동공영차고지"><circle class="hit" cx="1620.0" cy="486.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(1620.0 486.0) rotate(-90.0)"/></g>
+<g data-n="상일동" class="" tabindex="0" role="button" aria-label="상일동"><circle class="hit" cx="1512.0" cy="486.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(1512.0 486.0) rotate(-90.0)"/></g>
+<g data-n="고덕" class="" tabindex="0" role="button" aria-label="고덕"><circle class="hit" cx="1393.2" cy="486.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(1393.2 486.0) rotate(-90.0)"/></g>
+<g data-n="명일" class="" tabindex="0" role="button" aria-label="명일"><circle class="hit" cx="1393.2" cy="583.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1393.2 583.2) rotate(0.0)"/></g>
+<g data-n="굽은다리" class="" tabindex="0" role="button" aria-label="굽은다리"><circle class="hit" cx="1393.2" cy="669.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1393.2 669.6) rotate(0.0)"/></g>
+<g data-n="길동" class="" tabindex="0" role="button" aria-label="길동"><circle class="hit" cx="1317.6" cy="745.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1317.6 745.2) rotate(0.0)"/></g>
+<g data-n="강동" class="" tabindex="0" role="button" aria-label="강동"><circle class="hit" cx="1236.6" cy="745.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1236.6 745.2) rotate(0.0)"/></g>
+<g data-n="천호" class="" tabindex="0" role="button" aria-label="천호"><circle class="hit" cx="1144.8" cy="745.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1144.8 745.2) rotate(0.0)"/></g>
+<g data-n="광나루" class="" tabindex="0" role="button" aria-label="광나루"><circle class="hit" cx="1058.4" cy="529.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1058.4 529.2) rotate(0.0)"/></g>
+<g data-n="아차산" class="" tabindex="0" role="button" aria-label="아차산"><circle class="hit" cx="1036.8" cy="410.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1036.8 410.4) rotate(0.0)"/></g>
+<g data-n="군자" class="" tabindex="0" role="button" aria-label="군자"><circle class="hit" cx="972.0" cy="345.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(972.0 345.6) rotate(0.0)"/></g>
+<g data-n="장한평" class="" tabindex="0" role="button" aria-label="장한평"><circle class="hit" cx="885.6" cy="259.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(885.6 259.2) rotate(0.0)"/></g>
+<g data-n="답십리" class="" tabindex="0" role="button" aria-label="답십리"><circle class="hit" cx="799.2" cy="172.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(799.2 172.8) rotate(0.0)"/></g>
+<g data-n="용두" class="" tabindex="0" role="button" aria-label="용두"><circle class="hit" cx="712.8" cy="86.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(712.8 86.4) rotate(0.0)"/></g>
+<g data-n="을지로4가" class="" tabindex="0" role="button" aria-label="을지로4가"><circle class="hit" cx="307.8" cy="108.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(307.8 108.0) rotate(-90.0)"/></g>
+<g data-n="을지로3가" class="" tabindex="0" role="button" aria-label="을지로3가"><circle class="hit" cx="210.6" cy="108.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(210.6 108.0) rotate(-90.0)"/></g>
+<g data-n="암사" class="" tabindex="0" role="button" aria-label="암사"><circle class="hit" cx="1220.4" cy="615.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1220.4 615.6) rotate(0.0)"/></g>
+<g data-n="강동구청" class="" tabindex="0" role="button" aria-label="강동구청"><circle class="hit" cx="1069.2" cy="820.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1069.2 820.8) rotate(0.0)"/></g>
+<g data-n="몽촌토성" class="" tabindex="0" role="button" aria-label="몽촌토성"><circle class="hit" cx="993.6" cy="896.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(993.6 896.4) rotate(0.0)"/></g>
+<g data-n="이태원" class="" tabindex="0" role="button" aria-label="이태원"><circle class="hit" cx="86.4" cy="486.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(86.4 486.0) rotate(-90.0)"/></g>
+<g data-n="아리랑고개" class="" tabindex="0" role="button" aria-label="아리랑고개"><circle class="hit" cx="356.4" cy="-356.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(356.4 -356.4) rotate(0.0)"/></g>
+<g data-n="정릉" class="" tabindex="0" role="button" aria-label="정릉"><circle class="hit" cx="280.8" cy="-432.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(280.8 -432.0) rotate(0.0)"/></g>
+<g data-n="국민대" class="" tabindex="0" role="button" aria-label="국민대"><circle class="hit" cx="183.6" cy="-529.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(183.6 -529.2) rotate(0.0)"/></g>
+<g data-n="진관공영차고지" class="" tabindex="0" role="button" aria-label="진관공영차고지"><circle class="hit" cx="-723.6" cy="-669.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-723.6 -669.6) rotate(135.0)"/></g>
+<g data-n="구파발" class="" tabindex="0" role="button" aria-label="구파발"><circle class="hit" cx="-637.2" cy="-583.2" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-637.2 -583.2) rotate(135.0)"/></g>
+<g data-n="연신내" class="" tabindex="0" role="button" aria-label="연신내"><circle class="hit" cx="-550.8" cy="-496.8" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-550.8 -496.8) rotate(135.0)"/></g>
+<g data-n="불광" class="" tabindex="0" role="button" aria-label="불광"><circle class="hit" cx="-475.2" cy="-421.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-475.2 -421.2) rotate(0.0)"/></g>
+<g data-n="녹번" class="" tabindex="0" role="button" aria-label="녹번"><circle class="hit" cx="-399.6" cy="-345.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-399.6 -345.6) rotate(0.0)"/></g>
+<g data-n="홍제" class="hub" tabindex="0" role="button" aria-label="홍제"><circle class="hit" cx="-324.0" cy="-270.0" r="22"/><rect x="-6.5" y="-6.5" width="13.0" height="13.0" rx="6.5" transform="translate(-324.0 -270.0) rotate(0.0)"/></g>
+<g data-n="무악재" class="" tabindex="0" role="button" aria-label="무악재"><circle class="hit" cx="-324.0" cy="-183.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-324.0 -183.6) rotate(0.0)"/></g>
+<g data-n="독립문" class="hub" tabindex="0" role="button" aria-label="독립문"><circle class="hit" cx="-324.0" cy="-97.2" r="22"/><rect x="-6.5" y="-6.5" width="13.0" height="13.0" rx="6.5" transform="translate(-324.0 -97.2) rotate(0.0)"/></g>
+<g data-n="명동성당" class="" tabindex="0" role="button" aria-label="명동성당"><circle class="hit" cx="156.6" cy="189.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(156.6 189.0) rotate(0.0)"/></g>
+<g data-n="뱅뱅사거리" class="" tabindex="0" role="button" aria-label="뱅뱅사거리"><circle class="hit" cx="264.6" cy="1063.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(264.6 1063.8) rotate(0.0)"/></g>
+<g data-n="양재" class="" tabindex="0" role="button" aria-label="양재"><circle class="hit" cx="264.6" cy="1161.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(264.6 1161.0) rotate(0.0)"/></g>
+<g data-n="매봉" class="" tabindex="0" role="button" aria-label="매봉"><circle class="hit" cx="324.0" cy="1161.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(324.0 1161.0) rotate(0.0)"/></g>
+<g data-n="도곡" class="" tabindex="0" role="button" aria-label="도곡"><circle class="hit" cx="475.2" cy="1161.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(475.2 1161.0) rotate(0.0)"/></g>
+<g data-n="대치" class="" tabindex="0" role="button" aria-label="대치"><circle class="hit" cx="626.4" cy="1161.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(626.4 1161.0) rotate(0.0)"/></g>
+<g data-n="대모산입구" class="" tabindex="0" role="button" aria-label="대모산입구"><circle class="hit" cx="712.8" cy="1247.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(712.8 1247.4) rotate(0.0)"/></g>
+<g data-n="일원" class="" tabindex="0" role="button" aria-label="일원"><circle class="hit" cx="820.8" cy="1247.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(820.8 1247.4) rotate(0.0)"/></g>
+<g data-n="수서" class="" tabindex="0" role="button" aria-label="수서"><circle class="hit" cx="939.6" cy="1247.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(939.6 1247.4) rotate(0.0)"/></g>
+<g data-n="시흥동" class="" tabindex="0" role="button" aria-label="시흥동 종점"><circle class="hit" cx="-939.6" cy="1468.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-939.6 1468.8) rotate(0.0)"/></g>
+<g data-n="시흥사거리" class="" tabindex="0" role="button" aria-label="시흥사거리"><circle class="hit" cx="-939.6" cy="1382.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-939.6 1382.4) rotate(0.0)"/></g>
+<g data-n="금천구청" class="" tabindex="0" role="button" aria-label="금천구청"><circle class="hit" cx="-939.6" cy="1296.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-939.6 1296.0) rotate(0.0)"/></g>
+<g data-n="구로디지털단지" class="" tabindex="0" role="button" aria-label="구로디지털단지"><circle class="hit" cx="-939.6" cy="1101.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-939.6 1101.6) rotate(0.0)"/></g>
+<g data-n="대림" class="" tabindex="0" role="button" aria-label="대림"><circle class="hit" cx="-939.6" cy="1015.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-939.6 1015.2) rotate(0.0)"/></g>
+<g data-n="영등포시장" class="" tabindex="0" role="button" aria-label="영등포시장"><circle class="hit" cx="-874.8" cy="691.2" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-874.8 691.2) rotate(-45.0)"/></g>
+<g data-n="경복궁" class="" tabindex="0" role="button" aria-label="경복궁"><circle class="hit" cx="-64.8" cy="-75.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-64.8 -75.6) rotate(0.0)"/></g>
+<g data-n="안국" class="" tabindex="0" role="button" aria-label="안국"><circle class="hit" cx="43.2" cy="-75.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(43.2 -75.6) rotate(0.0)"/></g>
+<g data-n="창덕궁" class="" tabindex="0" role="button" aria-label="창덕궁"><circle class="hit" cx="151.2" cy="-75.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(151.2 -75.6) rotate(0.0)"/></g>
+<g data-n="안암오거리" class="" tabindex="0" role="button" aria-label="안암오거리"><circle class="hit" cx="626.4" cy="-86.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(626.4 -86.4) rotate(0.0)"/></g>
+<g data-n="고려대" class="" tabindex="0" role="button" aria-label="고려대"><circle class="hit" cx="626.4" cy="-167.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(626.4 -167.4) rotate(0.0)"/></g>
+<g data-n="종암" class="" tabindex="0" role="button" aria-label="종암경찰서"><circle class="hit" cx="626.4" cy="-248.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(626.4 -248.4) rotate(0.0)"/></g>
+<g data-n="월곡" class="" tabindex="0" role="button" aria-label="월곡"><circle class="hit" cx="680.4" cy="-302.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(680.4 -302.4) rotate(0.0)"/></g>
+<g data-n="상월곡" class="" tabindex="0" role="button" aria-label="상월곡"><circle class="hit" cx="750.6" cy="-302.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(750.6 -302.4) rotate(0.0)"/></g>
+<g data-n="북서울꿈의숲" class="" tabindex="0" role="button" aria-label="북서울꿈의숲"><circle class="hit" cx="756.0" cy="-442.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(756.0 -442.8) rotate(0.0)"/></g>
+<g data-n="인덕대" class="" tabindex="0" role="button" aria-label="인덕대"><circle class="hit" cx="756.0" cy="-540.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(756.0 -540.0) rotate(0.0)"/></g>
+<g data-n="양천공영차고지" class="" tabindex="0" role="button" aria-label="양천공영차고지"><circle class="hit" cx="-1458.0" cy="723.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1458.0 723.6) rotate(0.0)"/></g>
+<g data-n="서부트럭터미널" class="" tabindex="0" role="button" aria-label="서부트럭터미널"><circle class="hit" cx="-1458.0" cy="820.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1458.0 820.8) rotate(0.0)"/></g>
+<g data-n="디지털단지오거리" class="" tabindex="0" role="button" aria-label="디지털단지오거리"><circle class="hit" cx="-1134.0" cy="1144.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1134.0 1144.8) rotate(0.0)"/></g>
+<g data-n="서울고" class="" tabindex="0" role="button" aria-label="서울고등학교"><circle class="hit" cx="-43.2" cy="1188.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-43.2 1188.0) rotate(90.0)"/></g>
+<g data-n="남부터미널" class="" tabindex="0" role="button" aria-label="남부터미널"><circle class="hit" cx="102.6" cy="1080.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(102.6 1080.0) rotate(0.0)"/></g>
+<g data-n="교대" class="" tabindex="0" role="button" aria-label="교대"><circle class="hit" cx="102.6" cy="972.0" r="22"/><rect x="-10.2" y="-5" width="20.4" height="10" rx="5" transform="translate(102.6 972.0) rotate(90.0)"/></g>
+<g data-n="봉은사" class="" tabindex="0" role="button" aria-label="봉은사"><circle class="hit" cx="561.6" cy="853.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(561.6 853.2) rotate(0.0)"/></g>
+<g data-n="청담" class="" tabindex="0" role="button" aria-label="청담"><circle class="hit" cx="637.2" cy="777.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(637.2 777.6) rotate(0.0)"/></g>
+<g data-n="건대입구" class="" tabindex="0" role="button" aria-label="건대입구"><circle class="hit" cx="918.0" cy="496.8" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(918.0 496.8) rotate(90.0)"/></g>
+<g data-n="어린이대공원" class="" tabindex="0" role="button" aria-label="어린이대공원"><circle class="hit" cx="972.0" cy="426.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(972.0 426.6) rotate(0.0)"/></g>
+<g data-n="중화" class="" tabindex="0" role="button" aria-label="중화"><circle class="hit" cx="972.0" cy="-226.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(972.0 -226.8) rotate(0.0)"/></g>
+<g data-n="먹골" class="" tabindex="0" role="button" aria-label="먹골"><circle class="hit" cx="972.0" cy="-313.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(972.0 -313.2) rotate(0.0)"/></g>
+<g data-n="신월시영" class="" tabindex="0" role="button" aria-label="신월시영아파트"><circle class="hit" cx="-1458.0" cy="594.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1458.0 594.0) rotate(0.0)"/></g>
+<g data-n="신정" class="" tabindex="0" role="button" aria-label="신정"><circle class="hit" cx="-1350.0" cy="486.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-1350.0 486.0) rotate(90.0)"/></g>
+<g data-n="목동" class="" tabindex="0" role="button" aria-label="목동"><circle class="hit" cx="-1242.0" cy="486.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-1242.0 486.0) rotate(90.0)"/></g>
+<g data-n="신당" class="" tabindex="0" role="button" aria-label="신당"><circle class="hit" cx="561.6" cy="108.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(561.6 108.0) rotate(90.0)"/></g>
+<g data-n="상왕십리" class="" tabindex="0" role="button" aria-label="상왕십리"><circle class="hit" cx="626.4" cy="172.8" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(626.4 172.8) rotate(135.0)"/></g>
+<g data-n="왕십리" class="" tabindex="0" role="button" aria-label="왕십리"><circle class="hit" cx="691.2" cy="237.6" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(691.2 237.6) rotate(180.0)"/></g>
+<g data-n="한양대" class="" tabindex="0" role="button" aria-label="한양대"><circle class="hit" cx="691.2" cy="324.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(691.2 324.0) rotate(180.0)"/></g>
+<g data-n="뚝섬" class="" tabindex="0" role="button" aria-label="뚝섬"><circle class="hit" cx="691.2" cy="410.4" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(691.2 410.4) rotate(180.0)"/></g>
+<g data-n="성수" class="" tabindex="0" role="button" aria-label="성수"><circle class="hit" cx="777.6" cy="496.8" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(777.6 496.8) rotate(90.0)"/></g>
+<g data-n="중곡" class="" tabindex="0" role="button" aria-label="중곡"><circle class="hit" cx="1047.6" cy="270.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1047.6 270.0) rotate(0.0)"/></g>
+<g data-n="용마산" class="" tabindex="0" role="button" aria-label="용마산"><circle class="hit" cx="1123.2" cy="194.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1123.2 194.4) rotate(0.0)"/></g>
+<g data-n="면목동" class="" tabindex="0" role="button" aria-label="면목동 종점"><circle class="hit" cx="1123.2" cy="0.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1123.2 0.0) rotate(0.0)"/></g>
+<g data-n="신방화" class="" tabindex="0" role="button" aria-label="신방화"><circle class="hit" cx="-1533.6" cy="-178.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1533.6 -178.2) rotate(0.0)"/></g>
+<g data-n="마곡나루" class="" tabindex="0" role="button" aria-label="마곡나루"><circle class="hit" cx="-1533.6" cy="-91.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1533.6 -91.8) rotate(0.0)"/></g>
+<g data-n="우장산" class="" tabindex="0" role="button" aria-label="우장산"><circle class="hit" cx="-1458.0" cy="183.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1458.0 183.6) rotate(0.0)"/></g>
+<g data-n="화곡" class="" tabindex="0" role="button" aria-label="화곡"><circle class="hit" cx="-1458.0" cy="280.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1458.0 280.8) rotate(0.0)"/></g>
+<g data-n="까치산" class="" tabindex="0" role="button" aria-label="까치산"><circle class="hit" cx="-1458.0" cy="378.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1458.0 378.0) rotate(0.0)"/></g>
+<g data-n="오목교" class="" tabindex="0" role="button" aria-label="오목교"><circle class="hit" cx="-1080.0" cy="486.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1080.0 486.0) rotate(0.0)"/></g>
+<g data-n="신길" class="" tabindex="0" role="button" aria-label="신길"><circle class="hit" cx="-648.0" cy="777.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-648.0 777.6) rotate(0.0)"/></g>
+<g data-n="대방" class="" tabindex="0" role="button" aria-label="대방"><circle class="hit" cx="-507.6" cy="777.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-507.6 777.6) rotate(0.0)"/></g>
+<g data-n="상도" class="" tabindex="0" role="button" aria-label="상도"><circle class="hit" cx="-367.2" cy="885.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-367.2 885.6) rotate(0.0)"/></g>
+<g data-n="숭실대입구" class="" tabindex="0" role="button" aria-label="숭실대입구"><circle class="hit" cx="-367.2" cy="972.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-367.2 972.0) rotate(0.0)"/></g>
+<g data-n="남성" class="" tabindex="0" role="button" aria-label="남성"><circle class="hit" cx="-291.6" cy="1047.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-291.6 1047.6) rotate(0.0)"/></g>
+<g data-n="이수" class="" tabindex="0" role="button" aria-label="이수"><circle class="hit" cx="-183.6" cy="1047.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-183.6 1047.6) rotate(0.0)"/></g>
+<g data-n="내방" class="" tabindex="0" role="button" aria-label="내방"><circle class="hit" cx="-75.6" cy="1047.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-75.6 1047.6) rotate(0.0)"/></g>
+<g data-n="서초" class="" tabindex="0" role="button" aria-label="서초"><circle class="hit" cx="0.0" cy="972.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(0.0 972.0) rotate(0.0)"/></g>
+<g data-n="강남세브란스" class="" tabindex="0" role="button" aria-label="강남세브란스병원"><circle class="hit" cx="361.8" cy="1074.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(361.8 1074.6) rotate(0.0)"/></g>
+<g data-n="구룡사" class="" tabindex="0" role="button" aria-label="염곡동·구룡사"><circle class="hit" cx="361.8" cy="1296.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(361.8 1296.0) rotate(0.0)"/></g>
+<g data-n="은평공영차고지" class="" tabindex="0" role="button" aria-label="은평공영차고지"><circle class="hit" cx="-1198.8" cy="-421.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1198.8 -421.2) rotate(0.0)"/></g>
+<g data-n="상암DMC" class="" tabindex="0" role="button" aria-label="상암 DMC"><circle class="hit" cx="-1198.8" cy="-313.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1198.8 -313.2) rotate(0.0)"/></g>
+<g data-n="월드컵경기장" class="" tabindex="0" role="button" aria-label="월드컵경기장"><circle class="hit" cx="-1123.2" cy="-237.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1123.2 -237.6) rotate(0.0)"/></g>
+<g data-n="마포구청" class="" tabindex="0" role="button" aria-label="마포구청"><circle class="hit" cx="-1047.6" cy="-162.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1047.6 -162.0) rotate(0.0)"/></g>
+<g data-n="망원시장" class="" tabindex="0" role="button" aria-label="망원시장"><circle class="hit" cx="-1047.6" cy="-75.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-1047.6 -75.6) rotate(0.0)"/></g>
+<g data-n="서강대" class="" tabindex="0" role="button" aria-label="서강대"><circle class="hit" cx="-669.6" cy="86.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-669.6 86.4) rotate(0.0)"/></g>
+<g data-n="대흥" class="" tabindex="0" role="button" aria-label="대흥"><circle class="hit" cx="-577.8" cy="178.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-577.8 178.2) rotate(0.0)"/></g>
+<g data-n="효창공원앞" class="" tabindex="0" role="button" aria-label="효창공원앞"><circle class="hit" cx="-345.6" cy="410.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-345.6 410.4) rotate(0.0)"/></g>
+<g data-n="녹사평" class="" tabindex="0" role="button" aria-label="녹사평"><circle class="hit" cx="-21.6" cy="486.0" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-21.6 486.0) rotate(90.0)"/></g>
+<g data-n="청구" class="" tabindex="0" role="button" aria-label="청구"><circle class="hit" cx="469.8" cy="243.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(469.8 243.0) rotate(0.0)"/></g>
+<g data-n="서울시립대" class="" tabindex="0" role="button" aria-label="서울시립대"><circle class="hit" cx="885.6" cy="64.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(885.6 64.8) rotate(0.0)"/></g>
+<g data-n="사가정" class="" tabindex="0" role="button" aria-label="사가정"><circle class="hit" cx="1209.6" cy="64.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1209.6 64.8) rotate(0.0)"/></g>
+<g data-n="면목" class="" tabindex="0" role="button" aria-label="면목"><circle class="hit" cx="1209.6" cy="-37.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1209.6 -37.8) rotate(0.0)"/></g>
+<g data-n="양원" class="" tabindex="0" role="button" aria-label="양원"><circle class="hit" cx="1458.0" cy="-140.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1458.0 -140.4) rotate(0.0)"/></g>
+<g data-n="구산동" class="" tabindex="0" role="button" aria-label="구산동 종점"><circle class="hit" cx="-777.6" cy="-507.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-777.6 -507.6) rotate(0.0)"/></g>
+<g data-n="구산" class="" tabindex="0" role="button" aria-label="구산"><circle class="hit" cx="-691.2" cy="-421.2" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-691.2 -421.2) rotate(0.0)"/></g>
+<g data-n="응암" class="" tabindex="0" role="button" aria-label="응암"><circle class="hit" cx="-691.2" cy="-334.8" r="22"/><rect x="-7.6" y="-5" width="15.2" height="10" rx="5" transform="translate(-691.2 -334.8) rotate(0.0)"/></g>
+<g data-n="새절" class="" tabindex="0" role="button" aria-label="새절"><circle class="hit" cx="-766.8" cy="-259.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-766.8 -259.2) rotate(0.0)"/></g>
+<g data-n="증산" class="" tabindex="0" role="button" aria-label="증산"><circle class="hit" cx="-831.6" cy="-194.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-831.6 -194.4) rotate(0.0)"/></g>
+<g data-n="자양동" class="" tabindex="0" role="button" aria-label="자양동"><circle class="hit" cx="918.0" cy="637.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(918.0 637.2) rotate(0.0)"/></g>
+<g data-n="송파나루" class="" tabindex="0" role="button" aria-label="송파나루"><circle class="hit" cx="1058.4" cy="972.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1058.4 972.0) rotate(0.0)"/></g>
+<g data-n="오금" class="" tabindex="0" role="button" aria-label="오금"><circle class="hit" cx="1177.2" cy="1090.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1177.2 1090.8) rotate(0.0)"/></g>
+<g data-n="개롱" class="" tabindex="0" role="button" aria-label="개롱"><circle class="hit" cx="1252.8" cy="1166.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1252.8 1166.4) rotate(0.0)"/></g>
+<g data-n="거여" class="" tabindex="0" role="button" aria-label="거여"><circle class="hit" cx="1328.4" cy="1242.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1328.4 1242.0) rotate(0.0)"/></g>
+<g data-n="위례" class="" tabindex="0" role="button" aria-label="위례"><circle class="hit" cx="1328.4" cy="1350.0" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(1328.4 1350.0) rotate(0.0)"/></g>
+<g data-n="명지대" class="" tabindex="0" role="button" aria-label="명지대"><circle class="hit" cx="-691.2" cy="-226.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-691.2 -226.8) rotate(0.0)"/></g>
+<g data-n="가좌" class="" tabindex="0" role="button" aria-label="가좌"><circle class="hit" cx="-691.2" cy="-129.6" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-691.2 -129.6) rotate(0.0)"/></g>
+<g data-n="반포한강공원" class="" tabindex="0" role="button" aria-label="반포한강공원"><circle class="hit" cx="-21.6" cy="745.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-21.6 745.2) rotate(0.0)"/></g>
+<g data-n="고속터미널" class="hub" tabindex="0" role="button" aria-label="고속터미널"><circle class="hit" cx="-21.6" cy="842.4" r="22"/><rect x="-6.5" y="-6.5" width="13.0" height="13.0" rx="6.5" transform="translate(-21.6 842.4) rotate(0.0)"/></g>
+<g data-n="반포" class="" tabindex="0" role="button" aria-label="반포"><circle class="hit" cx="118.8" cy="842.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(118.8 842.4) rotate(0.0)"/></g>
+<g data-n="서원" class="" tabindex="0" role="button" aria-label="서원"><circle class="hit" cx="-648.0" cy="1274.4" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-648.0 1274.4) rotate(0.0)"/></g>
+<g data-n="서울대벤처타운" class="" tabindex="0" role="button" aria-label="서울대벤처타운"><circle class="hit" cx="-648.0" cy="1360.8" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-648.0 1360.8) rotate(0.0)"/></g>
+<g data-n="관악산입구" class="" tabindex="0" role="button" aria-label="관악산입구"><circle class="hit" cx="-648.0" cy="1447.2" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-648.0 1447.2) rotate(0.0)"/></g>
+</g><g class="lbl">
+<g data-n="동교동"><text class="i" x="-766.8" y="37.5" text-anchor="middle">동교동삼거리</text>
+</g>
+<g data-n="동대문"><text class="i" x="421.5" y="-37.5" text-anchor="start">동대문</text>
+<g class="bd" data-r="심야A21"><rect x="421.5" y="-32.4" width="53" height="16" rx="4" fill="#7A8290"/><text x="448.0" y="-20.4" text-anchor="middle">심야A21</text></g>
+</g>
+<g data-n="숭례문"><text class="i" x="-126.2" y="240.1" text-anchor="start">숭례문</text><text class="m" x="-126.2" y="252.2" text-anchor="start">남대문시장</text>
+</g>
+<g data-n="신촌"><text class="i" x="-669.6" y="-27.7" text-anchor="middle">신촌</text>
+</g>
+<g data-n="강남"><text class="i" x="277.3" y="998.7" text-anchor="start">강남</text>
+</g>
+<g data-n="광화문"><text class="i" x="-129.3" y="26.7" text-anchor="start">광화문</text><text class="m" x="-129.3" y="38.8" text-anchor="start">세종문화회관</text>
+</g>
+<g data-n="동묘앞"><text class="i" x="518.4" y="-25.1" text-anchor="middle">동묘앞</text>
+</g>
+<g data-n="신설동"><text class="r" x="634.4" y="-20.8" text-anchor="start">신설동</text>
+</g>
+<g data-n="아현"><text class="i" x="-502.2" y="34.9" text-anchor="middle">아현</text>
+</g>
+<g data-n="이대"><text class="i" x="-583.2" y="34.9" text-anchor="middle">이대</text>
+</g>
+<g data-n="종로2가"><text class="i" x="43.2" y="-22.5" text-anchor="middle">종로2가</text>
+</g>
+<g data-n="충정로"><text class="i" x="-421.2" y="-25.1" text-anchor="middle">충정로</text>
+</g>
+<g data-n="홍대입구"><text class="i" x="-864.0" y="34.9" text-anchor="middle">홍대입구</text>
+</g>
+<g data-n="DDP"><text class="r" x="421.5" y="85.6" text-anchor="start">DDP</text><text class="m" x="421.5" y="97.4" text-anchor="start">동대문역사문화공원</text>
+</g>
+<g data-n="시청"><text class="i" x="-126.2" y="82.7" text-anchor="start">시청</text><text class="m" x="-126.2" y="94.8" text-anchor="start">덕수궁·서울광장</text>
+</g>
+<g data-n="을지로입구"><text class="i" x="54.3" y="129.5" text-anchor="start">을지로입구</text><text class="m" x="54.3" y="141.6" text-anchor="start">롯데백화점·명동</text>
+</g>
+<g data-n="종로3가"><text class="i" x="129.6" y="32.3" text-anchor="middle">종로3가</text><text class="m" x="129.6" y="44.4" text-anchor="middle">탑골공원</text>
+</g>
+<g data-n="종로4가"><text class="i" x="216.0" y="32.3" text-anchor="middle">종로4가</text><text class="m" x="216.0" y="44.4" text-anchor="middle">종묘</text>
+</g>
+<g data-n="종로5가"><text class="i" x="294.4" y="-30.5" text-anchor="end">종로5가</text><text class="m" x="294.4" y="-18.4" text-anchor="end">광장시장</text>
+</g>
+<g data-n="합정"><text class="r" x="-960.9" y="-37.2" text-anchor="start">합정</text>
+<g class="bd" data-r="심야A21"><rect x="-960.9" y="-32.4" width="53" height="16" rx="4" fill="#7A8290"/><text x="-934.4" y="-20.4" text-anchor="middle">심야A21</text></g>
+</g>
+<g data-n="경희궁"><text class="i" x="-232.2" y="29.7" text-anchor="middle">경희궁</text><text class="m" x="-232.2" y="41.8" text-anchor="middle">서울역사박물관</text>
+</g>
+<g data-n="논현"><text class="i" x="282.4" y="847.8" text-anchor="start">논현</text>
+</g>
+<g data-n="서대문"><text class="r" x="-324.0" y="28.0" text-anchor="middle">서대문</text>
+</g>
+<g data-n="서울역"><text class="i" x="-129.3" y="342.9" text-anchor="start">서울역</text><text class="m" x="-129.3" y="355.0" text-anchor="start">환승센터</text>
+<g class="bd" data-r="N30"><rect x="-129.3" y="360.0" width="35" height="16" rx="4" fill="#8A6D1D"/><text x="-111.8" y="372.0" text-anchor="middle">N30</text></g>
+</g>
+<g data-n="역삼"><text class="r" x="361.8" y="952.4" text-anchor="middle">역삼</text>
+</g>
+<g data-n="건대입구"><text class="r" x="929.8" y="501.5" text-anchor="start">건대입구</text>
+</g>
+<g data-n="교대"><text class="r" x="102.6" y="955.0" text-anchor="middle">교대</text>
+</g>
+<g data-n="군자"><text class="r" x="962.4" y="362.8" text-anchor="end">군자</text>
+</g>
+<g data-n="낙성대"><text class="r" x="-324.0" y="1213.4" text-anchor="middle">낙성대</text>
+</g>
+<g data-n="복정"><text class="r" x="1121.4" y="1426.9" text-anchor="end">복정</text><text class="m" x="1121.4" y="1438.7" text-anchor="end">환승센터</text>
+<g class="bd" data-r="N13"><rect x="1048.4" y="1443.7" width="35" height="16" rx="4" fill="#E4572E"/><text x="1065.9" y="1455.7" text-anchor="middle">N13</text></g>
+<g class="bd" data-r="N37"><rect x="1086.4" y="1443.7" width="35" height="16" rx="4" fill="#7B4FD0"/><text x="1103.9" y="1455.7" text-anchor="middle">N37</text></g>
+<g class="bd" data-r="N73"><rect x="1086.4" y="1462.7" width="35" height="16" rx="4" fill="#00877A"/><text x="1103.9" y="1474.7" text-anchor="middle">N73</text></g>
+</g>
+<g data-n="봉천"><text class="r" x="-540.0" y="1213.4" text-anchor="middle">봉천</text>
+</g>
+<g data-n="사당"><text class="r" x="-216.0" y="1171.0" text-anchor="middle">사당</text>
+</g>
+<g data-n="삼각지"><text class="r" x="-130.8" y="463.6" text-anchor="start">삼각지</text><text class="m" x="-130.8" y="475.4" text-anchor="start">전쟁기념관</text>
+</g>
+<g data-n="삼성"><text class="r" x="561.6" y="997.4" text-anchor="middle">삼성</text><text class="m" x="561.6" y="1009.2" text-anchor="middle">코엑스</text>
+</g>
+<g data-n="서울대입구"><text class="r" x="-432.0" y="1213.4" text-anchor="middle">서울대입구</text>
+</g>
+<g data-n="선릉"><text class="r" x="459.0" y="997.4" text-anchor="middle">선릉</text>
+</g>
+<g data-n="성신여대입구"><text class="i" x="444.6" y="-275.4" text-anchor="start">성신여대입구</text>
+</g>
+<g data-n="신림"><text class="r" x="-640.0" y="1175.0" text-anchor="start">신림</text>
+</g>
+<g data-n="신사"><text class="i" x="279.8" y="761.4" text-anchor="start">신사</text>
+</g>
+<g data-n="영등포"><text class="r" x="-779.3" y="755.9" text-anchor="start">영등포</text><text class="m" x="-779.3" y="767.8" text-anchor="start">타임스퀘어</text>
+</g>
+<g data-n="잠실"><text class="r" x="910.0" y="949.6" text-anchor="end">잠실</text><text class="m" x="910.0" y="961.4" text-anchor="end">롯데월드</text>
+</g>
+<g data-n="제기동"><text class="i" x="723.6" y="27.1" text-anchor="middle">제기동</text><text class="m" x="723.6" y="39.2" text-anchor="middle">서울약령시</text>
+</g>
+<g data-n="종각"><text class="i" x="-48.6" y="27.1" text-anchor="middle">종각</text>
+</g>
+<g data-n="청량리"><text class="r" x="812.8" y="-25.0" text-anchor="end">청량리</text><text class="m" x="812.8" y="-13.2" text-anchor="end">환승센터</text>
+</g>
+<g data-n="하계"><text class="r" x="984.6" y="-609.6" text-anchor="start">하계</text>
+<g class="bd" data-r="N51"><rect x="984.6" y="-604.8" width="35" height="16" rx="4" fill="#5B8C1A"/><text x="1002.1" y="-592.8" text-anchor="middle">N51</text></g>
+</g>
+<g data-n="한강진"><text class="r" x="217.7" y="463.6" text-anchor="end">한강진</text><text class="m" x="217.7" y="475.4" text-anchor="end">블루스퀘어</text>
+</g>
+<g data-n="한남오거리"><text class="r" x="279.8" y="592.7" text-anchor="start">한남오거리</text><text class="m" x="279.8" y="604.5" text-anchor="start">순천향대병원</text>
+</g>
+<g data-n="가락시장"><text class="r" x="1146.6" y="1186.7" text-anchor="start">가락시장</text><text class="m" x="1146.6" y="1198.5" text-anchor="start">가락몰</text>
+</g>
+<g data-n="강동공영차고지"><text class="r" x="1630.0" y="481.2" text-anchor="start">강동공영차고지</text>
+<g class="bd" data-r="N30"><rect x="1630.0" y="486.0" width="35" height="16" rx="4" fill="#8A6D1D"/><text x="1647.5" y="498.0" text-anchor="middle">N30</text></g>
+<g class="bd" data-r="N31"><rect x="1668.0" y="486.0" width="35" height="16" rx="4" fill="#0E9AA7"/><text x="1685.5" y="498.0" text-anchor="middle">N31</text></g>
+</g>
+<g data-n="개봉"><text class="r" x="-1342.0" y="921.0" text-anchor="start">개봉</text>
+</g>
+<g data-n="개화"><text class="r" x="-1629.0" y="-399.6" text-anchor="start">개화</text><text class="m" x="-1629.0" y="-387.8" text-anchor="start">환승센터</text>
+<g class="bd" data-r="N26"><rect x="-1629.0" y="-382.8" width="35" height="16" rx="4" fill="#D4148C"/><text x="-1611.5" y="-370.8" text-anchor="middle">N26</text></g>
+<g class="bd" data-r="N64"><rect x="-1591.0" y="-382.8" width="35" height="16" rx="4" fill="#1F8FE0"/><text x="-1573.5" y="-370.8" text-anchor="middle">N64</text></g>
+</g>
+<g data-n="개화산"><text class="r" x="-1654.2" y="-286.9" text-anchor="end">개화산</text>
+</g>
+<g data-n="고덕"><text class="r" x="1393.2" y="471.6" text-anchor="middle">고덕</text>
+</g>
+<g data-n="공덕"><text class="r" x="-424.0" y="316.2" text-anchor="start">공덕</text>
+</g>
+<g data-n="공릉"><text class="r" x="984.6" y="-502.9" text-anchor="start">공릉</text>
+</g>
+<g data-n="구산"><text class="r" x="-678.6" y="-416.5" text-anchor="start">구산</text>
+</g>
+<g data-n="구파발"><text class="r" x="-625.4" y="-578.5" text-anchor="start">구파발</text>
+</g>
+<g data-n="길음"><text class="i" x="444.6" y="-448.2" text-anchor="start">길음</text>
+</g>
+<g data-n="남부터미널"><text class="r" x="115.2" y="1084.7" text-anchor="start">남부터미널</text>
+</g>
+<g data-n="노량진"><text class="r" x="-356.4" y="763.9" text-anchor="middle">노량진</text>
+</g>
+<g data-n="노원"><text class="r" x="984.6" y="-794.5" text-anchor="start">노원</text>
+</g>
+<g data-n="녹사평"><text class="r" x="-21.6" y="471.6" text-anchor="middle">녹사평</text>
+</g>
+<g data-n="당산"><text class="r" x="-959.4" y="382.7" text-anchor="start">당산</text>
+</g>
+<g data-n="돌곶이"><text class="r" x="830.8" y="-297.7" text-anchor="start">돌곶이</text>
+</g>
+<g data-n="등촌"><text class="r" x="-1234.0" y="281.2" text-anchor="start">등촌</text>
+</g>
+<g data-n="뚝섬"><text class="r" x="678.6" y="415.1" text-anchor="end">뚝섬</text>
+</g>
+<g data-n="마곡"><text class="r" x="-1521.8" y="4.7" text-anchor="start">마곡</text>
+</g>
+<g data-n="망우"><text class="r" x="1317.6" y="-117.6" text-anchor="middle">망우</text>
+</g>
+<g data-n="목동"><text class="r" x="-1242.0" y="508.8" text-anchor="middle">목동</text>
+</g>
+<g data-n="문정"><text class="r" x="1146.6" y="1279.1" text-anchor="start">문정</text>
+</g>
+<g data-n="미아"><text class="i" x="444.6" y="-621.0" text-anchor="start">미아</text>
+</g>
+<g data-n="미아리고개"><text class="i" x="444.6" y="-361.8" text-anchor="start">미아리고개</text>
+</g>
+<g data-n="미아사거리"><text class="i" x="444.6" y="-534.6" text-anchor="start">미아사거리</text>
+</g>
+<g data-n="발산"><text class="r" x="-1446.2" y="80.3" text-anchor="start">발산</text>
+</g>
+<g data-n="버티고개"><text class="r" x="325.0" y="404.3" text-anchor="start">버티고개</text>
+</g>
+<g data-n="상계주공7단지"><text class="r" x="984.6" y="-901.2" text-anchor="start">상계주공7단지</text>
+<g class="bd" data-r="N13"><rect x="984.6" y="-896.4" width="35" height="16" rx="4" fill="#E4572E"/><text x="1002.1" y="-884.4" text-anchor="middle">N13</text></g>
+<g class="bd" data-r="N61"><rect x="1022.6" y="-896.4" width="35" height="16" rx="4" fill="#C62839"/><text x="1040.1" y="-884.4" text-anchor="middle">N61</text></g>
+</g>
+<g data-n="상봉"><text class="r" x="1209.6" y="-154.8" text-anchor="middle">상봉</text>
+</g>
+<g data-n="상왕십리"><text class="r" x="638.2" y="177.5" text-anchor="start">상왕십리</text>
+</g>
+<g data-n="상일동"><text class="r" x="1512.0" y="508.8" text-anchor="middle">상일동</text>
+</g>
+<g data-n="서울고"><text class="r" x="-43.2" y="1210.8" text-anchor="middle">서울고등학교</text>
+</g>
+<g data-n="선유도"><text class="r" x="-1066.4" y="281.2" text-anchor="end">선유도공원입구</text>
+</g>
+<g data-n="성수"><text class="r" x="777.6" y="519.6" text-anchor="middle">성수</text>
+</g>
+<g data-n="수유"><text class="i" x="444.6" y="-707.4" text-anchor="start">수유</text>
+</g>
+<g data-n="숙대입구"><text class="i" x="-127.8" y="410.4" text-anchor="start">숙대입구</text>
+</g>
+<g data-n="신내"><text class="r" x="1468.0" y="-259.2" text-anchor="start">신내</text><text class="m" x="1468.0" y="-247.4" text-anchor="start">중랑공영차고지</text>
+<g class="bd" data-r="N26"><rect x="1468.0" y="-242.4" width="35" height="16" rx="4" fill="#D4148C"/><text x="1485.5" y="-230.4" text-anchor="middle">N26</text></g>
+<g class="bd" data-r="N72"><rect x="1506.0" y="-242.4" width="35" height="16" rx="4" fill="#B5479B"/><text x="1523.5" y="-230.4" text-anchor="middle">N72</text></g>
+</g>
+<g data-n="신당"><text class="r" x="561.6" y="93.6" text-anchor="middle">신당</text>
+</g>
+<g data-n="신도림"><text class="r" x="-927.8" y="933.5" text-anchor="start">신도림</text>
+</g>
+<g data-n="신정"><text class="r" x="-1342.0" y="475.6" text-anchor="start">신정</text>
+</g>
+<g data-n="쌍문"><text class="r" x="444.6" y="-794.5" text-anchor="start">쌍문</text>
+</g>
+<g data-n="약수"><text class="r" x="422.2" y="307.1" text-anchor="start">약수</text>
+</g>
+<g data-n="양천공영차고지"><text class="r" x="-1448.0" y="718.8" text-anchor="start">양천공영차고지</text>
+<g class="bd" data-r="N61"><rect x="-1448.0" y="723.6" width="35" height="16" rx="4" fill="#C62839"/><text x="-1430.5" y="735.6" text-anchor="middle">N61</text></g>
+<g class="bd" data-r="N62"><rect x="-1410.0" y="723.6" width="35" height="16" rx="4" fill="#F08A00"/><text x="-1392.5" y="735.6" text-anchor="middle">N62</text></g>
+</g>
+<g data-n="어린이대공원"><text class="r" x="959.4" y="431.3" text-anchor="end">어린이대공원</text>
+</g>
+<g data-n="연신내"><text class="r" x="-539.0" y="-492.1" text-anchor="start">연신내</text>
+</g>
+<g data-n="염창"><text class="r" x="-1155.6" y="314.4" text-anchor="middle">염창</text>
+</g>
+<g data-n="영등포시장"><text class="r" x="-863.0" y="695.9" text-anchor="start">영등포시장</text>
+</g>
+<g data-n="왕십리"><text class="r" x="703.8" y="242.3" text-anchor="start">왕십리</text>
+</g>
+<g data-n="을지로3가"><text class="r" x="210.6" y="130.8" text-anchor="middle">을지로3가</text>
+</g>
+<g data-n="을지로4가"><text class="r" x="307.8" y="130.8" text-anchor="middle">을지로4가</text>
+</g>
+<g data-n="응암"><text class="r" x="-678.6" y="-330.1" text-anchor="start">응암</text>
+</g>
+<g data-n="이태원"><text class="r" x="86.4" y="508.8" text-anchor="middle">이태원</text>
+</g>
+<g data-n="이화동"><text class="r" x="343.9" y="-97.3" text-anchor="start">이화동</text><text class="m" x="343.9" y="-85.4" text-anchor="start">이화장</text>
+</g>
+<g data-n="잠실새내"><text class="r" x="793.8" y="994.8" text-anchor="middle">잠실새내</text>
+</g>
+<g data-n="장승배기"><text class="r" x="-455.3" y="904.6" text-anchor="start">장승배기</text>
+</g>
+<g data-n="장지"><text class="r" x="1146.6" y="1359.5" text-anchor="start">장지</text><text class="m" x="1146.6" y="1371.3" text-anchor="start">가든파이브</text>
+</g>
+<g data-n="종합운동장"><text class="r" x="680.4" y="994.8" text-anchor="middle">종합운동장</text>
+</g>
+<g data-n="중계"><text class="r" x="984.6" y="-697.3" text-anchor="start">중계</text>
+</g>
+<g data-n="진관공영차고지"><text class="r" x="-735.4" y="-674.4" text-anchor="end">진관공영차고지</text>
+<g class="bd" data-r="N37"><rect x="-808.4" y="-669.6" width="35" height="16" rx="4" fill="#7B4FD0"/><text x="-790.9" y="-657.6" text-anchor="middle">N37</text></g>
+<g class="bd" data-r="N75"><rect x="-770.4" y="-669.6" width="35" height="16" rx="4" fill="#4A5BC4"/><text x="-752.9" y="-657.6" text-anchor="middle">N75</text></g>
+</g>
+<g data-n="천호"><text class="r" x="1152.8" y="762.4" text-anchor="start">천호</text><text class="m" x="1152.8" y="774.2" text-anchor="start">현대백화점</text>
+</g>
+<g data-n="태릉입구"><text class="r" x="984.6" y="-405.7" text-anchor="start">태릉입구</text>
+</g>
+<g data-n="한성대입구"><text class="i" x="347.3" y="-215.1" text-anchor="end">한성대입구</text>
+</g>
+<g data-n="한양대"><text class="r" x="703.8" y="328.7" text-anchor="start">한양대</text>
+</g>
+<g data-n="혜화"><text class="i" x="271.7" y="-151.5" text-anchor="end">혜화</text><text class="m" x="271.7" y="-139.4" text-anchor="end">대학로·마로니에공원</text>
+</g>
+<g data-n="가좌"><text class="r" x="-681.2" y="-130.9" text-anchor="start">가좌</text><text class="m" x="-681.2" y="-119.1" text-anchor="start">모래내시장</text>
+</g>
+<g data-n="강남세브란스"><text class="r" x="371.8" y="1079.3" text-anchor="start">강남세브란스병원</text>
+</g>
+<g data-n="강동"><text class="r" x="1236.6" y="765.4" text-anchor="middle">강동</text>
+</g>
+<g data-n="강동구청"><text class="r" x="1079.2" y="825.5" text-anchor="start">강동구청</text>
+</g>
+<g data-n="개롱"><text class="r" x="1262.8" y="1171.1" text-anchor="start">개롱</text>
+</g>
+<g data-n="거여"><text class="r" x="1338.4" y="1246.7" text-anchor="start">거여</text>
+</g>
+<g data-n="경복궁"><text class="r" x="-64.8" y="-87.4" text-anchor="middle">경복궁</text>
+</g>
+<g data-n="고려대"><text class="r" x="636.4" y="-162.7" text-anchor="start">고려대</text>
+</g>
+<g data-n="고속터미널"><text class="i" x="-31.6" y="847.8" text-anchor="end">고속터미널</text>
+</g>
+<g data-n="고척돔"><text class="r" x="-1220.4" y="949.0" text-anchor="middle">고척스카이돔</text>
+</g>
+<g data-n="공항시장"><text class="r" x="-1631.6" y="-195.1" text-anchor="start">공항시장</text>
+</g>
+<g data-n="관악산입구"><text class="r" x="-638.0" y="1436.4" text-anchor="start">관악산입구</text><text class="m" x="-638.0" y="1448.2" text-anchor="start">서울대</text>
+<g class="bd" data-r="N75"><rect x="-638.0" y="1453.2" width="35" height="16" rx="4" fill="#4A5BC4"/><text x="-620.5" y="1465.2" text-anchor="middle">N75</text></g>
+</g>
+<g data-n="광나루"><text class="r" x="1068.4" y="533.9" text-anchor="start">광나루</text>
+</g>
+<g data-n="구로"><text class="r" x="-1090.8" y="949.0" text-anchor="middle">구로</text>
+</g>
+<g data-n="구로디지털단지"><text class="r" x="-929.6" y="1106.3" text-anchor="start">구로디지털단지</text>
+</g>
+<g data-n="구룡사"><text class="r" x="371.8" y="1291.2" text-anchor="start">염곡동·구룡사</text>
+<g class="bd" data-r="N64"><rect x="371.8" y="1296.0" width="35" height="16" rx="4" fill="#1F8FE0"/><text x="389.3" y="1308.0" text-anchor="middle">N64</text></g>
+</g>
+<g data-n="구산동"><text class="r" x="-787.6" y="-512.4" text-anchor="end">구산동 종점</text>
+<g class="bd" data-r="N73"><rect x="-822.6" y="-507.6" width="35" height="16" rx="4" fill="#00877A"/><text x="-805.1" y="-495.6" text-anchor="middle">N73</text></g>
+</g>
+<g data-n="국민대"><text class="r" x="173.6" y="-534.0" text-anchor="end">국민대</text>
+<g class="bd" data-r="N31"><rect x="138.6" y="-529.2" width="35" height="16" rx="4" fill="#0E9AA7"/><text x="156.1" y="-517.2" text-anchor="middle">N31</text></g>
+</g>
+<g data-n="굽은다리"><text class="r" x="1403.2" y="674.3" text-anchor="start">굽은다리</text>
+</g>
+<g data-n="금천구청"><text class="r" x="-929.6" y="1300.7" text-anchor="start">금천구청</text>
+</g>
+<g data-n="길동"><text class="r" x="1317.6" y="765.4" text-anchor="middle">길동</text>
+</g>
+<g data-n="까치산"><text class="r" x="-1468.0" y="382.7" text-anchor="end">까치산</text>
+</g>
+<g data-n="남성"><text class="r" x="-291.6" y="1067.8" text-anchor="middle">남성</text>
+</g>
+<g data-n="남태령"><text class="r" x="-206.0" y="1280.4" text-anchor="start">남태령</text>
+<g class="bd" data-r="N15"><rect x="-206.0" y="1285.2" width="35" height="16" rx="4" fill="#2E9E5B"/><text x="-188.5" y="1297.2" text-anchor="middle">N15</text></g>
+</g>
+<g data-n="내방"><text class="r" x="-75.6" y="1067.8" text-anchor="middle">내방</text>
+</g>
+<g data-n="노들"><text class="i" x="-237.6" y="799.5" text-anchor="middle">노들</text>
+</g>
+<g data-n="노들섬"><text class="r" x="-130.4" y="685.1" text-anchor="start">노들섬</text>
+</g>
+<g data-n="녹번"><text class="r" x="-389.6" y="-340.9" text-anchor="start">녹번</text>
+</g>
+<g data-n="답십리"><text class="r" x="809.2" y="177.5" text-anchor="start">답십리</text>
+</g>
+<g data-n="당곡"><text class="r" x="-658.0" y="1073.9" text-anchor="end">당곡</text>
+</g>
+<g data-n="대림"><text class="r" x="-929.6" y="1019.9" text-anchor="start">대림</text>
+</g>
+<g data-n="대모산입구"><text class="r" x="712.8" y="1267.6" text-anchor="middle">대모산입구</text>
+</g>
+<g data-n="대방"><text class="r" x="-507.6" y="797.8" text-anchor="middle">대방</text>
+</g>
+<g data-n="대치"><text class="r" x="626.4" y="1149.2" text-anchor="middle">대치</text>
+</g>
+<g data-n="대흥"><text class="r" x="-567.8" y="182.9" text-anchor="start">대흥</text>
+</g>
+<g data-n="도곡"><text class="r" x="475.2" y="1181.2" text-anchor="middle">도곡</text>
+</g>
+<g data-n="도봉"><text class="r" x="528.4" y="-967.3" text-anchor="start">도봉</text>
+</g>
+<g data-n="도봉산"><text class="r" x="528.4" y="-1069.2" text-anchor="start">도봉산</text><text class="m" x="528.4" y="-1057.4" text-anchor="start">환승센터</text>
+<g class="bd" data-r="N16"><rect x="528.4" y="-1052.4" width="35" height="16" rx="4" fill="#2F6FDE"/><text x="545.9" y="-1040.4" text-anchor="middle">N16</text></g>
+</g>
+<g data-n="독립문"><text class="i" x="-314.0" y="-91.8" text-anchor="start">독립문</text>
+</g>
+<g data-n="동대입구"><text class="r" x="420.4" y="209.9" text-anchor="start">동대입구</text>
+</g>
+<g data-n="디지털단지오거리"><text class="r" x="-1124.0" y="1149.5" text-anchor="start">디지털단지오거리</text>
+</g>
+<g data-n="마곡나루"><text class="r" x="-1523.6" y="-93.1" text-anchor="start">마곡나루</text><text class="m" x="-1523.6" y="-81.3" text-anchor="start">서울식물원</text>
+</g>
+<g data-n="마포"><text class="r" x="-508.4" y="415.1" text-anchor="start">마포</text>
+</g>
+<g data-n="마포구청"><text class="r" x="-1037.6" y="-157.3" text-anchor="start">마포구청</text>
+</g>
+<g data-n="망원시장"><text class="r" x="-1057.6" y="-70.9" text-anchor="end">망원시장</text>
+</g>
+<g data-n="매봉"><text class="r" x="324.0" y="1181.2" text-anchor="middle">매봉</text>
+</g>
+<g data-n="먹골"><text class="r" x="982.0" y="-308.5" text-anchor="start">먹골</text>
+</g>
+<g data-n="면목"><text class="r" x="1219.6" y="-33.1" text-anchor="start">면목</text>
+</g>
+<g data-n="면목동"><text class="r" x="1133.2" y="-4.8" text-anchor="start">면목동 종점</text>
+<g class="bd" data-r="N62"><rect x="1133.2" y="0.0" width="35" height="16" rx="4" fill="#F08A00"/><text x="1150.7" y="12.0" text-anchor="middle">N62</text></g>
+</g>
+<g data-n="명동"><text class="r" x="97.2" y="290.2" text-anchor="middle">명동</text>
+</g>
+<g data-n="명동성당"><text class="r" x="166.6" y="193.7" text-anchor="start">명동성당</text>
+</g>
+<g data-n="명일"><text class="r" x="1403.2" y="587.9" text-anchor="start">명일</text>
+</g>
+<g data-n="명지대"><text class="r" x="-681.2" y="-222.1" text-anchor="start">명지대</text>
+</g>
+<g data-n="몽촌토성"><text class="r" x="1001.6" y="913.6" text-anchor="start">몽촌토성</text><text class="m" x="1001.6" y="925.4" text-anchor="start">올림픽공원</text>
+</g>
+<g data-n="무악재"><text class="r" x="-314.0" y="-178.9" text-anchor="start">무악재</text>
+</g>
+<g data-n="반포"><text class="r" x="118.8" y="862.6" text-anchor="middle">반포</text>
+</g>
+<g data-n="반포한강공원"><text class="r" x="-11.6" y="749.9" text-anchor="start">반포한강공원</text>
+</g>
+<g data-n="방학"><text class="r" x="528.4" y="-880.9" text-anchor="start">방학</text>
+</g>
+<g data-n="방학사거리"><text class="r" x="366.4" y="-870.1" text-anchor="start">방학사거리</text>
+</g>
+<g data-n="뱅뱅사거리"><text class="r" x="274.6" y="1068.5" text-anchor="start">뱅뱅사거리</text>
+</g>
+<g data-n="보문"><text class="r" x="523.0" y="-108.7" text-anchor="start">보문</text>
+</g>
+<g data-n="봉은사"><text class="r" x="551.6" y="857.9" text-anchor="end">봉은사</text>
+</g>
+<g data-n="북서울꿈의숲"><text class="r" x="766.0" y="-438.1" text-anchor="start">북서울꿈의숲</text>
+</g>
+<g data-n="불광"><text class="r" x="-465.2" y="-416.5" text-anchor="start">불광</text>
+</g>
+<g data-n="사가정"><text class="r" x="1219.6" y="69.5" text-anchor="start">사가정</text>
+</g>
+<g data-n="상도"><text class="r" x="-357.2" y="890.3" text-anchor="start">상도</text>
+</g>
+<g data-n="상암DMC"><text class="r" x="-1208.8" y="-314.5" text-anchor="end">상암 DMC</text><text class="m" x="-1208.8" y="-302.7" text-anchor="end">MBC·YTN</text>
+</g>
+<g data-n="상월곡"><text class="r" x="750.6" y="-282.2" text-anchor="middle">상월곡</text>
+</g>
+<g data-n="새절"><text class="r" x="-756.8" y="-254.5" text-anchor="start">새절</text>
+</g>
+<g data-n="서강대"><text class="r" x="-679.6" y="91.1" text-anchor="end">서강대</text>
+</g>
+<g data-n="서부트럭터미널"><text class="r" x="-1468.0" y="825.5" text-anchor="end">서부트럭터미널</text>
+</g>
+<g data-n="서울대벤처타운"><text class="r" x="-638.0" y="1365.5" text-anchor="start">서울대벤처타운</text>
+</g>
+<g data-n="서울시립대"><text class="r" x="885.6" y="85.0" text-anchor="middle">서울시립대</text>
+</g>
+<g data-n="서원"><text class="r" x="-638.0" y="1279.1" text-anchor="start">서원</text>
+</g>
+<g data-n="서초"><text class="r" x="0.0" y="960.2" text-anchor="middle">서초</text>
+</g>
+<g data-n="석계"><text class="r" x="880.2" y="-422.2" text-anchor="middle">석계</text>
+</g>
+<g data-n="석촌"><text class="r" x="998.2" y="1046.9" text-anchor="start">석촌</text>
+</g>
+<g data-n="송정"><text class="r" x="-1651.6" y="-103.3" text-anchor="end">송정</text>
+</g>
+<g data-n="송파"><text class="r" x="1068.4" y="1117.1" text-anchor="start">송파</text>
+</g>
+<g data-n="송파나루"><text class="r" x="1058.4" y="960.2" text-anchor="middle">송파나루</text>
+</g>
+<g data-n="수서"><text class="r" x="939.6" y="1267.6" text-anchor="middle">수서</text>
+</g>
+<g data-n="숭실대입구"><text class="r" x="-377.2" y="976.7" text-anchor="end">숭실대입구</text>
+</g>
+<g data-n="시흥동"><text class="r" x="-929.6" y="1464.0" text-anchor="start">시흥동 종점</text>
+<g class="bd" data-r="N51"><rect x="-929.6" y="1468.8" width="35" height="16" rx="4" fill="#5B8C1A"/><text x="-912.1" y="1480.8" text-anchor="middle">N51</text></g>
+</g>
+<g data-n="시흥사거리"><text class="r" x="-929.6" y="1387.1" text-anchor="start">시흥사거리</text>
+</g>
+<g data-n="신길"><text class="r" x="-648.0" y="797.8" text-anchor="middle">신길</text>
+</g>
+<g data-n="신대방삼거리"><text class="r" x="-540.8" y="976.7" text-anchor="start">신대방삼거리</text>
+</g>
+<g data-n="신방화"><text class="r" x="-1523.6" y="-173.5" text-anchor="start">신방화</text>
+</g>
+<g data-n="신용산"><text class="i" x="-130.4" y="577.8" text-anchor="start">신용산</text>
+</g>
+<g data-n="신월시영"><text class="r" x="-1468.0" y="598.7" text-anchor="end">신월시영아파트</text>
+</g>
+<g data-n="아리랑고개"><text class="r" x="348.4" y="-339.2" text-anchor="end">아리랑고개</text><text class="m" x="348.4" y="-327.4" text-anchor="end">아리랑시네센터</text>
+</g>
+<g data-n="아차산"><text class="r" x="1046.8" y="415.1" text-anchor="start">아차산</text>
+</g>
+<g data-n="안국"><text class="r" x="43.2" y="-55.4" text-anchor="middle">안국</text><text class="m" x="43.2" y="-43.6" text-anchor="middle">인사동</text>
+</g>
+<g data-n="안암오거리"><text class="r" x="636.4" y="-81.7" text-anchor="start">안암오거리</text>
+</g>
+<g data-n="암사"><text class="r" x="1230.4" y="620.3" text-anchor="start">암사</text>
+</g>
+<g data-n="양원"><text class="r" x="1468.0" y="-135.7" text-anchor="start">양원</text>
+</g>
+<g data-n="양재"><text class="r" x="254.6" y="1165.7" text-anchor="end">양재</text>
+</g>
+<g data-n="여의도"><text class="r" x="-659.6" y="566.3" text-anchor="start">여의도환승센터</text>
+</g>
+<g data-n="오금"><text class="r" x="1187.2" y="1095.5" text-anchor="start">오금</text>
+</g>
+<g data-n="오류동"><text class="r" x="-1437.2" y="1030.7" text-anchor="start">오류동</text>
+</g>
+<g data-n="오목교"><text class="r" x="-1080.0" y="474.2" text-anchor="middle">오목교</text>
+</g>
+<g data-n="온수"><text class="r" x="-1554.4" y="1118.4" text-anchor="end">온수</text>
+<g class="bd" data-r="N16"><rect x="-1589.4" y="1123.2" width="35" height="16" rx="4" fill="#2F6FDE"/><text x="-1571.9" y="1135.2" text-anchor="middle">N16</text></g>
+</g>
+<g data-n="외대앞"><text class="r" x="830.8" y="-114.1" text-anchor="start">외대앞</text>
+</g>
+<g data-n="용두"><text class="r" x="722.8" y="91.1" text-anchor="start">용두</text>
+</g>
+<g data-n="용마산"><text class="r" x="1133.2" y="199.1" text-anchor="start">용마산</text>
+</g>
+<g data-n="우이동"><text class="r" x="260.0" y="-972.0" text-anchor="end">우이동</text><text class="m" x="260.0" y="-960.2" text-anchor="end">도선사 입구</text>
+<g class="bd" data-r="N15"><rect x="225.0" y="-955.2" width="35" height="16" rx="4" fill="#2E9E5B"/><text x="242.5" y="-943.2" text-anchor="middle">N15</text></g>
+</g>
+<g data-n="우장산"><text class="r" x="-1448.0" y="188.3" text-anchor="start">우장산</text>
+</g>
+<g data-n="월곡"><text class="r" x="680.4" y="-314.2" text-anchor="middle">월곡</text>
+</g>
+<g data-n="월드컵경기장"><text class="r" x="-1115.2" y="-257.4" text-anchor="start">월드컵경기장</text><text class="m" x="-1115.2" y="-245.6" text-anchor="start">월드컵공원</text>
+</g>
+<g data-n="위례"><text class="r" x="1338.4" y="1354.7" text-anchor="start">위례</text>
+</g>
+<g data-n="은평공영차고지"><text class="r" x="-1188.8" y="-426.0" text-anchor="start">은평공영차고지</text>
+<g class="bd" data-r="N72"><rect x="-1188.8" y="-421.2" width="35" height="16" rx="4" fill="#B5479B"/><text x="-1171.3" y="-409.2" text-anchor="middle">N72</text></g>
+</g>
+<g data-n="이수"><text class="r" x="-183.6" y="1067.8" text-anchor="middle">이수</text>
+</g>
+<g data-n="인덕대"><text class="r" x="746.0" y="-535.3" text-anchor="end">인덕대</text>
+</g>
+<g data-n="일원"><text class="r" x="820.8" y="1267.6" text-anchor="middle">일원</text>
+</g>
+<g data-n="자양동"><text class="r" x="928.0" y="635.9" text-anchor="start">자양동</text><text class="m" x="928.0" y="647.7" text-anchor="start">잠실대교 북단</text>
+</g>
+<g data-n="장한평"><text class="r" x="895.6" y="263.9" text-anchor="start">장한평</text>
+</g>
+<g data-n="정릉"><text class="r" x="290.8" y="-427.3" text-anchor="start">정릉</text>
+</g>
+<g data-n="종암"><text class="r" x="616.4" y="-243.7" text-anchor="end">종암경찰서</text>
+</g>
+<g data-n="중곡"><text class="r" x="1057.6" y="274.7" text-anchor="start">중곡</text>
+</g>
+<g data-n="중랑"><text class="r" x="1090.8" y="-120.2" text-anchor="middle">중랑</text>
+</g>
+<g data-n="중화"><text class="r" x="982.0" y="-222.1" text-anchor="start">중화</text>
+</g>
+<g data-n="증산"><text class="r" x="-821.6" y="-189.7" text-anchor="start">증산</text>
+</g>
+<g data-n="창덕궁"><text class="r" x="151.2" y="-55.4" text-anchor="middle">창덕궁</text>
+</g>
+<g data-n="청구"><text class="r" x="479.8" y="247.7" text-anchor="start">청구</text>
+</g>
+<g data-n="청담"><text class="r" x="647.2" y="782.3" text-anchor="start">청담</text>
+</g>
+<g data-n="충무로"><text class="r" x="248.4" y="290.2" text-anchor="middle">충무로</text>
+</g>
+<g data-n="한예종"><text class="r" x="830.8" y="-205.9" text-anchor="start">한국예술종합학교</text>
+</g>
+<g data-n="홍제"><text class="i" x="-314.0" y="-264.6" text-anchor="start">홍제</text>
+</g>
+<g data-n="화곡"><text class="r" x="-1448.0" y="285.5" text-anchor="start">화곡</text>
+</g>
+<g data-n="회현"><text class="r" x="-21.6" y="290.2" text-anchor="middle">회현</text>
+</g>
+<g data-n="효창공원앞"><text class="r" x="-335.6" y="415.1" text-anchor="start">효창공원앞</text>
+</g>
+</g></svg>
