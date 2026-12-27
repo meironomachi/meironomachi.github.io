@@ -650,6 +650,8 @@ footer{position:fixed;inset:auto 0 0 0;z-index:3;background:var(--bar);border-to
 <script>
 {
 const stage=document.getElementById('stage'),chips=document.getElementById('chips'),err=document.getElementById('err');
+// 자료가 바뀌면 바로 보이게: 저장해 둔 것을 쓰기 전에 서버에 새것인지 묻는다
+function getNew(u){return fetch(u,{cache:'no-cache'})}
 let META,SIGNS,svg,vb,full,mode='schem',planOn=false,active=null;const cache={};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
@@ -681,7 +683,7 @@ function airMarks(){if(!svg)return;svg.querySelectorAll('.air').forEach(e=>e.rem
     svg.querySelectorAll('.lbl text').forEach(t=>{if((t.dataset.n||t.textContent)!==n||t.dataset.mv)return;t.dataset.mv=1;const a=t.getAttribute('text-anchor'),k=a==='middle'?'y':'x',v=+t.getAttribute(k),d=r-r0;
       t.setAttribute(k,v+(a==='start'||a==='middle'&&v>cy?d:-d))})})}
 async function load(m){
-  const reg=REG,f=(reg?reg+'/':'')+m;if(!cache[f]){const r=await fetch(f+'.svg');if(!r.ok)throw new Error(r.status);cache[f]=await r.text()}
+  const reg=REG,f=(reg?reg+'/':'')+m;if(!cache[f]){const r=await getNew(f+'.svg');if(!r.ok)throw new Error(r.status);cache[f]=await r.text()}
   if(reg!==REG||m!==mode)return; // 받는 사이에 다른 권역·지도로 바꿨다
   const keep=!REG&&svg&&vb?{cx:vb.x+vb.w/2,cy:vb.y+vb.h/2,w:vb.w}:null;
   stage.innerHTML=cache[f];svg=stage.querySelector('svg');svg.querySelectorAll('[data-open]').forEach(e=>e.classList.toggle('op',opened(e.dataset.open)));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
@@ -703,9 +705,9 @@ async function setRegion(r){
   wfrom.value=wto.value=q.value='';wout.innerHTML=wmsg.textContent=err.textContent='';curName='';
   META=SIGNS=undefined;svg=vb=null;chips.innerHTML='';stage.innerHTML='<div id="loading">노선도를 펼치는 중…</div>';
   document.body.classList.toggle('city',city);
-  const dir=r?r+'/':'',opt=f=>fetch(dir+f+'.json').then(x=>x.json()).catch(()=>({}));
+  const dir=r?r+'/':'',opt=f=>getNew(dir+f+'.json').then(x=>x.json()).catch(()=>({}));
   try{
-    if(!rdata[r]){const D=await Promise.all([fetch(dir+'meta.json').then(x=>x.json()),fetch(dir+'signs.json').then(x=>x.json()),opt('hanja'),opt('subname'),opt('tt')]);
+    if(!rdata[r]){const D=await Promise.all([getNew(dir+'meta.json').then(x=>x.json()),getNew(dir+'signs.json').then(x=>x.json()),opt('hanja'),opt('subname'),opt('tt')]);
       Object.values(D[1]).flat().forEach(e=>{if(opened(e.open))delete e.plan});rdata[r]=D}
     if(REG!==r)return;
     [META,SIGNS,HJ,SUB,TT]=rdata[r];
@@ -1148,7 +1150,7 @@ function drawWay(r){
     fitTo((x0+x1)/2,(y0+y1)/2+(H/2-(top+bot)/2)*sc,Math.max(sc*W,160))}
 }
 let XP=[],xpSel=null;
-fetch('express.json').then(r=>r.json()).then(d=>{XP=d;renderXList()}).catch(()=>{});
+getNew('express.json').then(r=>r.json()).then(d=>{XP=d;renderXList()}).catch(()=>{});
 const xBtn=document.getElementById('xpBtn');
 const xleg=document.getElementById('xleg'),xchips=xleg.querySelector('.xchips'),xinfo=xleg.querySelector('.xinfo');
 function renderXList(){xchips.innerHTML=XP.map((x,i)=>{const b=/\(B\)/.test(x.name);return `<button class="xc${b?' sel':''}" data-x="${i}" style="--c:${x.xc||x.c};--t:${ink(x.xc||x.c)}" aria-pressed="false"${b?'':' disabled'}><i></i>${esc(x.name)}</button>`}).join('')}
@@ -1170,7 +1172,7 @@ function xpShow(open){xleg.hidden=!open;xBtn.setAttribute('aria-pressed',open);
 xBtn.onclick=()=>xpShow(xleg.hidden);
 xchips.addEventListener('click',e=>{const b=e.target.closest('.xc');if(!b||b.disabled)return;const i=+b.dataset.x;if(xpSel===i){clearXP();fitAllXP()}else applyXP(i)});
 let OPS=[],opSel=null;
-fetch('ops.json').then(r=>r.json()).then(d=>{OPS=d;renderOList()}).catch(()=>{});
+getNew('ops.json').then(r=>r.json()).then(d=>{OPS=d;renderOList()}).catch(()=>{});
 const osheet=document.getElementById('osheet'),olist=document.getElementById('olist'),ostops=document.getElementById('ostops'),oBtn=document.getElementById('opBtn');
 function renderOList(){olist.innerHTML=OPS.map((o,i)=>`<button class="obtn" data-o="${i}">${esc(o.name)}${o.note?`<small>${esc(o.note)}</small>`:''}<span class="olines">${o.items.map(it=>`<i style="--c:${it.c}" title="${esc(it.l)}"></i>`).join('')}</span></button>`).join('')}
 function clearOP(){opSel=null;stage.classList.remove('opv');if(!stage.classList.contains('xpall'))stage.classList.remove('dim');if(svg)svg.querySelectorAll('.oov.on').forEach(e=>e.classList.remove('on'));osheet.classList.remove('sel');document.getElementById('oback').style.display='none';document.getElementById('otitle').textContent='운영사'}
