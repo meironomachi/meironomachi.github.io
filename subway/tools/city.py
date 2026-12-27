@@ -102,7 +102,7 @@ def daejeon():
         if n != '도마·복수': hj['충청권 광역철도|'+n if n == '서대전역' else n] = h
     cx = chain([r[0] for r in CTX]); cn = chain(['조치원'] + [r[0] for r in CTX_N]); cx['조치원'][1].append('천안'); cx.update({r[0]: cn[r[0]] for r in CTX_N})
     for n, en, h, _ in CTX + CTX_N:
-        add(n, l='CTX', c=CX, op='etc', no='', prev=cx[n][0], next=cx[n][1], en=en or signs[n][0]['en'], plan='계획', k='pCX', **({'to': CTX_TO[n]} if n in CTX_TO else {}), **({'x': CTX_X[n], 'go': ['', n.replace('서울역', '서울')]} if n in CTX_X else {}))
+        add(n, l='CTX', c=CX, op='kr', no='', prev=cx[n][0], next=cx[n][1], en=en or signs[n][0]['en'], plan='계획', k='pCX', **({'to': CTX_TO[n]} if n in CTX_TO else {}), **({'x': CTX_X[n], 'go': ['', n.replace('서울역', '서울')]} if n in CTX_X else {}))
         if h: hj[n] = h
     # 도식
     S = dict(zip(['반석','지족','노은','월드컵경기장','현충원'], [(-160, y) for y in (-310, -255, -200, -145, -90)]))

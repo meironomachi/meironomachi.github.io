@@ -38,10 +38,13 @@ N9 = {'중앙보훈병원': 'VHS Medical Center', '길동생태공원': 'Gildong
       '지금': 'Jigeum', '일패': 'Ilpae', '왕숙': 'Wangsuk', '신월': 'Sinwol', '내곡': 'Naegok', '풍양': 'Pungyang'}
 # 신분당선 호매실 연장: 역명판은 신분당선 양식
 HM = {'광교중앙': 'GwanggyoJungang', '수원월드컵경기장': 'Suwon World Cup Stadium', '수성중사거리': 'Suseong Middle School Intersection', '화서': 'Hwaseo', '구운': 'Guun', '호매실': 'Homaesil'}
-# 동탄인덕원선·월곶판교선 새 역의 영문(공식 표기가 나오기 전까지 쓰는 것). GTX-B·C, 1호선 동탄 연장과 두 노선은 한국철도공사가 운영하므로 역명판도 그 양식
+# 동탄인덕원선·월곶판교선·신안산선 새 역의 영문(공식 표기가 나오기 전까지 쓰는 것). GTX-B·C, 1호선 동탄 연장과 두 노선은 한국철도공사가 운영하므로 역명판도 그 양식
 IDT = {'안양농수산물시장': 'Anyang Agri-Marine Market', '호계': 'Hogye', '오전': 'Ojeon', '고천': 'Gocheon', '파장': 'Pajang', '수원야구장': 'Suwon Baseball Stadium', '아주대입구': 'Ajou Univ.', '원천': 'Woncheon',
        '흥덕': 'Heungdeok', '서천': 'Seocheon', '나노시티': 'Nano City', '능동': 'Neungdong', '메타': 'Meta',
-       '장곡': 'Janggok', '만안': 'Manan', '안양운동장': 'Anyang Sports Complex', '청계': 'Cheonggye', '서판교': 'Seopangyo'}
+       '장곡': 'Janggok', '만안': 'Manan', '안양운동장': 'Anyang Sports Complex', '청계': 'Cheonggye', '서판교': 'Seopangyo',
+       '도림사거리': 'Dorimsageori', '대림삼거리': 'Daerimsamgeori', '신독산': 'Sindoksan', '시흥사거리': 'Siheungsageori', '목감': 'Mokgam', '성포': 'Seongpo', '호수': 'Hosu', '한양대에리카캠퍼스': 'Hanyang Univ. ERICA Campus', '매화': 'Maehwa'}
+# 동북선 새 역의 영문(공식 표기가 나오기 전까지 쓰는 것). 역명판은 서울교통공사 양식
+DB = {'동명초교': 'Dongmyeong Elementary School', '종암우체국': 'Jongam Post Office', '종암경찰서': 'Jongam Police Station', '장위': 'Jangwi', '북서울꿈의숲': 'Dream Forest', '우이천': 'Uicheon', '서울시립과학관': 'Seoul Science Center', '은행사거리': 'Eunhaengsageori'}
 def js(f, fn):
     raw = rd(f); d = json.loads(raw); fn(d); wr(f, json.dumps(d, ensure_ascii=False, separators=(',', ':') if '": ' not in raw[:300] else None) + raw[len(raw.rstrip('\n')):])
 def meta(d):
@@ -85,7 +88,8 @@ def signs(d):
     # 다른 노선에서 쓰는 영문을 따른다
     for n, L in d.items():
         for e in L:
-            if e.get('k') in ('pGTXB', 'pGTXC', 'pIDT', 'pWP', 'pL1'): e.update(op='kr', en=IDT.get(n) or next(x['en'] for x in L if x.get('en') and x is not e), **({'no': 'P157-1', 'vp': ['병점']} if (n, e['k']) == ('서동탄', 'pL1') else {}))
+            if e.get('k') in ('pGTXB', 'pGTXC', 'pIDT', 'pWP', 'pL1', 'pSA'): e.update(op='kr', en=IDT.get(n) or next(x['en'] for x in L if x.get('en') and x is not e), **({'no': 'P157-1', 'vp': ['병점']} if (n, e['k']) == ('서동탄', 'pL1') else {}))
+            if e.get('k') == 'pDB': e.update(op='sm', en=DB.get(n) or next(x['en'] for x in L if x.get('en') and x is not e))
 js('meta.json', meta); js('signs.json', signs)
 # 지형: 역을 부드럽게 잇는다
 g = rd('geo.svg'); (ax, ay), (bx, by) = pos(g, '서울'), pos(g, '천안')

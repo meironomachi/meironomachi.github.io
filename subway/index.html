@@ -266,7 +266,7 @@ body.nott .tt{display:none}
 <section id="sheet" aria-live="polite" aria-label="역명판">
 <div class="top"><b id="sname"></b><span id="sktx" hidden></span><span id="sinfo"></span><div id="smid"></div><button id="sclose">닫기</button></div>
 <div class="signs" id="signs"></div>
-<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 김포골드라인·GTX·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
+<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 신안산선·CTX는 Pretendard, 김포골드라인·GTX·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
 </section>
 
 <style>
@@ -454,7 +454,7 @@ body.nott .tt{display:none}
 /* 김포골드라인: 서울교통공사 양식에 고딕 */
 .sign.rl.smn.got{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}.sign.rl.smn.got .nm{letter-spacing:-.02em}
 .sign.rl.nin{background:#f4f3f2;border:5px solid var(--c);border-radius:2px;font-family:SeoulNamsan,var(--ui);color:#1d2026}
-.sign.rl.nin .main{padding:16px 16px 12px}.sign.rl.nin:not(.krn):not(.arx) .tag~.main{padding-top:40px}
+.sign.rl.nin .main{padding:16px 16px 12px}.sign.rl.nin:not(.krn):not(.arx) .tag~.main,.sign.rl.smn:not(.krn):not(.arx) .tag~.main{padding-top:40px}
 .sign.rl.nin .top0{display:flex;justify-content:center;gap:14px;padding:0 24px 0 8px}
 .sign.rl.nin .nl{display:flex;flex-direction:column;align-items:flex-end;gap:9px;font-size:18px;font-weight:500}
 .sign.rl.nin .no.w{padding:0;font-size:15px}.sign.rl.nin .tri{border:8px solid transparent;border-left:14px solid #1d2026;border-right:0;margin-inline-end:10px}
@@ -498,6 +498,7 @@ body.nott .tt{display:none}
 .sign.rl.krn .no.w{font-size:12px}.sign.rl.krn .tx0{align-items:center;text-align:center;min-width:76px}
 .sign.rl.krn .nm{font-size:30px;font-weight:600}.sign.rl.krn .nm.sp{letter-spacing:.3em;margin-inline-end:-.3em}.sign.rl.krn.lng .nm{font-size:23px}
 .sign.rl.krn .en{font-size:12.5px}.sign.rl.krn .hj{font-size:12px}.sign.rl.krn .sb{font-size:12.5px}
+.sign.rl.krn.prt{font-family:"Pretendard Variable",Pretendard,var(--ui)}.sign.rl.krn.prt .nm{font-weight:700}
 .sign.rl.krn .tag{top:4px}.sign.rl.krn .tag~.main{padding-top:28px}
 /* 수도권 1호선 코레일 구간: 파란 판에 흰 글씨, 노란 화살표 띠 */
 .sign.rl.k1n{background:var(--c);color:#fff;border:2px solid var(--c);border-radius:3px;font-family:KorailNew,var(--ui)}
@@ -812,7 +813,7 @@ function realSign(name,s,tag,c){
     k1n:()=>`<div class="nbr">${F}<div class="ctr"><div class="top0">${no}<span class="nm">${esc(nm)}</span></div>${B}<div class="eh">${E}${H}</div></div>${T}</div><svg class="yl" viewBox="0 0 400 24" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="${to.length?'M-2000 0H388L366 24H352L363 11H-2000Z':'M-2000 0H400V11H-2000Z'}"/></svg><div class="kl">KORAIL</div>`,
     krn:()=>`${F}<div class="pill">${no}<span class="tx0"><span class="nm${L<3?' sp':''}">${esc(nm)}</span>${B}${E}${H}</span></div>${T.replace('</div>',AR+'</div>')}`
   };
-  return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${k==='krn'&&s.op==='gtx'?' gts':''}${s.l==='김포골드라인'?' got':''}${L>5?' lng':''}${to.length?'':' term'}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
+  return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${k==='krn'&&s.op==='gtx'?' gts':''}${s.l==='김포골드라인'?' got':''}${s.l==='신안산선'||s.l==='CTX'?' prt':''}${L>5?' lng':''}${to.length?'':' term'}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
 }
 // 4호선과 수인분당선이 선로를 함께 쓰는 한대앞~오이도: 한 판에 두 색(왼쪽 4호선, 오른쪽 수인분당선)
 function sharedSign(name,a,b){
