@@ -356,6 +356,7 @@ body.nott .tt{display:none}
 .wdone b{font-weight:700}
 .wdone button{margin-inline-start:auto;min-height:34px;font-size:13px;padding:0 12px}
 .wout{overflow-y:auto;padding:0 16px 16px}
+.sto{padding:0 14px 10px;font-size:12.5px;line-height:1.45;color:#4a4a46;text-align:center}
 .wplan{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 10px;background:var(--paper)}
 .wplan>h3{margin:0 0 7px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:baseline}
 .wplan>h3 span{font-weight:500;color:var(--mute)}
@@ -908,7 +909,7 @@ let curName='',TTDAY=([0,6].includes(new Date().getDay())?'hol':'wk');
 const ttRow=(s)=>{if(s.plan)return'';const t=TT[curName]&&TT[curName][s.l];if(!t)return'';const D=t[TTDAY]||t.wk||t.hol;if(!D)return'';
   const dirs=['up','dn','in','out'].filter(k=>D[k]);const f=i=>dirs.map(k=>{const L=D[k][i][1];return `<span>${esc(L)}${/순환$/.test(L)?'':'행'} <b>${D[k][i][0]}</b></span>`}).join('');
   return `<div class="tt"><div class="ttr"><em>첫차</em><div class="tts">${f(0)}</div></div><div class="ttr"><em>막차</em><div class="tts">${f(1)}</div></div>${t.wk&&t.hol?`<div class="ttd"><button data-d="wk" aria-pressed="${TTDAY==='wk'}">평일</button><button data-d="hol" aria-pressed="${TTDAY==='hol'}">휴일</button></div>`:''}</div>`};
-const xpRow=s=>xpRow0(s)+ttRow(s);
+const xpRow=s=>xpRow0(s)+(s.to?`<div class="sto">${esc(s.to)}</div>`:'')+ttRow(s);
 const xpRow0=s=>{if(!s.xp||!s.xp.length||s.l==='9호선')return'';let L=s.xp.map(x=>{const q=(typeof XP!=='undefined'&&XP.find(e=>e.name===x));return{n:x,c:q&&q.xc||s.c}});
   if(s.l==='1호선'){const B=L.filter(x=>/\(B\)/.test(x.n)),O=L.filter(x=>!/\(B\)/.test(x.n));L=[];if(O.length)L.push({n:'급행 정차',c:s.c});B.forEach(x=>L.push({n:'경부 출퇴근 급행 (B)',c:x.c}))}
   return `<div class="xpr">${s.l==='1호선'?'':'<b>급행</b>'}${L.map(x=>`<span style="--c:${x.c};--t:${ink(x.c)}">${esc(x.n)}</span>`).join('')}</div>`};

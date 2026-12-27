@@ -54,6 +54,12 @@ GJ3 = [(220,'전남대',"Chonnam Nat'l Univ.",'全南大',17.2),(221,'용봉','Y
 CTX = [('정부청사',None,None,None),('반석',None,None,None),('대평동','Daepyeong-dong','大坪洞',(36.4690,127.2712)),('정부세종청사','Government Complex Sejong','政府世宗廳舍',(36.5040,127.2650)),
  ('한별동','Hanbyeol-dong','',(36.5250,127.2700)),('조치원','Jochiwon','鳥致院',(36.6010,127.2960)),('오송','Osong','五松',(36.6201,127.3276)),
  ('충북도청','Chungbuk Provincial Office','忠北道廳',(36.6358,127.4914)),('청주공항',"Cheongju Int'l Airport",'淸州空港',(36.7220,127.4959))]
+# 서울행 지역간 열차: 조치원에서 경부선으로 들어가 서울까지 바로 간다(계획, 국토교통부 2025-11 민자적격성 통과 발표를 다룬 보도). 서는 역은 정해지지 않아 방향만 그린다
+CTX_TO = {'정부청사': '서울까지 바로 가는 열차도 계획 · 약 96분', '정부세종청사': '서울까지 바로 가는 열차도 계획 · 약 85분', '조치원': '서울행 열차는 여기서 경부선으로 들어갈 계획'}
+def to_seoul(svg, x, y):
+    a = re.search('<circle cx="([^"]*)" cy="([^"]*)"[^>]*data-n="조치원"', svg)
+    t = f'<path stroke="{CX}" d="M{a[1]},{a[2]} L{x:.1f},{y:.1f}"/>\n<text x="{x:.1f}" y="{y-10:.1f}" text-anchor="middle">▲ 서울 방면</text>\n'
+    i = svg.index('</g>', svg.index('<g data-p="pCX"')); return svg[:i] + t + svg[i:]
 C1, C2, CK, G1, G2, CX = '#007448', '#98C971', '#0054A6', '#009088', '#0471C3', '#8C4799'
 
 # ── 대전 ──
@@ -80,7 +86,7 @@ def daejeon():
         if n != '도마·복수': hj['충청권 광역철도|'+n if n == '서대전역' else n] = h
     cx = chain([r[0] for r in CTX])
     for n, en, h, _ in CTX:
-        add(n, l='CTX', c=CX, op='etc', no='', prev=cx[n][0], next=cx[n][1], en=en or signs[n][0]['en'], plan='계획', k='pCX')
+        add(n, l='CTX', c=CX, op='etc', no='', prev=cx[n][0], next=cx[n][1], en=en or signs[n][0]['en'], plan='계획', k='pCX', **({'to': CTX_TO[n]} if n in CTX_TO else {}))
         if h: hj[n] = h
     # 도식
     S = dict(zip(['반석','지족','노은','월드컵경기장','현충원'], [(-160, y) for y in (-310, -255, -200, -145, -90)]))
@@ -109,7 +115,7 @@ def daejeon():
     P2 = loop + [r[1] for r in DJ2Y + DJ2J]
     pl = [('pD1', C1, [rounded([S['판암'], S['식장산']])], ['식장산', '판암']), ('pD2', C2, [rounded(tr, 22, at), rounded(yl_), rounded(jj)], P2), ('pCC', CK, [rounded(kr, at=at)], [r[0] for r in CC]), ('pCX', CX, [rounded(ctx, at=at)], [r[0] for r in CTX])]
     order = names1 + [n for n in signs if n not in names1]
-    sch = svg({n: S[n] for n in order}, st, pl, rivers, [], lines, label, pre)
+    sch = to_seoul(svg({n: S[n] for n in order}, st, pl, rivers, [], lines, label, pre), -160, -850)
     # 지형
     P = proj(36.345, 127.385, KM); pt = {}
     for e in jl('o_dj.json'):
@@ -194,6 +200,7 @@ pt['관저네거리'] = min(((math.dist(a, b), a) for a in flat(ring, 2) for b i
 geo = svg({n: pt[n] for n in order}, [(0, C1, [spline(geo1)], names1)],
   [('pD1', C1, [dline([pt['판암'], pt['식장산']])], ['식장산', '판암']), ('pD2', C2, [dline(ring), dline(yb), dline(jb)], P2), ('pCC', CK, [dline(kg, .1)], [r[0] for r in CC]), ('pCX', CX, [spline([pt[r[0]] for r in CTX])], [r[0] for r in CTX])],
   [(RW[e['tags']['name']], dline(l, 3)) for e, l in rv], [], [geo1, simplify(ring, 1), simplify(yb, 1), jb, kg, [pt[r[0]] for r in CTX]], lambda n: n)
+geo = to_seoul(geo, -1420, -4330)
 write('dj', {'title': '대전 도시철도 노선도', 'n': 4, 'last': {'1호선': {'정부청사': {'wk': '00:00', 'hol': '00:00'}}}, 'lines': [['1호선', C1]], 'planned': [['pD2', '2호선 트램', C2, '2030~2031'], ['pCC', '충청권 광역철도', CK, '2029'], ['pD1', '1호선 식장산', C1, '2027'], ['pCX', 'CTX', CX, '계획']], 'home': [540, 130], 'homeg': [0, 60], 'note': '역 위치: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a> · 시각표: 대전교통공사(2026-03-30)',
   'lname': {'2호선|대전역(혁신도시)': '대전역', '충청권 광역철도|서대전역': '서대전', '충청권 광역철도|도마·복수': '도마'}}, signs, hj, sub, dj_tt(), sch, geo)
 
