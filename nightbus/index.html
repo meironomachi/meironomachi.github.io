@@ -41,7 +41,7 @@ h1 a:hover{color:var(--ink)}
 #stage{flex:1;min-height:0;position:relative;touch-action:none;cursor:grab;overflow:hidden}
 #stage svg{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
 #msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
-.rv{fill:none;stroke:var(--river);stroke-width:46}
+.rv{fill:none;stroke:var(--river);stroke-width:36}
 .rvn{fill:var(--rivert);font-size:20px;letter-spacing:.3em}
 .ln path{fill:none;stroke-width:4.6;stroke-linejoin:round}
 .ln .br{stroke-width:2.2}
@@ -219,7 +219,7 @@ function start() {
 
 try {
   const get = async (f, as) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r[as](); };
-  const [m, d] = await Promise.all([get("map.svg?v=1", "text"), get("data.json?v=1", "json")]);
+  const [m, d] = await Promise.all([get("map.svg?v=2", "text"), get("data.json?v=2", "json")]);
   D = d; $("msg").remove(); stage.insertAdjacentHTML("afterbegin", m); svg = stage.querySelector("svg");
   full = svg.getAttribute("viewBox").split(" ").map(Number);
   start();
