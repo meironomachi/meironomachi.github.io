@@ -33,6 +33,9 @@ WR = [('101', '마천', 'Macheon'), ('102', '북위례', 'Bugwirye'), ('103', '�
 WR2 = [('109', '위례트램스퀘어', 'Wirye Tram Square'), ('110', '남위례', 'Namwirye')]
 # 서해선 연장: 역번호가 알려진 역과 영문. vp·vn은 이음매 역의 역명판에만 쓰는 옆 역
 SH = {'원시': ('S28', 'Wonsi'), '국제테마파크': ('S29', 'International Theme Park'), '서화성': ('S30', 'Seohwaseong'), '일산': ('S07', 'Ilsan'), '탄현': ('', 'Tanhyeon'), '야당': ('', 'Yadang'), '운정': ('', 'Unjeong')}
+# 9호선 4단계·강동하남남양주선: 역명판은 서울교통공사 9호선 양식. 영문은 공식 표기가 나오기 전까지 쓰는 것
+N9 = {'중앙보훈병원': 'VHS Medical Center', '길동생태공원': 'Gildong Ecological Park', '한영외고': 'Hanyoung Foreign Language High School', '고덕': 'Godeok', '샘터공원': 'Saemteo Park', '신강일': 'Singangil', '신미사': 'Sinmisa',
+      '지금': 'Jigeum', '일패': 'Ilpae', '왕숙': 'Wangsuk', '신월': 'Sinwol', '내곡': 'Naegok', '풍양': 'Pungyang'}
 def js(f, fn):
     raw = rd(f); d = json.loads(raw); fn(d); wr(f, json.dumps(d, ensure_ascii=False, separators=(',', ':') if '": ' not in raw[:300] else None) + raw[len(raw.rstrip('\n')):])
 def meta(d):
@@ -50,6 +53,9 @@ def signs(d):
     for n, q in SH.items():
         for e in d[n]:
             if e.get('k') in ('pSHN', 'pSHS'): e.update(op='shr', no=q[0], en=q[1], **({'vp': ['시우']} if n == '원시' else {'vn': ['풍산']} if n == '일산' else {}))
+    for n, en in N9.items():
+        for e in d[n]:
+            if e.get('k') in ('p9', 'p9N'): e.update(op='sm', en=en, **({'vp': ['둔촌오륜']} if n == '중앙보훈병원' else {'vp': ['고덕']} if (n, e['k']) == ('샘터공원', 'p9N') else {}))
     M = [x[1] for x in WR]; B = ['위례역사공원'] + [x[1] for x in WR2]
     for no, n, en in WR + WR2:
         S = M if n in M else B; i = S.index(n)
