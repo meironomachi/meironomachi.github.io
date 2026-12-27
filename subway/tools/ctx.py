@@ -23,7 +23,7 @@ def flat(d):
                 out.append(w[0])
     return out
 def pos(t, n):
-    m = re.search(r'<circle(?: class="x")? cx="([^"]*)" cy="([^"]*)"[^>]*data-n="%s"' % re.escape(n), t); return float(m[1]), float(m[2])
+    m = re.search(r'<circle(?: class="p?x")? cx="([^"]*)" cy="([^"]*)"[^>]*data-n="%s"' % re.escape(n), t); return float(m[1]), float(m[2])
 def leg(L, a, b):
     """선 L에서 점 a부터 b까지"""
     u, v = L.project(Point(a)), L.project(Point(b)); w = [Point(p) for p in L.coords]

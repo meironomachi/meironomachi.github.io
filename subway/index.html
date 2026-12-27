@@ -97,6 +97,7 @@ body.city .sd,body.city .legendop{display:none}
 #stage .ln path.soon:not(.op){stroke-dasharray:10 7}
 #stage .pl .op path{stroke-dasharray:none}
 #stage .pl circle{fill:var(--paper);stroke-width:2.4;cursor:pointer}
+#stage.planon .st circle.px{stroke:var(--ink);r:5.6px}#stage.planon text.px{font-size:12.5px;font-weight:600;fill:var(--ink);stroke-width:3.5px;transform:translate(2px,.5px)}
 #stage .pl text{font-size:10.5px;fill:var(--ink);font-style:italic;stroke-width:3px}
 #stage.hl .ln path:not(.on),#stage.hl .pl g:not(.on){opacity:.1}
 #stage.hl .st circle:not(.on){opacity:.25}
@@ -737,7 +738,7 @@ stage.addEventListener('pointermove',e=>{
     if(pinch){zoomAt(pinch.d/d,mx,my);const s=vb.w/rect.width;vb.x-=(mx-pinch.mx)*s;vb.y-=(my-pinch.my)*s;setVB()}pinch={d,mx,my};return}
   if(last){const s=vb.w/rect.width;vb.x-=(e.clientX-last.x)*s;vb.y-=(e.clientY-last.y)*s;setVB();last={x:e.clientX,y:e.clientY}}});
 const up=e=>{ptrs.delete(e.pointerId);pinch=null;const p=[...ptrs.values()][0];last=p?{x:p.x,y:p.y}:null};
-stage.addEventListener('pointerup',e=>{const t=e.target;if(moved<6&&t.tagName==='circle'&&t.dataset.n){showSign(t.dataset.n,t.dataset.pl);ping(+t.getAttribute('cx'),+t.getAttribute('cy'))}up(e)});
+stage.addEventListener('pointerup',e=>{const t=e.target;if(moved<6&&t.tagName==='circle'&&t.dataset.n){showSign(t.dataset.n,t.dataset.pl||(NOXFER.some(x=>x[0]===t.dataset.n)&&svg.querySelector(`.pl circle[data-n="${t.dataset.n}"]`)?'st':undefined));ping(+t.getAttribute('cx'),+t.getAttribute('cy'))}up(e)});
 stage.addEventListener('pointercancel',up);
 stage.addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoomAt(Math.exp(e.deltaY*0.0015),e.clientX,e.clientY)},{passive:false});
 const mid=()=>{const r=stage.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
@@ -926,7 +927,7 @@ const midTags=(name,ls)=>ls.flatMap(l=>{const p=ls.length>1?l+' ':'',M=REG?META.
   if(e&&e[TTDAY]!=null)return[`<span class="mid">${esc(p)}막차 ${e[TTDAY]?e[TTDAY]+' ':''}종착</span>`];return[]}).join('');
 let curPlan;
 function showSign(name,plKey){curName=name;curPlan=plKey;
-  let list=SIGNS[name]||[];if(plKey)list=list.filter(s=>s.k===plKey);
+  let list=SIGNS[name]||[];if(plKey)list=list.filter(s=>plKey==='st'?!s.plan:s.plan);
   if(!planOn)list=list.filter(s=>!s.plan).length?list.filter(s=>!s.plan):list;
   document.getElementById('sname').textContent=/(정거장|역|역\(.+\))$/.test(name)?name:name.replace(/(\(.+\))?$/,'역$1');
   const ops=new Set(list.filter(s=>!s.plan).map(s=>s.l));
@@ -974,7 +975,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tt .ttd button'
    이웃은 signs.json 의 prev·next 를 합쳐 본다. 되돌아오는 쪽이 없으면 한쪽 방향만 둔다
    (6호선 응암순환이 그렇다). 같은 이름이라고 늘 갈아탈 수 있는 것은 아니라서 두 가지를 적어 둔다.
    노선도에서 점이 둘로 나뉜 역은 양평 하나뿐임을 확인하고 적었다. */
-const NOXFER=[['양평',['5호선','경의·중앙선']],['송산',['의정부경전철','신안산선']]]; // 이름만 같은 다른 역
+const NOXFER=[['양평',['5호선','경의·중앙선']],['불암산',['4호선','동북선']]]; // 이름만 같은 다른 역
 const WALK  =[['신촌',['2호선','경의·중앙선']],['부전',['1호선','동해선']]];                 // 역을 나와 걸어야 한다 (약 500m)
 const pk=(st,a,b)=>st+'|'+[a,b].sort().join('|');
 const mkSet=L=>new Set(L.flatMap(([st,ls])=>ls.flatMap((a,i)=>ls.slice(i+1).map(b=>pk(st,a,b)))));
