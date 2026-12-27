@@ -974,7 +974,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tt .ttd button'
    이웃은 signs.json 의 prev·next 를 합쳐 본다. 되돌아오는 쪽이 없으면 한쪽 방향만 둔다
    (6호선 응암순환이 그렇다). 같은 이름이라고 늘 갈아탈 수 있는 것은 아니라서 두 가지를 적어 둔다.
    노선도에서 점이 둘로 나뉜 역은 양평 하나뿐임을 확인하고 적었다. */
-const NOXFER=[['양평',['5호선','경의·중앙선']]];                 // 60km 떨어진 다른 역
+const NOXFER=[['양평',['5호선','경의·중앙선']],['송산',['의정부경전철','신안산선']]]; // 이름만 같은 다른 역
 const WALK  =[['신촌',['2호선','경의·중앙선']],['부전',['1호선','동해선']]];                 // 역을 나와 걸어야 한다 (약 500m)
 const pk=(st,a,b)=>st+'|'+[a,b].sort().join('|');
 const mkSet=L=>new Set(L.flatMap(([st,ls])=>ls.flatMap((a,i)=>ls.slice(i+1).map(b=>pk(st,a,b)))));
