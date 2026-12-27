@@ -95,16 +95,6 @@
 <text x="485.0" y="-444.2" text-anchor="start">은행사거리</text>
 <text x="455.0" y="-446.0" text-anchor="middle">불암산</text>
 </g>
-<g data-p="pSHN">
-<path d="M-495.0,-506.0 L-486.0,-497.5 L-385.2,-497.5 L-376.2,-506.0" stroke="#8FC31F"/>
-</g>
-<g data-p="pSHS">
-<path d="M-726.0,1089.0 L-726.0,1171.5" stroke="#8FC31F"/>
-<circle cx="-726.0" cy="1130.0" r="3.4" stroke="#8FC31F" data-n="국제테마파크" data-pl="pSHS"/>
-<circle cx="-726.0" cy="1171.5" r="3.4" stroke="#8FC31F" data-n="서화성" data-pl="pSHS"/>
-<text x="-719.0" y="1133.8" text-anchor="start">국제테마파크</text>
-<text x="-719.0" y="1175.3" text-anchor="start">서화성</text>
-</g>
 <g data-p="pSA">
 <path d="M-253.0,187.0 L-246.0,187.0 Q-241.0,187.0 -244.5,190.5 L-325.5,271.5 Q-329.0,275.0 -334.0,275.0 L-341.0,275.0" stroke="#F04938"/>
 <path d="M-341.0,275.0 L-331.1,284.9 Q-324.0,292.0 -324.1,302.0 L-324.4,331.0 Q-324.5,341.0 -324.4,351.0 L-324.1,370.0 Q-324.0,380.0 -316.9,387.1 L-309.6,394.4" stroke="#F04938"/>
@@ -131,6 +121,16 @@
 <text x="-488.0" y="951.8" text-anchor="start">호수</text>
 <text x="-488.0" y="985.8" text-anchor="start">한양대에리카캠퍼스</text>
 <text x="-537.0" y="637.0" text-anchor="end">매화</text>
+</g>
+<g data-p="pSHN">
+<path d="M-495.0,-506.0 L-486.0,-497.5 L-385.2,-497.5 L-376.2,-506.0" stroke="#8FC31F"/>
+</g>
+<g data-p="pSHS">
+<path d="M-726.0,1089.0 L-726.0,1171.5" stroke="#8FC31F"/>
+<circle class="px" cx="-726.0" cy="1130.0" r="3.4" stroke="#8FC31F" data-n="국제테마파크" data-pl="pSHS"/>
+<circle class="px" cx="-726.0" cy="1171.5" r="3.4" stroke="#8FC31F" data-n="서화성" data-pl="pSHS"/>
+<text class="px" x="-719.0" y="1133.8" text-anchor="start">국제테마파크</text>
+<text class="px" x="-719.0" y="1175.3" text-anchor="start">서화성</text>
 </g>
 <g data-p="pWR">
 <path d="M792.0,396.0 L880.1,484.1 Q890.0,494.0 890.0,508.0 L890.0,511.0 Q890.0,525.0 876.0,525.0 L815.0,525.0" stroke="#666C70"/>
@@ -194,7 +194,7 @@
 <circle cx="793.0" cy="-67.0" r="3.4" stroke="#BDB092" data-n="신미사" data-pl="p9N"/>
 <circle cx="762.0" cy="-98.0" r="3.4" stroke="#BDB092" data-n="지금" data-pl="p9N"/>
 <circle cx="731.0" cy="-182.0" r="3.4" stroke="#BDB092" data-n="일패" data-pl="p9N"/>
-<circle cx="749.0" cy="-330.0" r="3.4" stroke="#BDB092" data-n="왕숙" data-pl="p9N"/>
+<circle class="px" cx="749.0" cy="-330.0" r="3.4" stroke="#BDB092" data-n="왕숙" data-pl="p9N"/>
 <circle cx="712.0" cy="-400.0" r="3.4" stroke="#BDB092" data-n="신월" data-pl="p9N"/>
 <circle cx="650.0" cy="-427.0" r="3.4" stroke="#BDB092" data-n="내곡" data-pl="p9N"/>
 <circle cx="593.0" cy="-484.0" r="3.4" stroke="#BDB092" data-n="풍양" data-pl="p9N"/>
@@ -202,7 +202,7 @@
 <text x="786.0" y="-63.2" text-anchor="end">신미사</text>
 <text x="755.0" y="-94.2" text-anchor="end">지금</text>
 <text x="724.0" y="-172.0" text-anchor="end">일패</text>
-<text x="757.0" y="-309.0" text-anchor="start">왕숙</text>
+<text class="px" x="757.0" y="-309.0" text-anchor="start">왕숙</text>
 <text x="712.0" y="-408.0" text-anchor="middle">신월</text>
 <text x="657.0" y="-423.2" text-anchor="start">내곡</text>
 <text x="584.0" y="-466.0" text-anchor="middle">풍양</text>
@@ -246,7 +246,7 @@
 <circle cx="-54.0" cy="697.0" r="3.4" stroke="#4E897D" data-n="고천" data-pl="pIDT"/>
 <circle cx="-14.0" cy="697.0" r="3.4" stroke="#4E897D" data-n="파장" data-pl="pIDT"/>
 <circle cx="34.0" cy="697.0" r="3.4" stroke="#4E897D" data-n="수원야구장" data-pl="pIDT"/>
-<circle cx="80.0" cy="697.0" r="3.4" stroke="#4E897D" data-n="수원월드컵경기장" data-pl="pIDT"/>
+<circle class="px" cx="80.0" cy="697.0" r="3.4" stroke="#4E897D" data-n="수원월드컵경기장" data-pl="pIDT"/>
 <circle cx="128.0" cy="697.0" r="3.4" stroke="#4E897D" data-n="아주대입구" data-pl="pIDT"/>
 <circle cx="169.0" cy="697.0" r="3.4" stroke="#4E897D" data-n="원천" data-pl="pIDT"/>
 <circle cx="201.0" cy="697.0" r="3.4" stroke="#4E897D" data-n="흥덕" data-pl="pIDT"/>
@@ -260,7 +260,7 @@
 <text x="-54.0" y="689.0" text-anchor="middle">고천</text>
 <text x="-14.0" y="689.0" text-anchor="middle">파장</text>
 <text x="34.0" y="689.0" text-anchor="middle">수원야구장</text>
-<text x="88.0" y="712.0" text-anchor="start">수원월드컵경기장</text>
+<text class="px" x="83.0" y="713.0" text-anchor="start">수원월드컵경기장</text>
 <text x="128.0" y="689.0" text-anchor="middle">아주대입구</text>
 <text x="169.0" y="689.0" text-anchor="middle">원천</text>
 <text x="201.0" y="689.0" text-anchor="middle">흥덕</text>
@@ -276,12 +276,12 @@
 <path d="M-358.6,565.4 L-244.0,565.4 Q-230.0,565.4 -220.1,575.3 L-167.9,627.0" stroke="#003DA5"/>
 <path d="M-167.9,627.0 L-130.0,589.8 Q-120.0,580.0 -106.0,580.0 L393.3,580.0 Q399.0,580.0 403.0,576.0 L407.0,572.0" stroke="#003DA5"/>
 <circle cx="-840.0" cy="832.0" r="3.4" stroke="#003DA5" data-n="장곡" data-pl="pWP"/>
-<circle cx="-405.0" cy="572.0" r="3.4" stroke="#003DA5" data-n="만안" data-pl="pWP"/>
+<circle cx="-399.0" cy="572.0" r="3.4" stroke="#003DA5" data-n="만안" data-pl="pWP"/>
 <circle cx="-285.0" cy="565.4" r="3.4" stroke="#003DA5" data-n="안양운동장" data-pl="pWP"/>
 <circle cx="70.0" cy="580.0" r="3.4" stroke="#003DA5" data-n="청계" data-pl="pWP"/>
 <circle cx="250.0" cy="580.0" r="3.4" stroke="#003DA5" data-n="서판교" data-pl="pWP"/>
 <text x="-833.0" y="835.8" text-anchor="start">장곡</text>
-<text x="-405.0" y="587.5" text-anchor="middle">만안</text>
+<text x="-399.0" y="587.5" text-anchor="middle">만안</text>
 <text x="-285.0" y="557.4" text-anchor="middle">안양운동장</text>
 <text x="70.0" y="595.5" text-anchor="middle">청계</text>
 <text x="250.0" y="595.5" text-anchor="middle">서판교</text>
@@ -317,7 +317,7 @@
 <circle cx="66.0" cy="-143.0" r="4.0" stroke="#0052A4" data-n="종로5가" data-l="0"/>
 <circle class="x" cx="110.0" cy="-143.0" r="5.6" data-n="동대문" data-l="0 3"/>
 <circle class="x" cx="275.0" cy="-143.0" r="6.6" data-n="신설동" data-l="0 1 21"/>
-<circle cx="311.0" cy="-143.0" r="4.0" stroke="#0052A4" data-n="제기동" data-l="0"/>
+<circle class="px" cx="311.0" cy="-143.0" r="4.0" stroke="#0052A4" data-n="제기동" data-l="0"/>
 <circle class="x" cx="385.0" cy="-77.0" r="5.6" data-n="청량리" data-l="0 9"/>
 <circle class="x" cx="154.0" cy="-143.0" r="5.6" data-n="동묘앞" data-l="0 5"/>
 <circle class="x" cx="-561.0" cy="132.0" r="5.6" data-n="까치산" data-l="1 4"/>
@@ -351,7 +351,7 @@
 <circle cx="-134.8" cy="440.0" r="4.0" stroke="#00A84D" data-n="봉천" data-l="1"/>
 <circle class="x" cx="-198.0" cy="440.0" r="5.6" data-n="신림" data-l="1 22"/>
 <circle cx="-253.0" cy="440.0" r="4.0" stroke="#00A84D" data-n="신대방" data-l="1"/>
-<circle cx="-309.6" cy="394.4" r="4.0" stroke="#00A84D" data-n="구로디지털단지" data-l="1"/>
+<circle class="px" cx="-309.6" cy="394.4" r="4.0" stroke="#00A84D" data-n="구로디지털단지" data-l="1"/>
 <circle class="x" cx="-363.0" cy="341.0" r="5.6" data-n="대림" data-l="1 6"/>
 <circle class="x" cx="-385.0" cy="319.0" r="5.6" data-n="신도림" data-l="0 1"/>
 <circle cx="-385.0" cy="275.0" r="4.0" stroke="#00A84D" data-n="문래" data-l="1"/>
@@ -404,13 +404,13 @@
 <circle cx="570.2" cy="-484.0" r="4.0" stroke="#00A5DE" data-n="오남" data-l="3"/>
 <circle cx="524.4" cy="-484.0" r="4.0" stroke="#00A5DE" data-n="별내별가람" data-l="3"/>
 <circle cx="478.5" cy="-484.0" r="4.0" stroke="#00A5DE" data-n="불암산" data-l="3"/>
-<circle cx="432.7" cy="-484.0" r="4.0" stroke="#00A5DE" data-n="상계" data-l="3"/>
+<circle class="px" cx="432.7" cy="-484.0" r="4.0" stroke="#00A5DE" data-n="상계" data-l="3"/>
 <circle class="x" cx="396.0" cy="-462.0" r="5.6" data-n="노원" data-l="3 6"/>
 <circle class="x" cx="363.0" cy="-429.0" r="5.6" data-n="창동" data-l="0 3"/>
 <circle cx="331.8" cy="-397.8" r="4.0" stroke="#00A5DE" data-n="쌍문" data-l="3"/>
 <circle cx="300.7" cy="-366.7" r="4.0" stroke="#00A5DE" data-n="수유" data-l="3"/>
 <circle cx="269.5" cy="-335.5" r="4.0" stroke="#00A5DE" data-n="미아" data-l="3"/>
-<circle cx="238.3" cy="-304.3" r="4.0" stroke="#00A5DE" data-n="미아사거리" data-l="3"/>
+<circle class="px" cx="238.3" cy="-304.3" r="4.0" stroke="#00A5DE" data-n="미아사거리" data-l="3"/>
 <circle cx="207.2" cy="-273.2" r="4.0" stroke="#00A5DE" data-n="길음" data-l="3"/>
 <circle class="x" cx="176.0" cy="-242.0" r="5.6" data-n="성신여대입구" data-l="3 21"/>
 <circle cx="146.0" cy="-212.0" r="4.0" stroke="#00A5DE" data-n="한성대입구" data-l="3"/>
@@ -428,13 +428,13 @@
 <circle class="x" cx="-143.0" cy="121.0" r="5.6" data-n="용산" data-l="0 9"/>
 <circle class="x" cx="-165.0" cy="209.0" r="5.6" data-n="노량진" data-l="0 8"/>
 <circle class="x" cx="-242.0" cy="231.0" r="5.6" data-n="대방" data-l="0 22"/>
-<circle cx="-341.0" cy="275.0" r="4.0" stroke="#0052A4" data-n="영등포" data-l="0"/>
+<circle class="px" cx="-341.0" cy="275.0" r="4.0" stroke="#0052A4" data-n="영등포" data-l="0"/>
 <circle class="x" cx="418.0" cy="-110.0" r="5.6" data-n="회기" data-l="0 9"/>
 <circle cx="440.0" cy="-172.0" r="4.0" stroke="#0052A4" data-n="외대앞" data-l="0"/>
 <circle cx="440.0" cy="-229.0" r="4.0" stroke="#0052A4" data-n="신이문" data-l="0"/>
 <circle class="x" cx="440.0" cy="-286.0" r="5.6" data-n="석계" data-l="0 5"/>
-<circle cx="440.0" cy="-330.0" r="4.0" stroke="#0052A4" data-n="광운대" data-l="0"/>
-<circle cx="424.7" cy="-367.3" r="4.0" stroke="#0052A4" data-n="월계" data-l="0"/>
+<circle class="px" cx="440.0" cy="-330.0" r="4.0" stroke="#0052A4" data-n="광운대" data-l="0"/>
+<circle class="px" cx="424.7" cy="-367.3" r="4.0" stroke="#0052A4" data-n="월계" data-l="0"/>
 <circle cx="393.9" cy="-398.1" r="4.0" stroke="#0052A4" data-n="녹천" data-l="0"/>
 <circle class="x" cx="-297.0" cy="231.0" r="5.6" data-n="신길" data-l="0 4"/>
 <circle cx="228.9" cy="902.0" r="4.0" stroke="#0052A4" data-n="봉명" data-l="0"/>
@@ -448,7 +448,7 @@
 <circle cx="-36.0" cy="531.0" r="4.0" stroke="#00A5DE" data-n="경마공원" data-l="3"/>
 <circle cx="-66.3" cy="561.3" r="4.0" stroke="#00A5DE" data-n="대공원" data-l="3"/>
 <circle cx="-96.7" cy="591.7" r="4.0" stroke="#00A5DE" data-n="과천" data-l="3"/>
-<circle cx="-127.0" cy="622.0" r="4.0" stroke="#00A5DE" data-n="정부과천청사" data-l="3"/>
+<circle class="px" cx="-127.0" cy="622.0" r="4.0" stroke="#00A5DE" data-n="정부과천청사" data-l="3"/>
 <circle class="px" cx="-167.9" cy="627.0" r="4.0" stroke="#00A5DE" data-n="인덕원" data-l="3"/>
 <circle cx="-211.0" cy="627.0" r="4.0" stroke="#00A5DE" data-n="평촌" data-l="3"/>
 <circle cx="-254.0" cy="627.0" r="4.0" stroke="#00A5DE" data-n="범계" data-l="3"/>
@@ -456,14 +456,14 @@
 <circle cx="-462.0" cy="319.0" r="4.0" stroke="#0052A4" data-n="구로" data-l="0"/>
 <circle class="x" cx="-462.0" cy="341.0" r="5.6" data-n="가산디지털단지" data-l="0 6"/>
 <circle cx="-451.0" cy="473.0" r="4.0" stroke="#0052A4" data-n="금천구청" data-l="0"/>
-<circle cx="-420.2" cy="503.8" r="4.0" stroke="#0052A4" data-n="석수" data-l="0"/>
+<circle class="px" cx="-420.2" cy="503.8" r="4.0" stroke="#0052A4" data-n="석수" data-l="0"/>
 <circle cx="-389.4" cy="534.6" r="4.0" stroke="#0052A4" data-n="관악" data-l="0"/>
-<circle cx="-358.6" cy="565.4" r="4.0" stroke="#0052A4" data-n="안양" data-l="0"/>
+<circle class="px" cx="-358.6" cy="565.4" r="4.0" stroke="#0052A4" data-n="안양" data-l="0"/>
 <circle cx="-327.8" cy="596.2" r="4.0" stroke="#0052A4" data-n="명학" data-l="0"/>
 <circle cx="-264.4" cy="659.6" r="4.0" stroke="#0052A4" data-n="군포" data-l="0"/>
-<circle cx="-199.2" cy="724.8" r="4.0" stroke="#0052A4" data-n="의왕" data-l="0"/>
+<circle class="px" cx="-199.2" cy="724.8" r="4.0" stroke="#0052A4" data-n="의왕" data-l="0"/>
 <circle cx="-158.2" cy="737.0" r="4.0" stroke="#0052A4" data-n="성균관대" data-l="0"/>
-<circle cx="-112.1" cy="737.0" r="4.0" stroke="#0052A4" data-n="화서" data-l="0"/>
+<circle class="px" cx="-112.1" cy="737.0" r="4.0" stroke="#0052A4" data-n="화서" data-l="0"/>
 <circle class="x" cx="-66.0" cy="737.0" r="5.6" data-n="수원" data-l="0 11"/>
 <circle cx="-462.0" cy="407.0" r="4.0" stroke="#0052A4" data-n="독산" data-l="0"/>
 <circle cx="-38.5" cy="764.5" r="4.0" stroke="#0052A4" data-n="세류" data-l="0"/>
@@ -479,14 +479,14 @@
 <circle cx="304.0" cy="843.0" r="4.0" stroke="#0052A4" data-n="성환" data-l="0"/>
 <circle cx="330.0" cy="869.0" r="4.0" stroke="#0052A4" data-n="직산" data-l="0"/>
 <circle cx="303.0" cy="896.0" r="4.0" stroke="#0052A4" data-n="두정" data-l="0"/>
-<circle cx="267.0" cy="902.0" r="4.0" stroke="#0052A4" data-n="천안" data-l="0"/>
+<circle class="px" cx="267.0" cy="902.0" r="4.0" stroke="#0052A4" data-n="천안" data-l="0"/>
 <circle cx="-231.8" cy="692.2" r="4.0" stroke="#0052A4" data-n="당정" data-l="0"/>
 <circle cx="22.0" cy="759.0" r="4.0" stroke="#0052A4" data-n="서동탄" data-l="0"/>
-<circle cx="-451.0" cy="572.0" r="4.0" stroke="#0052A4" data-n="광명" data-l="0"/>
+<circle class="px" cx="-451.0" cy="572.0" r="4.0" stroke="#0052A4" data-n="광명" data-l="0"/>
 <circle cx="-327.5" cy="657.5" r="4.0" stroke="#00A5DE" data-n="산본" data-l="3"/>
 <circle cx="-388.6" cy="718.6" r="4.0" stroke="#00A5DE" data-n="대야미" data-l="3"/>
 <circle cx="-418.0" cy="749.6" r="4.0" stroke="#00A5DE" data-n="반월" data-l="3"/>
-<circle cx="-418.0" cy="792.8" r="4.0" stroke="#00A5DE" data-n="상록수" data-l="3"/>
+<circle class="px" cx="-418.0" cy="792.8" r="4.0" stroke="#00A5DE" data-n="상록수" data-l="3"/>
 <circle class="x" cx="-418.0" cy="836.0" r="5.6" data-n="한대앞" data-l="3 11"/>
 <circle class="x" cx="-495.0" cy="913.0" r="5.6" data-n="중앙" data-l="3 11"/>
 <circle class="x" cx="-627.0" cy="1001.0" r="5.6" data-n="고잔" data-l="3 11"/>
@@ -521,12 +521,12 @@
 <circle class="x" cx="231.0" cy="-462.0" r="5.6" data-n="도봉산" data-l="0 6"/>
 <circle cx="231.0" cy="-591.0" r="4.0" stroke="#0052A4" data-n="망월사" data-l="0"/>
 <circle class="x" cx="231.0" cy="-720.0" r="5.6" data-n="회룡" data-l="0 19"/>
-<circle cx="191.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="의정부" data-l="0"/>
+<circle class="px" cx="191.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="의정부" data-l="0"/>
 <circle cx="151.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="가능" data-l="0"/>
 <circle cx="111.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="녹양" data-l="0"/>
 <circle cx="71.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="양주" data-l="0"/>
 <circle cx="31.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="덕계" data-l="0"/>
-<circle cx="-9.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="덕정" data-l="0"/>
+<circle class="px" cx="-9.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="덕정" data-l="0"/>
 <circle cx="-49.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="지행" data-l="0"/>
 <circle cx="-89.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="동두천중앙" data-l="0"/>
 <circle cx="-129.0" cy="-720.0" r="4.0" stroke="#0052A4" data-n="보산" data-l="0"/>
@@ -580,14 +580,14 @@
 <circle cx="703.9" cy="33.0" r="4.0" stroke="#996CAC" data-n="길동" data-l="4"/>
 <circle cx="747.7" cy="33.0" r="4.0" stroke="#996CAC" data-n="굽은다리" data-l="4"/>
 <circle cx="791.6" cy="33.0" r="4.0" stroke="#996CAC" data-n="명일" data-l="4"/>
-<circle cx="835.4" cy="33.0" r="4.0" stroke="#996CAC" data-n="고덕" data-l="4"/>
+<circle class="px" cx="835.4" cy="33.0" r="4.0" stroke="#996CAC" data-n="고덕" data-l="4"/>
 <circle cx="879.3" cy="33.0" r="4.0" stroke="#996CAC" data-n="상일동" data-l="4"/>
 <circle cx="660.0" cy="121.0" r="4.0" stroke="#996CAC" data-n="둔촌동" data-l="4"/>
 <circle class="x" cx="660.0" cy="209.0" r="5.6" data-n="올림픽공원" data-l="4 8"/>
 <circle cx="660.0" cy="248.0" r="4.0" stroke="#996CAC" data-n="방이" data-l="4"/>
 <circle cx="726.0" cy="330.0" r="4.0" stroke="#996CAC" data-n="개롱" data-l="4"/>
 <circle cx="759.0" cy="363.0" r="4.0" stroke="#996CAC" data-n="거여" data-l="4"/>
-<circle cx="792.0" cy="396.0" r="4.0" stroke="#996CAC" data-n="마천" data-l="4"/>
+<circle class="px" cx="792.0" cy="396.0" r="4.0" stroke="#996CAC" data-n="마천" data-l="4"/>
 <circle cx="923.1" cy="33.0" r="4.0" stroke="#996CAC" data-n="강일" data-l="4"/>
 <circle cx="967.0" cy="33.0" r="4.0" stroke="#996CAC" data-n="미사" data-l="4"/>
 <circle cx="1004.8" cy="47.8" r="4.0" stroke="#996CAC" data-n="하남풍산" data-l="4"/>
@@ -614,7 +614,7 @@
 <circle cx="177.6" cy="-177.6" r="4.0" stroke="#CD7C2F" data-n="창신" data-l="5"/>
 <circle class="x" cx="209.0" cy="-209.0" r="5.6" data-n="보문" data-l="5 21"/>
 <circle cx="252.7" cy="-209.0" r="4.0" stroke="#CD7C2F" data-n="안암" data-l="5"/>
-<circle cx="296.3" cy="-209.0" r="4.0" stroke="#CD7C2F" data-n="고려대" data-l="5"/>
+<circle class="px" cx="296.3" cy="-209.0" r="4.0" stroke="#CD7C2F" data-n="고려대" data-l="5"/>
 <circle cx="340.0" cy="-209.0" r="4.0" stroke="#CD7C2F" data-n="월곡" data-l="5"/>
 <circle cx="377.8" cy="-223.8" r="4.0" stroke="#CD7C2F" data-n="상월곡" data-l="5"/>
 <circle cx="408.9" cy="-254.9" r="4.0" stroke="#CD7C2F" data-n="돌곶이" data-l="5"/>
@@ -626,7 +626,7 @@
 <circle cx="286.0" cy="-462.0" r="4.0" stroke="#747F00" data-n="수락산" data-l="6"/>
 <circle cx="341.0" cy="-462.0" r="4.0" stroke="#747F00" data-n="마들" data-l="6"/>
 <circle cx="425.3" cy="-432.7" r="4.0" stroke="#747F00" data-n="중계" data-l="6"/>
-<circle cx="454.7" cy="-403.3" r="4.0" stroke="#747F00" data-n="하계" data-l="6"/>
+<circle class="px" cx="454.7" cy="-403.3" r="4.0" stroke="#747F00" data-n="하계" data-l="6"/>
 <circle cx="484.0" cy="-374.0" r="4.0" stroke="#747F00" data-n="공릉" data-l="6"/>
 <circle cx="495.0" cy="-287.0" r="4.0" stroke="#747F00" data-n="먹골" data-l="6"/>
 <circle cx="512.0" cy="-247.0" r="4.0" stroke="#747F00" data-n="중화" data-l="6"/>
@@ -649,7 +649,7 @@
 <circle cx="-179.7" cy="341.0" r="4.0" stroke="#747F00" data-n="장승배기" data-l="6"/>
 <circle cx="-232.8" cy="341.0" r="4.0" stroke="#747F00" data-n="신대방삼거리" data-l="6"/>
 <circle class="x" cx="-286.0" cy="341.0" r="5.6" data-n="보라매" data-l="6 22"/>
-<circle cx="-324.5" cy="341.0" r="4.0" stroke="#747F00" data-n="신풍" data-l="6"/>
+<circle class="px" cx="-324.5" cy="341.0" r="4.0" stroke="#747F00" data-n="신풍" data-l="6"/>
 <circle cx="-412.5" cy="341.0" r="4.0" stroke="#747F00" data-n="남구로" data-l="6"/>
 <circle cx="-506.0" cy="385.0" r="4.0" stroke="#747F00" data-n="철산" data-l="6"/>
 <circle cx="-561.0" cy="385.0" r="4.0" stroke="#747F00" data-n="광명사거리" data-l="6"/>
@@ -674,7 +674,7 @@
 <circle cx="649.0" cy="534.3" r="4.0" stroke="#E6186C" data-n="신흥" data-l="7"/>
 <circle cx="649.0" cy="558.7" r="4.0" stroke="#E6186C" data-n="수진" data-l="7"/>
 <circle class="x" cx="649.0" cy="583.0" r="5.6" data-n="모란" data-l="7 11"/>
-<circle cx="697.8" cy="457.2" r="4.0" stroke="#E6186C" data-n="남위례" data-l="7"/>
+<circle class="px" cx="697.8" cy="457.2" r="4.0" stroke="#E6186C" data-n="남위례" data-l="7"/>
 <circle cx="-682.0" cy="275.0" r="4.0" stroke="#747F00" data-n="까치울" data-l="6"/>
 <circle class="x" cx="-726.0" cy="231.0" r="5.6" data-n="부천종합운동장" data-l="6 14"/>
 <circle cx="-760.8" cy="196.2" r="4.0" stroke="#747F00" data-n="춘의" data-l="6"/>
@@ -744,14 +744,14 @@
 <circle cx="-431.3" cy="-101.3" r="4.0" stroke="#77C4A3" data-n="수색" data-l="9"/>
 <circle cx="945.5" cy="-11.0" r="4.0" stroke="#77C4A3" data-n="신원" data-l="9"/>
 <circle cx="1023.3" cy="11.3" r="4.0" stroke="#77C4A3" data-n="아신" data-l="9"/>
-<circle cx="-415.8" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="야당" data-l="9"/>
+<circle class="px" cx="-415.8" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="야당" data-l="9"/>
 <circle cx="902.0" cy="-11.0" r="4.0" stroke="#77C4A3" data-n="양수" data-l="9"/>
 <circle cx="627.0" cy="-198.0" r="4.0" stroke="#77C4A3" data-n="양원" data-l="9"/>
 <circle cx="746.2" cy="-166.8" r="4.0" stroke="#77C4A3" data-n="양정" data-l="9"/>
 <circle cx="1054.0" cy="42.0" r="4.0" stroke="#77C4A3" data-n="오빈" data-l="9"/>
 <circle cx="1146.3" cy="134.3" r="4.0" stroke="#77C4A3" data-n="용문" data-l="9"/>
 <circle cx="870.8" cy="-42.2" r="4.0" stroke="#77C4A3" data-n="운길산" data-l="9"/>
-<circle cx="-376.2" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="운정" data-l="9"/>
+<circle class="px" cx="-376.2" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="운정" data-l="9"/>
 <circle cx="-138.6" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="운천" data-l="9"/>
 <circle cx="1115.5" cy="103.5" r="4.0" stroke="#77C4A3" data-n="원덕" data-l="9"/>
 <circle cx="-257.4" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="월롱" data-l="9"/>
@@ -759,7 +759,7 @@
 <circle cx="-99.0" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="임진강" data-l="9"/>
 <circle class="x" cx="495.0" cy="-154.0" r="5.6" data-n="중랑" data-l="9 10"/>
 <circle cx="1177.0" cy="165.0" r="4.0" stroke="#77C4A3" data-n="지평" data-l="9"/>
-<circle cx="-455.4" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="탄현" data-l="9"/>
+<circle class="px" cx="-455.4" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="탄현" data-l="9"/>
 <circle cx="-217.8" cy="-506.0" r="4.0" stroke="#77C4A3" data-n="파주" data-l="9"/>
 <circle cx="839.7" cy="-73.3" r="4.0" stroke="#77C4A3" data-n="팔당" data-l="9"/>
 <circle class="x" cx="-561.0" cy="-473.0" r="5.6" data-n="풍산" data-l="9 14"/>
@@ -773,7 +773,7 @@
 <circle cx="1034.0" cy="-668.2" r="4.0" stroke="#0C8E72" data-n="김유정" data-l="10"/>
 <circle cx="1034.0" cy="-708.1" r="4.0" stroke="#0C8E72" data-n="남춘천" data-l="10"/>
 <circle cx="998.3" cy="-393.3" r="4.0" stroke="#0C8E72" data-n="대성리" data-l="10"/>
-<circle cx="962.6" cy="-357.6" r="4.0" stroke="#0C8E72" data-n="마석" data-l="10"/>
+<circle class="px" cx="962.6" cy="-357.6" r="4.0" stroke="#0C8E72" data-n="마석" data-l="10"/>
 <circle cx="1034.0" cy="-588.5" r="4.0" stroke="#0C8E72" data-n="백양리" data-l="10"/>
 <circle cx="772.0" cy="-330.0" r="4.0" stroke="#0C8E72" data-n="사릉" data-l="10"/>
 <circle cx="1034.0" cy="-468.9" r="4.0" stroke="#0C8E72" data-n="상천" data-l="10"/>
@@ -781,7 +781,7 @@
 <circle cx="1034.0" cy="-429.0" r="4.0" stroke="#0C8E72" data-n="청평" data-l="10"/>
 <circle cx="1034.0" cy="-748.0" r="4.0" stroke="#0C8E72" data-n="춘천" data-l="10"/>
 <circle cx="721.5" cy="-330.0" r="4.0" stroke="#0C8E72" data-n="퇴계원" data-l="10"/>
-<circle cx="873.0" cy="-330.0" r="4.0" stroke="#0C8E72" data-n="평내호평" data-l="10"/>
+<circle class="px" cx="873.0" cy="-330.0" r="4.0" stroke="#0C8E72" data-n="평내호평" data-l="10"/>
 <circle cx="-778.0" cy="-239.0" r="4.0" stroke="#AD8605" data-n="걸포북변" data-l="23"/>
 <circle cx="-673.0" cy="-134.0" r="4.0" stroke="#AD8605" data-n="고촌" data-l="23"/>
 <circle cx="-918.0" cy="-379.0" r="4.0" stroke="#AD8605" data-n="구래" data-l="23"/>
@@ -797,10 +797,10 @@
 <circle cx="-726.0" cy="1045.0" r="4.0" stroke="#8FC31F" data-n="시우" data-l="14"/>
 <circle cx="-726.0" cy="773.7" r="4.0" stroke="#8FC31F" data-n="시흥능곡" data-l="14"/>
 <circle cx="-726.0" cy="470.6" r="4.0" stroke="#8FC31F" data-n="시흥대야" data-l="14"/>
-<circle cx="-726.0" cy="697.9" r="4.0" stroke="#8FC31F" data-n="시흥시청" data-l="14"/>
+<circle class="px" cx="-726.0" cy="697.9" r="4.0" stroke="#8FC31F" data-n="시흥시청" data-l="14"/>
 <circle cx="-726.0" cy="546.3" r="4.0" stroke="#8FC31F" data-n="신천" data-l="14"/>
 <circle cx="-726.0" cy="622.1" r="4.0" stroke="#8FC31F" data-n="신현" data-l="14"/>
-<circle cx="-726.0" cy="1089.0" r="4.0" stroke="#8FC31F" data-n="원시" data-l="14"/>
+<circle class="px" cx="-726.0" cy="1089.0" r="4.0" stroke="#8FC31F" data-n="원시" data-l="14"/>
 <circle cx="-726.0" cy="120.0" r="4.0" stroke="#8FC31F" data-n="원종" data-l="14"/>
 <circle cx="-88.0" cy="550.0" r="4.0" stroke="#6789CA" data-n="관악산" data-l="22"/>
 <circle cx="-221.9" cy="416.1" r="4.0" stroke="#6789CA" data-n="당곡" data-l="22"/>
@@ -863,11 +863,11 @@
 <circle cx="602.7" cy="583.0" r="4.0" stroke="#F5A200" data-n="야탑" data-l="11"/>
 <circle cx="-221.5" cy="836.0" r="4.0" stroke="#F5A200" data-n="어천" data-l="11"/>
 <circle cx="-1079.5" cy="781.0" r="4.0" stroke="#F5A200" data-n="연수" data-l="11"/>
-<circle cx="261.5" cy="737.0" r="4.0" stroke="#F5A200" data-n="영통" data-l="11"/>
+<circle class="px" cx="261.5" cy="737.0" r="4.0" stroke="#F5A200" data-n="영통" data-l="11"/>
 <circle cx="462.0" cy="704.0" r="4.0" stroke="#F5A200" data-n="오리" data-l="11"/>
 <circle cx="-158.6" cy="829.6" r="4.0" stroke="#F5A200" data-n="오목천" data-l="11"/>
 <circle class="x" cx="-1034.0" cy="781.0" r="5.6" data-n="원인재" data-l="11 17"/>
-<circle cx="-968.0" cy="960.0" r="4.0" stroke="#F5A200" data-n="월곶" data-l="11"/>
+<circle class="px" cx="-968.0" cy="960.0" r="4.0" stroke="#F5A200" data-n="월곶" data-l="11"/>
 <circle cx="-968.0" cy="891.0" r="4.0" stroke="#F5A200" data-n="인천논현" data-l="11"/>
 <circle cx="-1166.0" cy="776.5" r="4.0" stroke="#F5A200" data-n="인하대" data-l="11"/>
 <circle class="x" cx="440.0" cy="605.0" r="5.6" data-n="정자" data-l="11 12"/>
@@ -905,7 +905,7 @@
 <circle cx="-1320.0" cy="154.0" r="4.0" stroke="#0090D2" data-n="운서" data-l="13"/>
 <circle cx="-1320.0" cy="308.0" r="4.0" stroke="#0090D2" data-n="인천공항1터미널" data-l="13"/>
 <circle cx="-1320.0" cy="385.0" r="4.0" stroke="#0090D2" data-n="인천공항2터미널" data-l="13"/>
-<circle cx="-1320.0" cy="0.0" r="4.0" stroke="#0090D2" data-n="청라국제도시" data-l="13"/>
+<circle class="px" cx="-1320.0" cy="0.0" r="4.0" stroke="#0090D2" data-n="청라국제도시" data-l="13"/>
 <circle cx="-1034.0" cy="426.2" r="4.0" stroke="#7CA8D5" data-n="간석오거리" data-l="17"/>
 <circle cx="-1034.0" cy="115.5" r="4.0" stroke="#7CA8D5" data-n="갈산" data-l="17"/>
 <circle cx="-1034.0" cy="60.5" r="4.0" stroke="#7CA8D5" data-n="경인교대입구" data-l="17"/>
@@ -924,7 +924,7 @@
 <circle cx="-1034.0" cy="1114.0" r="4.0" stroke="#7CA8D5" data-n="송도달빛축제공원" data-l="17"/>
 <circle cx="-1034.0" cy="727.8" r="4.0" stroke="#7CA8D5" data-n="신연수" data-l="17"/>
 <circle cx="-1034.0" cy="515.2" r="4.0" stroke="#7CA8D5" data-n="예술회관" data-l="17"/>
-<circle cx="-1034.0" cy="1003.0" r="4.0" stroke="#7CA8D5" data-n="인천대입구" data-l="17"/>
+<circle class="px" cx="-1034.0" cy="1003.0" r="4.0" stroke="#7CA8D5" data-n="인천대입구" data-l="17"/>
 <circle class="x" cx="-1034.0" cy="462.0" r="5.6" data-n="인천시청" data-l="17 18"/>
 <circle cx="-1034.0" cy="568.3" r="4.0" stroke="#7CA8D5" data-n="인천터미널" data-l="17"/>
 <circle cx="-1034.0" cy="5.5" r="4.0" stroke="#7CA8D5" data-n="임학" data-l="17"/>
@@ -1957,7 +1957,7 @@
 <text class="r" x="1041.5" y="-465.1" text-anchor="start">상천</text>
 <text class="r" x="-1026.5" y="64.3" text-anchor="start">경인교대입구</text>
 <text class="r" x="558.0" y="-30.5" text-anchor="middle">광나루</text>
-<text class="r" x="436.7" y="-364.3" text-anchor="start">월계</text>
+<text class="r px" x="436.7" y="-364.3" text-anchor="start">월계</text>
 <text class="r" x="-363.5" y="682.7" text-anchor="end">수리산</text>
 <text class="i" x="185.1" y="-237.5" text-anchor="start">성신여대입구</text>
 <text class="i" x="-159.0" y="126.0" text-anchor="end">용산</text>
@@ -1971,7 +1971,7 @@
 <text class="r" x="38.1" y="893.5" text-anchor="middle">온양온천</text>
 <text class="r" x="416.2" y="519.5" text-anchor="middle">구룡</text>
 <text class="r" x="1120.9" y="98.1" text-anchor="start">원덕</text>
-<text class="r" x="-403.0" y="796.8" text-anchor="start">상록수</text>
+<text class="r px" x="-403.0" y="796.8" text-anchor="start">상록수</text>
 <text class="r" x="40.7" y="36.5" text-anchor="end">버티고개</text>
 <text class="r" x="-288.1" y="90.5" text-anchor="middle">광흥창</text>
 <text class="r" x="-248.0" y="-250.5" text-anchor="middle">독바위</text>
@@ -1982,7 +1982,7 @@
 <text class="r" x="117.5" y="-567.2" text-anchor="start">4.19민주묘지</text>
 <text class="r" x="207.0" y="723.0" text-anchor="start">광교</text>
 <text class="r" x="656.5" y="538.1" text-anchor="start">신흥</text>
-<text class="r" x="-443.0" y="588.0" text-anchor="start">광명</text>
+<text class="r px" x="-446.0" y="589.0" text-anchor="start">광명</text>
 <text class="r" x="581.3" y="276.9" text-anchor="end">송파나루</text>
 <text class="r" x="71.0" y="-728.5" text-anchor="middle">양주</text>
 <text class="r" x="-225.4" y="-71.4" text-anchor="end">이대</text>
@@ -1990,7 +1990,7 @@
 <text class="i" x="653.4" y="202.4" text-anchor="end">올림픽공원</text>
 <text class="r" x="722.5" y="531.8" text-anchor="start">태평</text>
 <text class="r" x="65.0" y="728.5" text-anchor="middle">수원시청</text>
-<text class="r" x="-960.5" y="963.8" text-anchor="start">월곶</text>
+<text class="r px" x="-960.5" y="963.8" text-anchor="start">월곶</text>
 <text class="r" x="-336.5" y="-716.2" text-anchor="end">연천</text>
 <text class="r" x="-960.5" y="894.8" text-anchor="start">인천논현</text>
 <text class="r" x="149.9" y="-278.9" text-anchor="start">정릉</text>
@@ -2006,7 +2006,7 @@
 <text class="r" x="255.1" y="-30.5" text-anchor="middle">행당</text>
 <text class="i" x="-314.0" y="632.0" text-anchor="end">금정</text>
 <text class="r" x="-837.2" y="134.5" text-anchor="middle">부천시청</text>
-<text class="r" x="-1026.5" y="1006.8" text-anchor="start">인천대입구</text>
+<text class="r px" x="-1042.0" y="1018.0" text-anchor="end">인천대입구</text>
 <text class="i" x="-631.4" y="312.4" text-anchor="start">온수</text>
 <text class="r" x="-1122.0" y="453.5" text-anchor="middle">시민공원</text>
 <text class="i" x="-233.0" y="248.0" text-anchor="start">대방</text>
@@ -2054,8 +2054,8 @@
 <text class="i" x="-719.4" y="312.4" text-anchor="start">소사</text>
 <text class="r" x="-181.0" y="-228.5" text-anchor="middle">녹번</text>
 <text class="r" x="-718.5" y="777.4" text-anchor="start">시흥능곡</text>
-<text class="r" x="-112.0" y="626.0" text-anchor="start">정부과천청사</text>
-<text class="r" x="-1327.0" y="4.0" text-anchor="end">청라국제도시</text>
+<text class="r px" x="-112.0" y="626.0" text-anchor="start">정부과천청사</text>
+<text class="r px" x="-1327.0" y="4.0" text-anchor="end">청라국제도시</text>
 <text class="i" x="561.0" y="570.5" text-anchor="middle">이매</text>
 <text class="r" x="117.5" y="-656.2" text-anchor="start">북한산우이</text>
 <text class="r" x="678.5" y="-238.2" text-anchor="start">동구릉</text>
@@ -2107,7 +2107,7 @@
 <text class="r" x="-257.0" y="13.5" text-anchor="middle">서강대</text>
 <text class="i" x="671.0" y="-340.1" text-anchor="middle">별내</text>
 <text class="r" x="-498.5" y="-23.7" text-anchor="start">가양</text>
-<text class="r" x="266.5" y="729.0" text-anchor="start">영통</text>
+<text class="r px" x="266.5" y="729.0" text-anchor="start">영통</text>
 <text class="i" x="323.4" y="180.4" text-anchor="end">강남구청</text>
 <text class="i" x="699.6" y="290.4" text-anchor="start">오금</text>
 <text class="r" x="111.0" y="-728.5" text-anchor="middle">녹양</text>
@@ -2124,7 +2124,7 @@
 <text class="i" x="-646.7" y="-107.7" text-anchor="end">김포공항</text>
 <text class="r" x="-960.5" y="860.3" text-anchor="start">호구포</text>
 <text class="r" x="673.7" y="607.5" text-anchor="middle">경기광주</text>
-<text class="r" x="432.7" y="-492.5" text-anchor="middle">상계</text>
+<text class="r px pu" x="432.7" y="-492.5" text-anchor="middle">상계</text>
 <text class="r" x="-818.4" y="-261.2" text-anchor="end">운양</text>
 <text class="r" x="-1202.5" y="110.1" text-anchor="start">가정중앙시장</text>
 <text class="r" x="-567.0" y="-204.1" text-anchor="middle">행신</text>
@@ -2165,7 +2165,7 @@
 <text class="r" x="945.5" y="-19.5" text-anchor="middle">신원</text>
 <text class="r" x="-1202.5" y="320.0" text-anchor="start">가재울</text>
 <text class="r" x="-927.5" y="597.8" text-anchor="start">만수</text>
-<text class="r" x="232.9" y="-309.7" text-anchor="end">미아사거리</text>
+<text class="r px" x="232.9" y="-309.7" text-anchor="end">미아사거리</text>
 <text class="r" x="19.3" y="464.9" text-anchor="end">남태령</text>
 <text class="r" x="-588.5" y="-137.2" text-anchor="start">방화</text>
 <text class="r" x="399.3" y="-403.5" text-anchor="start">녹천</text>
@@ -2179,11 +2179,11 @@
 <text class="r" x="1028.7" y="5.9" text-anchor="start">아신</text>
 <text class="r" x="-7.5" y="905.8" text-anchor="end">신창</text>
 <text class="r" x="-553.5" y="92.1" text-anchor="start">화곡</text>
-<text class="r" x="799.0" y="393.0" text-anchor="start">마천</text>
+<text class="r px" x="799.0" y="393.0" text-anchor="start">마천</text>
 <text class="r" x="305.7" y="486.5" text-anchor="middle">매봉</text>
 <text class="r" x="-718.5" y="550.1" text-anchor="start">신천</text>
 <text class="r" x="30.0" y="773.0" text-anchor="start">서동탄</text>
-<text class="r" x="692.4" y="451.8" text-anchor="end">남위례</text>
+<text class="r px" x="688.8" y="453.2" text-anchor="end">남위례</text>
 <text class="r" x="-1026.5" y="-153.2" text-anchor="start">신검단중앙</text>
 <text class="r" x="249.6" y="47.6" text-anchor="end">응봉</text>
 <text class="i" x="102.7" y="357.0" text-anchor="end">고속터미널</text>
@@ -2196,7 +2196,7 @@
 <text class="r" x="654.6" y="324.6" text-anchor="end">경찰병원</text>
 <text class="r" x="-33.1" y="759.1" text-anchor="start">세류</text>
 <text class="r" x="-1202.5" y="-153.2" text-anchor="start">완정</text>
-<text class="r" x="-9.0" y="-728.5" text-anchor="middle">덕정</text>
+<text class="r px pu" x="-9.0" y="-728.5" text-anchor="middle">덕정</text>
 <text class="i" x="117.3" y="-61.0" text-anchor="start">동대문역사문화공원</text>
 <text class="r" x="-134.8" y="431.5" text-anchor="middle">봉천</text>
 <text class="i" x="-1219.0" y="160.0" text-anchor="end">석남</text>
@@ -2216,7 +2216,7 @@
 <text class="i" x="457.6" y="114.3" text-anchor="start">건대입구</text>
 <text class="r" x="113.8" y="37.0" text-anchor="start">금호</text>
 <text class="i" x="677.6" y="-204.6" text-anchor="start">구리</text>
-<text class="r" x="-718.5" y="1092.8" text-anchor="start">원시</text>
+<text class="r px" x="-718.5" y="1092.8" text-anchor="start">원시</text>
 <text class="r" x="-396.2" y="-283.5" text-anchor="middle">삼송</text>
 <text class="r px" x="370.5" y="960.8" text-anchor="start">동탄</text>
 <text class="r" x="678.5" y="-282.2" text-anchor="start">다산</text>
@@ -2246,7 +2246,7 @@
 <text class="r" x="782.7" y="-141.1" text-anchor="start">덕소</text>
 <text class="i" x="22.0" y="-100.5" text-anchor="middle">을지로3가</text>
 <text class="r" x="-1026.5" y="572.1" text-anchor="start">인천터미널</text>
-<text class="r" x="-414.8" y="498.4" text-anchor="start">석수</text>
+<text class="r px" x="-414.8" y="498.4" text-anchor="start">석수</text>
 <text class="r" x="225.6" y="474.8" text-anchor="end">남부터미널</text>
 <text class="r" x="-474.0" y="310.0" text-anchor="end">구로</text>
 <text class="r" x="384.8" y="-211.8" text-anchor="start">상월곡</text>
@@ -2262,7 +2262,7 @@
 <text class="i" x="-165.0" y="242.5" text-anchor="middle">노량진</text>
 <text class="r" x="90.0" y="130.0" text-anchor="start">한남</text>
 <text class="r" x="1184.5" y="168.8" text-anchor="start">지평</text>
-<text class="r" x="873.0" y="-338.5" text-anchor="middle">평내호평</text>
+<text class="r px pu" x="873.0" y="-338.5" text-anchor="middle">평내호평</text>
 <text class="r" x="-1079.5" y="772.5" text-anchor="middle">연수</text>
 <text class="r" x="641.5" y="711.7" text-anchor="end">김량장</text>
 <text class="i" x="-627.0" y="990.9" text-anchor="middle">고잔</text>
@@ -2277,7 +2277,7 @@
 <text class="i" x="-551.9" y="-468.5" text-anchor="start">풍산</text>
 <text class="r" x="-257.4" y="-514.5" text-anchor="middle">월롱</text>
 <text class="i" x="-235.4" y="-28.7" text-anchor="start">신촌</text>
-<text class="r" x="267.0" y="893.5" text-anchor="middle">천안</text>
+<text class="r px pu" x="267.0" y="893.5" text-anchor="middle">천안</text>
 <text class="i" x="501.6" y="-314.7" text-anchor="start">태릉입구</text>
 <text class="i" x="-35.0" y="172.0" text-anchor="start">이촌</text>
 <text class="r" x="-322.4" y="590.8" text-anchor="start">명학</text>
@@ -2292,7 +2292,7 @@
 <text class="r" x="-444.0" y="106.2" text-anchor="start">신목동</text>
 <text class="r" x="507.3" y="152.9" text-anchor="end">몽촌토성</text>
 <text class="r" x="341.0" y="-470.5" text-anchor="middle">마들</text>
-<text class="r" x="-112.1" y="720.0" text-anchor="middle">화서</text>
+<text class="r px pu" x="-112.1" y="720.0" text-anchor="middle">화서</text>
 <text class="i" x="389.4" y="-468.6" text-anchor="end">노원</text>
 <text class="r" x="172.2" y="-183.0" text-anchor="end">창신</text>
 <text class="r" x="-772.6" y="-244.4" text-anchor="start">걸포북변</text>
@@ -2325,15 +2325,15 @@
 <text class="r" x="411.4" y="486.5" text-anchor="middle">대치</text>
 <text class="r" x="484.0" y="310.5" text-anchor="middle">삼전</text>
 <text class="r" x="-1026.5" y="234.8" text-anchor="start">부평시장</text>
-<text class="r" x="191.0" y="-728.5" text-anchor="middle">의정부</text>
+<text class="r px pu" x="191.0" y="-728.5" text-anchor="middle">의정부</text>
 <text class="r" x="376.8" y="-6.0" text-anchor="middle">마장</text>
 <text class="r" x="436.5" y="839.8" text-anchor="start">신갈</text>
 <text class="r" x="791.6" y="24.5" text-anchor="middle">명일</text>
 <text class="r" x="418.3" y="-424.7" text-anchor="end">중계</text>
 <text class="i" x="583.0" y="-171.0" text-anchor="middle">망우</text>
 <text class="r" x="271.5" y="-491.2" text-anchor="start">장암</text>
-<text class="r" x="-718.0" y="690.9" text-anchor="start">시흥시청</text>
-<text class="r" x="-324.5" y="332.5" text-anchor="middle">신풍</text>
+<text class="r px" x="-718.0" y="690.9" text-anchor="start">시흥시청</text>
+<text class="r px pu" x="-324.5" y="332.5" text-anchor="middle">신풍</text>
 <text class="r" x="-1202.5" y="36.8" text-anchor="start">서구청</text>
 <text class="r" x="274.5" y="-680.2" text-anchor="start">발곡</text>
 <text class="r" x="100.9" y="783.5" text-anchor="middle">오산</text>
@@ -2342,8 +2342,8 @@
 <text class="r" x="-425.5" y="753.4" text-anchor="end">반월</text>
 <text class="r" x="1030.5" y="91.7" text-anchor="end">하남시청</text>
 <text class="r" x="1041.5" y="-505.0" text-anchor="start">가평</text>
-<text class="r" x="447.0" y="-326.0" text-anchor="start">광운대</text>
-<text class="r" x="-376.2" y="-514.5" text-anchor="middle">운정</text>
+<text class="r px" x="447.0" y="-326.0" text-anchor="start">광운대</text>
+<text class="r px pu" x="-376.2" y="-514.5" text-anchor="middle">운정</text>
 <text class="r" x="117.5" y="-433.6" text-anchor="start">삼양</text>
 <text class="r" x="447.5" y="-225.2" text-anchor="start">신이문</text>
 <text class="i" x="267.7" y="-127.0" text-anchor="end">신설동</text>
@@ -2358,7 +2358,7 @@
 <text class="r" x="-280.6" y="289.6" text-anchor="start">서울지방병무청</text>
 <text class="i" x="262.0" y="310.0" text-anchor="start">신논현</text>
 <text class="r" x="180.3" y="-30.5" text-anchor="middle">신금호</text>
-<text class="r" x="317.0" y="-151.0" text-anchor="start">제기동</text>
+<text class="r px" x="317.0" y="-151.0" text-anchor="start">제기동</text>
 <text class="r" x="-159.0" y="56.0" text-anchor="end">남영</text>
 <text class="r" x="286.0" y="-470.5" text-anchor="middle">수락산</text>
 <text class="r" x="-332.9" y="652.1" text-anchor="end">산본</text>
@@ -2400,7 +2400,7 @@
 <text class="r" x="1041.5" y="-544.8" text-anchor="start">굴봉산</text>
 <text class="r" x="-155.9" y="471.3" text-anchor="start">서원</text>
 <text class="i" x="-814.0" y="990.9" text-anchor="middle">신길온천</text>
-<text class="r" x="-186.2" y="715.8" text-anchor="start">의왕</text>
+<text class="r px" x="-186.2" y="715.8" text-anchor="start">의왕</text>
 <text class="i" x="-570.1" y="136.5" text-anchor="end">까치산</text>
 <text class="r" x="-1026.5" y="1117.8" text-anchor="start">송도달빛축제공원</text>
 <text class="r" x="667.5" y="251.8" text-anchor="start">방이</text>
@@ -2409,7 +2409,7 @@
 <text class="r" x="31.0" y="-728.5" text-anchor="middle">덕계</text>
 <text class="r" x="-313.4" y="-251.3" text-anchor="end">구파발</text>
 <text class="r" x="523.7" y="620.9" text-anchor="middle">서현</text>
-<text class="r" x="-350.6" y="558.4" text-anchor="start">안양</text>
+<text class="r px" x="-350.6" y="558.4" text-anchor="start">안양</text>
 <text class="r" x="-1312.5" y="388.8" text-anchor="start">인천공항2터미널</text>
 <text class="i" x="103.4" y="-127.7" text-anchor="end">동대문</text>
 <text class="r" x="-1158.5" y="399.8" text-anchor="start">동암</text>
@@ -2425,7 +2425,7 @@
 <text class="r" x="-718.5" y="123.8" text-anchor="start">원종</text>
 <text class="r" x="519.3" y="860.5" text-anchor="middle">어정</text>
 <text class="r" x="403.5" y="-260.3" text-anchor="end">돌곶이</text>
-<text class="r" x="-315.0" y="407.1" text-anchor="end">구로디지털단지</text>
+<text class="r px" x="-317.6" y="402.4" text-anchor="end">구로디지털단지</text>
 <text class="i" x="451.0" y="-281.0" text-anchor="start">석계</text>
 <text class="i" x="-279.4" y="334.4" text-anchor="start">보라매</text>
 <text class="r" x="989.0" y="-19.5" text-anchor="middle">국수</text>
@@ -2444,7 +2444,7 @@
 <text class="r" x="-138.6" y="-514.5" text-anchor="middle">운천</text>
 <text class="r" x="-158.2" y="761.0" text-anchor="middle">성균관대</text>
 <text class="r" x="-960.5" y="929.3" text-anchor="start">소래포구</text>
-<text class="r" x="830.4" y="26.0" text-anchor="end">고덕</text>
+<text class="r px" x="829.4" y="25.0" text-anchor="end">고덕</text>
 <text class="r" x="772.0" y="-338.5" text-anchor="middle">사릉</text>
 <text class="r" x="-300.5" y="-199.2" text-anchor="start">구산</text>
 <text class="r" x="641.5" y="562.4" text-anchor="end">수진</text>
@@ -2465,7 +2465,7 @@
 <text class="i" x="-286.0" y="-266.5" text-anchor="middle">연신내</text>
 <text class="r" x="1041.5" y="-704.3" text-anchor="start">남춘천</text>
 <text class="i" x="438.1" y="807.5" text-anchor="start">구성</text>
-<text class="r" x="-455.4" y="-514.5" text-anchor="middle">탄현</text>
+<text class="r px pu" x="-455.4" y="-514.5" text-anchor="middle">탄현</text>
 <text class="r" x="-755.4" y="190.8" text-anchor="start">춘의</text>
 <text class="r" x="-392.5" y="278.8" text-anchor="end">문래</text>
 <text class="i" x="624.0" y="-270.0" text-anchor="start">신내</text>
@@ -2499,13 +2499,13 @@
 <text class="r" x="-877.6" y="-349.4" text-anchor="start">마산</text>
 <text class="r" x="286.1" y="434.6" text-anchor="end">역삼</text>
 <text class="r" x="-1026.5" y="678.4" text-anchor="start">선학</text>
-<text class="r" x="-322.0" y="280.0" text-anchor="start">영등포</text>
+<text class="r px" x="-331.0" y="280.0" text-anchor="start">영등포</text>
 <text class="r" x="-178.2" y="-514.5" text-anchor="middle">문산</text>
 <text class="r" x="-119.3" y="507.9" text-anchor="start">서울대벤처타운</text>
 <text class="r" x="423.5" y="-30.5" text-anchor="middle">답십리</text>
 <text class="r" x="322.5" y="465.8" text-anchor="end">한티</text>
 <text class="i" x="-551.9" y="-402.5" text-anchor="start">백마</text>
-<text class="r" x="292.3" y="-193.0" text-anchor="end">고려대</text>
+<text class="r px" x="292.3" y="-193.0" text-anchor="end">고려대</text>
 <text class="r" x="66.0" y="-151.5" text-anchor="middle">종로5가</text>
 <text class="r" x="917.3" y="607.5" text-anchor="middle">이천</text>
 <text class="i" x="26.4" y="356.3" text-anchor="end">이수</text>
@@ -2550,7 +2550,7 @@
 <text class="i" x="510.4" y="-28.6" text-anchor="end">군자</text>
 <text class="i" x="-378.4" y="114.3" text-anchor="start">합정</text>
 <text class="r" x="550.0" y="519.5" text-anchor="middle">대모산입구</text>
-<text class="r" x="464.7" y="-400.3" text-anchor="start">하계</text>
+<text class="r px" x="464.7" y="-400.3" text-anchor="start">하계</text>
 <text class="r" x="443.5" y="149.8" text-anchor="end">강변</text>
 <text class="r" x="-266.2" y="-184.6" text-anchor="end">역촌</text>
 <text class="i" x="-202.4" y="191.4" text-anchor="start">샛강</text>
@@ -2564,7 +2564,7 @@
 <text class="r" x="481.9" y="596.5" text-anchor="middle">수내</text>
 <text class="i" x="-506.0" y="-109.1" text-anchor="middle">마곡나루</text>
 <text class="r" x="-261.8" y="369.2" text-anchor="start">보라매공원</text>
-<text class="r" x="-415.8" y="-514.5" text-anchor="middle">야당</text>
+<text class="r px pu" x="-415.8" y="-514.5" text-anchor="middle">야당</text>
 <text class="r" x="-842.6" y="-314.4" text-anchor="start">장기</text>
 <text class="i" x="322.0" y="348.0" text-anchor="end">선정릉</text>
 <text class="r" x="323.0" y="142.0" text-anchor="end">압구정로데오</text>
@@ -2603,5 +2603,5 @@
 <text class="r" x="1041.5" y="-624.6" text-anchor="start">강촌</text>
 <text class="r" x="999.4" y="60.6" text-anchor="end">하남풍산</text>
 <text class="r" x="226.0" y="-85.5" text-anchor="middle">상왕십리</text>
-<text class="r" x="957.2" y="-363.0" text-anchor="end">마석</text>
+<text class="r px" x="957.2" y="-363.0" text-anchor="end">마석</text>
 </g></svg>
