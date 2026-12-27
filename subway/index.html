@@ -509,7 +509,7 @@ body.nott .tt{display:none}
 .sign.rl.k1n .ctr{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:2px}.sign.rl.k1n .sb{font-size:13px}
 .sign.rl.k1n .eh{display:flex;justify-content:center;align-items:center;border-top:2px solid currentColor;margin-top:4px;padding-top:4px}
 .sign.rl.k1n .eh .hj{border-inline-start:2px solid currentColor;margin-inline-start:7px;padding-inline-start:7px;font-weight:600}
-.sign.rl.k1n .fr,.sign.rl.k1n .to{align-items:center}.sign.rl.k1n .fr{opacity:.6}
+.sign.rl.k1n .no.w{font-size:13px}.sign.rl.k1n .fr,.sign.rl.k1n .to{align-items:center}.sign.rl.k1n .fr{opacity:.6}
 .sign.rl.k1n .go{flex-direction:column;gap:4px}
 .sign.rl.k1n .go .n{font:400 12px/1 KorailNew,var(--ui);border:1px solid currentColor;border-radius:14px;min-width:28px;height:28px;box-sizing:border-box;padding:0 4px;display:grid;place-items:center}
 .sign.rl.k1n .to .go .n{background:#1e8ae6}
@@ -792,7 +792,7 @@ const ARROW=`<svg class="arw" viewBox="0 0 34 30" aria-hidden="true"><path d="M1
 // 9호선 급행이 서는 역: 실물처럼 역번호 옆에 빨간 딱지
 const xpBadge=s=>s.l.startsWith('9호선')&&s.xp&&s.xp.length?`<span class="xb0">급행<small>Express</small></span>`:'';
 function realSign(name,s,tag,c){
-  const k=s.l==='GTX-A'?(s.no>='X108'?'krn':'gtn'):s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
+  const k=s.l==='GTX-A'?(s.no>='X108'?'krn':'gtn'):s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l.startsWith('1호선')?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
   if(!k)return'';
   const from=s.vp||s.prev,to=s.vn||s.next,AR=to.length?ARROW:'',nm=lName(name,s.l),sb=subOf(name,[s]),hj=HJ[s.l+'|'+name]||HJ[name]||'',L=[...nm].length;
   const noOf=n=>((SIGNS[n]||[]).find(x=>x.l===s.l&&x.no)||(SIGNS[n]||[]).find(x=>x.l===s.l.split(' ')[0])||{}).no||'';
@@ -929,7 +929,7 @@ const retroKR=(name,s)=>{const sub=rSub(name,s);const on=lName(oName(name,s.l),'
   const L=side(s.prev,'←'),Rr=side(s.next,'→');
   return `<div class="sign rkr" style="--fs:${sp[0]};--ls:${sp[1]};--hs:${sp[2]}"><div class="rlogo"><span>K<i></i>RAIL</span><span class="rln" style="--c:${KUK.has(s.l)?KUKC:s.c};--t:${ink(KUK.has(s.l)?KUKC:s.c)}">${esc(KUK.has(s.l)?'국철':s.l)}</span></div><div class="rule o"></div><div class="rmid"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</div><div class="rule b"></div><div class="rnb"><div>${L}</div><div>${Rr}</div></div>${oXp(s)}</div>`};
 // 배지 글자: '충청권 광역철도'처럼 긴 노선 이름은 두 줄로 나눈다
-const lnB=s=>esc(s.no||s.l).replace('권 광역철도','권<br>광역철도').replace('동탄인덕원선','동탄<br>인덕원');
+const lnB=s=>esc(s.no||s.l).replace('권 광역철도','권<br>광역철도').replace('동탄인덕원선','동탄<br>인덕원').replace('월곶판교선','월곶<br>판교');
 const nmB=(name,en,sub,key=name,l='')=>`<span class="nmw"><span class="nm">${esc(name)}</span>${sub?`<span class="sub">(${esc(sub)})</span>`:''}${en?`<span class="en">${esc(en)}</span>`:''}${HJ[l+'|'+key]||HJ[key]?`<span class="hj" lang="ko-Hani">${esc(HJ[l+'|'+key]||HJ[key])}</span>`:''}</span>`;
 (()=>{try{RETRO=localStorage.getItem('retroOn')==='1'}catch(e){}const b=document.getElementById('rtBtn');b.setAttribute('aria-pressed',RETRO);b.onclick=()=>{RETRO=!RETRO;b.setAttribute('aria-pressed',RETRO);if(META)renderChips();retroMap();try{localStorage.setItem('retroOn',RETRO?'1':'0')}catch(e){}if(curName&&sheet.classList.contains('open'))showSign(curName,curPlan)}})();
 (()=>{const b=document.getElementById('hjBtn');b.setAttribute('aria-pressed',HANJA);b.onclick=()=>{HANJA=!HANJA;b.setAttribute('aria-pressed',HANJA);try{localStorage.setItem('hanjaOn',HANJA?'1':'0')}catch(e){}

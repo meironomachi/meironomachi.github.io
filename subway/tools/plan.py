@@ -38,9 +38,10 @@ N9 = {'중앙보훈병원': 'VHS Medical Center', '길동생태공원': 'Gildong
       '지금': 'Jigeum', '일패': 'Ilpae', '왕숙': 'Wangsuk', '신월': 'Sinwol', '내곡': 'Naegok', '풍양': 'Pungyang'}
 # 신분당선 호매실 연장: 역명판은 신분당선 양식
 HM = {'광교중앙': 'GwanggyoJungang', '수원월드컵경기장': 'Suwon World Cup Stadium', '수성중사거리': 'Suseong Middle School Intersection', '화서': 'Hwaseo', '구운': 'Guun', '호매실': 'Homaesil'}
-# 동탄인덕원선 새 역의 영문(공식 표기가 나오기 전까지 쓰는 것). GTX-B·C와 이 노선은 한국철도공사가 운영하므로 역명판도 그 양식
+# 동탄인덕원선·월곶판교선 새 역의 영문(공식 표기가 나오기 전까지 쓰는 것). GTX-B·C, 1호선 동탄 연장과 두 노선은 한국철도공사가 운영하므로 역명판도 그 양식
 IDT = {'안양농수산물시장': 'Anyang Agri-Marine Market', '호계': 'Hogye', '오전': 'Ojeon', '고천': 'Gocheon', '파장': 'Pajang', '수원야구장': 'Suwon Baseball Stadium', '아주대입구': 'Ajou Univ.', '원천': 'Woncheon',
-       '흥덕': 'Heungdeok', '서천': 'Seocheon', '나노시티': 'Nano City', '능동': 'Neungdong', '메타': 'Meta'}
+       '흥덕': 'Heungdeok', '서천': 'Seocheon', '나노시티': 'Nano City', '능동': 'Neungdong', '메타': 'Meta',
+       '장곡': 'Janggok', '만안': 'Manan', '안양운동장': 'Anyang Sports Complex', '청계': 'Cheonggye', '서판교': 'Seopangyo'}
 def js(f, fn):
     raw = rd(f); d = json.loads(raw); fn(d); wr(f, json.dumps(d, ensure_ascii=False, separators=(',', ':') if '": ' not in raw[:300] else None) + raw[len(raw.rstrip('\n')):])
 def meta(d):
@@ -84,7 +85,7 @@ def signs(d):
     # 다른 노선에서 쓰는 영문을 따른다
     for n, L in d.items():
         for e in L:
-            if e.get('k') in ('pGTXB', 'pGTXC', 'pIDT'): e.update(op='kr', en=IDT.get(n) or next(x['en'] for x in L if x.get('en') and x is not e))
+            if e.get('k') in ('pGTXB', 'pGTXC', 'pIDT', 'pWP', 'pL1'): e.update(op='kr', en=IDT.get(n) or next(x['en'] for x in L if x.get('en') and x is not e), **({'no': 'P157-1', 'vp': ['병점']} if (n, e['k']) == ('서동탄', 'pL1') else {}))
 js('meta.json', meta); js('signs.json', signs)
 # 지형: 역을 부드럽게 잇는다
 g = rd('geo.svg'); (ax, ay), (bx, by) = pos(g, '서울'), pos(g, '천안')
