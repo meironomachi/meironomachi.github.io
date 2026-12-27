@@ -1008,16 +1008,24 @@ const pk=(st,a,b)=>st+'|'+[a,b].sort().join('|');
 const mkSet=L=>new Set(L.flatMap(([st,ls])=>ls.flatMap((a,i)=>ls.slice(i+1).map(b=>pk(st,a,b)))));
 const NOSET=mkSet(NOXFER),WKSET=mkSet(WALK);
 let G=null;
+// 연장 구간은 본선과 한 노선으로 본다: '경강선 월곶 연장' → '경강선'
+const mainLn=l=>l.replace(/^(\d호선|신분당선|서해선|경강선|GTX-A) .+$/,'$1');
+// 갈림길에서 되돌아가는 곳: 같은 노선이어도 갈아타야 한다
+const TURN={'신분당선|광교중앙':['광교','수원월드컵경기장']};
+const turns=(ln,a,st,b)=>{const t=TURN[ln+'|'+st];return !!t&&t.includes(a)&&t.includes(b)};
+// 지나는 개통 예정 연장 구간의 이름
+function extOf(ln,stops){const X=new Set();for(let i=1;i<stops.length;i++){const hit=(SIGNS[stops[i-1]]||[]).filter(e=>mainLn(e.l)===ln&&(!e.plan||planOn)&&[...(e.prev||[]),...(e.next||[])].includes(stops[i]));
+  if(hit.length&&hit.every(e=>e.l!==ln))X.add(hit[0].l.slice(ln.length+1))}return [...X]}
 function buildGraph(){
   const nodes=new Map(),byStation=new Map(),key=(st,ln)=>st+'|'+ln;
   for(const [st,arr] of Object.entries(SIGNS))for(const e of arr){ if(e.plan&&!planOn)continue;
-    const k=key(st,e.l);
-    if(!nodes.has(k))nodes.set(k,{st,ln:e.l,c:e.c,to:[]});
+    const k=key(st,mainLn(e.l));
+    if(!nodes.has(k))nodes.set(k,{st,ln:mainLn(e.l),c:e.c,to:[]});
     if(!byStation.has(st))byStation.set(st,[]);
     if(!byStation.get(st).includes(k))byStation.get(st).push(k);}
   for(const [st,arr] of Object.entries(SIGNS))for(const e of arr){ if(e.plan&&!planOn)continue;
     for(const n of new Set([...(e.prev||[]),...(e.next||[])])){
-      const a=key(st,e.l),b=key(n,e.l); if(nodes.has(a)&&nodes.has(b)){nodes.get(a).to.push(b);if(REG)nodes.get(b).to.push(a)}}} // 새로 끼어들 역(대전 용두)은 이웃 역 쪽에 아직 적혀 있지 않다
+      const a=key(st,mainLn(e.l)),b=key(n,mainLn(e.l)); if(nodes.has(a)&&nodes.has(b)){nodes.get(a).to.push(b);if(REG)nodes.get(b).to.push(a)}}} // 새로 끼어들 역(대전 용두)은 이웃 역 쪽에 아직 적혀 있지 않다
   return {nodes,byStation};
 }
 function findPath(from,to,xfer){
@@ -1041,7 +1049,10 @@ function legsOf(prev,end,from){
   const path=[];let k=end;while(k){path.unshift(k);k=prev.get(k)}
   const legs=[];let cur=null;
   for(const k of path){const n=G.nodes.get(k);
-    if(!cur||cur.ln!==n.ln){cur={ln:n.ln,c:n.c,stops:[n.st]};legs.push(cur)}else cur.stops.push(n.st)}
+    const s=cur&&cur.stops;
+    if(!cur||cur.ln!==n.ln){cur={ln:n.ln,c:n.c,stops:[n.st]};legs.push(cur)}
+    else if(s.length>1&&turns(n.ln,s[s.length-2],s[s.length-1],n.st)){cur={ln:n.ln,c:n.c,stops:[s[s.length-1],n.st]};legs.push(cur)}
+    else s.push(n.st)}
   let kept=legs.filter(l=>l.stops.length>1); if(!kept.length)kept=[legs[0]];
   for(let i=0;i<kept.length-1;i++){const e=kept[i].stops[kept[i].stops.length-1];
     if(kept[i+1].stops[0]!==e)kept[i+1].stops.unshift(e)}
@@ -1091,8 +1102,7 @@ function runWay(){
   wdone.innerHTML=`<b>${esc(a)}</b> → <b>${esc(b)}</b>`;wsheet.classList.add('done');
 }
 function termOf(ln,a,b){
-  const nb=st=>{const e=(SIGNS[st]||[]).find(x=>x.l===ln&&(!x.plan||planOn));
-    return e?[...new Set([...(e.prev||[]),...(e.next||[])])]:[]};
+  const nb=st=>{return [...new Set((SIGNS[st]||[]).filter(x=>mainLn(x.l)===ln&&(!x.plan||planOn)).flatMap(e=>[...(e.prev||[]),...(e.next||[])]))]};
   let prev=a,cur=b;
   for(let i=0;i<400;i++){
     const on=nb(cur).filter(n=>n!==prev);
@@ -1110,7 +1120,7 @@ function renderWays(a,b){
       const to=l.stops[1],end=l.stops[l.stops.length-1];
       return `${j?`<p class="wxf"><b>${esc(l.stops[0])}</b>에서 ${l.walk?'<span class="wwalk">걸어서 </span>':''}갈아타기</p>`:''}
       <div class="wleg"><i class="wbar" style="--c:${l.c}"></i><div>
-        <p class="wln" style="--c:${l.c}">${esc(l.ln)}</p>
+        <p class="wln" style="--c:${l.c}">${esc(l.ln)}${(x=>x.length?` <small>${esc(x.join(', '))} 구간 포함 · 개통 예정</small>`:'')(extOf(l.ln,l.stops))}</p>
         <p class="wrun"><b>${esc(l.stops[0])}</b> → <b>${esc(end)}</b> · ${l.stops.length-1}역</p>
         <p class="wsub">${esc(to)} 방향${(()=>{const t=termOf(l.ln,l.stops[0],to);
           return t&&t!==to&&t!==end?` · ${esc(t)} 방면`:''})()}</p></div></div>`}).join('')}
