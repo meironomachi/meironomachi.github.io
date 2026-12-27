@@ -1,4 +1,4 @@
-"""서울 심야버스 노선도 만들기 → ../map.svg, ../data.json
+"""서울 심야버스 노선도 만들기 → ../map.svg(도식), ../geo.svg(지형), ../data.json
 
 쓰는 법: python3 build.py 서울시버스노선별정류소정보(날짜).xlsx
 자료: 서울 열린데이터광장 OA-1095. 노선 순서와 정류소 이름은 모두 이 파일과 대조하고,
@@ -129,161 +129,217 @@ for n in POS:
     if n[0] != '_' and n not in ll: print('안 쓰는 자리', n); bad += 1
 if bad: sys.exit(f'어긋난 곳 {bad}개')
 
-# ── 선 나란히 놓기 ──
-edges = {}; walks = {}
-for k, v in ROUTES.items():
-    walks[k] = [v[4].split()] + [e.split() for e in v[5]]
-    for w in walks[k]:
-        for a, b in zip(w, w[1:]): edges.setdefault((a, b) if (b, a) not in edges else (b, a), set()).add(k)
-def pts(a, b):
-    P = BEND.get((a, b)); Q = BEND.get((b, a))
-    return [POS[a]] + (P if P is not None else Q[::-1] if Q else []) + [POS[b]]
-E_of = lambda a, b: (a, b) if (a, b) in edges else (b, a)
-# 이웃한 구간끼리 왼쪽·오른쪽이 이어지도록 구간 방향을 맞춘다
-pair = collections.Counter()
-for k, ws in walks.items():
-    for w in ws:
-        for a, b, c in zip(w, w[1:], w[2:]):
-            e, f = E_of(a, b), E_of(b, c)
-            if e != f and len(edges[e] & edges[f]) > 1: pair[(e, f, (e == (a, b)) == (f == (b, c)))] += 1
-par = {e: (e, True) for e in edges}
-def find(e):
-    s = True
-    while par[e][0] != e: s = s == par[e][1]; e = par[e][0]
-    return e, s
-for (e, f, same), _ in pair.most_common():
-    (re_, se), (rf, sf) = find(e), find(f)
-    if re_ != rf: par[re_] = (rf, (se == sf) == same)
-flip = {e: not find(e)[1] for e in edges}
-def ang(a, b, at_start=True):
-    P = pts(a, b); p, q = P[0], P[1]; return math.atan2(q[1]-p[1], q[0]-p[0])
-want = collections.Counter()   # (왼쪽에 둘 노선, 오른쪽, 묶음) 바람
-comp = {e: find(e)[0] for e in edges}
-for e, rs in edges.items():
-    for a, b in (e, e[::-1]):       # b 쪽 끝에서 갈라지는 모양을 본다
-        out = {}
-        for k in rs:
-            nx = [c for w in walks[k][:1] for i, x in enumerate(w) if x == b for c in w[max(0, i-1):i] + w[i+1:i+2] if c != a and (a in w[max(0, i-1):i+2])]
-            if nx:
-                P = pts(a, b); base = math.atan2(P[-1][1]-P[-2][1], P[-1][0]-P[-2][0]); out[k] = (ang(b, nx[0]) - base + math.pi) % (2*math.pi) - math.pi
-        for x, y in itertools.combinations(sorted(out), 2):
-            d = out[x] - out[y]
-            if abs(d) > .1:
-                l, r = (x, y) if d < 0 else (y, x)      # 화면에서 각이 작을수록 왼쪽
-                if ((a, b) == e) == flip[e]: l, r = r, l
-                want[(comp[e], l, r)] += 1
-order = {}
-for c in sorted(set(comp.values())):
-    R = sorted({k for e in edges if comp[e] == c for k in edges[e]}); best = None; rnd = random.Random(7)
-    W = [(l, r, n) for (cc, l, r), n in want.items() if cc == c]
-    cost = lambda o: sum(n for l, r, n in W if o.index(l) > o.index(r))
-    for _ in range(12 if W else 1):
-        o = R[:]; rnd.shuffle(o); s = cost(o); go = True
-        while go:
-            go = False
-            for i in range(len(o)):
-                for j in range(len(o)):
-                    q = o[:]; q.insert(j, q.pop(i)); t = cost(q)
-                    if t < s: o, s, go = q, t, True
-        if best is None or s < best[0]: best = (s, o)
-    order[c] = best[1]
-def shift(P, d):
-    """꺾은선을 오른쪽으로 d 만큼 나란히 옮긴다"""
-    N = [((-(b[1]-a[1])) / math.dist(a, b), (b[0]-a[0]) / math.dist(a, b)) for a, b in zip(P, P[1:])]
-    o = [(P[0][0]+N[0][0]*d, P[0][1]+N[0][1]*d)]
-    for p, m, n in zip(P[1:], N, N[1:]):
-        c = 1 + m[0]*n[0] + m[1]*n[1]; o.append((p[0]+(m[0]+n[0])/c*d, p[1]+(m[1]+n[1])/c*d))
-    return o + [(P[-1][0]+N[-1][0]*d, P[-1][1]+N[-1][1]*d)]
-def lane(k, a, b):
-    e = E_of(a, b); o = [x for x in order[comp[e]] if x in edges[e]]; d = (o.index(k) - (len(o)-1) / 2) * GAP
-    if flip[e]: d = -d
-    L = shift([(x*U, y*U) for x, y in pts(*e)], d); return L if e == (a, b) else L[::-1]
-def rounded(P, tight=(), R=20):
-    """tight: 정류소가 놓인 꼭짓점. 선이 점에서 벗어나지 않게 조금만 굴린다"""
-    Q = [P[0]]
-    for p in P[1:]:
-        if math.dist(p, Q[-1]) > .6: Q.append(p)
-    d = f'M{Q[0][0]:.1f},{Q[0][1]:.1f}'
-    for a, b, c in zip(Q, Q[1:], Q[2:]):
-        def to(q):
-            L = math.dist(b, q); t = min(r, L/2) / L; return b[0]+(q[0]-b[0])*t, b[1]+(q[1]-b[1])*t
-        r = 7 if b in tight else R; u, v = to(a), to(c); d += f' L{u[0]:.1f},{u[1]:.1f} Q{b[0]:.1f},{b[1]:.1f} {v[0]:.1f},{v[1]:.1f}'
-    return d + f' L{Q[-1][0]:.1f},{Q[-1][1]:.1f}'
-def joint(P, L, tight):
-    """정류소에서 두 구간을 잇는다. 꺾이면 두 선이 만나는 점으로, 곧으면 점 밑에서 살짝 옮겨 탄다"""
-    (ax, ay), (bx, by), (cx, cy), (dx, dy) = P[-2], P[-1], L[0], L[1]
-    ux, uy, vx, vy = bx-ax, by-ay, dx-cx, dy-cy; lu, lv = math.hypot(ux, uy), math.hypot(vx, vy); ux, uy, vx, vy = ux/lu, uy/lu, vx/lv, vy/lv
-    cr = ux*vy - uy*vx
-    if abs(cr) > .3:
-        t = ((cx-bx)*vy - (cy-by)*vx) / cr; p = (bx+ux*t, by+uy*t)
-        if math.dist(p, (bx, by)) < 45 and math.dist(p, (cx, cy)) < 45: tight.add(p); return P[:-1] + [p], L[1:]
-    if math.dist(P[-1], L[0]) < .6: return P[:-1], L if ux*vx + uy*vy < .99 else L[1:]
-    g = min(10, lu/3, lv/3); p, q = (bx-ux*g, by-uy*g), (cx+vx*g, cy+vy*g); tight |= {p, q}
-    return P[:-1] + [p], [q] + L[1:]
-paths = []; ink = []; at = collections.defaultdict(list)
-for k, ws in walks.items():
-    for i, w in enumerate(ws):
-        P = []; tight = set()
-        for a, b in zip(w, w[1:]):
-            L = lane(k, a, b); at[a].append(L[0]); at[b].append(L[-1])
-            for p, q in zip(L, L[1:]):
-                m = max(1, int(math.dist(p, q) / 6)); ink += [(p[0]+(q[0]-p[0])*j/m, p[1]+(q[1]-p[1])*j/m) for j in range(m+1)]
-            if P: P, L = joint(P, L, tight)
-            P += L
-        paths.append((k, i, rounded(P, tight)))
-
-# ── 정류소와 이름표 ──
+# ── 그리기: 자리(POS)와 두 정류소 사이 길(pts)만 다르고 도식·지형이 똑같이 쓴다 ──
 hub = {n: max(len(through[q[2]]) for q in L) for n, L in ll.items()}
 serve = {n: [k for k in ROUTES if n in info[k]] for n in ll}
-term = collections.defaultdict(list)
-for k, ws in walks.items():
-    for n in (ws[0][0], ws[0][-1]): term[n].append(k)
-shape = {}
-for n in ll:
-    x, y = POS[n][0]*U, POS[n][1]*U; best = (0, 0, 0)
-    for p, q in itertools.combinations(at[n], 2):
-        d = math.dist(p, q)
-        if d > best[0]: best = (d, math.degrees(math.atan2(q[1]-p[1], q[0]-p[0])), 0)
-    cx = sum(p[0] for p in at[n]) / len(at[n]); xs = [p[0] for p in at[n]]; ys = [p[1] for p in at[n]]
-    shape[n] = (x, y, best[0], best[1], max(abs(p[0]-x) for p in at[n]), max(abs(p[1]-y) for p in at[n]))
-wid = lambda s, f: sum(f * (.92 if ord(c) > 0x2e80 else .34 if c in '·. ' else .6) for c in s)
 big = {n for n in ll if hub[n] >= HUB}
-boxes = []; lab = {}; grid = collections.defaultdict(list)
-for p in ink: grid[(int(p[0]//40), int(p[1]//40))].append(p)
-def near(B): return [p for i in range(int(B[0]//40), int(B[2]//40)+1) for j in range(int(B[1]//40), int(B[3]//40)+1) for p in grid[(i, j)] if B[0] < p[0] < B[2] and B[1] < p[1] < B[3]]
-for n in sorted(ll, key=lambda n: (n not in SIDE, -len(serve[n]), n)):
-    x, y, _, _, rx, ry = shape[n]; f = 15 if n in big else 13; t = LABEL.get(n, n); m = None if n in QUIET else MARK.get(n); w = max(wid(t, f), wid(m, 10.5) if m else 0); h = f + (12 if m else 0); g = 10; best = None
-    T = term.get(n, []); tw = 0
-    if T: h += 19 * math.ceil(len(T) / 2); w = max(w, 38 * min(2, len(T)))
-    for s, (cx, cy, an, c) in {'r': (x+rx+g, y-h/2, 'start', 0), 'l': (x-rx-g, y-h/2, 'end', .4), 't': (x, y-ry-g-h, 'middle', .6), 'b': (x, y+ry+g-1, 'middle', .5),
-              'tr': (x+rx*.6+g*.8, y-ry-g*.6-h, 'start', 1), 'br': (x+rx*.6+g*.8, y+ry+g*.6, 'start', 1), 'tl': (x-rx*.6-g*.8, y-ry-g*.6-h, 'end', 1.2), 'bl': (x-rx*.6-g*.8, y+ry+g*.6, 'end', 1.2)}.items():
-        if SIDE.get(n, s) != s: continue
-        l = cx if an == 'start' else cx-w if an == 'end' else cx-w/2; B = (l-2, cy-1, l+w+2, cy+h+1)
-        c += .9 * len(near((B[0]-3, B[1]-2, B[2]+3, B[3]+2)))
-        c += .5 * sum(max(0, min(B[2], b[2])-max(B[0], b[0])) * max(0, min(B[3], b[3])-max(B[1], b[1])) for b in boxes)
-        c += 30 * sum(B[0]-5 < POS[o][0]*U < B[2]+5 and B[1]-5 < POS[o][1]*U < B[3]+5 for o in ll if o != n)
-        if best is None or c < best[0]: best = (c, s, cx, cy, an, B, f, t, m, T)
-    if best[0] > 4: print('이름표 확인:', n, best[1], round(best[0], 1))
-    boxes.append(best[5]); lab[n] = best
-e = html.escape; o = []
-X = [b[0] for b in boxes] + [b[2] for b in boxes]; Y = [b[1] for b in boxes] + [b[3] for b in boxes]; vb = (min(X)-50, min(Y)-50, max(X)-min(X)+100, max(Y)-min(Y)+100)
+def draw(dest, POS, pts, under, SIDE, QUIET, via={}):
+    edges = {}; walks = {}
+    for k, v in ROUTES.items():
+        walks[k] = [v[4].split()] + [e.split() for e in v[5]]
+        for w in walks[k]:      # 같은 길로 가다 갈라지는 곳
+            for i in range(len(w) - 1, 0, -1):
+                m = via.get((w[i-1], w[i])) or via.get((w[i], w[i-1]))
+                if m: w.insert(i, m)
+        for w in walks[k]:
+            for a, b in zip(w, w[1:]): edges.setdefault((a, b) if (b, a) not in edges else (b, a), set()).add(k)
+    E_of = lambda a, b: (a, b) if (a, b) in edges else (b, a)
+    # 이웃한 구간끼리 왼쪽·오른쪽이 이어지도록 구간 방향을 맞춘다
+    pair = collections.Counter()
+    for k, ws in walks.items():
+        for w in ws:
+            for a, b, c in zip(w, w[1:], w[2:]):
+                e, f = E_of(a, b), E_of(b, c)
+                if e != f and len(edges[e] & edges[f]) > 1: pair[(e, f, (e == (a, b)) == (f == (b, c)))] += 1
+    par = {e: (e, True) for e in edges}
+    def find(e):
+        s = True
+        while par[e][0] != e: s = s == par[e][1]; e = par[e][0]
+        return e, s
+    for (e, f, same), _ in pair.most_common():
+        (re_, se), (rf, sf) = find(e), find(f)
+        if re_ != rf: par[re_] = (rf, (se == sf) == same)
+    flip = {e: not find(e)[1] for e in edges}
+    def ang(a, b, at_start=True):
+        P = pts(a, b); p, q = P[0], P[1]; return math.atan2(q[1]-p[1], q[0]-p[0])
+    want = collections.Counter()   # (왼쪽에 둘 노선, 오른쪽, 묶음) 바람
+    comp = {e: find(e)[0] for e in edges}
+    for e, rs in edges.items():
+        for a, b in (e, e[::-1]):       # b 쪽 끝에서 갈라지는 모양을 본다
+            out = {}
+            for k in rs:
+                nx = [c for w in walks[k][:1] for i, x in enumerate(w) if x == b for c in w[max(0, i-1):i] + w[i+1:i+2] if c != a and (a in w[max(0, i-1):i+2])]
+                if nx:
+                    P = pts(a, b); base = math.atan2(P[-1][1]-P[-2][1], P[-1][0]-P[-2][0]); out[k] = (ang(b, nx[0]) - base + math.pi) % (2*math.pi) - math.pi
+            for x, y in itertools.combinations(sorted(out), 2):
+                d = out[x] - out[y]
+                if abs(d) > .1:
+                    l, r = (x, y) if d < 0 else (y, x)      # 화면에서 각이 작을수록 왼쪽
+                    if ((a, b) == e) == flip[e]: l, r = r, l
+                    want[(comp[e], l, r)] += 1
+    order = {}
+    for c in sorted(set(comp.values())):
+        R = sorted({k for e in edges if comp[e] == c for k in edges[e]}); best = None; rnd = random.Random(7)
+        W = [(l, r, n) for (cc, l, r), n in want.items() if cc == c]
+        cost = lambda o: sum(n for l, r, n in W if o.index(l) > o.index(r))
+        for _ in range(12 if W else 1):
+            o = R[:]; rnd.shuffle(o); s = cost(o); go = True
+            while go:
+                go = False
+                for i in range(len(o)):
+                    for j in range(len(o)):
+                        q = o[:]; q.insert(j, q.pop(i)); t = cost(q)
+                        if t < s: o, s, go = q, t, True
+            if best is None or s < best[0]: best = (s, o)
+        order[c] = best[1]
+    def shift(P, d):
+        """꺾은선을 오른쪽으로 d 만큼 나란히 옮긴다"""
+        N = [((-(b[1]-a[1])) / math.dist(a, b), (b[0]-a[0]) / math.dist(a, b)) for a, b in zip(P, P[1:])]
+        o = [(P[0][0]+N[0][0]*d, P[0][1]+N[0][1]*d)]
+        for p, m, n in zip(P[1:], N, N[1:]):
+            c = max(.5, 1 + m[0]*n[0] + m[1]*n[1]); o.append((p[0]+(m[0]+n[0])/c*d, p[1]+(m[1]+n[1])/c*d))
+        return o + [(P[-1][0]+N[-1][0]*d, P[-1][1]+N[-1][1]*d)]
+    def lane(k, a, b):
+        e = E_of(a, b); o = [x for x in order[comp[e]] if x in edges[e]]; d = (o.index(k) - (len(o)-1) / 2) * GAP
+        if flip[e]: d = -d
+        L = shift([(x*U, y*U) for x, y in pts(*e)], d); return L if e == (a, b) else L[::-1]
+    def rounded(P, tight=(), R=20):
+        """tight: 정류소가 놓인 꼭짓점. 선이 점에서 벗어나지 않게 조금만 굴린다"""
+        Q = [P[0]]
+        for p in P[1:]:
+            if math.dist(p, Q[-1]) > .6: Q.append(p)
+        d = f'M{Q[0][0]:.1f},{Q[0][1]:.1f}'
+        for a, b, c in zip(Q, Q[1:], Q[2:]):
+            def to(q):
+                L = math.dist(b, q); t = min(r, L/2) / L; return b[0]+(q[0]-b[0])*t, b[1]+(q[1]-b[1])*t
+            r = 7 if b in tight else R; u, v = to(a), to(c); d += f' L{u[0]:.1f},{u[1]:.1f} Q{b[0]:.1f},{b[1]:.1f} {v[0]:.1f},{v[1]:.1f}'
+        return d + f' L{Q[-1][0]:.1f},{Q[-1][1]:.1f}'
+    def joint(P, L, tight):
+        """정류소에서 두 구간을 잇는다. 꺾이면 두 선이 만나는 점으로, 곧으면 점 밑에서 살짝 옮겨 탄다"""
+        (ax, ay), (bx, by), (cx, cy), (dx, dy) = P[-2], P[-1], L[0], L[1]
+        ux, uy, vx, vy = bx-ax, by-ay, dx-cx, dy-cy; lu, lv = math.hypot(ux, uy), math.hypot(vx, vy); ux, uy, vx, vy = ux/lu, uy/lu, vx/lv, vy/lv
+        cr = ux*vy - uy*vx
+        if abs(cr) > .3:
+            t = ((cx-bx)*vy - (cy-by)*vx) / cr; p = (bx+ux*t, by+uy*t)
+            if math.dist(p, (bx, by)) < 45 and math.dist(p, (cx, cy)) < 45: tight.add(p); return P[:-1] + [p], L[1:]
+        if math.dist(P[-1], L[0]) < .6: return P[:-1], L if ux*vx + uy*vy < .9999 else L[1:]
+        g = min(10, lu/3, lv/3); p, q = (bx-ux*g, by-uy*g), (cx+vx*g, cy+vy*g); tight |= {p, q}
+        return P[:-1] + [p], [q] + L[1:]
+    paths = []; ink = []; at = collections.defaultdict(list)
+    for k, ws in walks.items():
+        for i, w in enumerate(ws):
+            P = []; tight = set()
+            for a, b in zip(w, w[1:]):
+                L = lane(k, a, b); at[a].append(L[0]); at[b].append(L[-1])
+                for p, q in zip(L, L[1:]):
+                    m = max(1, int(math.dist(p, q) / 6)); ink += [(p[0]+(q[0]-p[0])*j/m, p[1]+(q[1]-p[1])*j/m) for j in range(m+1)]
+                if P: P, L = joint(P, L, tight)
+                P += L
+            paths.append((k, i, rounded(P, tight)))
+
+    # ── 정류소와 이름표 ──
+    term = collections.defaultdict(list)
+    for k, ws in walks.items():
+        for n in (ws[0][0], ws[0][-1]): term[n].append(k)
+    shape = {}
+    for n in ll:
+        x, y = POS[n][0]*U, POS[n][1]*U; best = (0, 0, 0)
+        for p, q in itertools.combinations(at[n], 2):
+            d = math.dist(p, q)
+            if d > best[0]: best = (d, math.degrees(math.atan2(q[1]-p[1], q[0]-p[0])), 0)
+        cx = sum(p[0] for p in at[n]) / len(at[n]); xs = [p[0] for p in at[n]]; ys = [p[1] for p in at[n]]
+        shape[n] = (x, y, best[0], best[1], max(abs(p[0]-x) for p in at[n]), max(abs(p[1]-y) for p in at[n]))
+    wid = lambda s, f: sum(f * (.92 if ord(c) > 0x2e80 else .34 if c in '·. ' else .6) for c in s)
+    boxes = []; lab = {}; grid = collections.defaultdict(list)
+    for p in ink: grid[(int(p[0]//40), int(p[1]//40))].append(p)
+    def near(B): return [p for i in range(int(B[0]//40), int(B[2]//40)+1) for j in range(int(B[1]//40), int(B[3]//40)+1) for p in grid[(i, j)] if B[0] < p[0] < B[2] and B[1] < p[1] < B[3]]
+    for n in sorted(ll, key=lambda n: (n not in SIDE, -len(serve[n]), n)):
+        x, y, _, _, rx, ry = shape[n]; f = 15 if n in big else 13; t = LABEL.get(n, n); m = None if n in QUIET else MARK.get(n); w = max(wid(t, f), wid(m, 10.5) if m else 0); h = f + (12 if m else 0); g = 10; best = None
+        T = term.get(n, []); tw = 0
+        if T: h += 19 * math.ceil(len(T) / 2); w = max(w, 38 * min(2, len(T)))
+        for s, (cx, cy, an, c) in {'r': (x+rx+g, y-h/2, 'start', 0), 'l': (x-rx-g, y-h/2, 'end', .4), 't': (x, y-ry-g-h, 'middle', .6), 'b': (x, y+ry+g-1, 'middle', .5),
+                  'tr': (x+rx*.6+g*.8, y-ry-g*.6-h, 'start', 1), 'br': (x+rx*.6+g*.8, y+ry+g*.6, 'start', 1), 'tl': (x-rx*.6-g*.8, y-ry-g*.6-h, 'end', 1.2), 'bl': (x-rx*.6-g*.8, y+ry+g*.6, 'end', 1.2)}.items():
+            if isinstance(SIDE.get(n), tuple): cx, cy, an, c = x + SIDE[n][0], y + SIDE[n][1], 'middle', 0
+            elif SIDE.get(n, s) != s: continue
+            l = cx if an == 'start' else cx-w if an == 'end' else cx-w/2; B = (l-2, cy-1, l+w+2, cy+h+1)
+            c += .9 * len(near((B[0]-3, B[1]-2, B[2]+3, B[3]+2)))
+            c += .5 * sum(max(0, min(B[2], b[2])-max(B[0], b[0])) * max(0, min(B[3], b[3])-max(B[1], b[1])) for b in boxes)
+            c += 30 * sum(B[0]-5 < POS[o][0]*U < B[2]+5 and B[1]-5 < POS[o][1]*U < B[3]+5 for o in ll if o != n)
+            if best is None or c < best[0]: best = (c, s, cx, cy, an, B, f, t, m, T)
+        if best[0] > 4: print(dest, '이름표 확인:', n, best[1], round(best[0], 1))
+        boxes.append(best[5]); lab[n] = best
+    e = html.escape; o = []
+    X = [b[0] for b in boxes] + [b[2] for b in boxes]; Y = [b[1] for b in boxes] + [b[3] for b in boxes]; vb = (min(X)-50, min(Y)-50, max(X)-min(X)+100, max(Y)-min(Y)+100)
+    o.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(f"{v:.0f}" for v in vb)}">{under}<g class="ln">')
+    o += [f'<path data-r="{k}"{" class=br" if i else ""} stroke="{ROUTES[k][0]}" d="{d}"/>'.replace('class=br', 'class="br"') for k, i, d in paths] + ['</g><g class="st">']
+    for n in ll:
+        x, y, L, a, *_ = shape[n]; r = 6.5 if n in big else 5; cx = sum((min(p[0] for p in at[n]), max(p[0] for p in at[n]))) / 2; cy = sum((min(p[1] for p in at[n]), max(p[1] for p in at[n]))) / 2
+        o.append(f'<g data-n="{e(n)}" class="{"hub" if n in big else ""}" tabindex="0" role="button" aria-label="{e(LABEL.get(n, n))}"><circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="22"/><rect x="{-L/2-r:.1f}" y="{-r}" width="{L+2*r:.1f}" height="{2*r}" rx="{r}" transform="translate({cx:.1f} {cy:.1f}) rotate({a:.1f})"/></g>')
+    o.append('</g><g class="lbl">')
+    for n, (_, s, cx, cy, an, B, f, t, m, T) in lab.items():
+        o.append(f'<g data-n="{e(n)}"><text class="{"i" if n in big else "r"}" x="{cx:.1f}" y="{cy+f*.86:.1f}" text-anchor="{an}">{e(t)}</text>' + (f'<text class="m" x="{cx:.1f}" y="{cy+f+10:.1f}" text-anchor="{an}">{e(m)}</text>' if m else ''))
+        y0 = cy + f + (12 if m else 0) + 3
+        for i, k in enumerate(T):
+            row = T[i//2*2:i//2*2+2]; W = 38*len(row)-3 + (18 if '심야A21' in row else 0); l = cx if an == 'start' else cx-W if an == 'end' else cx-W/2; bw = 53 if k == '심야A21' else 35; bx = l + (i % 2)*38; by = y0 + i//2*19
+            o.append(f'<g class="bd" data-r="{k}"><rect x="{bx:.1f}" y="{by:.1f}" width="{bw}" height="16" rx="4" fill="{ROUTES[k][0]}"/><text x="{bx+bw/2:.1f}" y="{by+12:.1f}" text-anchor="middle">{k}</text></g>')
+        o.append('</g>')
+    o.append('</g></svg>'); (OUT / dest).write_text('\n'.join(o), encoding='utf-8')
+    return vb
+
+# 도식
+def bends(a, b):
+    P = BEND.get((a, b)); Q = BEND.get((b, a))
+    return [POS[a]] + (P if P is not None else Q[::-1] if Q else []) + [POS[b]]
 river = [(-36, -14), (-31, -10.2), (-28, -7.6), (-25, -4.6), (-21.6, -1), (-18, 2.1), (-14.6, 5.4), (-11, 9), (-7, 11.6), (-2.6, 12.6), (2, 12.5), (7, 12.4), (11, 13), (14, 12.3), (17, 14.3), (19.2, 13.2), (20.9, 11), (21.4, 8.2), (24, 6.2), (29, 5.8), (36, 4.5)]
 q = [river[0]] + river + [river[-1]]; rd = f'M{river[0][0]*U:.0f},{river[0][1]*U:.0f}'
 for a, b, c, d in zip(q, q[1:], q[2:], q[3:]): rd += ' C' + ' '.join(f'{px*U:.0f},{py*U:.0f}' for px, py in ((b[0]+(c[0]-a[0])/6, b[1]+(c[1]-a[1])/6), (c[0]-(d[0]-b[0])/6, c[1]-(d[1]-b[1])/6), c))
-o.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(f"{v:.0f}" for v in vb)}"><path class="rv" d="{rd}"/><text class="rvn" x="{8.6*U:.0f}" y="{12.75*U:.0f}">한강</text><g class="ln">')
-o += [f'<path data-r="{k}"{" class=br" if i else ""} stroke="{ROUTES[k][0]}" d="{d}"/>'.replace('class=br', 'class="br"') for k, i, d in paths] + ['</g><g class="st">']
-for n in ll:
-    x, y, L, a, *_ = shape[n]; r = 6.5 if n in big else 5; cx = sum((min(p[0] for p in at[n]), max(p[0] for p in at[n]))) / 2; cy = sum((min(p[1] for p in at[n]), max(p[1] for p in at[n]))) / 2
-    o.append(f'<g data-n="{e(n)}" class="{"hub" if n in big else ""}" tabindex="0" role="button" aria-label="{e(LABEL.get(n, n))}"><circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="22"/><rect x="{-L/2-r:.1f}" y="{-r}" width="{L+2*r:.1f}" height="{2*r}" rx="{r}" transform="translate({cx:.1f} {cy:.1f}) rotate({a:.1f})"/></g>')
-o.append('</g><g class="lbl">')
-for n, (_, s, cx, cy, an, B, f, t, m, T) in lab.items():
-    o.append(f'<g data-n="{e(n)}"><text class="{"i" if n in big else "r"}" x="{cx:.1f}" y="{cy+f*.86:.1f}" text-anchor="{an}">{e(t)}</text>' + (f'<text class="m" x="{cx:.1f}" y="{cy+f+10:.1f}" text-anchor="{an}">{e(m)}</text>' if m else ''))
-    y0 = cy + f + (12 if m else 0) + 3
-    for i, k in enumerate(T):
-        row = T[i//2*2:i//2*2+2]; W = 38*len(row)-3 + (18 if '심야A21' in row else 0); l = cx if an == 'start' else cx-W if an == 'end' else cx-W/2; bw = 53 if k == '심야A21' else 35; bx = l + (i % 2)*38; by = y0 + i//2*19
-        o.append(f'<g class="bd" data-r="{k}"><rect x="{bx:.1f}" y="{by:.1f}" width="{bw}" height="16" rx="4" fill="{ROUTES[k][0]}"/><text x="{bx+bw/2:.1f}" y="{by+12:.1f}" text-anchor="middle">{k}</text></g>')
-    o.append('</g>')
-o.append('</g></svg>'); (OUT / 'map.svg').write_text('\n'.join(o), encoding='utf-8')
+VB = draw('map.svg', POS, bends, f'<path class="rv" d="{rd}"/><text class="rvn" x="{8.6*U:.0f}" y="{12.75*U:.0f}">한강</text>', SIDE, QUIET)
+
+# 지형: 전철 노선도 지형판(subway/geo.svg)의 좌표에 맞춘다. 이름이 같은 역들로 경위도 → 그 좌표의 식을 구한다
+Z = 1.55    # 전철 노선도보다 이만큼 크게
+where = {re.search('data-n="([^"]*)', t)[1]: tuple(float(re.search(c + '="([^"]*)', t)[1]) for c in ('cx', 'cy')) for t in re.findall(r'<circle[^>]*>', geo[geo.index('<g class="st">'):].split('</g>')[0])}
+M = [(q[4], q[5], *where[m[1]]) for S in stops.values() for q in S for m in re.finditer(r'(?:^|[.])([^.\s]+?)역', q[3]) if m[1] in where]
+def line(P):        # y = ax + b
+    n = len(P); mx = sum(p[0] for p in P)/n; my = sum(p[1] for p in P)/n
+    a = sum((p[0]-mx)*(p[1]-my) for p in P) / sum((p[0]-mx)**2 for p in P); return a, my - a*mx
+for _ in range(10):
+    (ax, bx), (ay, by) = line([(m[0], m[2]) for m in M]), line([(m[1], m[3]) for m in M])
+    M = [m for m in M if math.hypot(ax*m[0]+bx-m[2], ay*m[1]+by-m[3]) < 40] if _ else [m for m in M if math.hypot(ax*m[0]+bx-m[2], ay*m[1]+by-m[3]) < 300]
+print('지형 맞춤: 역', len(M), '곳, 평균 어긋남', round(sum(math.hypot(ax*m[0]+bx-m[2], ay*m[1]+by-m[3]) for m in M)/len(M)/abs(ay)*111000), 'm')
+P_ = lambda lon, lat: ((ax*lon+bx)*Z/U, (ay*lat+by)*Z/U)
+GPOS = {n: P_(sum(q[0] for q in L)/len(L), sum(q[1] for q in L)/len(L)) for n, L in ll.items()}
+GPOS['_양화대교'] = P_(126.9005, 37.5405)
+def thin(p, e):
+    if len(p) < 3: return p
+    a, b = p[0], p[-1]; L = math.dist(a, b) or 1e-9
+    d = [abs((b[0]-a[0])*(a[1]-q[1]) - (a[0]-q[0])*(b[1]-a[1])) / L for q in p[1:-1]]; i = max(range(len(d)), key=d.__getitem__)
+    return [a, b] if d[i] < e else thin(p[:i+2], e)[:-1] + thin(p[i+1:], e)
+def spot(k, name):
+    q = [t for t in stops[k] if re.search(name, t[3])]; assert q, name; return P_(sum(t[4] for t in q)/len(q), sum(t[5] for t in q)/len(q))
+GPOS['_경찰청'] = spot('N62', '^경찰청')
+road = {('_경찰청', '시청'): [GPOS['_경찰청'], spot('N62', '^염천교'), spot('N62', '^시청역8번'), GPOS['시청']]}
+def real(a, b):
+    """두 정류소 사이를 그 노선이 실제로 서는 중간 정류소들을 따라 잇는다"""
+    if (a, b) in road: return road[a, b]
+    if (b, a) in road: return road[b, a][::-1]
+    best = None
+    if '_' not in a + b:
+        for k in ROUTES:
+            if a not in info[k] or b not in info[k]: continue
+            if not any((a, b) in zip(w, w[1:]) or (b, a) in zip(w, w[1:]) for w in [ROUTES[k][4].split()] + [e.split() for e in ROUTES[k][5]]): continue
+            S = sorted(stops[k])
+            for h in (0, 1):
+                for i in info[k][a][h]:
+                    for j in info[k][b][h]:
+                        if i != j and (best is None or abs(i-j) < best[0]): best = (abs(i-j), [P_(S[t][4], S[t][5]) for t in (range(i+1, j) if i < j else range(i-1, j, -1))])
+    A, B = GPOS[a], GPOS[b]; mid = [p for p in (best[1] if best else []) if min(math.dist(p, A), math.dist(p, B)) * U > 16]
+    road[a, b] = thin([A] + mid + [B], 5/U); return road[a, b]
+scale = lambda d: re.sub(r'-?[\d.]+', lambda m: f'{float(m[0])*Z:.0f}', d)
+grab = lambda c: re.search('<path class="' + c + '" d="([^"]*)', geo)[1]
+GB = ''.join('<path class="%s" d="%s"/>' % (c, scale(grab(c))) for c in ('sb', 'rv'))
+GSIDE = {'종각': 't', '종로2가': 't', '종로3가': 'b', '종로4가': 't', '을지로입구': (-20, -36), '숭례문': 'l'}     # (가로, 세로)로 자리를 직접 줄 수도 있다
+GQUIET = {'DDP', '한강진', '종로3가', '을지로입구', '숭례문'}
+GVB = draw('geo.svg', GPOS, real, GB, GSIDE, GQUIET, {('충정로', '시청'): '_경찰청', ('충정로', '숭례문'): '_경찰청'})
 
 # ── 눌렀을 때 보여 줄 자료 ──
 R = [dict(id=k, c=v[0], seg=v[1], hrs=v[2], hw=v[3], note=NOTE.get(k, ''), stops=v[4].split() and [n for n in v[4].split() if n[0] != '_'], n=len(stops[k])) for k, v in ROUTES.items()]
@@ -302,4 +358,4 @@ for n in ll:
     st = STN.get(n, n); S[n] = dict(t=LABEL.get(n, n), m=MARK.get(n, ''), l=stn.get(st, []) if st else [], h=hub[n], r=by)
 date = re.search(r'\((\d{4})(\d\d)(\d\d)\)', sys.argv[1]); date = '-'.join(date.groups()) if date else ''
 (OUT / 'data.json').write_text(json.dumps(dict(date=date, hub=HUB, lines=lines, routes=R, stops=S), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-print(len(ROUTES), '노선', len(ll), '곳, 환승 거점', len(big), sorted(big), [round(v) for v in vb])
+print(len(ROUTES), '노선', len(ll), '곳, 환승 거점', len(big), sorted(big), [round(v) for v in VB], [round(v) for v in GVB])

@@ -32,6 +32,10 @@ h1 a:hover{color:var(--ink)}
 .tools{margin-left:auto;display:flex;gap:6px}
 .tools input{width:150px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:19px;background:var(--paper);font-size:16px}
 .tools input::-webkit-calendar-picker-indicator{display:none!important}
+.tools .seg{display:flex;border:1px solid var(--line);border-radius:19px;overflow:hidden}
+.tools .seg button{border:0;border-radius:0;height:36px}
+.tools .seg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline-offset:-3px}
 .tools button,.close{height:38px;min-width:38px;padding:0 12px;border:1px solid var(--line);border-radius:19px;background:var(--paper)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;margin:0 -14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -42,6 +46,8 @@ h1 a:hover{color:var(--ink)}
 #stage svg{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
 #msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
 .rv{fill:none;stroke:var(--river);stroke-width:36}
+.geo .rv{stroke-width:58;stroke-linecap:round;stroke-linejoin:round}
+.sb{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:10 6 2 6;opacity:.5}
 .rvn{fill:var(--rivert);font-size:20px;letter-spacing:.3em}
 .ln path{fill:none;stroke-width:4.6;stroke-linejoin:round}
 .ln .br{stroke-width:2.2}
@@ -101,6 +107,7 @@ h1 a:hover{color:var(--ink)}
   <div class="top">
     <h1><a href="/">← MEIRO</a>서울 심야버스 노선도</h1>
     <div class="tools">
+      <div class="seg" role="group" aria-label="지도 형태"><button id="mS" type="button" aria-pressed="true">도식</button><button id="mG" type="button" aria-pressed="false">지형</button></div>
       <input id="q" list="names" placeholder="정류소 찾기" aria-label="정류소 찾기" autocomplete="off"><datalist id="names"></datalist>
       <button id="info" type="button">안내</button>
     </div>
@@ -116,7 +123,8 @@ h1 a:hover{color:var(--ink)}
 <script type="module">
 import { esc } from "../meiro.js?v=1";
 const $ = id => document.getElementById(id), stage = $("stage"), sheet = $("sheet"), chips = $("chips");
-let D, svg, full, vb, sel = null;
+let D, svg, full, vb, sel = null, at = null, mode = "map";
+const MAPS = {};
 
 /* ---------- 옮기고 키우기. vb = 가운데 x, y 와 1px 이 몇 칸인지 ---------- */
 function setVB() {
@@ -144,7 +152,7 @@ const byN = n => [...svg.querySelectorAll("[data-n]")].filter(g => g.dataset.n =
 const badge = (k, tag = "button") => `<${tag} class="no" style="--c:${D.routes.find(r => r.id === k).c}"${tag === "button" ? ` type="button" data-go="${esc(k)}"` : ""}>${esc(k)}</${tag}>`;
 function open(html) { $("body").innerHTML = html; sheet.hidden = false; sheet.scrollTop = 0; document.body.classList.add("open"); document.documentElement.style.setProperty("--hd", document.querySelector("header").offsetHeight + "px"); }
 function clear() {
-  sel = null; svg.classList.remove("hl"); svg.querySelectorAll(".on,.pick").forEach(e => e.classList.remove("on", "pick"));
+  sel = at = null; svg.classList.remove("hl"); svg.querySelectorAll(".on,.pick").forEach(e => e.classList.remove("on", "pick"));
   chips.classList.remove("sel"); chips.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false"));
 }
 function close() { clear(); sheet.hidden = true; document.body.classList.remove("open"); setVB(); }
@@ -161,7 +169,7 @@ function route(k) {
   fit(box([...svg.querySelectorAll(".ln path.on")]));
 }
 function stop(n, move) {
-  clear(); const s = D.stops[n]; light(s.r.map(x => x[0]), new Set(Object.keys(D.stops).filter(m => D.stops[m].r.some(x => s.r.some(y => y[0] === x[0])))));
+  clear(); at = n; const s = D.stops[n]; light(s.r.map(x => x[0]), new Set(Object.keys(D.stops).filter(m => D.stops[m].r.some(x => s.r.some(y => y[0] === x[0])))));
   svg.querySelectorAll(".st g").forEach(g => g.classList.toggle("pick", g.dataset.n === n));
   open(`<div class="sh"><div><h2>${esc(s.t)}</h2>${s.m ? `<p>${esc(s.m)}</p>` : ""}${s.l.length ? `<div class="lines">${s.l.map(i => `<span style="--c:${D.lines[i][1]}">${esc(D.lines[i][0])}</span>`).join("")}</div>` : ""}
       ${s.h >= D.hub ? `<p>환승 거점. 한 정류소에 서울 버스 노선이 많게는 ${s.h}개 섭니다.</p>` : ""}</div><button class="close" type="button" aria-label="닫기">닫기</button></div>
@@ -176,16 +184,34 @@ function about() {
     <h3>요금과 운행</h3><p>올빼미버스 14개 노선은 밤 11시부터 새벽 6시 사이에 다니고, 요금은 교통카드 2,500원입니다. 시간과 배차는 바뀔 수 있으니 타기 전에 <a href="https://news.seoul.go.kr/traffic/archives/27974" target="_blank" rel="noopener">서울시 안내</a>를 확인해 주십시오.</p>
     <h3>어떤 정류소를 실었나</h3><p>전철역 근처, 랜드마크, 환승하기 좋은 곳만 골랐습니다. 버스는 이 밖의 정류소에도 섭니다. 굵은 이름은 한 정류소에 서울 버스 노선이 ${D.hub}개 이상 서는 환승 거점입니다.</p>
     <h3>노선도에 없는 버스</h3><p>반딧불이01은 2026년 11월 27일에 생긴 관광형 심야버스입니다. 강남역에서 고속터미널, 서울역, 명동, 동대문역사문화공원, 광화문을 거쳐 홍대입구역까지 갑니다. 밤 11시 20분~새벽 2시 10분, 20~30분 간격, 요금 3,000원. <a href="https://mediahub.seoul.go.kr/archives/2020178" target="_blank" rel="noopener">서울시 소식</a></p>
-    <h3>자료</h3><p>정류소와 순서: <a href="https://data.seoul.go.kr/dataList/OA-1095/L/1/datasetView.do" target="_blank" rel="noopener">서울 열린데이터광장</a> ${esc(D.date)} 기준. 시간과 배차: 서울시 2026년 3월 20일 안내(심야A21은 위키백과). 방향과 거리는 실제와 조금 다릅니다.</p></div>`);
+    <h3>자료</h3><p>정류소와 순서: <a href="https://data.seoul.go.kr/dataList/OA-1095/L/1/datasetView.do" target="_blank" rel="noopener">서울 열린데이터광장</a> ${esc(D.date)} 기준. 시간과 배차: 서울시 2026년 3월 20일 안내(심야A21은 위키백과). '도식'은 선을 곧게 펴서 방향과 거리가 실제와 다릅니다. '지형'은 정류소의 실제 위치에 놓고 정류소 사이를 이은 것이라, 버스가 지나는 길과는 조금 다를 수 있습니다.</p></div>`);
   setVB();
+}
+
+/* ---------- 도식·지형 ---------- */
+const get = async (f, as) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r[as](); };
+async function load(m) { MAPS[m] ??= await get(`${m}.svg?v=3`, "text"); }
+function show(m) {
+  if (svg) svg.remove(); stage.insertAdjacentHTML("afterbegin", MAPS[m]); svg = stage.querySelector("svg"); svg.classList.toggle("geo", m === "geo");
+  full = svg.getAttribute("viewBox").split(" ").map(Number);
+  $("mS").setAttribute("aria-pressed", m === "map"); $("mG").setAttribute("aria-pressed", m === "geo");
+}
+function home() {     // 도심에서 시작한다
+  const c = byN("시청")[0].querySelector("circle"), small = innerWidth < 700;
+  vb = { k: small ? 1.45 : 1.25, x: +c.getAttribute("cx") + (small ? 135 : 105), y: +c.getAttribute("cy") + 50 }; setVB();
 }
 
 function start() {
   chips.innerHTML = D.routes.map(r => badge(r.id)).join(""); clear();
   const T = {}; for (const n in D.stops) T[D.stops[n].t] = n;
   $("names").innerHTML = Object.keys(T).sort((a, b) => a.localeCompare(b, "ko")).map(t => `<option value="${esc(t)}">`).join("");
-  const home = () => { vb = { k: innerWidth < 700 ? 1.45 : 1.25, x: innerWidth < 700 ? 30 : 0, y: 130 }; setVB(); };
   home();
+  const swap = async m => {
+    if (m === mode) return; const was = mode, keep = [sel, at]; mode = m;
+    try { await load(m); } catch (e) { console.error(e); mode = was; return; }
+    if (mode !== m) return; show(m); home(); if (keep[0]) route(keep[0]); else if (keep[1]) stop(keep[1], true);
+  };
+  $("mS").onclick = () => swap("map"); $("mG").onclick = () => swap("geo");
   chips.onclick = e => { const b = e.target.closest("[data-go]"); if (b) sel === b.dataset.go ? close() : route(b.dataset.go); };
   sheet.onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.go) route(b.dataset.go); else if (b.dataset.stop) stop(b.dataset.stop, true); else if (b.classList.contains("close")) close(); };
   $("info").onclick = about; $("fit").onclick = () => fit(full, 0); $("zin").onclick = () => zoom(.7); $("zout").onclick = () => zoom(1.4);
@@ -198,11 +224,11 @@ function start() {
   q.oninput = e => { q.setCustomValidity(""); if (e.inputType === "insertReplacementText" || !e.inputType) find(false); };
   q.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) find(true); };
   addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) close(); });
-  svg.addEventListener("keydown", e => { const g = e.target.closest(".st [data-n]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); stop(g.dataset.n); } });
+  stage.addEventListener("keydown", e => { const g = e.target.closest(".st [data-n]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); stop(g.dataset.n); } });
 
   const P = new Map(); let moved = 0, gap = 0, down = null;
-  svg.addEventListener("pointerdown", e => { if (!P.size) { moved = 0; down = e.target; } P.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); gap = 0; });
-  svg.addEventListener("pointermove", e => {
+  stage.addEventListener("pointerdown", e => { if (!e.target.closest("svg")) return; if (!P.size) { moved = 0; down = e.target; } P.set(e.pointerId, [e.clientX, e.clientY]); stage.setPointerCapture(e.pointerId); gap = 0; });
+  stage.addEventListener("pointermove", e => {
     const p = P.get(e.pointerId); if (!p) return;
     if (P.size === 1) { const dx = e.clientX - p[0], dy = e.clientY - p[1]; moved += Math.hypot(dx, dy); if (moved > 6) { vb.x -= dx * vb.k; vb.y -= dy * vb.k; setVB(); } }
     P.set(e.pointerId, [e.clientX, e.clientY]);
@@ -212,16 +238,14 @@ function start() {
     if (!P.delete(e.pointerId)) return; gap = 0; if (P.size || moved > 6 || e.type !== "pointerup") return;
     const g = down.closest(".st [data-n]"), l = down.closest(".ln path"); if (g) stop(g.dataset.n); else if (l) route(l.dataset.r); else if (!sheet.hidden) close();
   };
-  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
   stage.addEventListener("wheel", e => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .004), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
   new ResizeObserver(() => setVB()).observe(stage);
 }
 
 try {
-  const get = async (f, as) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r[as](); };
-  const [m, d] = await Promise.all([get("map.svg?v=2", "text"), get("data.json?v=2", "json")]);
-  D = d; $("msg").remove(); stage.insertAdjacentHTML("afterbegin", m); svg = stage.querySelector("svg");
-  full = svg.getAttribute("viewBox").split(" ").map(Number);
+  const [d] = await Promise.all([get("data.json?v=3", "json"), load(mode)]);
+  D = d; $("msg").remove(); show(mode);
   start();
 } catch (e) { console.error(e); if ($("msg")) $("msg").textContent = "노선도를 불러오지 못했습니다. 새로 고쳐 주십시오."; }
 </script>
