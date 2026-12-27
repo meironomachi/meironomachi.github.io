@@ -264,17 +264,19 @@
 <g data-n="서울대벤처타운" class="" tabindex="0" role="button" aria-label="서울대벤처타운"><circle class="hit" cx="-636.2" cy="1168.3" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-636.2 1168.3) rotate(0.0)"/></g>
 <g data-n="관악산입구" class="" tabindex="0" role="button" aria-label="관악산입구"><circle class="hit" cx="-478.2" cy="1244.3" r="22"/><rect x="-5.0" y="-5" width="10.0" height="10" rx="5" transform="translate(-478.2 1244.3) rotate(0.0)"/></g>
 </g><g class="lbl">
-<g data-n="숭례문"><text class="i" x="-174.7" y="-84.5" text-anchor="end">숭례문</text>
+<g data-n="숭례문"><text class="i" x="-102.2" y="-101.0" text-anchor="middle">숭례문</text>
 </g>
 <g data-n="종로2가"><text class="i" x="-21.4" y="-273.5" text-anchor="middle">종로2가</text>
 </g>
-<g data-n="을지로입구"><text class="i" x="-81.9" y="-209.2" text-anchor="middle">을지로입구</text>
+<g data-n="을지로입구"><text class="i" x="-91.4" y="-218.2" text-anchor="middle">을지로</text><text class="i" x="-91.4" y="-202.2" text-anchor="middle">입구</text>
 </g>
 <g data-n="종로3가"><text class="i" x="20.8" y="-222.0" text-anchor="middle">종로3가</text>
 </g>
 <g data-n="종로4가"><text class="i" x="83.8" y="-292.9" text-anchor="middle">종로4가</text><text class="m" x="83.8" y="-280.8" text-anchor="middle">종묘</text>
 </g>
 <g data-n="종각"><text class="i" x="-76.1" y="-270.5" text-anchor="middle">종각</text>
+</g>
+<g data-n="회현"><text class="r" x="-102.8" y="-62.6" text-anchor="middle">회현</text>
 </g>
 <g data-n="동교동"><text class="i" x="-676.8" y="-97.2" text-anchor="start">동교동삼거리</text>
 </g>
@@ -773,8 +775,6 @@
 <g data-n="홍제"><text class="i" x="-511.8" y="-510.2" text-anchor="end">홍제</text>
 </g>
 <g data-n="화곡"><text class="r" x="-1713.1" y="166.3" text-anchor="start">화곡</text>
-</g>
-<g data-n="회현"><text class="r" x="-113.8" y="-92.1" text-anchor="middle">회현</text>
 </g>
 <g data-n="효창공원앞"><text class="r" x="-290.3" y="194.5" text-anchor="start">효창공원앞</text>
 </g>

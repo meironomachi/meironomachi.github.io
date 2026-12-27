@@ -254,7 +254,7 @@ def draw(dest, POS, pts, under, SIDE, QUIET, via={}):
     for p in ink: grid[(int(p[0]//40), int(p[1]//40))].append(p)
     def near(B): return [p for i in range(int(B[0]//40), int(B[2]//40)+1) for j in range(int(B[1]//40), int(B[3]//40)+1) for p in grid[(i, j)] if B[0] < p[0] < B[2] and B[1] < p[1] < B[3]]
     for n in sorted(ll, key=lambda n: (n not in SIDE, -len(serve[n]), n)):
-        x, y, _, _, rx, ry = shape[n]; f = 15 if n in big else 13; t = LABEL.get(n, n); m = None if n in QUIET else MARK.get(n); w = max(wid(t, f), wid(m, 10.5) if m else 0); h = f + (12 if m else 0); g = 10; best = None
+        x, y, _, _, rx, ry = shape[n]; f = 15 if n in big else 13; t = LABEL.get(n, n); t = SIDE[n][2] if isinstance(SIDE.get(n), tuple) and len(SIDE[n]) > 2 else t; m = None if n in QUIET else MARK.get(n); w = max(*(wid(v, f) for v in t.split('\n')), wid(m, 10.5) if m else 0); h = f + (f+1)*t.count('\n') + (12 if m else 0); g = 10; best = None
         T = term.get(n, []); tw = 0
         if T: h += 19 * math.ceil(len(T) / 2); w = max(w, 38 * min(2, len(T)))
         for s, (cx, cy, an, c) in {'r': (x+rx+g, y-h/2, 'start', 0), 'l': (x-rx-g, y-h/2, 'end', .4), 't': (x, y-ry-g-h, 'middle', .6), 'b': (x, y+ry+g-1, 'middle', .5),
@@ -277,7 +277,9 @@ def draw(dest, POS, pts, under, SIDE, QUIET, via={}):
         o.append(f'<g data-n="{e(n)}" class="{"hub" if n in big else ""}" tabindex="0" role="button" aria-label="{e(LABEL.get(n, n))}"><circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="22"/><rect x="{-L/2-r:.1f}" y="{-r}" width="{L+2*r:.1f}" height="{2*r}" rx="{r}" transform="translate({cx:.1f} {cy:.1f}) rotate({a:.1f})"/></g>')
     o.append('</g><g class="lbl">')
     for n, (_, s, cx, cy, an, B, f, t, m, T) in lab.items():
-        o.append(f'<g data-n="{e(n)}"><text class="{"i" if n in big else "r"}" x="{cx:.1f}" y="{cy+f*.86:.1f}" text-anchor="{an}">{e(t)}</text>' + (f'<text class="m" x="{cx:.1f}" y="{cy+f+10:.1f}" text-anchor="{an}">{e(m)}</text>' if m else ''))
+        *up, t = t.split('\n'); o.append(f'<g data-n="{e(n)}">')
+        for v in up: o[-1] += f'<text class="{"i" if n in big else "r"}" x="{cx:.1f}" y="{cy+f*.86:.1f}" text-anchor="{an}">{e(v)}</text>'; cy += f + 1
+        o[-1] += (f'<text class="{"i" if n in big else "r"}" x="{cx:.1f}" y="{cy+f*.86:.1f}" text-anchor="{an}">{e(t)}</text>' + (f'<text class="m" x="{cx:.1f}" y="{cy+f+10:.1f}" text-anchor="{an}">{e(m)}</text>' if m else ''))
         y0 = cy + f + (12 if m else 0) + 3
         for i, k in enumerate(T):
             row = T[i//2*2:i//2*2+2]; W = 38*len(row)-3 + (18 if '심야A21' in row else 0); l = cx if an == 'start' else cx-W if an == 'end' else cx-W/2; bw = 53 if k == '심야A21' else 35; bx = l + (i % 2)*38; by = y0 + i//2*19
@@ -337,7 +339,7 @@ def real(a, b):
 scale = lambda d: re.sub(r'-?[\d.]+', lambda m: f'{float(m[0])*Z:.0f}', d)
 grab = lambda c: re.search('<path class="' + c + '" d="([^"]*)', geo)[1]
 GB = ''.join('<path class="%s" d="%s"/>' % (c, scale(grab(c))) for c in ('sb', 'rv'))
-GSIDE = {'종각': 't', '종로2가': 't', '종로3가': 'b', '종로4가': 't', '을지로입구': (-20, -36), '숭례문': 'l'}     # (가로, 세로)로 자리를 직접 줄 수도 있다
+GSIDE = {'종각': 't', '종로2가': 't', '종로3가': 'b', '종로4가': 't', '을지로입구': (-29.5, -45, '을지로\n입구'), '숭례문': (53, -24), '회현': (11, 6.5)}     # (가운데 가로, 위쪽 세로[, 줄을 나눈 이름])으로 자리를 직접 줄 수도 있다
 GQUIET = {'DDP', '한강진', '종로3가', '을지로입구', '숭례문'}
 GVB = draw('geo.svg', GPOS, real, GB, GSIDE, GQUIET, {('충정로', '시청'): '_경찰청', ('충정로', '숭례문'): '_경찰청'})
 

@@ -190,7 +190,7 @@ function about() {
 
 /* ---------- 도식·지형 ---------- */
 const get = async (f, as) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r[as](); };
-async function load(m) { MAPS[m] ??= await get(`${m}.svg?v=3`, "text"); }
+async function load(m) { MAPS[m] ??= await get(`${m}.svg?v=4`, "text"); }
 function show(m) {
   if (svg) svg.remove(); stage.insertAdjacentHTML("afterbegin", MAPS[m]); svg = stage.querySelector("svg"); svg.classList.toggle("geo", m === "geo");
   full = svg.getAttribute("viewBox").split(" ").map(Number);
