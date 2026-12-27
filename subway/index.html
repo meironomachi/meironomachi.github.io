@@ -71,7 +71,7 @@ body.city .sd,body.city .legendop{display:none}
 <button id="plan" class="sd" aria-pressed="false">개통 예정</button>
 <button id="xpBtn" class="sd" aria-pressed="false">급행</button>
 <button id="opBtn" class="sd" aria-pressed="false">운영사</button>
-<button id="ttBtn" aria-pressed="true">첫막차</button><button id="rtBtn" class="sd" aria-pressed="false" title="옛 역명판 보기">레트로</button><button id="all">전체</button>
+<button id="ttBtn" aria-pressed="true">첫막차</button><button id="rtBtn" class="sd" aria-pressed="false" title="옛 역명판 보기">레트로</button><button id="hjBtn" aria-pressed="false" title="역과 노선 이름을 한자로 보기">한자</button><button id="all">전체</button>
 <button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button>
 </div>
 <div id="xleg" hidden><div class="xchips"></div><div class="xinfo"></div></div>
@@ -660,8 +660,8 @@ try{const r=localStorage.getItem('subReg');if(REGS.includes(r))REG=r}catch(e){}
 const home=()=>REG?fitTo(...(mode==='schem'?META.home:META.homeg),Math.max(560,Math.min(full.w,stage.clientWidth*1.3))):fitTo(-20,40,Math.max(760,Math.min(1100,stage.clientWidth*1.3)));
 const RLN={'1호선':'국철/1호선','3호선':'3호선/국철(일산선)','4호선':'4호선/국철(과천·안산선)'};
 function renderChips(){
-  const L=META.lines.map(([n,c],i)=>`<button class="chip" style="--c:${c};--t:${ink(c)}" data-i="${i}" aria-pressed="false"><i></i>${esc(RETRO&&RLN[n]||n)}</button>`);
-  const P=planOn?META.planned.map(([k,n,c,w,o])=>`<button class="chip${opened(o)?'':' p'}" style="--c:${c};--t:${ink(c)}" data-k="${k}" aria-pressed="false"><i></i>${esc(n)}${opened(o)?'':` <small>${esc(w)}</small>`}</button>`):[];
+  const L=META.lines.map(([n,c],i)=>`<button class="chip" style="--c:${c};--t:${ink(c)}" data-i="${i}" aria-pressed="false"><i></i>${esc(lnHJ(RETRO&&RLN[n]||n))}</button>`);
+  const P=planOn?META.planned.map(([k,n,c,w,o])=>`<button class="chip${opened(o)?'':' p'}" style="--c:${c};--t:${ink(c)}" data-k="${k}" aria-pressed="false"><i></i>${esc(lnHJ(n))}${opened(o)?'':` <small>${esc(lnHJ(w))}</small>`}</button>`):[];
   chips.innerHTML=(REG?L.concat(P):P.concat(L)).join('');active=null;stage.classList.remove('hl');
 }
 // 공항이 있는 역(동그라미에 비행기)과 KTX가 서는 역(역명 옆 KTX). 2026년 12월 운행 기준, 권역별.
@@ -712,7 +712,7 @@ async function setRegion(r){
     setPlan(city);
     const names=Object.keys(SIGNS).sort((a,b)=>a.localeCompare(b,'ko'));
     document.getElementById('names').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
-    const T=META.title||'수도권 전철 노선도';document.getElementById('ttl').textContent=T;document.title=T+' — MEIRO';
+    hjHead();
     document.getElementById('sub').textContent=city?`${META.n}개 노선 · ${names.length}개 역`:'25개 노선 · 659개 역';
     document.getElementById('note').innerHTML=city?META.note:NOTE0;
     await load(mode);
@@ -838,11 +838,25 @@ const subOf=(name,g)=>{const m=SUB[name];if(!m)return'';return [...new Set(g.fil
 let RETRO=false;const RED1='#D6282F',KUKC='#0052A4';
 // 레트로 노선도: 1호선 서울~청량리는 옛 빨간색, 일산선·과천선·안산선은 국철(1호선) 색
 const RSEG=[['0','서울','청량리',RED1],['2','지축','대화',KUKC],['3','남태령','오이도',KUKC]];
+// 한자 노선도: 역 이름은 hanja.json, 노선·제목은 아래 낱말로 바꾼다. 한자가 없는 우리말·외래어 이름은 한글로 둔다
+const HJW={'경의·중앙선':'京義·中央線','경의중앙':'京義中央','경춘선':'京春線','수인분당선':'水仁盆唐線','신분당선':'新盆唐線','공항철도':'空港鐵道','공항':'空港','서해선':'西海線','경강선':'京江線','인천':'仁川','의정부경전철':'議政府輕電鐵','용인':'龍仁','우이신설선':'牛耳新設線','신림선':'新林線','김포':'金浦','동북선':'東北線','신안산선':'新安山線','위례선':'慰禮線','도봉산옥정·포천선':'道峯山玉井·抱川線','강동하남남양주선':'江東河南南楊州線','동탄인덕원선':'東灘仁德院線','월곶판교선':'月串板橋線','서화성':'西華城','운정':'雲井','청라':'靑羅','용산':'龍山','호매실':'好梅實','동탄':'東灘','부산김해경전철':'釜山金海輕電鐵','동해선':'東海線','양산선':'梁山線','사상':'沙上','하단':'下端','대경선':'大慶線','충청권':'忠淸圈','식장산':'食藏山','수도권':'首都圈','부산권':'釜山圈','대구권':'大邱圈','전북권':'全北圈','부산':'釜山','대구':'大邱','대전':'大田','광주':'光州','전북':'全北','전철':'電鐵','도시철도':'都市鐵道','광역철도':'廣域鐵道','노선도':'路線圖','호선':'號線','단계':'段階','연장':'延長','연결':'連結','추가역':'追加驛','이후':'以後','미정':'未定','계획':'計劃','서울역 방면':'서울驛 方面'};
+let HANJA=false;try{const u=new URLSearchParams(location.search).get('hanja');HANJA=u!==null?u!=='0':localStorage.getItem('hanjaOn')==='1'}catch(e){}
+const HJRE=new RegExp(Object.keys(HJW).sort((a,b)=>b.length-a.length).join('|'),'g');
+const lnHJ=t=>HANJA?String(t).replace(HJRE,m=>HJW[m]):t;
+// 같은 이름의 다른 역(5호선 양평 등)은 가장 가까운 동그라미의 노선으로 가린다
+function hjOf(n,t){const K=Object.keys(HJ).filter(k=>k.endsWith('|'+n));
+  if(K.length){let b=null,d=1e18;const x=+t.getAttribute('x'),y=+t.getAttribute('y');svg.querySelectorAll(`.st circle[data-n="${CSS.escape(n)}"]`).forEach(c=>{const e=(c.getAttribute('cx')-x)**2+(c.getAttribute('cy')-y)**2;if(e<d){d=e;b=c}});
+    const L=b&&b.dataset.l!==undefined&&!/ /.test(b.dataset.l)&&META.lines[b.dataset.l];if(L&&HJ[L[0]+'|'+n])return HJ[L[0]+'|'+n]}
+  return HJ[n]||''}
 // 그 역을 지나는 노선 가운데 옛 이름이 적힌 것을 먼저 쓴다 (노선별 이름이 더 예전 것)
-const mapOld=(n)=>{for(const s of (SIGNS&&SIGNS[n])||[]){if(s.plan)continue;const o=OLDN[s.l+'|'+n];if(o)return o[0]}return OLDN[n]?OLDN[n][0]:n};
-function retroNames(on){if(!svg||!SIGNS||REG)return;
-  svg.querySelectorAll('.lbl text').forEach(t=>{if(!t.dataset.n)t.dataset.n=t.textContent;t.textContent=on?mapOld(t.dataset.n):t.dataset.n})}
-function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);retroNames(RETRO);
+const oldHJ=n=>{for(const s of (SIGNS&&SIGNS[n])||[]){if(s.plan)continue;const o=OLDN[s.l+'|'+n];if(o)return o}return OLDN[n]};
+function mapNames(){if(!svg||!SIGNS)return;const old=RETRO&&!REG;svg.setAttribute('lang',HANJA?'ko-Hani':'ko');
+  svg.querySelectorAll('text').forEach(t=>{const o=t.dataset.o??=t.textContent;if(!t.dataset.n)t.dataset.n=o;const n=t.dataset.n;
+    const was=old&&!t.closest('.pl')?oldHJ(n):null;
+    t.textContent=was?(HANJA&&was[2]||was[0]):!HANJA?o:SIGNS[n]?hjOf(n,t)||o:lnHJ(o)})}
+function hjHead(){const T=lnHJ(META&&META.title||'수도권 전철 노선도');document.getElementById('ttl').textContent=T;document.title=T+' — MEIRO';
+  document.querySelectorAll('#regs button').forEach(b=>{b.dataset.o??=b.textContent;b.textContent=lnHJ(b.dataset.o)})}
+function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);mapNames();
   if(!RETRO||svg.dataset.rtDone)return;svg.dataset.rtDone='1';
   const pos=n=>{const c=svg.querySelector(`.st circle[data-n="${CSS.escape(n)}"]`);return c?[+c.getAttribute('cx'),+c.getAttribute('cy')]:null};
   const samp=p=>{if(p._s)return p._s;const L=p.getTotalLength(),st=6,n=Math.ceil(L/st)+1,a=new Float32Array(n*3);for(let k=0;k<n;k++){const t=Math.min(k*st,L),q=p.getPointAtLength(t);a[k*3]=q.x;a[k*3+1]=q.y;a[k*3+2]=t}return p._s={a,n,L}};
@@ -908,6 +922,8 @@ const retroKR=(name,s)=>{const sub=rSub(name,s);const on=lName(oName(name,s.l),'
 const lnB=s=>esc(s.no||s.l).replace('권 광역철도','권<br>광역철도');
 const nmB=(name,en,sub,key=name,l='')=>`<span class="nmw"><span class="nm">${esc(name)}</span>${sub?`<span class="sub">(${esc(sub)})</span>`:''}${en?`<span class="en">${esc(en)}</span>`:''}${HJ[l+'|'+key]||HJ[key]?`<span class="hj" lang="ko-Hani">${esc(HJ[l+'|'+key]||HJ[key])}</span>`:''}</span>`;
 (()=>{try{RETRO=localStorage.getItem('retroOn')==='1'}catch(e){}const b=document.getElementById('rtBtn');b.setAttribute('aria-pressed',RETRO);b.onclick=()=>{RETRO=!RETRO;b.setAttribute('aria-pressed',RETRO);if(META)renderChips();retroMap();try{localStorage.setItem('retroOn',RETRO?'1':'0')}catch(e){}if(curName&&sheet.classList.contains('open'))showSign(curName,curPlan)}})();
+(()=>{const b=document.getElementById('hjBtn');b.setAttribute('aria-pressed',HANJA);b.onclick=()=>{HANJA=!HANJA;b.setAttribute('aria-pressed',HANJA);try{localStorage.setItem('hanjaOn',HANJA?'1':'0')}catch(e){}
+  if(location.search)history.replaceState(null,'',location.pathname);if(!META)return;const a=active;hjHead();mapNames();renderChips();if(a!==null){const c=a[0]==='p'?chips.querySelector(`[data-k="${a.slice(2)}"]`):chips.querySelector(`[data-i="${a}"]`);svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(c)c.click()}}})();
 (()=>{let on=true;try{on=localStorage.getItem('ttOn')!=='0'}catch(e){}document.body.classList.toggle('nott',!on);const b=document.getElementById('ttBtn');b.setAttribute('aria-pressed',on);b.onclick=()=>{on=!on;document.body.classList.toggle('nott',!on);b.setAttribute('aria-pressed',on);try{localStorage.setItem('ttOn',on?'1':'0')}catch(e){}}})();
 let curName='',TTDAY=([0,6].includes(new Date().getDay())?'hol':'wk');
 const ttRow=(s)=>{if(s.plan)return'';const t=TT[curName]&&TT[curName][s.l];if(!t)return'';const D=t[TTDAY]||t.wk||t.hol;if(!D)return'';
@@ -950,7 +966,7 @@ addEventListener('resize',fitSigns);if(document.fonts)document.fonts.addEventLis
 document.getElementById('sclose').onclick=()=>sheet.classList.remove('open');
 function ping(x,y){svg.querySelectorAll('.ping').forEach(p=>p.remove());const p=document.createElementNS('http://www.w3.org/2000/svg','circle');p.setAttribute('class','ping');p.setAttribute('cx',x);p.setAttribute('cy',y);p.setAttribute('r',6);svg.appendChild(p)}
 const q=document.getElementById('q');
-function find(){if(!svg||!SIGNS)return;const v0=q.value.trim(),v=SIGNS[v0]?v0:v0.replace(/역$/,'');if(!v){err.textContent='';return}
+function find(){if(!svg||!SIGNS)return;let v0=q.value.trim();const h0=/[\u3400-\u9fff\uf900-\ufaff]/.test(v0)&&Object.keys(HJ).find(k=>[v0,v0.replace(/驛$/,'')].includes(HJ[k]));if(h0)v0=h0.split('|').pop();const v=SIGNS[v0]?v0:v0.replace(/역$/,'');if(!v){err.textContent='';return}
   let name=SIGNS[v]?v:Object.keys(SIGNS).find(n=>n.startsWith(v));
   if(!name){err.textContent=`'${v}' 역을 찾지 못했어요`;return}err.textContent='';
   if(SIGNS[name].every(s=>s.plan)&&!planOn)setPlan(true);
