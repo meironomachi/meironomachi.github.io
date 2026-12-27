@@ -118,7 +118,7 @@ body.city .sd,body.city .legendop{display:none}
 #sheet .top #sktx{background:#0054a6;color:#fff;border-radius:4px;padding:3px 7px;font:italic 800 12px/1.2 Arial,var(--ui);letter-spacing:.02em}
 #sheet .top #sktx small{color:#fff;font:600 10.5px/1 var(--ui);letter-spacing:0;margin-inline-start:4px}
 #sheet .top #sktx[hidden]{display:none}
-#stage .air{fill:#1a6fb5;pointer-events:none}
+#stage .air,#stage .pl .air{fill:#1a6fb5;stroke:none;pointer-events:none}
 #stage.hl .air,#stage.dim .air,#stage.xp .air{opacity:.3}
 #sheet .top #sname,#sheet .top #sktx,#sheet .top #sinfo,#sheet .top button{flex:none}
 #sheet .top button{margin-inline-start:auto;min-height:36px}
@@ -357,6 +357,9 @@ body.nott .tt{display:none}
 .wdone button{margin-inline-start:auto;min-height:34px;font-size:13px;padding:0 12px}
 .wout{overflow-y:auto;padding:0 16px 16px}
 .sto{padding:0 14px 10px;font-size:12.5px;line-height:1.45;color:#4a4a46;text-align:center}
+.xl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.xl i{font:600 11.5px/1 var(--ui);padding:4px 7px;border-radius:10px}
+.rg{font:600 12.5px/1 var(--ui);min-height:34px;padding:0 14px;border:1px solid #b9b9b2;border-radius:17px;background:#fff;color:#1d1d1b;cursor:pointer}
 .wplan{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 10px;background:var(--paper)}
 .wplan>h3{margin:0 0 7px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:baseline}
 .wplan>h3 span{font-weight:500;color:var(--mute)}
@@ -662,8 +665,8 @@ function renderChips(){
 }
 // 공항이 있는 역(동그라미에 비행기)과 KTX가 서는 역(역명 옆 KTX). 2026년 12월 운행 기준, 권역별.
 // 인천발 KTX(송도·초지·어천)는 개통하면 '' 목록에 더한다.
-const AIRPORT={'':'김포공항 인천공항1터미널 인천공항2터미널',bs:'공항',dj:'청주공항',gj:'공항',jb:'공항'};
-const KTX={'':'서울 용산 영등포 수원 행신 광명 청량리 상봉 덕소 양평 아산 판교 부발 수서 동탄 평택지제',bs:'부산역 구포 부전 센텀 신해운대 기장 남창 태화강 북울산',dg:'서대구 동대구역 경산',dj:'대전역 서대전역 계룡 오송 서울역',gj:'광주송정역',jb:'익산 전주'};
+const AIRPORT={'':'김포공항 인천공항1터미널 인천공항2터미널 청주공항',bs:'공항',dj:'청주공항',gj:'공항',jb:'공항'};
+const KTX={'':'서울 용산 영등포 수원 행신 광명 청량리 상봉 덕소 양평 아산 판교 부발 수서 동탄 평택지제 오송',bs:'부산역 구포 부전 센텀 신해운대 기장 남창 태화강 북울산',dg:'서대구 동대구역 경산',dj:'대전역 서대전역 계룡 오송 서울역',gj:'광주송정역',jb:'익산 전주'};
 const KTXOF={양평:'경의·중앙선',아산:'천안아산역'}; // 같은 이름의 5호선 양평역이 따로 있고, 아산역은 KTX 역 이름이 다르다
 const inList=(o,n)=>(o[REG]||'').split(' ').includes(n);
 // 역 동그라미를 키워 그 안에 비행기를 넣고, 역 이름은 커진 만큼 비켜 준다
@@ -909,7 +912,7 @@ let curName='',TTDAY=([0,6].includes(new Date().getDay())?'hol':'wk');
 const ttRow=(s)=>{if(s.plan)return'';const t=TT[curName]&&TT[curName][s.l];if(!t)return'';const D=t[TTDAY]||t.wk||t.hol;if(!D)return'';
   const dirs=['up','dn','in','out'].filter(k=>D[k]);const f=i=>dirs.map(k=>{const L=D[k][i][1];return `<span>${esc(L)}${/순환$/.test(L)?'':'행'} <b>${D[k][i][0]}</b></span>`}).join('');
   return `<div class="tt"><div class="ttr"><em>첫차</em><div class="tts">${f(0)}</div></div><div class="ttr"><em>막차</em><div class="tts">${f(1)}</div></div>${t.wk&&t.hol?`<div class="ttd"><button data-d="wk" aria-pressed="${TTDAY==='wk'}">평일</button><button data-d="hol" aria-pressed="${TTDAY==='hol'}">휴일</button></div>`:''}</div>`};
-const xpRow=s=>xpRow0(s)+(s.to?`<div class="sto">${esc(s.to)}</div>`:'')+ttRow(s);
+const xpRow=s=>xpRow0(s)+(s.to?`<div class="sto">${esc(s.to)}</div>`:'')+(s.x?`<div class="sto xl">${s.x.map(([n,c])=>`<i style="background:${c};color:${ink(c)}">${esc(n)}</i>`).join('')}</div>`:'')+(s.go?`<div class="sto"><button class="rg" data-r="${s.go[0]}" data-to="${esc(s.go[1])}">${s.go[0]?'대전':'수도권'} 노선도에서 보기</button></div>`:'')+ttRow(s);
 const xpRow0=s=>{if(!s.xp||!s.xp.length||s.l==='9호선')return'';let L=s.xp.map(x=>{const q=(typeof XP!=='undefined'&&XP.find(e=>e.name===x));return{n:x,c:q&&q.xc||s.c}});
   if(s.l==='1호선'){const B=L.filter(x=>/\(B\)/.test(x.n)),O=L.filter(x=>!/\(B\)/.test(x.n));L=[];if(O.length)L.push({n:'급행 정차',c:s.c});B.forEach(x=>L.push({n:'경부 출퇴근 급행 (B)',c:x.c}))}
   return `<div class="xpr">${s.l==='1호선'?'':'<b>급행</b>'}${L.map(x=>`<span style="--c:${x.c};--t:${ink(x.c)}">${esc(x.n)}</span>`).join('')}</div>`};
@@ -960,6 +963,8 @@ function goTo(name,from){if(!SIGNS[name])return;
   showSign(name,c&&c.dataset.pl);
   if(from){const t=[...signsEl.querySelectorAll('.sign')].find(el=>el.querySelector(`.go[data-go="${CSS.escape(from)}"]`));if(t)sheet.scrollTop+=t.getBoundingClientRect().top-sheet.getBoundingClientRect().top-sheet.querySelector('.top').offsetHeight-2}
   if(c){const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');fitTo(x,y+30*(420/stage.clientWidth),420);ping(x,y)}}
+// 다른 권역 노선도의 같은 역으로
+signsEl.addEventListener('click',async e=>{const b=e.target.closest('.rg');if(!b)return;await setRegion(b.dataset.r);if(REG!==b.dataset.r||!svg)return;setPlan(true);goTo(b.dataset.to)});
 signsEl.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;e.preventDefault();goTo(b.dataset.go,curName)});
 q.addEventListener('change',find);q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();find();q.blur()}});
 q.addEventListener('input',()=>{err.textContent=''});

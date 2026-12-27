@@ -58,8 +58,20 @@ CTX = [('정부청사',None,None,None),('반석',None,None,None),('대평동','D
 # 서울행 지역간 열차: 조치원에서 경부선으로 들어가 천안을 거쳐 서울역까지 간다(계획. 정차역은 확정 전).
 # 지형 지도에는 서울역이 너무 멀어 천안까지만 놓고 그 뒤는 방향만 그린다
 CTX_N = [('천안', 'Cheonan', '天安', (36.8101, 127.1467)), ('서울역', 'Seoul Station', '', None)]
-CTX_TO = {'정부청사': '서울역까지 바로 가는 열차도 계획 · 약 96분', '정부세종청사': '서울역까지 바로 가는 열차도 계획 · 약 85분', '조치원': '서울행 열차는 여기서 경부선으로 들어갈 계획',
-  '천안': '갈아타기: 수도권 1호선', '서울역': '갈아타기: 수도권 1·4호선, 경의·중앙선, 공항철도, GTX-A(GTX-B 예정)'}
+CTX_TO = {'정부청사': '서울역까지 바로 가는 열차도 계획 · 약 96분', '정부세종청사': '서울역까지 바로 가는 열차도 계획 · 약 85분', '조치원': '서울행 열차는 여기서 경부선으로 들어갈 계획'}
+# 수도권 전철로 갈아타는 역: 역명판에 노선 이름표와 수도권 노선도로 가는 단추를 붙인다
+CTX_X = {'천안': [['1호선', '#0052A4']], '서울역': [['1호선', '#0052A4'], ['4호선', '#00A5DE'], ['경의·중앙선', '#77C4A3'], ['공항철도', '#0090D2'], ['GTX-A', '#9A6292'], ['GTX-B 예정', '#02B5B8']]}
+def to_metro(svg, a, b):
+    """도식의 서울역(a)·천안(b)에 수도권 전철 색선. 서울역은 긴 알약 모양"""
+    (x, y), (u, v) = a, b; P = lambda c, d, w=5: f'<path style="stroke-dasharray:none;stroke-width:{w}" stroke="{c}" d="{d}"/>\n'
+    D = lambda x, y: f'M{x-15:.1f},{y+11:.1f} L{x+15:.1f},{y-11:.1f}'
+    T = lambda t, c, x, y, a='end': f'<text style="fill:{c};font-style:normal;font-weight:700" x="{x:.1f}" y="{y:.1f}" text-anchor="{a}">{t}</text>\n'
+    o = ''.join(P(c, D(x, y - 15 + i * 6)) for i, (_, c) in enumerate(CTX_X['서울역']))
+    o += P('var(--ink)', f'M{x:.1f},{y-13:.1f} L{x:.1f},{y+13:.1f}', 16) + P('var(--paper)', f'M{x:.1f},{y-13:.1f} L{x:.1f},{y+13:.1f}', 11)
+    for i, (t, c) in enumerate([('1', '#0052A4'), ('경의중앙', '#77C4A3'), ('공항', '#0090D2'), ('GTX-A', '#9A6292'), ('GTX-B', '#02B5B8')]): o += T(t, c, x - (32 if i == 0 else 21), y - 17 + i * 12)
+    o += T('4', '#00A5DE', x - 21, y - 17) + P('#0052A4', D(u, v)) + T('1', '#0052A4', u - 18, v + 15)
+    svg = re.sub(r'(<circle[^>]*data-n="서울역"[^>]*)/>', r'\1 style="stroke:none"/>', svg); svg = re.sub(r'(<text[^>]*data-n="서울역" x=")[^"]*', lambda m: f'{m[1]}{x+20:.1f}', svg)
+    i = svg.index('</g>', svg.index('<g data-p="pCX"')); return svg[:i] + o + svg[i:]
 def to_seoul(svg, a, b):
     """천안에서 서울 쪽으로 짧은 선과 글자"""
     t = f'<path stroke="{CX}" d="M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f}"/>\n<text x="{b[0]:.1f}" y="{b[1]-10:.1f}" text-anchor="middle">▲ 서울역 방면</text>\n'
@@ -90,7 +102,7 @@ def daejeon():
         if n != '도마·복수': hj['충청권 광역철도|'+n if n == '서대전역' else n] = h
     cx = chain([r[0] for r in CTX]); cn = chain(['조치원'] + [r[0] for r in CTX_N]); cx['조치원'][1].append('천안'); cx.update({r[0]: cn[r[0]] for r in CTX_N})
     for n, en, h, _ in CTX + CTX_N:
-        add(n, l='CTX', c=CX, op='etc', no='', prev=cx[n][0], next=cx[n][1], en=en or signs[n][0]['en'], plan='계획', k='pCX', **({'to': CTX_TO[n]} if n in CTX_TO else {}))
+        add(n, l='CTX', c=CX, op='etc', no='', prev=cx[n][0], next=cx[n][1], en=en or signs[n][0]['en'], plan='계획', k='pCX', **({'to': CTX_TO[n]} if n in CTX_TO else {}), **({'x': CTX_X[n], 'go': ['', n.replace('서울역', '서울')]} if n in CTX_X else {}))
         if h: hj[n] = h
     # 도식
     S = dict(zip(['반석','지족','노은','월드컵경기장','현충원'], [(-160, y) for y in (-310, -255, -200, -145, -90)]))
@@ -120,7 +132,7 @@ def daejeon():
     P2 = loop + [r[1] for r in DJ2Y + DJ2J]
     pl = [('pD1', C1, [rounded([S['판암'], S['식장산']])], ['식장산', '판암']), ('pD2', C2, [rounded(tr, 22, at), rounded(yl_), rounded(jj)], P2), ('pCC', CK, [rounded(kr, at=at)], [r[0] for r in CC]), ('pCX', CX, [rounded(ctx, at=at), rounded(cnp, 60)], [r[0] for r in CTX + CTX_N])]
     order = names1 + [n for n in signs if n not in names1]
-    sch = svg({n: S[n] for n in order}, st, pl, rivers, [], lines, label, pre)
+    sch = to_metro(svg({n: S[n] for n in order}, st, pl, rivers, [], lines, label, pre), S['서울역'], S['천안'])
     # 지형
     P = proj(36.345, 127.385, KM); pt = {}
     for e in jl('o_dj.json'):
