@@ -738,7 +738,14 @@ stage.addEventListener('pointermove',e=>{
     if(pinch){zoomAt(pinch.d/d,mx,my);const s=vb.w/rect.width;vb.x-=(mx-pinch.mx)*s;vb.y-=(my-pinch.my)*s;setVB()}pinch={d,mx,my};return}
   if(last){const s=vb.w/rect.width;vb.x-=(e.clientX-last.x)*s;vb.y-=(e.clientY-last.y)*s;setVB();last={x:e.clientX,y:e.clientY}}});
 const up=e=>{ptrs.delete(e.pointerId);pinch=null;const p=[...ptrs.values()][0];last=p?{x:p.x,y:p.y}:null};
-stage.addEventListener('pointerup',e=>{const t=e.target;if(moved<6&&t.tagName==='circle'&&t.dataset.n){showSign(t.dataset.n,t.dataset.pl||(NOXFER.some(x=>x[0]===t.dataset.n)&&svg.querySelector(`.pl circle[data-n="${t.dataset.n}"]`)?'st':undefined));ping(+t.getAttribute('cx'),+t.getAttribute('cy'))}up(e)});
+// 누른 자리의 역: 점 → 이름 글자 → 가장 가까운 점(화면에서 18px 안)
+function pickAt(e){const t=e.target;if(t.tagName==='circle'&&t.dataset.n)return t;if(!svg||!SIGNS)return null;
+  const x=e.clientX,y=e.clientY,off=(q,m)=>{const b=q.getBoundingClientRect();return b.width?Math.hypot(Math.max(b.left-m-x,0,x-b.right-m),Math.max(b.top-m-y,0,y-b.bottom-m)):1e9};
+  const near=(L,f)=>L.reduce((a,q)=>{const d=f(q);return d<a[0]?[d,q]:a},[1e9,null]);
+  const C=[...svg.querySelectorAll('circle[data-n]')],T=[...svg.querySelectorAll('text[data-n]')].filter(q=>SIGNS[q.dataset.n]&&off(q,2)===0);
+  if(T.length){const q=near(T,q=>{const b=q.getBoundingClientRect();return Math.abs(y-(b.top+b.bottom)/2)})[1],b=q.getBoundingClientRect(),c=near(C.filter(c=>c.dataset.n===q.dataset.n&&c.getBoundingClientRect().width),c=>{const k=c.getBoundingClientRect();return Math.hypot((k.left+k.right-b.left-b.right)/2,(k.top+k.bottom-b.top-b.bottom)/2)})[1];if(c)return c}
+  const [d,c]=near(C,c=>off(c,0));return d<=18?c:null}
+stage.addEventListener('pointerup',e=>{const t=moved<6&&ptrs.size<2?pickAt(e):null;if(t){showSign(t.dataset.n,t.dataset.pl||(NOXFER.some(x=>x[0]===t.dataset.n)&&svg.querySelector(`.pl circle[data-n="${t.dataset.n}"]`)?'st':undefined));ping(+t.getAttribute('cx'),+t.getAttribute('cy'))}up(e)});
 stage.addEventListener('pointercancel',up);
 stage.addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoomAt(Math.exp(e.deltaY*0.0015),e.clientX,e.clientY)},{passive:false});
 const mid=()=>{const r=stage.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
@@ -784,11 +791,11 @@ const xpBadge=s=>s.l==='9호선'&&s.xp&&s.xp.length?`<span class="xb0">급행<sm
 function realSign(name,s,tag,c){
   const k=s.l==='GTX-A'?(s.no>='X108'?'krn':'gtn'):s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
   if(!k)return'';
-  const from=s.prev,to=s.next,AR=to.length?ARROW:'',nm=lName(name,s.l),sb=subOf(name,[s]),hj=HJ[s.l+'|'+name]||HJ[name]||'',L=[...nm].length;
-  const noOf=n=>((SIGNS[n]||[]).find(x=>x.l===s.l)||{}).no||'';
+  const from=s.vp||s.prev,to=s.vn||s.next,AR=to.length?ARROW:'',nm=lName(name,s.l),sb=subOf(name,[s]),hj=HJ[s.l+'|'+name]||HJ[name]||'',L=[...nm].length;
+  const noOf=n=>((SIGNS[n]||[]).find(x=>x.l===s.l&&x.no)||(SIGNS[n]||[]).find(x=>x.l===s.l.split(' ')[0])||{}).no||'';
   const go=(a,no)=>a.map(n=>`<button class="go" data-go="${esc(n)}">${no&&noOf(n)?`<i class="n">${esc(noOf(n))}</i>`:''}<span class="tx"><b>${esc(lName(n,s.l))}</b>${enOf(n,s.l)&&a.length<2?`<span>${esc(enOf(n,s.l))}</span>`:''}${HJ[n]&&a.length<2?`<span lang="ko-Hani">${esc(HJ[s.l+'|'+n]||HJ[n])}</span>`:''}</span></button>`).join('');
   const N=`<span class="nm">${esc(nm)}</span>`,B=sb?`<span class="sb">(${esc(sb)})</span>`:'',E=s.en?`<span class="en">${esc(s.en)}</span>`:'',H=hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:'';
-  const no0=s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no w">${lnB({l:s.l.replace(/호선.*/,'호선')})}</span>`,X=xpBadge(s),no=X?`<span class="nx">${no0}${X}</span>`:no0;
+  const no0=s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no w">${lnB({l:s.l.replace(/호선.*/,'호선').replace(/^서해선.*/,'서해')})}</span>`,X=xpBadge(s),no=X?`<span class="nx">${no0}${X}</span>`:no0;
   const F=`<div class="fr">${go(from,k[0]==='k'||k==='gtn')}</div>`,T=`<div class="to">${go(to,k[0]==='k'||k==='gtn')}</div>`;
   const track=`<div class="trk${from.length?'':' first'}${to.length?'':' last'}"><i class="ln0"></i>${from.length?'<i class="d a"></i>':''}<i class="me"></i>${to.length?'<i class="d b"></i>':''}${AR}</div>`;
   const M={

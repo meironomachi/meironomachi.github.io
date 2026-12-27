@@ -143,8 +143,8 @@
 <circle cx="890.0" cy="506.0" r="3.4" stroke="#666C70" data-n="위례별" data-pl="pWR"/>
 <circle cx="860.0" cy="525.0" r="3.4" stroke="#666C70" data-n="위례중앙광장" data-pl="pWR"/>
 <circle cx="815.0" cy="525.0" r="3.4" stroke="#666C70" data-n="위례역사공원" data-pl="pWR"/>
-<circle cx="762.0" cy="487.0" r="3.4" stroke="#666C70" data-n="위례트램스퀘어" data-pl="pWR"/>
-<circle cx="780.0" cy="525.0" r="3.4" stroke="#666C70" data-n="위례스마트시티" data-pl="pWR"/>
+<circle cx="762.0" cy="487.0" r="3.4" stroke="#666C70" data-n="위례스마트시티" data-pl="pWR"/>
+<circle cx="780.0" cy="525.0" r="3.4" stroke="#666C70" data-n="위례트램스퀘어" data-pl="pWR"/>
 <text x="819.0" y="419.8" text-anchor="start">북위례</text>
 <text x="842.0" y="442.8" text-anchor="start">위례솔</text>
 <text x="865.0" y="465.8" text-anchor="start">덕수고등학교</text>
@@ -152,8 +152,8 @@
 <text x="897.0" y="509.8" text-anchor="start">위례별</text>
 <text x="860.0" y="540.5" text-anchor="middle">위례중앙광장</text>
 <text x="804.0" y="517.0" text-anchor="start">위례역사공원</text>
-<text x="769.0" y="490.8" text-anchor="start">위례트램스퀘어</text>
-<text x="780.0" y="540.5" text-anchor="middle">위례스마트시티</text>
+<text x="769.0" y="490.8" text-anchor="start">위례스마트시티</text>
+<text x="780.0" y="540.5" text-anchor="middle">위례트램스퀘어</text>
 </g>
 <g data-p="p7C">
 <path d="M-1210.0,143.0 L-1250.0,143.0 Q-1258.0,143.0 -1263.7,137.3 L-1266.3,134.7 Q-1272.0,129.0 -1272.0,121.0 L-1272.0,56.0 Q-1272.0,48.0 -1277.7,42.3 L-1320.0,0.0" stroke="#747F00"/>
