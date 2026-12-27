@@ -498,7 +498,7 @@ body.nott .tt{display:none}
 .sign.rl.krn .no.w{font-size:12px}.sign.rl.krn .tx0{align-items:center;text-align:center;min-width:76px}
 .sign.rl.krn .nm{font-size:30px;font-weight:600}.sign.rl.krn .nm.sp{letter-spacing:.3em;margin-inline-end:-.3em}.sign.rl.krn.lng .nm{font-size:23px}
 .sign.rl.krn .en{font-size:12.5px}.sign.rl.krn .hj{font-size:12px}.sign.rl.krn .sb{font-size:12.5px}
-.sign.rl.krn .tag{top:4px}
+.sign.rl.krn .tag{top:4px}.sign.rl.krn .tag~.main{padding-top:28px}
 /* 수도권 1호선 코레일 구간: 파란 판에 흰 글씨, 노란 화살표 띠 */
 .sign.rl.k1n{background:var(--c);color:#fff;border:2px solid var(--c);border-radius:3px;font-family:KorailNew,var(--ui)}
 .sign.rl.k1n .main{padding:14px 0 7px}
@@ -929,7 +929,7 @@ const retroKR=(name,s)=>{const sub=rSub(name,s);const on=lName(oName(name,s.l),'
   const L=side(s.prev,'←'),Rr=side(s.next,'→');
   return `<div class="sign rkr" style="--fs:${sp[0]};--ls:${sp[1]};--hs:${sp[2]}"><div class="rlogo"><span>K<i></i>RAIL</span><span class="rln" style="--c:${KUK.has(s.l)?KUKC:s.c};--t:${ink(KUK.has(s.l)?KUKC:s.c)}">${esc(KUK.has(s.l)?'국철':s.l)}</span></div><div class="rule o"></div><div class="rmid"><span class="rnm">${esc(on)}</span>${sub?`<span class="rsub">(${esc(sub)})</span>`:''}${oh?`<span class="rhj">${esc(oh)}</span>`:''}${oe?`<span class="ren">${esc(oe)}</span>`:''}</div><div class="rule b"></div><div class="rnb"><div>${L}</div><div>${Rr}</div></div>${oXp(s)}</div>`};
 // 배지 글자: '충청권 광역철도'처럼 긴 노선 이름은 두 줄로 나눈다
-const lnB=s=>esc(s.no||s.l).replace('권 광역철도','권<br>광역철도');
+const lnB=s=>esc(s.no||s.l).replace('권 광역철도','권<br>광역철도').replace('동탄인덕원선','동탄<br>인덕원');
 const nmB=(name,en,sub,key=name,l='')=>`<span class="nmw"><span class="nm">${esc(name)}</span>${sub?`<span class="sub">(${esc(sub)})</span>`:''}${en?`<span class="en">${esc(en)}</span>`:''}${HJ[l+'|'+key]||HJ[key]?`<span class="hj" lang="ko-Hani">${esc(HJ[l+'|'+key]||HJ[key])}</span>`:''}</span>`;
 (()=>{try{RETRO=localStorage.getItem('retroOn')==='1'}catch(e){}const b=document.getElementById('rtBtn');b.setAttribute('aria-pressed',RETRO);b.onclick=()=>{RETRO=!RETRO;b.setAttribute('aria-pressed',RETRO);if(META)renderChips();retroMap();try{localStorage.setItem('retroOn',RETRO?'1':'0')}catch(e){}if(curName&&sheet.classList.contains('open'))showSign(curName,curPlan)}})();
 (()=>{const b=document.getElementById('hjBtn');b.setAttribute('aria-pressed',HANJA);b.onclick=()=>{HANJA=!HANJA;b.setAttribute('aria-pressed',HANJA);try{localStorage.setItem('hanjaOn',HANJA?'1':'0')}catch(e){}
