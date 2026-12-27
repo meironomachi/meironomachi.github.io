@@ -36,6 +36,8 @@ SH = {'원시': ('S28', 'Wonsi'), '국제테마파크': ('S29', 'International T
 # 9호선 4단계·강동하남남양주선: 역명판은 서울교통공사 9호선 양식. 영문은 공식 표기가 나오기 전까지 쓰는 것
 N9 = {'중앙보훈병원': 'VHS Medical Center', '길동생태공원': 'Gildong Ecological Park', '한영외고': 'Hanyoung Foreign Language High School', '고덕': 'Godeok', '샘터공원': 'Saemteo Park', '신강일': 'Singangil', '신미사': 'Sinmisa',
       '지금': 'Jigeum', '일패': 'Ilpae', '왕숙': 'Wangsuk', '신월': 'Sinwol', '내곡': 'Naegok', '풍양': 'Pungyang'}
+# 신분당선 호매실 연장: 역명판은 신분당선 양식
+HM = {'광교중앙': 'GwanggyoJungang', '수원월드컵경기장': 'Suwon World Cup Stadium', '수성중사거리': 'Suseong Middle School Intersection', '화서': 'Hwaseo', '구운': 'Guun', '호매실': 'Homaesil'}
 def js(f, fn):
     raw = rd(f); d = json.loads(raw); fn(d); wr(f, json.dumps(d, ensure_ascii=False, separators=(',', ':') if '": ' not in raw[:300] else None) + raw[len(raw.rstrip('\n')):])
 def meta(d):
@@ -56,6 +58,9 @@ def signs(d):
     for n, en in N9.items():
         for e in d[n]:
             if e.get('k') in ('p9', 'p9N'): e.update(op='sm', en=en, **({'vp': ['둔촌오륜']} if n == '중앙보훈병원' else {'vp': ['고덕']} if (n, e['k']) == ('샘터공원', 'p9N') else {}))
+            if e.get('k') == 'p9N': e.update(xp=['9호선 급행'], to=' · '.join(['신강일 방면은 급행열차만 운행' if n == '샘터공원' else '급행열차만 정차'] + [TO[x] for x in [('p9N', n)] if x in TO]))   # 일반열차는 샘터공원까지만
+    for n, en in HM.items():
+        next(e for e in d[n] if e.get('k') == 'pHM').update(op='sbd', en=en, **({'vp': ['상현']} if n == '광교중앙' else {}))
     M = [x[1] for x in WR]; B = ['위례역사공원'] + [x[1] for x in WR2]
     for no, n, en in WR + WR2:
         S = M if n in M else B; i = S.index(n)

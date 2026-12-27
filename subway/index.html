@@ -357,7 +357,7 @@ body.nott .tt{display:none}
 .wdone b{font-weight:700}
 .wdone button{margin-inline-start:auto;min-height:34px;font-size:13px;padding:0 12px}
 .wout{overflow-y:auto;padding:0 16px 16px}
-.sto{padding:0 14px 10px;font-size:12.5px;line-height:1.45;color:#4a4a46;text-align:center}
+.sto{word-break:keep-all;text-wrap:balance;padding:0 14px 10px;font-size:12.5px;line-height:1.45;color:#4a4a46;text-align:center}
 .xl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .xl i{font:600 11.5px/1 var(--ui);padding:4px 7px;border-radius:10px}
 .rg{font:600 12.5px/1 var(--ui);min-height:34px;padding:0 14px;border:1px solid #b9b9b2;border-radius:17px;background:#fff;color:#1d1d1b;cursor:pointer}
@@ -521,6 +521,7 @@ body.nott .tt{display:none}
 .sign.rl.k1n .yl{display:block;width:100%;height:20px;margin-top:9px;fill:#f6c500}
 .sign.rl.k1n .kl{text-align:center;font:italic 800 12px/1 Arial,var(--ui);letter-spacing:.03em;margin-top:-6px}
 .sign.rl.k1n .go .tx span,.sign.rl.krn .go .tx span{white-space:normal;max-width:96px;text-align:center;text-wrap:balance}
+.sign.rl.sbn .go .tx span{white-space:normal;max-width:104px;text-wrap:balance}
 .sign.rl.k1n .go .tx span:last-child:not(:nth-child(3)){max-width:none}
 /* 종점: 하나뿐인 이웃 역은 흐리게 하지 않는다 */
 .sign.rl.term .fr{opacity:1;color:inherit}.sign.rl.krn.term .fr{color:var(--t)}
@@ -787,7 +788,7 @@ const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255
 // 사진마다 가는 방향이 다르지만, 헷갈리지 않게 모두 왼쪽은 이전 역(흐리게), 오른쪽은 다음 역(화살표)으로 통일한다.
 const ARROW=`<svg class="arw" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 2 4 15l13 13M4 15h30" fill="none" stroke="currentColor" stroke-width="4"/></svg>`;
 // 9호선 급행이 서는 역: 실물처럼 역번호 옆에 빨간 딱지
-const xpBadge=s=>s.l==='9호선'&&s.xp&&s.xp.length?`<span class="xb0">급행<small>Express</small></span>`:'';
+const xpBadge=s=>s.l.startsWith('9호선')&&s.xp&&s.xp.length?`<span class="xb0">급행<small>Express</small></span>`:'';
 function realSign(name,s,tag,c){
   const k=s.l==='GTX-A'?(s.no>='X108'?'krn':'gtn'):s.l==='김포골드라인'||s.op==='slm'?'smn':s.op==='sm'?(s.l.startsWith('9호선')?'nin':'smn'):s.op==='kr'&&s.l==='1호선'?'k1n':s.op==='kr'||s.op==='shr'||s.op==='krb'?'krn':s.op==='sbd'?'sbn':s.l==='공항철도'?'arx':s.l==='우이신설선'?'uin':s.op==='ic'?'icn':'';
   if(!k)return'';
@@ -795,7 +796,7 @@ function realSign(name,s,tag,c){
   const noOf=n=>((SIGNS[n]||[]).find(x=>x.l===s.l&&x.no)||(SIGNS[n]||[]).find(x=>x.l===s.l.split(' ')[0])||{}).no||'';
   const go=(a,no)=>a.map(n=>`<button class="go" data-go="${esc(n)}">${no&&noOf(n)?`<i class="n">${esc(noOf(n))}</i>`:''}<span class="tx"><b>${esc(lName(n,s.l))}</b>${enOf(n,s.l)&&a.length<2?`<span>${esc(enOf(n,s.l))}</span>`:''}${HJ[n]&&a.length<2?`<span lang="ko-Hani">${esc(HJ[s.l+'|'+n]||HJ[n])}</span>`:''}</span></button>`).join('');
   const N=`<span class="nm">${esc(nm)}</span>`,B=sb?`<span class="sb">(${esc(sb)})</span>`:'',E=s.en?`<span class="en">${esc(s.en)}</span>`:'',H=hj?`<span class="hj" lang="ko-Hani">${esc(hj)}</span>`:'';
-  const no0=s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no w">${lnB({l:s.l.replace(/호선.*/,'호선').replace(/^서해선.*/,'서해')})}</span>`,X=xpBadge(s),no=X?`<span class="nx">${no0}${X}</span>`:no0;
+  const no0=s.no?`<span class="no">${esc(s.no)}</span>`:`<span class="no w">${lnB({l:s.l.replace(/호선.*/,'호선').replace(/^서해선.*/,'서해').replace(/^신분당선 .*/,'신분당선')})}</span>`,X=xpBadge(s),no=X?`<span class="nx">${no0}${X}</span>`:no0;
   const F=`<div class="fr">${go(from,k[0]==='k'||k==='gtn')}</div>`,T=`<div class="to">${go(to,k[0]==='k'||k==='gtn')}</div>`;
   const track=`<div class="trk${from.length?'':' first'}${to.length?'':' last'}"><i class="ln0"></i>${from.length?'<i class="d a"></i>':''}<i class="me"></i>${to.length?'<i class="d b"></i>':''}${AR}</div>`;
   const M={
@@ -937,7 +938,7 @@ const ttRow=(s)=>{if(s.plan)return'';const t=TT[curName]&&TT[curName][s.l];if(!t
   const dirs=['up','dn','in','out'].filter(k=>D[k]);const f=i=>dirs.map(k=>{const L=D[k][i][1];return `<span>${esc(L)}${/순환$/.test(L)?'':'행'} <b>${D[k][i][0]}</b></span>`}).join('');
   return `<div class="tt"><div class="ttr"><em>첫차</em><div class="tts">${f(0)}</div></div><div class="ttr"><em>막차</em><div class="tts">${f(1)}</div></div>${t.wk&&t.hol?`<div class="ttd"><button data-d="wk" aria-pressed="${TTDAY==='wk'}">평일</button><button data-d="hol" aria-pressed="${TTDAY==='hol'}">휴일</button></div>`:''}</div>`};
 const xpRow=s=>xpRow0(s)+(s.to?`<div class="sto">${esc(s.to)}</div>`:'')+(s.x?`<div class="sto xl">${s.x.map(([n,c])=>`<i style="background:${c};color:${ink(c)}">${esc(n)}</i>`).join('')}</div>`:'')+(s.go?`<div class="sto"><button class="rg" data-r="${s.go[0]}" data-to="${esc(s.go[1])}">${s.go[0]?'대전':'수도권'} 노선도에서 보기</button></div>`:'')+ttRow(s);
-const xpRow0=s=>{if(!s.xp||!s.xp.length||s.l==='9호선')return'';let L=s.xp.map(x=>{const q=(typeof XP!=='undefined'&&XP.find(e=>e.name===x));return{n:x,c:q&&q.xc||s.c}});
+const xpRow0=s=>{if(!s.xp||!s.xp.length||s.l.startsWith('9호선'))return'';let L=s.xp.map(x=>{const q=(typeof XP!=='undefined'&&XP.find(e=>e.name===x));return{n:x,c:q&&q.xc||s.c}});
   if(s.l==='1호선'){const B=L.filter(x=>/\(B\)/.test(x.n)),O=L.filter(x=>!/\(B\)/.test(x.n));L=[];if(O.length)L.push({n:'급행 정차',c:s.c});B.forEach(x=>L.push({n:'경부 출퇴근 급행 (B)',c:x.c}))}
   return `<div class="xpr">${s.l==='1호선'?'':'<b>급행</b>'}${L.map(x=>`<span style="--c:${x.c};--t:${ink(x.c)}">${esc(x.n)}</span>`).join('')}</div>`};
 // 기종점: 노선 끝이 아닌데 낮에도 열차가 꾸준히 시종착하는 역과 그 행선지(평일 하루 10회 안팎 이상, 적은 역은 5회 안팎까지).
