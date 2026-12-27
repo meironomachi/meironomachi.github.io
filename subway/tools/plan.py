@@ -67,7 +67,7 @@ W = re.search(r'<g data-p="pSHS">\n<path d="([^"]*)"', g)[1]; W = re.sub(r'(-?[\
 q = re.search(r'<g data-p="pSA">.*?</g>', g, re.S)[0]; n = [l for l in q.split('\n') if '송산' not in l]; i = [i for i, l in enumerate(n) if '<path' in l]; assert len(i) == 3
 n[i[2]] = f'<path d="{W}" stroke="#F04938"/>'; g = g.replace(q, '\n'.join(n))
 # 개통 예정을 켰을 때만 환승역으로 보이는 역
-PX = ['탑석']
+PX = ['탑석', '인덕원', '삼성', '동탄']
 def px(t):
     for n in PX:
         t = re.sub(r'<circle(?: class="px")?(?= cx="[^"]*" cy="[^"]*" r="4.0"[^>]*data-n="%s" data-l)' % n, '<circle class="px"', t)
