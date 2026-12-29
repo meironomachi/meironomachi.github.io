@@ -1,11 +1,11 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612291214";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
   isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxByAccount, safeboxInterestRows, safeboxInterestTotal, effectiveKind, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612260343";
+} from "./money.js?v=202612291214";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -608,6 +608,39 @@ async function renderList(params) {
   syncCarryLater(m, "#/list");
 }
 
+/* ---------- 분류 추가 (빠른 입력 창과 예산·분류 화면이 함께 씀) ---------- */
+const CAT_COLORS = ["#5c7cfa", "#e8590c", "#2f9e44", "#e64980", "#f08c00", "#7950f2", "#1098ad", "#a0522d", "#d6336c", "#66a80f"];
+const nextCatColor = () => CAT_COLORS.find((x) => !base.categories.some((c) => c.color.toLowerCase() === x)) ?? CAT_COLORS[base.categories.length % CAT_COLORS.length];
+/** box 안에 추가 칸을 열고, '추가'를 누르면 저장한 분류를 onAdded 로 넘김. 폼 안에 있어도 Enter 가 바깥 폼을 저장하지 않게 함 */
+function openCatAdd(box, kind, { onAdded, onClose }) {
+  const label = `새 ${kindName(kind)} 분류`;
+  box.innerHTML = `<input type="color" value="${nextCatColor()}" aria-label="${label} 색"><input class="input" maxlength="30" placeholder="${label} 이름" aria-label="${label} 이름"><button class="btn primary sm" type="button" data-cat-save>추가</button><button class="btn ghost sm" type="button" data-cat-cancel>취소</button>`;
+  box.hidden = false;
+  const [color, name] = $$("input", box), save = $("[data-cat-save]", box);
+  const close = () => { box.hidden = true; box.innerHTML = ""; onClose?.(); };
+  const submit = async () => {
+    if (save.disabled) return;
+    const v = name.value.trim();
+    if (!v) { toast("분류 이름을 넣어 주십시오.", "error"); name.focus(); return; }
+    if (base.categories.some((c) => c.kind === kind && c.name === v)) { toast(`'${v}' 분류가 이미 있습니다.`, "error"); name.focus(); return; }
+    save.disabled = true;
+    const sort = Math.max(-1, ...base.categories.map((c) => c.sort ?? 0)) + 1;
+    const { data, error } = await sb.from("money_categories").insert({ name: v, kind, color: color.value, sort }).select().single();
+    if (error || !data) { save.disabled = false; toast("분류를 추가하지 못했습니다.", "error"); return; }
+    const added = { ...data, color: safeColor(data.color) };
+    base.categories.push(added);
+    toast(`'${v}' 분류를 추가했습니다`);
+    close(); onAdded(added);
+  };
+  save.onclick = submit;
+  $("[data-cat-cancel]", box).onclick = close;
+  name.onkeydown = (e) => {
+    if (e.key === "Enter") { e.preventDefault(); if (!e.isComposing) submit(); } // 한글을 조합하는 중이면 넘김
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+  };
+  name.focus();
+}
+
 /* ---------- 빠른 입력 / 고치기 ---------- */
 async function txDialog(tx) {
   const editing = !!tx;
@@ -629,6 +662,7 @@ async function txDialog(tx) {
     <label class="amount-field"><span class="sr">금액</span><input class="input" id="t-amount" inputmode="numeric" autocomplete="off" placeholder="0" value="${tx ? Math.abs(tx.amount).toLocaleString("ko-KR") : ""}" required><span>원</span></label>
     ${freq.length ? `<div class="chips freq" id="freq">${freq.map((f, i) => `<button type="button" class="chip-btn" data-f="${i}">${esc(f.place)}</button>`).join("")}</div>` : ""}
     <div class="chips" id="t-cats"></div>
+    <div class="cat-add" id="t-cat-add" hidden></div>
     <div class="grid2">
       <label class="field" id="acc-field"><span id="acc-label">계좌</span><select class="input" id="t-acc">${base.accounts.map((a) => `<option value="${a.id}" ${a.id === acc0 ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>
       <label class="field" id="to-field" hidden>받는 계좌<select class="input" id="t-to">${base.accounts.map((a, i) => `<option value="${a.id}" ${i === 1 ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>
@@ -659,7 +693,18 @@ async function txDialog(tx) {
     const list = base.categories.filter((c) => c.kind === (kind === "cancel" ? "expense" : kind));
     if (cat && !list.some((c) => c.id === cat)) cat = null;
     if (!cat && (kind === "transfer" || kind === "saving")) cat = list[0]?.id ?? null;
-    $("#t-cats", dlg).innerHTML = list.map((c) => `<button type="button" class="chip-btn cat" data-c="${c.id}" aria-pressed="${c.id === cat}" style="--c:${c.color}">${esc(c.name)}</button>`).join("");
+    $("#t-cats", dlg).innerHTML = list.map((c) => `<button type="button" class="chip-btn cat" data-c="${c.id}" aria-pressed="${c.id === cat}" style="--c:${c.color}">${esc(c.name)}</button>`).join("")
+      + '<button type="button" class="chip-btn add" id="t-cat-new">+ 분류 추가</button>';
+    const addBox = $("#t-cat-add", dlg), forKind = kind;
+    $("#t-cat-new", dlg).hidden = !addBox.hidden;
+    $("#t-cat-new", dlg).onclick = () => {
+      $("#t-cat-new", dlg).hidden = true;
+      openCatAdd(addBox, kind === "cancel" ? "expense" : kind, {
+        // 저장하는 사이에 종류를 바꿨으면 고르지 않고 목록에만 넣음
+        onAdded: (c) => { if (kind === forKind) cat = c.id; drawCats(); drawRule(); },
+        onClose: () => { $("#t-cat-new", dlg).hidden = false; },
+      });
+    };
     $$("[data-c]", dlg).forEach((b) => b.onclick = () => { cat = cat === b.dataset.c ? null : b.dataset.c; drawCats(); drawRule(); });
     const transferNew = kind === "transfer" && !editing;
     $("#to-field", dlg).hidden = !transferNew;
@@ -687,6 +732,7 @@ async function txDialog(tx) {
   };
   $$("[data-kind]", dlg).forEach((b) => b.onclick = () => {
     kind = b.dataset.kind;
+    $("#t-cat-add", dlg).hidden = true; // 종류를 바꾸면 적던 새 분류는 닫음
     $$("[data-kind]", dlg).forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     drawCats(); drawRule();
   });
@@ -1363,9 +1409,11 @@ async function renderBudget(params = new URLSearchParams()) {
 
     <section class="paper cats-manage">
       <div class="section-head"><h3>분류</h3> </div>
-      ${KINDS.filter((k) => !["cancel", "carry"].includes(k.id)).map((k) => `<h4>${k.name}</h4><ul class="label-list">${base.categories.filter((c) => c.kind === k.id).map((c) => `<li data-id="${c.id}">
-        <input type="color" value="${c.color}" aria-label="${esc(c.name)} 색"><input class="input" value="${esc(c.name)}" aria-label="분류 이름"><button class="btn ghost sm danger" type="button">삭제</button></li>`).join("")}</ul>`).join("")}
-      <form class="label-add" id="cat-add"><input type="color" value="#5c7cfa" aria-label="새 분류 색"><select class="input" style="width:auto;min-width:96px" aria-label="새 분류 종류">${KINDS.filter((k) => !["cancel", "carry"].includes(k.id)).map((k) => `<option value="${k.id}">${k.name}</option>`).join("")}</select><input class="input" placeholder="새 분류 이름" aria-label="새 분류 이름" required><button class="btn primary" type="submit">추가</button></form>
+      ${KINDS.filter((k) => !["cancel", "carry"].includes(k.id)).map((k) => `<div class="cat-group" data-kind="${k.id}">
+        <div class="cat-group-head"><h4>${k.name}</h4><button class="btn outline sm" type="button" data-cat-new aria-label="${k.name} 분류 추가">+ 추가</button></div>
+        <div class="cat-add" hidden></div>
+        <ul class="label-list">${base.categories.filter((c) => c.kind === k.id).map((c) => `<li data-id="${c.id}">
+        <input type="color" value="${c.color}" aria-label="${esc(c.name)} 색"><input class="input" value="${esc(c.name)}" aria-label="분류 이름"><button class="btn primary sm" type="button" data-save hidden>저장</button><button class="btn ghost sm danger" type="button" data-del>삭제</button></li>`).join("")}</ul></div>`).join("")}
     </section>`);
   const sumDraw = () => {
     const parts = $$("[data-b]").filter((i) => i.dataset.b).reduce((s, i) => s + (parseAmount(i.value) ?? 0), 0);
@@ -1412,20 +1460,32 @@ async function renderBudget(params = new URLSearchParams()) {
   $$(".cats-manage li[data-id]").forEach((li) => {
     const id = li.dataset.id, c = catOf(id);
     const [color, name] = $$("input", li);
-    color.onchange = async () => { await sb.from("money_categories").update({ color: color.value }).eq("id", id); };
-    name.onblur = async () => { const v = name.value.trim(); if (v && v !== c.name) { await sb.from("money_categories").update({ name: v }).eq("id", id); c.name = v; toast("이름을 바꿨습니다"); } };
-    $("button", li).onclick = async () => {
+    const save = $("[data-save]", li);
+    // 고친 것이 있을 때만 '저장'이 나오고, 눌러야 바뀜
+    const color0 = color.value;
+    const changed = () => { save.hidden = name.value.trim() === c.name && color.value === color0; };
+    color.oninput = changed; name.oninput = changed;
+    name.onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing && !save.hidden) save.click(); };
+    save.onclick = async () => {
+      const v = name.value.trim();
+      if (!v) { toast("분류 이름을 넣어 주십시오.", "error"); name.focus(); return; }
+      if (base.categories.some((x) => x.id !== id && x.kind === c.kind && x.name === v)) { toast(`'${v}' 분류가 이미 있습니다.`, "error"); name.focus(); return; }
+      save.disabled = true;
+      const { error } = await sb.from("money_categories").update({ name: v, color: color.value }).eq("id", id);
+      save.disabled = false;
+      if (error) { toast("저장하지 못했습니다.", "error"); return; }
+      toast("분류를 저장했습니다"); rerender();
+    };
+    $("[data-del]", li).onclick = async () => {
       if (!confirm(`'${c.name}' 분류를 지우시겠습니까? 이 분류였던 내역은 '분류 없음'이 됩니다.`)) return;
       await sb.from("money_categories").delete().eq("id", id);
       rerender();
     };
   });
-  $("#cat-add").onsubmit = async (e) => {
-    e.preventDefault();
-    const [color, kind, name] = [$("#cat-add input[type=color]"), $("#cat-add select"), $("#cat-add .input:not(select)")];
-    await sb.from("money_categories").insert({ name: name.value.trim(), kind: kind.value, color: color.value, sort: base.categories.length });
-    toast("분류를 추가했습니다"); rerender();
-  };
+  $$(".cat-group").forEach((g) => {
+    const btn = $("[data-cat-new]", g);
+    btn.onclick = () => { btn.hidden = true; openCatAdd($(".cat-add", g), g.dataset.kind, { onAdded: () => rerender(), onClose: () => { btn.hidden = false; } }); };
+  });
 }
 
 /* ---------- 가져오기 ---------- */
@@ -1451,7 +1511,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612260343");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612291214");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
