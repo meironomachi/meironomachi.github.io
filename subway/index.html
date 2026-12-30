@@ -614,7 +614,7 @@ body:has(#sheet.open) :is(#waysheet,#osheet){right:var(--sw)}
 /* PC 오른쪽 칸: 옆으로 긴 판은 여백을 줄이고 이웃 역 영문을 두 줄로 나눠 글자가 작아지지 않게 한다 */
 @media(min-width:901px){
 .sign.rl.krn .main{padding-inline:4px}.sign.rl.krn .fr{padding:6px 30px 6px 14px}.sign.rl.krn .to{padding:6px 34px 6px 30px}.sign.rl.krn .to .arw{right:9px}
-.sign.rl.krn .go{gap:4px}.sign.rl.krn .go .tx span{max-width:80px;min-width:min-content}.sign.rl.krn .pill{gap:9px}
+.sign.rl.krn .go{gap:4px}.sign.rl.krn .go .tx span{max-width:80px;min-width:min-content}.sign.rl.krn .go .tx span[lang]{max-width:none;white-space:nowrap}.sign.rl.krn .pill{gap:9px}
 .sign.gjs .main{grid-template-rows:minmax(54px,auto) minmax(54px,auto) minmax(54px,auto)}.sign.gjs .fr{padding:5px 16px 5px 10px}.sign.gjs .to{padding:5px 8px 5px 16px;gap:5px}.sign.gjs .up{padding-inline:12px}.sign.gjs .dn{padding-inline:12px}
 .sign.gjs .dn .en{white-space:normal;max-width:190px;text-wrap:balance}.sign.gjs .go .tx span{white-space:normal;max-width:76px;min-width:min-content;text-wrap:balance}
 }
