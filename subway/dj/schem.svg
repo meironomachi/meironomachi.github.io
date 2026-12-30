@@ -25,14 +25,14 @@
 <path style="stroke-dasharray:none;stroke-width:5" stroke="#00A5DE" d="M-455.0,-848.0 L-425.0,-870.0"/>
 <path style="stroke-dasharray:none;stroke-width:5" stroke="#77C4A3" d="M-455.0,-842.0 L-425.0,-864.0"/>
 <path style="stroke-dasharray:none;stroke-width:5" stroke="#0090D2" d="M-455.0,-836.0 L-425.0,-858.0"/>
-<path style="stroke-dasharray:none;stroke-width:5" stroke="#9A6292" d="M-455.0,-830.0 L-425.0,-852.0"/>
+<path style="stroke-dasharray:none;stroke-width:5" stroke="#5A1F6E" d="M-455.0,-830.0 L-425.0,-852.0"/>
 <path style="stroke-dasharray:none;stroke-width:5" stroke="#02B5B8" d="M-455.0,-824.0 L-425.0,-846.0"/>
 <path style="stroke-dasharray:none;stroke-width:16" stroke="var(--ink)" d="M-440.0,-863.0 L-440.0,-837.0"/>
 <path style="stroke-dasharray:none;stroke-width:11" stroke="var(--paper)" d="M-440.0,-863.0 L-440.0,-837.0"/>
 <text style="fill:#0052A4;font-style:normal;font-weight:700" x="-472.0" y="-867.0" text-anchor="end">1</text>
 <text style="fill:#77C4A3;font-style:normal;font-weight:700" x="-461.0" y="-855.0" text-anchor="end">경의중앙</text>
 <text style="fill:#0090D2;font-style:normal;font-weight:700" x="-461.0" y="-843.0" text-anchor="end">공항</text>
-<text style="fill:#9A6292;font-style:normal;font-weight:700" x="-461.0" y="-831.0" text-anchor="end">GTX-A</text>
+<text style="fill:#5A1F6E;font-style:normal;font-weight:700" x="-461.0" y="-831.0" text-anchor="end">GTX-A</text>
 <text style="fill:#02B5B8;font-style:normal;font-weight:700" x="-461.0" y="-819.0" text-anchor="end">GTX-B</text>
 <text style="fill:#00A5DE;font-style:normal;font-weight:700" x="-461.0" y="-867.0" text-anchor="end">4</text>
 <path style="stroke-dasharray:none;stroke-width:5" stroke="#0052A4" d="M-315.0,-699.0 L-285.0,-721.0"/>

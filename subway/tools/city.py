@@ -60,7 +60,7 @@ CTX = [('정부청사',None,None,None),('반석',None,None,None),('대평동','D
 CTX_N = [('천안', 'Cheonan', '天安', (36.8101, 127.1467)), ('서울역', 'Seoul Station', '', None)]
 CTX_TO = {'정부청사': '서울역까지 바로 가는 열차도 계획 · 약 96분', '정부세종청사': '서울역까지 바로 가는 열차도 계획 · 약 85분', '조치원': '서울행 열차는 여기서 경부선으로 들어갈 계획'}
 # 수도권 전철로 갈아타는 역: 역명판에 노선 이름표와 수도권 노선도로 가는 단추를 붙인다
-CTX_X = {'천안': [['1호선', '#0052A4']], '서울역': [['1호선', '#0052A4'], ['4호선', '#00A5DE'], ['경의·중앙선', '#77C4A3'], ['공항철도', '#0090D2'], ['GTX-A', '#9A6292'], ['GTX-B 예정', '#02B5B8']]}
+CTX_X = {'천안': [['1호선', '#0052A4']], '서울역': [['1호선', '#0052A4'], ['4호선', '#00A5DE'], ['경의·중앙선', '#77C4A3'], ['공항철도', '#0090D2'], ['GTX-A', '#5A1F6E'], ['GTX-B 예정', '#02B5B8']]}
 def to_metro(svg, a, b):
     """도식의 서울역(a)·천안(b)에 수도권 전철 색선. 서울역은 긴 알약 모양"""
     (x, y), (u, v) = a, b; P = lambda c, d, w=5: f'<path style="stroke-dasharray:none;stroke-width:{w}" stroke="{c}" d="{d}"/>\n'
@@ -68,7 +68,7 @@ def to_metro(svg, a, b):
     T = lambda t, c, x, y, a='end': f'<text style="fill:{c};font-style:normal;font-weight:700" x="{x:.1f}" y="{y:.1f}" text-anchor="{a}">{t}</text>\n'
     o = ''.join(P(c, D(x, y - 15 + i * 6)) for i, (_, c) in enumerate(CTX_X['서울역']))
     o += P('var(--ink)', f'M{x:.1f},{y-13:.1f} L{x:.1f},{y+13:.1f}', 16) + P('var(--paper)', f'M{x:.1f},{y-13:.1f} L{x:.1f},{y+13:.1f}', 11)
-    for i, (t, c) in enumerate([('1', '#0052A4'), ('경의중앙', '#77C4A3'), ('공항', '#0090D2'), ('GTX-A', '#9A6292'), ('GTX-B', '#02B5B8')]): o += T(t, c, x - (32 if i == 0 else 21), y - 17 + i * 12)
+    for i, (t, c) in enumerate([('1', '#0052A4'), ('경의중앙', '#77C4A3'), ('공항', '#0090D2'), ('GTX-A', '#5A1F6E'), ('GTX-B', '#02B5B8')]): o += T(t, c, x - (32 if i == 0 else 21), y - 17 + i * 12)
     o += T('4', '#00A5DE', x - 21, y - 17) + P('#0052A4', D(u, v)) + T('1', '#0052A4', u - 18, v + 15)
     svg = re.sub(r'(<circle[^>]*data-n="서울역"[^>]*)/>', r'\1 style="stroke:none"/>', svg); svg = re.sub(r'(<text[^>]*data-n="서울역" x=")[^"]*', lambda m: f'{m[1]}{x+20:.1f}', svg)
     i = svg.index('</g>', svg.index('<g data-p="pCX"')); return svg[:i] + o + svg[i:]
