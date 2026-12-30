@@ -118,8 +118,13 @@ dialog { border: 1px solid var(--border); border-radius: var(--radius); backgrou
 dialog::backdrop { background: rgba(0, 0, 0, .4); }
 dialog h2 { font-size: 18px; margin-bottom: 16px; }
 .label-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.label-list li, .label-add { display: flex; align-items: center; gap: 8px; }
-.label-add { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
+.label-list li, .cat-add { display: flex; align-items: center; gap: 8px; }
+.cat-add { margin: 8px 0; }
+.cat-add[hidden], .label-list [hidden], .cat-group-head [hidden], .chip-btn[hidden] { display: none; }
+.cat-add .input, .label-list .input { flex: 1; min-width: 0; }
+.cat-add .btn, .label-list .btn { flex: none; white-space: nowrap; }
+.cat-group-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 16px 0 8px; }
+.cat-group-head h4 { margin: 0; }
 input[type="color"] { width: 36px; height: 36px; flex: none; padding: 2px; border: 1px solid var(--border); border-radius: 6px; background: none; cursor: pointer; }
 .dialog-close { position: absolute; top: 12px; right: 12px; }
 
@@ -277,7 +282,7 @@ dialog.tx-dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dv
 .chip-btn { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
 .chip-btn:hover { background: var(--muted); }
 .chip-btn.cat[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; font-weight: 600; }
-.freq .chip-btn { border-style: dashed; }
+.freq .chip-btn, .chip-btn.add { border-style: dashed; }
 
 /* 계좌 */
 .total-balance { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; }
