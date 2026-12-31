@@ -100,9 +100,34 @@ dd small{font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
 #map text.ok{display:inline;fill:#1d1d1b}
 #map text.now{display:inline;fill:#d4003b;font-size:calc(16px*var(--k));font-weight:800;transform:translate(calc(var(--dx,0px)*(var(--k)*2.2 - 1)),calc(var(--dy,0px)*(var(--k)*2 - 1)))}
 #map .ring{fill:none;stroke:#d4003b;stroke-width:calc(3.5px*var(--k));stroke-opacity:1;r:calc(11px*var(--k));animation:ring 1.3s ease-in-out infinite}
+/* 다 치고 전체를 볼 때는 선만 남긴다 */
+#map svg.fin text,#map svg.fin circle{display:none}
 @keyframes ring{50%{r:calc(16px*var(--k))}}
+.in{position:relative}
+/* 저절로 넘어갈 때는 입력칸을 비우지 않고, 지금 치는 부분만 위에 겹쳐 보인다 */
+#cur{display:none;position:absolute;inset:0;place-items:center;font-size:21px;font-weight:600;white-space:nowrap;overflow:hidden;pointer-events:none}
+#cur.e{font-weight:400;font-size:17px;color:#8b877d}
+.auto #q{opacity:0}.auto #cur{display:grid;border:2px solid var(--ink);border-radius:14px;background:#fff}
+.auto #q:focus+#cur{outline:2px solid var(--good);outline-offset:2px}.auto #q.no+#cur{animation:no .3s;border-color:var(--bad)}
+#setBtn.on::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:6px;border-radius:50%;background:var(--good)}
+#set{width:min(380px,100% - 32px);margin-top:max(16px,12vh);padding:18px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px}
+#set::backdrop{background:#1d1d1b55}
+#set h2{margin:0 0 6px;font-size:18px}
+#set p{margin:0;font-size:14px;color:var(--mute)}
+#set .er{color:var(--bad);margin-top:8px}
+#set label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:block;margin-top:8px;font-size:13px;font-weight:400;color:var(--mute)}
+#set input{display:block;width:100%;height:44px;margin-top:3px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px}
+#set .more{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+#set a{color:var(--ink);font-size:14px;padding:8px 4px}
+#set .x{margin-inline-start:auto}
+#set form{display:block;width:auto}
+#set section+section{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+#set h3{margin:0 0 4px;font-size:15.5px;font-weight:600}
+#set .seg{width:max-content;margin-top:10px}#set .seg button{min-width:72px}
+#set .pri{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+#set{max-height:calc(100% - 32px);overflow-y:auto}
 @media(max-width:700px){
-  header{gap:8px}header select{flex:1}
+  header{gap:8px}header select{flex:1 1 90px;min-width:90px}#ord button{padding:0 10px}
   #regs button{padding:0 8px;font-size:14px}
   main{gap:12px;padding-top:10px}#op{margin-bottom:6px}form{grid-template-columns:1fr;gap:8px}#bar{order:0}
   #board{width:100%}
@@ -117,7 +142,7 @@ dd small{font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
 }
 /* 화면 자판이 올라와 낮아졌을 때 */
 @media(max-width:700px){body.low #op,body.low h1 a{display:none}body.low header{padding-block:6px}body.low main{gap:8px;padding-top:8px}body.low #q{height:46px}body.low dt{display:none}body.low dd{font-size:17px}body.low dl{line-height:1}}
-@media(prefers-reduced-motion:reduce){.sign.go,#q.no,#map .ring{animation:none}#bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.sign.go,#q.no,.auto #q.no+#cur,#map .ring{animation:none}#bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -126,28 +151,39 @@ dd small{font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
   <div class="seg" id="regs" role="group" aria-label="지역"></div>
   <select id="line" aria-label="노선"></select>
   <div class="seg" id="ord" role="group" aria-label="순서"><button data-o="line">노선 순서</button><button data-o="mix">섞어서</button></div>
+  <button id="setBtn">설정</button>
 </header>
 <main>
   <p id="msg" role="status">역명판을 거는 중…</p>
   <div id="board" hidden><p id="op"></p><div id="sign"></div><div id="near"></div></div>
   <form id="play" hidden autocomplete="off">
-    <input id="q" aria-label="역 이름" placeholder="따라 치고 엔터나 띄어쓰기" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+    <div class="in"><input id="q" aria-label="역 이름" placeholder="따라 치고 엔터나 띄어쓰기" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"><span id="cur" aria-hidden="true"></span></div>
     <div id="bar"><i></i></div>
     <dl><div><dt>타수</dt><dd id="v"></dd></div><div><dt>정확도</dt><dd id="a"></dd></div><div><dt>역</dt><dd id="n"></dd></div></dl>
   </form>
   <section id="res" hidden aria-live="polite"></section>
   <div id="map" aria-hidden="true" hidden></div>
 </main>
+<dialog id="set" aria-labelledby="setT"><h2 id="setT">설정</h2>
+  <section><h3 id="autoT">역 이름을 다 치면 저절로 넘어갈까요?</h3><p>‘예’로 하면 엔터나 띄어쓰기를 누르지 않아도 됩니다. ‘역’은 빼고 판에 적힌 대로만 치십시오. 이 기기에만 적용됩니다.</p><div class="seg" id="auto" role="group" aria-labelledby="autoT"><button data-v="1">예</button><button data-v="0">아니요</button></div></section>
+  <section><h3>치던 판</h3><p id="nowT"></p><div class="more"><button id="new">처음부터 치기</button></div></section>
+  <section id="link"></section>
+  <div class="more"><button class="x" id="setX">닫기</button></div></dialog>
 <script type="module">
 const $=i=>document.getElementById(i),q=$('q'),KEY='meiro-sttype',MIX=30;
 const REGS={'':'수도권',bs:'부산',dg:'대구',dj:'대전',gj:'광주'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=(u,t='json')=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r[t]()});
 const opened=d=>!!d&&d<=new Date(Date.now()+324e5).toISOString().slice(0,10);
-let SV={best:{},reg:'',line:'2호선',ord:'line'},D=null,G=null;const cache={};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.reg in REGS)SV.reg=o.reg;if(typeof o.line==='string')SV.line=o.line;if(o.ord==='mix')SV.ord='mix';
-  for(const k in o.best||{}){const b=o.best[k];if(b&&Number.isFinite(b.v)&&Number.isFinite(b.a))SV.best[k]={v:b.v,a:b.a}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}};
+let SV,D=null,G=null;const cache={},read=t=>{try{return JSON.parse(t||'{}')||{}}catch{return{}}};
+// 치던 판: {t: 시작한 때, n: 역 수, i: 친 역 수, hit, err, ms, m: 틀린 역, L: 섞은 차례} · 끝낸 판: {t, end: 1}
+function clean(o){const best={},cur={},num=v=>Number.isFinite(v)&&v>=0,str=x=>typeof x==='string',ok=k=>{const a=k.split('|');return k.length<80&&a.length===3&&a[0] in REGS&&(a[2]==='mix'||a[2]==='line')};if(o&&typeof o==='object'){
+  for(const k in o.best||{}){const b=o.best[k];if(ok(k)&&b&&num(b.v)&&num(b.a))best[k]={v:b.v,a:b.a}}
+  for(const k in o.cur||{}){const c=o.cur[k];if(!ok(k)||!c||!num(c.t)||!c.t)continue;if(c.end){cur[k]={t:c.t,end:1};continue}
+    if([c.n,c.i,c.hit,c.err,c.ms].every(num)&&c.i<c.n&&Array.isArray(c.m)&&c.m.every(x=>Array.isArray(x)&&str(x[0])&&num(x[1]))&&(!c.L||Array.isArray(c.L)&&c.L.length===c.n&&c.L.every(str)))cur[k]={t:c.t,n:c.n,i:c.i,hit:c.hit,err:c.err,ms:c.ms,m:c.m,...c.L&&{L:c.L}}}}
+  return{best,cur}}
+{const o=read((()=>{try{return localStorage.getItem(KEY)}catch{}})());SV={reg:o.reg in REGS?o.reg:'',line:typeof o.line==='string'?o.line:'2호선',ord:o.ord==='mix'?'mix':'line',auto:!!o.auto,...clean(o)}}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}},save=()=>{store();later()};
 
 // ---------- 글쇠 ----------
 // 한글을 자판에서 누르는 차례로 푼다. 겹모음·겹받침은 두 번, 된소리는 한 번
@@ -225,7 +261,7 @@ function along({p,l}){const pt=[],t=p.getAttribute('d').match(/[MLC]|-?[\d.]+/g)
       if(d<9){if(!m||d<m.d)m={d,s:s+w*u}}else if(m){r.push([n,m.s]);m=null}}
     if(m)r.push([n,m.s])}
   r.sort((a,b)=>a[1]-b[1]);return r.map(([n,s],j)=>[n,j?(r[j-1][1]+s)/2:0,j<r.length-1?(s+r[j+1][1])/2:len+9])}
-function paint(){if(!svg)return;const line=G.k.split('|')[1],done=new Set(G.list.slice(0,G.i).map(x=>x.e.l+'|'+x.n)),cur=G.end?null:G.list[G.i],my=new Set(),ok=new Set(),ty=new Set(),tk=new Set();
+function paint(){if(!svg)return;svg.classList.toggle('fin',!!G.end);const line=G.k.split('|')[1],done=new Set(G.list.slice(0,G.i).map(x=>x.e.l+'|'+x.n)),cur=G.end?null:G.list[G.i],my=new Set(),ok=new Set(),ty=new Set(),tk=new Set();
   for(const k in D.dot){const o=D.dot[k];if(k.startsWith(line+'|')){my.add(o.c);o.t.forEach(t=>ty.add(t))}if(done.has(k)){ok.add(o.c);o.t.forEach(t=>tk.add(t))}}
   const now=cur&&D.dot[cur.e.l+'|'+cur.n];svg.querySelectorAll('circle[data-n]').forEach(c=>{c.classList.toggle('my',my.has(c));c.classList.toggle('ok',ok.has(c)||now?.c===c)});
   svg.querySelectorAll('text').forEach(t=>{t.classList.toggle('my',ty.has(t));t.classList.toggle('ok',tk.has(t));t.classList.toggle('now',!!now&&now.t.includes(t))});
@@ -245,11 +281,16 @@ function look(jump){if(!svg||!G)return;const w=$('map').clientWidth,h=$('map').c
 
 // ---------- 게임 ----------
 // 타수는 손이 움직인 동안만 잰다. 멈춘 사이는 2초까지만 넣는다
-function start(){
-  const ln=D.lines.find(x=>x.l===SV.line),mix=!ln||SV.ord==='mix';let L=(ln?[ln]:D.lines).flatMap(x=>x.ids.map(n=>({n,e:x.E[n]})));
-  if(mix){for(let i=L.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}const s=new Set();L=L.filter(x=>!s.has(x.n)&&s.add(x.n)).slice(0,MIX)}
-  G={list:L,i:0,hit:0,err:0,ms:0,last:0,miss:new Map(),k:SV.reg+'|'+(ln?ln.l:'')+'|'+(mix?'mix':'line')};
-  $('res').hidden=$('msg').hidden=true;$('board').hidden=$('play').hidden=false;$('map').hidden=!svg;q.value='';show();toQ()}
+const stamp=()=>Math.max(Date.now(),(SV.cur[G.k]?.t||0)+1);
+// 새 판은 한 역이라도 쳐야 남긴다(t). 열어 보기만 한 판이 다른 기기에서 치던 판을 덮지 않게
+function keep(){if(!G?.t||G.end)return;SV.cur[G.k]={t:G.t,n:G.list.length,i:G.i,hit:G.hit,err:G.err,ms:Math.round(G.ms),m:[...G.miss],...G.k.endsWith('|mix')&&{L:G.list.map(x=>x.e.l+'|'+x.n)}};save()}
+function start(fresh){
+  const ln=D.lines.find(x=>x.l===SV.line),mix=!ln||SV.ord==='mix',k=SV.reg+'|'+(ln?ln.l:'')+'|'+(mix?'mix':'line');let L=(ln?[ln]:D.lines).flatMap(x=>x.ids.map(n=>({n,e:x.E[n]}))),c=fresh?null:SV.cur[k];
+  if(c&&!c.end&&mix){const M=new Map(L.map(x=>[x.e.l+'|'+x.n,x])),R=(c.L||[]).map(x=>M.get(x));if(R.length===c.n&&!R.includes(undefined))L=R;else c=null}
+  else if(!c||c.end||c.n!==L.length)c=null;
+  if(mix&&!c){for(let i=L.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}const s=new Set();L=L.filter(x=>!s.has(x.n)&&s.add(x.n)).slice(0,MIX)}
+  G={list:L,i:0,hit:0,err:0,ms:0,last:0,miss:new Map(),k,t:0};if(c)Object.assign(G,{i:c.i,hit:c.hit,err:c.err,ms:c.ms,miss:new Map(c.m),t:c.t});else if(fresh)G.t=stamp();
+  $('res').hidden=$('msg').hidden=true;$('board').hidden=$('play').hidden=false;$('map').hidden=!svg;q.value=base='';show();if(c)$('op').textContent=`이어서 칩니다 · ${G.i}역까지 쳤습니다`;if(fresh)keep();if(!$('set').open)toQ()}
 const speed=()=>G.ms>400?Math.round(G.hit/G.ms*6e4):0,acc=()=>G.hit+G.err?Math.floor(G.hit/(G.hit+G.err)*100):100;
 function stat(){$('v').innerHTML=`${speed()}<small> 타/분</small>`;$('a').textContent=acc()+'%';$('n').innerHTML=`${G.i}<small>/${G.list.length}</small>`;$('bar').firstChild.style.width=G.i/G.list.length*100+'%'}
 function tick(){const t=performance.now();if(G.last)G.ms+=Math.min(t-G.last,2000);G.last=t}
@@ -258,46 +299,109 @@ function mark(v){const k=keys(v);let i=0;while(i<k.length&&k[i]===G.want[i])i++;
   if(bad&&!G.bad){G.err++;G.miss.set(G.nm,(G.miss.get(G.nm)||0)+1)}G.bad=bad;
   for(const c of G.cs){const d=c.z<=i&&k.length>0;c.el.className=d?'d':bad&&(c.a<=i&&i<c.z)?'x':''}return bad}
 function submit(){
-  if(!G||G.end)return;const v=q.value.trim();if(!v)return;tick();sent=performance.now();
-  if(strip(v)!==strip(G.nm)&&bare(v)!==bare(G.nm)){if(!G.bad){G.err++;G.miss.set(G.nm,(G.miss.get(G.nm)||0)+1);G.bad=true}q.value=v;q.classList.remove('no');void q.offsetWidth;q.classList.add('no');stat();return}
-  G.hit+=G.want.length;was=v;q.value='';q.classList.remove('no');setTimeout(rest);
-  if(++G.i<G.list.length)show();else finish()}
+  if(!G||G.end)return;const v=cur().trim();if(!v)return;tick();sent=performance.now();
+  if(strip(v)!==strip(G.nm)&&bare(v)!==bare(G.nm)){if(!G.bad){G.err++;G.miss.set(G.nm,(G.miss.get(G.nm)||0)+1);G.bad=true}q.value=(q.value.startsWith(base)?base:'')+v;if(!q.value.startsWith(base))base='';cur();q.classList.remove('no');void q.offsetWidth;q.classList.add('no');stat();return}
+  was=v;q.value=base='';setTimeout(rest);next()}
+function next(){G.t||=stamp();G.hit+=G.want.length;q.classList.remove('no');if(++G.i<G.list.length){keep();show()}else finish();cur()}
 function finish(){
-  G.end=true;const v=speed(),a=acc(),b=SV.best[G.k],rec=!b||v>b.v;if(rec)SV.best[G.k]={v,a};save();
+  G.end=true;const v=speed(),a=acc(),b=SV.best[G.k],rec=!b||v>b.v;if(rec)SV.best[G.k]={v,a};SV.cur[G.k]={t:G.t||stamp(),end:1};save();
   $('board').hidden=$('play').hidden=true;const [,l,m]=G.k.split('|'),M=[...G.miss].sort((x,y)=>y[1]-x[1]).slice(0,8).map(x=>x[0]);
   $('res').hidden=false;$('res').innerHTML=`<h2>${l?esc(l)+(m==='line'?' 완주':''):esc(REGS[SV.reg])} ${G.list.length}역</h2><dl><div><dt>타수</dt><dd>${v}<small> 타/분</small></dd></div><div><dt>정확도</dt><dd>${a}%</dd></div><div><dt>최고</dt><dd>${SV.best[G.k].v}<small> 타/분</small></dd></div></dl>${rec&&b?`<p><b>최고 기록입니다.</b> 전에는 ${b.v}타였습니다.</p>`:''}${M.length?`<p>자주 틀린 역: <b>${M.map(esc).join(', ')}</b></p>`:'<p>한 번도 틀리지 않았습니다.</p>'}<div class="ac"><button class="pri" data-a="re">다시 하기</button>${m==='line'?'<button data-a="nx">다음 노선</button>':''}</div>`;
   paint();
   setTimeout(()=>$('res').querySelector('.pri')?.focus({preventScroll:true}),350)}
 
 // ---------- 조작 ----------
-let sent=-1e4,was='';
+// base: 저절로 넘어갈 때 입력칸에 남겨 둔, 이미 넘어간 글. 조합 중에 칸을 비우면 한글이 깨지므로 비우지 않는다.
+// ‘서초’ 다음에 ㄱ을 치면 칸에는 잠깐 ‘서촉’이 되므로, 글쇠로 풀어 뒤에 붙은 것만 가려낸다
+let sent=-1e4,was='',base='';
+function cur(){let v=q.value;if(base){const n=base.length,a=keys(base[n-1]),b=keys(v[n-1]||'');
+    if(v.startsWith(base))v=v.slice(n);else if(v.slice(0,n-1)===base.slice(0,-1)&&b.startsWith(a))v=b.slice(a.length)+v.slice(n);else v=q.value=base=''}
+  const c=$('cur'),t=v.trim();c.textContent=t||'따라 치면 저절로 넘어갑니다';c.className=t?'':'e';return v}
 const toQ=()=>q.focus({preventScroll:true});
 // 조합이 끝나며 앞 답의 마지막 글자가 다시 들어오는 브라우저가 있다
-const rest=()=>{if(q.value&&was.endsWith(q.value.trim())){q.value='';if(G&&!G.end)mark('')}};
+const rest=()=>{if(!base&&q.value&&was.endsWith(q.value.trim())){q.value='';cur();if(G&&!G.end)mark('')}};
 $('play').addEventListener('submit',e=>{e.preventDefault();submit()});
 q.addEventListener('input',()=>{if(!G||G.end)return;
-  if(performance.now()-sent<60&&q.value&&was.endsWith(q.value.trim())&&!G.want.startsWith(keys(q.value))){q.value='';return}
-  if(/\s$/.test(q.value)){if(q.value.trim())submit();else q.value='';return}
-  q.classList.remove('no');tick();mark(q.value);stat()});
+  const v=cur();if(!base&&performance.now()-sent<60&&q.value&&was.endsWith(q.value.trim())&&!G.want.startsWith(keys(q.value))){q.value='';cur();return}
+  if(/\s$/.test(v)){if(v.trim())submit();else if(!base)q.value='';else{base=q.value;cur()}return}
+  q.classList.remove('no');tick();const bad=mark(v);if(SV.auto&&!bad&&strip(v)&&strip(v)===strip(G.nm)){base=q.value;next();return}stat()});
 q.addEventListener('compositionend',()=>{if(performance.now()-sent<60)setTimeout(rest)});
 // 어디를 눌러 놓았든 치면 입력칸으로 간다
-document.addEventListener('keydown',e=>{if(!G||G.end||e.target===q||e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Backspace'||e.key!==' '&&(e.key.length===1||e.key==='Process'||e.keyCode===229))toQ()},true);
+document.addEventListener('keydown',e=>{if(!G||G.end||$('set').open||e.target===q||e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Backspace'||e.key!==' '&&(e.key.length===1||e.key==='Process'||e.keyCode===229))toQ()},true);
 $('board').onclick=$('map').onclick=toQ;
 const size=()=>{const v=window.visualViewport,h=v?v.height*v.scale:innerHeight;document.documentElement.style.setProperty('--vh',h+'px');document.body.classList.toggle('low',h<560);scrollTo(0,0);look(true)};
 size();(window.visualViewport||window).addEventListener('resize',size);
-$('res').onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a==='nx'){const i=D.lines.findIndex(x=>x.l===SV.line);SV.line=D.lines[(i+1)%D.lines.length].l;$('line').value=SV.line;save()}start()};
+$('res').onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a==='nx'){const i=D.lines.findIndex(x=>x.l===SV.line);SV.line=D.lines[(i+1)%D.lines.length].l;$('line').value=SV.line;save();start()}else{const c=SV.cur[G.k];start(!(c&&!c.end&&c.t>G.t))}};
 function opts(){$('regs').innerHTML=Object.entries(REGS).map(([k,v])=>`<button data-r="${k}" aria-pressed="${k===SV.reg}">${v}</button>`).join('');
   document.querySelectorAll('#ord button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.o===(SV.line?SV.ord:'mix'));b.disabled=!SV.line&&b.dataset.o==='line'})}
 $('regs').onclick=e=>{const r=e.target.dataset.r;if(r===undefined||r===SV.reg)return;SV.reg=r;save();region()};
 $('line').onchange=e=>{SV.line=e.target.value;save();opts();start()};
 $('ord').onclick=e=>{const o=e.target.dataset.o;if(!o||o===SV.ord&&SV.line)return;if(SV.line)SV.ord=o;save();opts();start()};
+// ---------- 기기 연동 (meiro 계정). 역 이름 맞히기(/stationquiz/)와 같은 방식 ----------
+// 상태: out 로그인 안 함 · on 저장됨 · busy 맞추는 중 · off 연결 안 됨 · wait 승인 대기
+const TB='station_type',OWN=KEY+'-own';let ST='out',sb=null,uid=null,rev=null,running=false,again=false,tm=0,okAt=0,first=false;
+const lib=()=>import('/meiro.js?v=1');
+function later(){if(!uid)return;clearTimeout(tm);tm=setTimeout(sync,1200)}
+function setST(v){const was=ST;ST=v;if(v!=='out'||was!=='out')drawLink()}
+function drawLink(){const el=$('link'),b=$('setBtn');b.classList.toggle('on',ST==='on'||ST==='busy');b.title=ST==='on'||ST==='busy'?'기기 연동 중':ST==='off'?'기기 연동 끊김':'';
+  if(ST==='out'){el.innerHTML=`<h3>기기 연동</h3><p>MEIRO 계정으로 로그인하면 치던 판과 최고 기록이 휴대폰과 PC에서 이어집니다.</p>
+    <form id="lf"><label>이메일<input id="le" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false"></label><label>비밀번호<input id="lp" type="password" minlength="6" required autocomplete="current-password"></label><p class="er" id="lx" role="alert" hidden></p><div class="more"><button class="pri" id="lb">로그인</button><a href="/saytqtul/#/auth">가입하기</a></div></form>`;return}
+  const w=okAt?new Date(okAt).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'}):'';
+  el.innerHTML=`<h3>기기 연동</h3><p role="status">${{on:`켜져 있습니다. ${w}에 맞췄습니다.`,busy:'기록을 맞추는 중입니다.',off:'지금은 계정에 닿지 못했습니다. 기록은 이 기기에 있고, 연결되면 다시 맞춥니다.',wait:'가입 승인을 기다리고 있습니다. 그동안 기록은 이 기기에만 저장됩니다.'}[ST]}</p><div class="more">${ST==='wait'?'':`<button data-s="sync"${ST==='busy'?' disabled':''}>지금 맞추기</button>`}<button data-s="out">로그아웃</button></div>`}
+// 두 기록을 합친다. 같은 판(t가 같음)이면 더 친 쪽을, 다른 판이면 나중에 시작한 쪽을 따른다
+// 로그인하기 전에 한 판(first)은 더 많이 친 쪽을 남겨, 잠깐 해 본 판이 계정에 있던 판을 덮지 않게 한다
+const deep=c=>c&&!c.end?c.i:0,sort=v=>Array.isArray(v)?v.map(sort):v&&typeof v==='object'?Object.keys(v).sort().map(k=>[k,sort(v[k])]):v,js=v=>JSON.stringify(sort(v));
+function pick(a,b,first){if(!a||!b)return a||b;if(a.t===b.t){if(a.end||b.end)return a.end?a:b;return deep(a)===deep(b)?js(a)>js(b)?a:b:deep(a)>deep(b)?a:b}
+  const n=a.t>b.t?a:b;if(!first||deep(a)===deep(b))return n;const m=deep(a)>deep(b)?a:b;return m===n?n:{...m,t:n.t+1}}
+function merge(o,first){const R0=clean(o),A=clean(SV),best={},cur={},keys=(a,b)=>new Set([...Object.keys(a),...Object.keys(b)]);
+  for(const k of keys(R0.best,A.best)){const a=R0.best[k],b=A.best[k];best[k]=!a||b&&(b.v>a.v||b.v===a.v&&b.a>a.a)?b:a}for(const k of keys(R0.cur,A.cur))cur[k]=pick(R0.cur[k],A.cur[k],first);
+  const M={best,cur};if(js(M)!==js(A)){Object.assign(SV,M);store();adopt()}return js(M)!==js(R0)}
+// 다른 기기에서 온 판을 지금 화면에 입힌다. 결과를 보고 있을 때는 건드리지 않는다
+function adopt(){if(!D||!G||G.end)return;const c=SV.cur[G.k];if(!c||c.t<G.t||c.end&&c.t!==G.t||c.t===G.t&&c.i===G.i)return;start();$('op').textContent=c.end?'다른 기기에서 이 판을 끝냈습니다 · 새 판입니다':`다른 기기에서 치던 판을 이어서 칩니다 · ${G.i}역까지`}
+// 계정이 바뀌면 앞 사람 기록은 따로 치워 두고 섞지 않는다
+function own(id){try{const o=localStorage.getItem(OWN);first=!o;if(o&&o!==id){localStorage.setItem(KEY+'@'+o,JSON.stringify(SV));Object.assign(SV,clean(read(localStorage.getItem(KEY+'@'+id))));store();localStorage.setItem(OWN,id);if(D&&G)start()}}catch(e){}}
+async function sync(){
+  if(!uid)return;if(running){again=true;return}running=true;clearTimeout(tm);tm=0;const me=uid;if(ST!=='wait')setST('busy');
+  try{for(let n=0;n<5;n++){again=false;
+      const g=await sb.from(TB).select('data,rev').eq('user_id',me).maybeSingle();if(g.error)throw g.error;if(uid!==me)return;
+      if(!g.data){const p=await sb.from('profiles').select('approved').eq('id',me).maybeSingle();if(uid!==me)return;if(p.data&&!p.data.approved){setST('wait');return}}
+      const mine=merge(g.data&&g.data.data,first);if(first){first=false;try{localStorage.setItem(OWN,me)}catch(e){}}rev=g.data?g.data.rev:0;
+      if(mine){const row={data:clean(SV),rev:rev+1,updated_at:new Date().toISOString()};
+        const w=await(g.data?sb.from(TB).update(row).eq('user_id',me).eq('rev',rev).select('rev'):sb.from(TB).insert({...row,user_id:me}).select('rev'));
+        if(w.error){if(w.error.code==='23505')continue;throw w.error}
+        if(!w.data.length)continue; // 그 사이 다른 기기가 저장했다: 다시 받아 합친다
+        rev=row.rev}
+      if(uid!==me)return;if(!again){okAt=Date.now();setST('on');return}}
+    later();setST('off')
+  }catch(e){if(uid!==me)return;let w=false;try{const p=await sb.from('profiles').select('approved').eq('id',me).maybeSingle();w=!!p.data&&!p.data.approved}catch(x){}if(uid===me)setST(w?'wait':'off')}
+  finally{running=false;if(uid&&(again||uid!==me)){again=false;setTimeout(sync)}}}
+async function peek(){if(!uid||running||document.hidden||ST==='wait')return;const me=uid;try{const g=await sb.from(TB).select('rev').eq('user_id',me).maybeSingle();if(uid!==me)return;if(g.error)setST('off');else if(ST==='off'||(g.data?g.data.rev:0)!==rev)sync()}catch(e){if(uid===me)setST('off')}}
+async function enter(user){uid=user.id;rev=null;own(uid);await sync()}
+function leave(){uid=null;rev=null;clearTimeout(tm);tm=0;setST('out')}
+async function connect(){if(sb)return sb;sb=await(await lib()).client();sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')setTimeout(()=>uid&&leave());else if(s&&s.user&&s.user.id!==uid)setTimeout(()=>s.user.id!==uid&&enter(s.user))});return sb}
+async function boot(){try{if(!(await lib()).signedIn())return;await connect();const {data}=await sb.auth.getSession();if(data.session&&data.session.user.id!==uid)await enter(data.session.user)}catch(e){console.error(e)}}
+const setUI=()=>{$('auto').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===+SV.auto));document.body.classList.toggle('auto',SV.auto)};
+$('setBtn').onclick=()=>{setUI();drawLink();$('nowT').textContent=G&&!G.end&&G.i?`${G.k.split('|')[1]||REGS[SV.reg]+' 모든 노선'} ${G.i}/${G.list.length}역. 창을 닫아도 다음에 이어서 칩니다.`:'창을 닫아도 다음에 이어서 칩니다.';$('new').disabled=!G;$('set').showModal()};
+$('setX').onclick=()=>$('set').close();$('set').addEventListener('close',()=>{if(G&&!G.end)toQ()});
+$('set').addEventListener('click',e=>{if(e.target!==$('set'))return;const r=$('set').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('set').close()});
+$('auto').onclick=e=>{const v=e.target.dataset.v;if(!v)return;SV.auto=v==='1';store();q.value=base='';if(G&&!G.end)mark('');cur();setUI()};
+$('new').onclick=()=>{start(true);$('set').close()};
+$('link').addEventListener('submit',async e=>{e.preventDefault();const b=$('lb'),x=$('lx');x.hidden=true;b.disabled=true;b.textContent='들어가는 중…';
+  try{await connect();const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error)throw error;if(data.user.id!==uid)await enter(data.user)}
+  catch(z){const y=$('lx');if(y){y.textContent=z&&z.status===400?'이메일이나 비밀번호가 맞지 않습니다.':'로그인하지 못했습니다. 잠시 뒤 다시 해 주십시오.';y.hidden=false;$('lb').disabled=false;$('lb').textContent='로그인'}}});
+$('link').addEventListener('click',async e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='sync')return sync();b.disabled=true;await sync();try{await sb.auth.signOut({scope:'local'})}catch(x){}if(uid)leave()});
+document.addEventListener('visibilitychange',()=>{if(!uid){if(!document.hidden)boot()}else if(document.hidden){if(tm&&!running)sync()}else if(ST==='wait')sync();else peek()});
+addEventListener('online',()=>uid&&sync());setInterval(peek,20000);
+// 같은 브라우저의 다른 창에서 푼 것도 합친다
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)merge(read(e.newValue))});
+
 async function region(){
   const r=SV.reg,dir='/subway/'+(r?r+'/':'');G=null;opts();$('board').hidden=$('play').hidden=$('res').hidden=$('map').hidden=true;$('msg').hidden=false;$('msg').textContent='역명판을 거는 중…';
   try{const c=cache[r]||(cache[r]=await Promise.all([get(dir+'signs.json'),get(dir+'meta.json'),get(dir+'hanja.json').catch(()=>({})),get('/subway/ops.json').catch(()=>[]),get(dir+'geo.svg','text').catch(()=>'')]));if(SV.reg!==r)return;
     build(c);if(SV.line&&!D.lines.some(x=>x.l===SV.line))SV.line=D.lines[0].l;
     $('line').innerHTML=D.lines.map(x=>`<option value="${esc(x.l)}">${esc(x.l)}${x.soon?' (예정)':''}</option>`).join('')+'<option value="">모든 노선</option>';$('line').value=SV.line;save();opts();start()
   }catch(e){console.error(e);if(SV.reg===r){$('msg').hidden=false;$('msg').textContent='역명판을 불러오지 못했습니다. 새로 고쳐 주십시오.'}}}
-region();
+setUI();cur();region().then(boot);
 </script>
 </body>
 </html>
