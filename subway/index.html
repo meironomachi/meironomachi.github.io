@@ -16,7 +16,10 @@
 @font-face{font-family:KorailNew;src:url(fonts/Korail-600.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:JihacheolR;src:url(fonts/JihacheolFull.woff2) format('woff2');font-display:swap}
 @font-face{font-family:KorailOld;src:url(fonts/KorailOld.woff2) format('woff2');font-display:swap}
-/* 한자용 옛 고딕: 은돋움(GPL-2, fonts/UnDotum.txt). 은돋움에 없는 두 글자만 Noto Sans KR(OFL) */
+/* 한자: 지금 판은 Pretendard(한자는 Pretendard JP, OFL), 레트로는 은돋움 */
+@font-face{font-family:PretendardHJ;src:url(fonts/PretendardJP-Hanja.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:PretendardHJ;src:url(fonts/NotoSansKR-2.woff2) format('woff2');font-weight:100 900;unicode-range:U+8392,U+8407;font-display:swap}
+/* 한자용 옛 고딕: 은돋움(GPL-2, fonts/HANJA-FONTS.txt). 은돋움에 없는 두 글자만 Noto Sans KR(OFL) */
 @font-face{font-family:HJGothic;src:url(fonts/UnDotum.woff2) format('woff2');font-weight:100 400;font-display:swap}
 @font-face{font-family:HJGothic;src:url(fonts/UnDotum-Bold.woff2) format('woff2');font-weight:500 900;font-display:swap}
 @font-face{font-family:HJGothic;src:url(fonts/NotoSansKR-2.woff2) format('woff2');font-weight:100 900;unicode-range:U+8392,U+8407;font-display:swap}
@@ -184,8 +187,9 @@ body.city .sd,body.city .legendop{display:none}
 .nm{white-space:nowrap}
 /* ---- retro signs ---- */
 #stage.rt text{font-family:DXGothic30,sans-serif;font-weight:400}
-body.hjm #stage text,body.hjm #ttl,body.hjm #regs button,body.hjm #chips .chip,.hjf,#signs .sign .hjf{font-family:HJGothic,var(--ui)!important}
-body.hjm #stage text{letter-spacing:-.05em}
+body.hjm #stage text,body.hjm #ttl,body.hjm #regs button,body.hjm #chips .chip,.hjf,#signs .sign .hjf{font-family:"Pretendard Variable",Pretendard,PretendardHJ,var(--ui)!important}
+body.hjm.rtm #stage text,body.hjm.rtm #ttl,body.hjm.rtm #regs button,body.hjm.rtm #chips .chip,body.rtm #sheet .top .hjf,#signs .sign.rsm .hjf,#signs .sign.rkr .hjf{font-family:HJGothic,var(--ui)!important}
+body.hjm.rtm #stage text{letter-spacing:-.05em}
 #stage .rto{pointer-events:none}
 #stage:not(.rt) .rto{display:none}
 #stage.rt .st circle.rc0{stroke:#D6282F}
@@ -283,7 +287,7 @@ body:has(#sheet.open) :is(#waysheet,#osheet){right:var(--sw)}
 <section id="sheet" aria-live="polite" aria-label="역명판">
 <div class="top"><b id="sname"></b><span id="sktx" hidden></span><span id="sinfo"></span><div id="smid"></div><button id="sclose">닫기</button></div>
 <div class="signs" id="signs"></div>
-<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 신안산선·CTX는 Pretendard, 김포골드라인·GTX·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체 · 한자를 켰을 때 한글이 섞인 이름과 위 서체에 없는 한자는 은돋움</p></details>
+<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 신안산선·CTX는 Pretendard, 김포골드라인·GTX·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체 · 한자를 켰을 때 한글이 섞인 이름과 위 서체에 없는 한자는 Pretendard(레트로는 은돋움)</p></details>
 </section>
 
 <style>
@@ -891,7 +895,7 @@ function mapNames(){if(!svg||!SIGNS)return;const old=RETRO&&!REG;svg.setAttribut
     t.textContent=was?(HANJA&&was[2]||was[0]):!HANJA?o:SIGNS[n]?hjOf(n,t)||o:lnHJ(o)})}
 function hjHead(){document.body.classList.toggle('hjm',HANJA);const T=lnHJ(META&&META.title||'수도권 전철 노선도');document.getElementById('ttl').textContent=T;document.title=T+' — MEIRO';
   document.querySelectorAll('#regs button').forEach(b=>{b.dataset.o??=b.textContent;b.textContent=lnHJ(b.dataset.o)})}
-function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);mapNames();
+function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);document.body.classList.toggle('rtm',RETRO);mapNames();
   if(!RETRO||svg.dataset.rtDone)return;svg.dataset.rtDone='1';
   const pos=n=>{const c=svg.querySelector(`.st circle[data-n="${CSS.escape(n)}"]`);return c?[+c.getAttribute('cx'),+c.getAttribute('cy')]:null};
   const samp=p=>{if(p._s)return p._s;const L=p.getTotalLength(),st=6,n=Math.ceil(L/st)+1,a=new Float32Array(n*3);for(let k=0;k<n;k++){const t=Math.min(k*st,L),q=p.getPointAtLength(t);a[k*3]=q.x;a[k*3+1]=q.y;a[k*3+2]=t}return p._s={a,n,L}};
@@ -977,7 +981,7 @@ const midTags=(name,ls)=>ls.flatMap(l=>{const p=ls.length>1?l+' ':'',M=REG?META.
   if(m!=null)return[`<span class="mid">${esc(p+(m?m.replaceAll(' ','·')+'행 기종점':'중간종착역'))}</span>`];
   if(e&&e[TTDAY]!=null)return[`<span class="mid">${esc(p)}막차 ${e[TTDAY]?e[TTDAY]+' ':''}종착</span>`];return[]}).join('');
 // 한자를 켜면 역명판 양식은 그대로 두고 역 이름·부역명·행선지를 한자로 바꾼다(한자가 없는 이름은 한글). 밑에 작게 붙던 한자는 뺀다
-// 글꼴: 한글이 섞인 이름과, 한자가 없는 서체를 쓰는 판의 한자는 이름 전체를 은돋움으로 적는다. 서울남산체는 한자를 갖춰 한자뿐인 이름은 그대로 둔다
+// 글꼴: 한글이 섞인 이름과, 한자가 없는 서체를 쓰는 판의 한자는 이름 전체를 Pretendard(레트로 판은 은돋움)로 적는다. 서울남산체는 한자를 갖춰 한자뿐인 이름은 그대로 둔다
 const HANR=/[\u3400-\u9fff\uf900-\ufaff]/;
 function hjFont(x,t=x.textContent){if(HANR.test(t)&&(/[가-힣莒萇]/.test(t)||!/^"?SeoulNamsan/.test(getComputedStyle(x).fontFamily)))x.classList.add('hjf')}
 // 옛 역명 → 한자 (레트로의 행선지)

@@ -6,3 +6,6 @@ UnDotum.woff2, UnDotum-Bold.woff2
 NotoSansKR-2.woff2
   Noto Sans KR 에서 莒, 萇 두 글자만 남긴 것. License: SIL Open Font License 1.1 - https://openfontlicense.org
   Source: https://github.com/google/fonts/tree/main/ofl/notosanskr
+PretendardJP-Hanja.woff2
+  Pretendard JP 1.3.9 에서 이 사이트에 쓰는 한자만 남긴 것. Copyright 2021 Kil Hyung-jin. License: SIL Open Font License 1.1
+  Source: https://github.com/orioncactus/pretendard
