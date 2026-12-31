@@ -57,6 +57,7 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 .cell b{font-size:12.5px;font-weight:600;letter-spacing:-.02em}
 .cell span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;margin-bottom:4px}
 .cell[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cell em{font-style:normal}.cell em+em{float:right;font-weight:600;color:var(--ink)}.cell.full em+em{color:inherit}
 .cell.full span{color:var(--good);font-weight:700}
 .meter{display:block;height:5px;border-radius:3px;overflow:hidden;background:#e9e3d6}
 .meter i{display:block;height:100%;background:var(--c)}
@@ -125,6 +126,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const get=(u,t)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r[t]()});
 const opened=d=>!!d&&d<=new Date(Date.now()+324e5).toISOString().slice(0,10);
 const norm=s=>{const a=s.normalize('NFC').toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');return a.length>1?a.replace(/역$/,''):a};
+// 10% 아래는 소수 한 자리까지, 다 맞히기 전에는 100%로 올려 적지 않는다
+const pct=(n,t)=>{const x=t?n/t*100:0;return (x<10?+x.toFixed(1):x<100?Math.min(99,Math.round(x)):100)+'%'};
 const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)]:c}).join('');
 let SV={g:{},best:{}},REG='',MODE='all',SCOPE='',D=null,svg,vb,full,G=null,O=null;const cache={};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');SV={g:o.g||{},best:o.best||{}};if(o.reg in REGS)REG=o.reg;if(o.mode==='one')MODE='one';SCOPE=typeof o.scope==='string'?o.scope:''}catch(e){}
@@ -194,7 +197,7 @@ function paint(){
   score();panel();
 }
 function score(){if(!G)return;const n=MODE==='one'?O.n:Object.keys(G.found).length,t=MODE==='one'?O.list.length:G.ids.length;
-  $('score').innerHTML=`<b>${MODE==='one'?O.right:n}</b><span>/${t}</span>${MODE==='one'?`<small>${Math.min(O.n+1,t)}번째</small>`:''}`;
+  $('score').innerHTML=`<b>${MODE==='one'?O.right:n}</b><span>/${t}</span>${MODE==='one'?`<small>${Math.min(O.n+1,t)}번째</small>`:`<small>${pct(n,t)}</small>`}`;
   $('hint').disabled=$('give').disabled=$('skip').disabled=G.over;$('skip').hidden=MODE!=='one';$('give').hidden=MODE==='one'}
 
 // ---------- 게임 ----------
@@ -245,7 +248,7 @@ function panel(){if(!G||!D||$('pan').hidden)return;const one=MODE==='one',up=$('
    +`<p class="sec"><span>노선별 ${one?'최고 기록':'완성도'}</span>${SCOPE?'<button data-l="">모든 노선으로</button>':''}</p><div class="grid">`
    +D.lines.map(l=>{let n,t;if(one){n=SV.best['one|'+REG+'|'+l.n];t=Math.min(ROUND,new Set(l.ids.map(nameOf)).size)}
      else{const F=!SCOPE||SCOPE===l.n?G.found:Object.fromEntries((SV.g[REG+'|'+l.n]?.f||[]).map(i=>[i,1]));n=l.ids.filter(i=>F[i]).length;t=l.ids.length} // 한 노선만 할 때 다른 칸은 그 노선만 따로 했던 기록
-     const f=n===t;return `<button class="cell${f?' full':''}" data-l="${esc(l.n)}" aria-pressed="${SCOPE===l.n}" title="${esc(l.n)}만 하기"><b>${esc(l.n)}</b><span>${one&&n===undefined?'기록 없음':f&&!one?'완성':`${n}/${t}`}</span><span class="meter" style="margin:0"><i style="--c:${l.c};width:${(n||0)/t*100}%"></i></span></button>`}).join('')+'</div>';
+     const f=n===t;return `<button class="cell${f?' full':''}" data-l="${esc(l.n)}" aria-pressed="${SCOPE===l.n}" title="${esc(l.n)}만 하기"><b>${esc(l.n)}</b><span>${one&&n===undefined?'기록 없음':`<em>${f&&!one?'완성':`${n}/${t}`}</em><em>${pct(n,t)}</em>`}</span><span class="meter" style="margin:0"><i style="--c:${l.c};width:${(n||0)/t*100}%"></i></span></button>`}).join('')+'</div>';
   const seen=new Set(),L=(one?[...O.log]:Object.keys(G.found)).reverse().filter(i=>{const k=nameOf(i);return !seen.has(k)&&seen.add(k)}),miss=!one&&G.over?G.ids.filter(i=>!G.found[i]):[];
   const col=i=>D.st[i].map(l=>`<i style="--c:${D.lines.find(x=>x.n===l).c}"></i>`).join('');
   $('low').innerHTML=(miss.length?`<p class="sec">못 맞힌 역 ${miss.length}곳</p><ul class="names">${miss.map(i=>`<li>${esc(nameOf(i))}</li>`).join('')}</ul>`:'')
@@ -254,7 +257,7 @@ function panel(){if(!G||!D||$('pan').hidden)return;const one=MODE==='one',up=$('
 function finish(){G.end=true;pan(true);panel();$('up').scrollTop=0;$('low').scrollTop=0;$('panB').scrollTop=0}
 function result(){
   if(MODE==='one')return `<p class="big">${O.right}/${O.list.length}</p><p class="sub">${G.rec?'최고 기록입니다.':`최고 기록은 ${SV.best['one|'+G.k]}개입니다.`}</p>`;
-  const n=Object.keys(G.found).length,t=G.ids.length;return `<p class="big">${n<t?`${n}/${t}`:'모두 맞혔습니다'}</p><p class="sub">힌트를 ${G.h}번 봤습니다.</p>`}
+  const n=Object.keys(G.found).length,t=G.ids.length;return `<p class="big">${n<t?`${n}/${t}`:'모두 맞혔습니다'}</p><p class="sub">${pct(n,t)} 맞혔고, 힌트를 ${G.h}번 봤습니다.</p>`}
 
 // ---------- 조작 ----------
 let sent=0,was='';const rest=()=>{if(q.value&&was.endsWith(q.value.trim()))q.value=''};
