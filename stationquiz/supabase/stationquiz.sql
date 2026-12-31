@@ -2,7 +2,7 @@
 -- 일기장과 같은 Supabase 프로젝트에서 실행합니다. 여러 번 실행해도 괜찮습니다.
 CREATE TABLE IF NOT EXISTS public.station_quiz (
   user_id uuid PRIMARY KEY DEFAULT auth.uid() REFERENCES auth.users(id) ON DELETE CASCADE,
-  -- {g:{'권역|노선':{n:새로 시작한 때, f:[맞힌 역], h:힌트, over:끝남}}, best:{'one|권역|노선':개수}}
+  -- {s:{권역:{역:맞힌 때(ms), 지웠으면 음수}}, g:{'권역|노선':{n:새로 시작한 때, h:힌트, over:정답을 봄}}, best:{'one|권역|노선':개수}}
   data jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(data) = 'object' AND octet_length(data::text) < 600000),
   rev integer NOT NULL DEFAULT 1, -- 두 기기가 동시에 저장할 때 덮어쓰지 않게 하는 번호
   updated_at timestamptz NOT NULL DEFAULT now()
