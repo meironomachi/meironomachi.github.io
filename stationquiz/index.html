@@ -82,9 +82,11 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 .mp .ln path,.mp .pl path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.42;transition:opacity .4s}
 .mp .ln path.full,.mp .pl path.full{opacity:1;stroke-width:7.5}
 .mp .tl line{stroke:#1d1d1b;stroke-width:10;stroke-linecap:round;opacity:.1}
-.mp circle{fill:#fff;stroke:#77736a;stroke-width:2;cursor:pointer}
-.mp circle.ok{fill:#1d1d1b;stroke:#1d1d1b}
-.mp circle.miss{fill:#b3261e;stroke:#b3261e}
+/* 역 동그라미는 노선도와 같은 모양. 아직 못 맞힌 역만 흐리게 둔다 */
+.mp circle{fill:#fff;stroke-width:2.4;stroke-opacity:.42;cursor:pointer;transition:stroke-opacity .3s}
+.mp circle.x{stroke:#1d1d1b}
+.mp circle.ok{stroke-opacity:1}
+.mp circle.miss{stroke:#b3261e;stroke-opacity:1}
 .mp .r{font-size:10.5px;font-weight:600;fill:#1d1d1b;stroke-width:3px}
 .mp .i{font-size:12.5px;font-weight:700;fill:#1d1d1b;stroke-width:3.5px}
 .mp text{display:none}
@@ -92,9 +94,9 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 .mp text.miss{display:inline;fill:#b3261e}
 .mp .off{opacity:.1!important}
 .mp circle.off{opacity:.28!important}
-.mp .ring{fill:none;stroke:#d4003b;stroke-width:3.5;pointer-events:none;animation:ring 1.3s ease-in-out infinite}
+.mp .ring{stroke-opacity:1;fill:none;stroke:#d4003b;stroke-width:3.5;pointer-events:none;animation:ring 1.3s ease-in-out infinite}
 @keyframes ring{0%,100%{r:9px}50%{r:15px}}
-.mp .hit{fill:none;stroke:#00713a;stroke-width:3;pointer-events:none;animation:hit .8s ease-out both}
+.mp .hit{stroke-opacity:1;fill:none;stroke:#00713a;stroke-width:3;pointer-events:none;animation:hit .8s ease-out both}
 @keyframes hit{from{r:6px;opacity:1}to{r:30px;opacity:0}}
 @media(prefers-reduced-motion:reduce){.mp .hit,#play input.no{animation:none}.mp .hit{opacity:0}.mp .ring{animation:none;r:12px}}
 </style>
@@ -164,7 +166,7 @@ function draw(t){
   svg.querySelectorAll('title').forEach(e=>e.remove());
   D.cir={};D.lab={};const T=[...svg.querySelectorAll('.lbl text')];
   svg.querySelectorAll('circle').forEach(c=>{const n=c.dataset.n;if(!n){c.remove();return}const id=idOf(n,c.dataset.l?D.lines[+c.dataset.l.split(' ')[0]]?.n:'');
-    if(!D.st[id]){c.remove();return}c.dataset.id=id;c.removeAttribute('stroke');D.cir[id]=c});
+    if(!D.st[id]){c.remove();return}c.dataset.id=id;D.cir[id]=c});
   for(const id in D.st)if(!D.cir[id])console.warn('점 없는 역',id);
   svg.querySelectorAll('text').forEach(t=>{if(!T.includes(t))t.remove()});
   T.forEach(t=>{const n=t.dataset.n||t.textContent,L=Object.keys(D.cir).filter(i=>nameOf(i)===n);if(!L.length){t.remove();return}
@@ -186,7 +188,7 @@ function mark(id,c){svg.querySelectorAll('.'+c).forEach(e=>e.remove());if(!id)re
 function paint(){
   const F=G.found,one=MODE==='one',In=new Set(G.ids);
   for(const id in D.cir){const c=D.cir[id],on=one?id!==O?.id:!!F[id],miss=!one&&G.over&&In.has(id)&&!F[id];
-    c.classList.toggle('ok',!one&&!!F[id]&&In.has(id));c.classList.toggle('miss',miss);c.classList.toggle('off',!In.has(id));
+    c.classList.toggle('ok',on&&In.has(id));c.classList.toggle('miss',miss);c.classList.toggle('off',!In.has(id));
     (D.lab[id]||[]).forEach(t=>{t.classList.toggle('on',In.has(id)&&on);t.classList.toggle('miss',miss)})}
   for(const {p,l} of D.path){const L=D.lines.find(x=>x.n===l);p.classList.toggle('off',!!SCOPE&&l!==SCOPE);p.classList.toggle('full',!one&&!!L&&L.ids.every(i=>F[i]))}
   score();panel();
