@@ -66,11 +66,22 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 .lines summary::-webkit-details-marker{display:none}
 .lines .n{font-weight:600}
 .lines .c{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
-.lines .full .c{color:var(--stamp);font-weight:700}
+.lines .c b{display:inline-block;min-width:44px;font-size:15px;font-weight:700;color:var(--ink)}.lines .c small{display:inline-block;min-width:48px;font-size:12px}
+.lines .full .c b,.lines .full .c small{color:var(--stamp);font-weight:700}
 .left{display:flex;flex-wrap:wrap;gap:4px;padding:2px 0 14px}
 .left button{min-height:34px;padding:0 10px;font-size:13px}
-.left p{margin:0;font-size:13.5px;color:var(--mute)}
+.left p{flex:1 0 100%;margin:0 0 4px;font-size:13.5px;color:var(--mute)}
 .more{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+#link summary{font-size:15px;font-weight:700;min-height:44px;margin:-14px;padding:11px 14px;cursor:pointer}#link details[open] summary{margin-bottom:-6px}
+#link{margin-top:16px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#link h3{margin:0 0 2px;font-size:15px;font-weight:700}
+#link p{margin:0;font-size:13.5px;color:var(--mute)}
+#link .er{color:#b3261e;margin-top:8px}
+#link label{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+#link input{display:block;width:100%;height:42px;margin-top:3px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px}
+#link .more{margin-top:10px;align-items:center}
+#link a{color:var(--ink);font-size:13.5px;padding:8px 4px}
+#link .go{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 #move{margin-top:12px}
 #move p,.fine{font-size:13px;color:var(--mute);margin:12px 0 0}
 #move textarea{width:100%;height:88px;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;resize:vertical;word-break:break-all}
@@ -126,7 +137,7 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 
 <script>
 {
-// 노선도와 역 자료는 전철 노선도(/subway/)의 것을 그대로 쓴다. 기록은 이 브라우저에만 남는다.
+// 노선도와 역 자료는 전철 노선도(/subway/)의 것을 그대로 쓴다. 기록은 이 브라우저에 남고, 로그인하면 계정에도 저장해 기기끼리 맞춘다.
 // 기록 모양: {권역: {s:{역:1 지나감|2 가봄}, e:{'노선|역|역':1 탄 구간}}}
 const KEY='meiro-stations',REGS={'':'수도권',bs:'부산',dg:'대구',dj:'대전',gj:'광주'};
 const SAME=[['양평',['5호선','경의·중앙선']]]; // 이름만 같은 다른 역은 따로 센다
@@ -135,7 +146,7 @@ const $=i=>document.getElementById(i),stage=$('stage'),card=$('card'),NS='http:/
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=(u,t)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r[t]()});
 const today=()=>new Date(Date.now()+324e5).toISOString().slice(0,10),opened=d=>!!d&&d<=today();
-let REG='',DB=read(),D=null,svg,vb,full,tool='2',pick=null,routes=[],ri=0,undo=[],cur=null;const cache={};
+let REG='',T={},DB=read(),D=null,svg,vb,full,tool='2',pick=null,routes=[],ri=0,undo=[],cur=null;const cache={};
 try{const r=localStorage.getItem(KEY+'-reg');if(r in REGS)REG=r}catch(e){}
 
 // ---------- 기록 ----------
@@ -144,10 +155,16 @@ function clean(o){const out={};if(!o||typeof o!=='object')return out;
     for(const [k,v] of Object.entries(a.s||{}))if(v===1||v===2)s[k]=v;
     for(const k of Object.keys(a.e||{}))if(k.split('|').length===3)e[k]=1;out[r]={s,e}}
   return out}
-function read(){try{return clean(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {}}}
+// 펼친 모양: {'권역|s|역':1|2, '권역|e|노선|역|역':1}. T는 같은 열쇠에 고친 때(ms)를 적고, 지운 것도 남겨 다른 기기에서 되살아나지 않게 한다
+const flat=db=>{const f={};for(const r in db){for(const k in db[r].s)f[r+'|s|'+k]=db[r].s[k];for(const k in db[r].e)f[r+'|e|'+k]=1}return f};
+const unflat=f=>{const o={};for(const k in f){const [r,w,...x]=k.split('|');if((w==='s'||w==='e')&&f[k])((o[r]||={s:{},e:{}})[w])[x.join('|')]=f[k]}return clean(o)};
+function cleanT(t){const o={};if(t&&typeof t==='object')for(const k in t)if(Number.isFinite(t[k])&&t[k]>0)o[k]=t[k];return o}
+function read(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');T=cleanT(o.T);return clean(o)}catch(e){T={};return {}}}
 const my=()=>DB[REG]||(DB[REG]={s:{},e:{}});
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){$('sr').textContent='이 브라우저에 기록을 저장하지 못했습니다.';return false}}
-function change(f){undo.push(JSON.stringify(DB));if(undo.length>40)undo.shift();f();save();paint()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({...DB,T}));return true}catch(e){$('sr').textContent='이 브라우저에 기록을 저장하지 못했습니다.';return false}}
+// 바뀐 열쇠에만 때를 찍고, 바뀌기 전 값을 돌려준다
+function stamp(a){const b=flat(DB),was={},now=Date.now();for(const k of new Set([...Object.keys(a),...Object.keys(b)]))if((a[k]||0)!==(b[k]||0)){was[k]=a[k]||0;T[k]=Math.max(now,(T[k]||0)+1)}return was}
+function change(f){const a=flat(DB);f();const was=stamp(a);if(Object.keys(was).length){undo.push(was);if(undo.length>40)undo.shift()}save();paint();later()}
 const setSt=(id,v)=>{const m=my();if(v)m.s[id]=v;else{delete m.s[id];for(const k in m.e)if(k.split('|').slice(1).includes(id))delete m.e[k]}};
 addEventListener('storage',e=>{if(e.key===KEY){DB=read();undo=[];if(D)paint()}});
 
@@ -228,7 +245,7 @@ function paint(){
   if(cur&&!card.hidden)stCard(cur);
 }
 const count=ids=>{const s=my().s;let v=0,p=0;for(const i of ids)s[i]===2?v++:s[i]===1&&p++;return{v,p,n:ids.length}};
-const pct=c=>c.n?((c.v+c.p)/c.n*100):0,pctT=c=>{const x=pct(c);return x>0&&x<10?x.toFixed(1):x<100&&x>99?'99':String(Math.round(x))};
+const pct=c=>c.n?((c.v+c.p)/c.n*100):0,pctT=c=>{const x=pct(c);return x>0&&x<10?String(+x.toFixed(1)):x<100&&x>99?'99':String(Math.round(x))};
 function look(id){const c=D.cir[id],x=+c.getAttribute('cx'),y=+c.getAttribute('cy');const w=Math.min(vb.w,420);fit(x,y,w);hit(id)}
 function hit(id){const c=D.cir[id];svg.querySelectorAll('.hit').forEach(e=>e.remove());const h=document.createElementNS(NS,'circle');h.setAttribute('class','hit');h.setAttribute('cx',c.getAttribute('cx'));h.setAttribute('cy',c.getAttribute('cy'));h.setAttribute('r',6);h.style.pointerEvents='none';svg.appendChild(h);h.onanimationend=()=>h.remove()}
 
@@ -295,17 +312,65 @@ function drawRec(){
   const meter=(c,col)=>`<span class="meter"${col?` style="--c:${col}"`:''}><i style="width:${c.v/c.n*100}%"></i><i style="width:${c.p/c.n*100}%"></i></span>`;
   $('recT').textContent=REGS[REG]+' 기록';
   $('recB').innerHTML=`<div class="sum"><b>${pctT(c)}%</b><span>${c.n}개 역 가운데 가봄 ${c.v} · 지나감 ${c.p}</span></div>${meter(c)}
+  <div id="link"></div>
   <ul class="lines">${D.lines.map(L=>{const k=count(L.ids),f=k.v+k.p===k.n,left=L.ids.filter(i=>!my().s[i]);
-    return `<li><details data-l="${esc(L.n)}"${openL.has(L.n)?' open':''}${f?' class="full"':''}><summary><span class="n">${esc(L.n)}</span>${meter(k,L.c)}<span class="c">${f?'완주':`${k.v+k.p}/${k.n}`}</span></summary><div class="left">${f?'<p>모든 역을 가보거나 지나갔습니다.</p>':`<p style="flex:1 0 100%">남은 역 ${left.length}곳</p>`+left.map(i=>`<button data-go="${esc(i)}">${esc(i)}</button>`).join('')}</div></details></li>`}).join('')}</ul>
-  <div class="more"><button data-a="img">그림으로 저장</button><button data-a="move" aria-expanded="${!!mv}">다른 기기로 옮기기</button><button data-a="wipe">${REGS[REG]} 기록 지우기</button></div>
+    return `<li><details data-l="${esc(L.n)}"${openL.has(L.n)?' open':''}${f?' class="full"':''}><summary><span class="n">${esc(L.n)}</span>${meter(k,L.c)}<span class="c"><b>${pctT(k)}%</b><small>${f?'완주':`${k.v+k.p}/${k.n}`}</small></span></summary><div class="left"><p>가봄 ${k.v}곳 (${pctT({v:k.v,p:0,n:k.n})}%) · 지나감 ${k.p}곳 (${pctT({v:0,p:k.p,n:k.n})}%)${f?'':` · 남은 역 ${left.length}곳`}</p>${f?'':''+left.map(i=>`<button data-go="${esc(i)}">${esc(i)}</button>`).join('')}</div></details></li>`}).join('')}</ul>
+  <div class="more"><button data-a="img">그림으로 저장</button><button data-a="move" aria-expanded="${!!mv}">글로 옮기기</button><button data-a="wipe">${REGS[REG]} 기록 지우기</button></div>
   <div id="move"${mv?'':' hidden'}><p>아래 글을 복사해 다른 기기의 이 칸에 붙여 넣고 ‘합치기’를 누르십시오. 모든 권역의 기록이 들어 있습니다.</p><textarea id="mvT" aria-label="기록 글" spellcheck="false"></textarea><div class="more" style="margin:0"><button data-a="copy">복사</button><button data-a="merge">합치기</button></div><p id="mvM" role="status"></p></div>
-  <p class="fine">기록은 이 브라우저에만 저장됩니다. 방문 기록과 사이트 자료를 지우면 함께 사라집니다.</p>`;
+`;drawLink();
   if(mv)$('mvT').value=JSON.stringify(DB);$('recB').scrollTop=top}
 function rec(on){$('rec').hidden=!on;document.body.classList.toggle('rec',on);$('recBtn').setAttribute('aria-expanded',on);if(on&&D)drawRec()}
 $('recBtn').onclick=()=>rec($('rec').hidden);$('recX').onclick=()=>{rec(false);$('recBtn').focus()};
+
+// ---------- 기기 연동 (meiro 계정) ----------
+// 상태: out 로그인 안 함 · on 저장됨 · busy 맞추는 중 · off 연결 안 됨 · wait 승인 대기
+const OWN=KEY+'-own';let ST='out',sb=null,uid=null,rev=null,running=false,again=false,tm=0,okAt=0,linkKey='';
+const lib=()=>import('/meiro.js?v=1');
+function setST(v){ST=v;drawLink()}
+function drawLink(){const el=$('link');if(!el)return;
+  const key=ST==='out'?'out':'in';if(key==='out'&&linkKey==='out'&&el.firstChild)return;linkKey=key; // 로그인 칸에 적던 글이 지워지지 않게
+  if(ST==='out'){el.innerHTML=`<details><summary>기기 연동 켜기</summary><p>MEIRO 계정으로 로그인하면 휴대폰과 PC의 기록이 저절로 맞춰집니다. 지금 이 기기의 기록도 합쳐집니다.</p>
+    <form id="lf"><label>이메일<input id="le" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false"></label><label>비밀번호<input id="lp" type="password" minlength="6" required autocomplete="current-password"></label><p class="er" id="lx" role="alert" hidden></p><div class="more"><button class="go" id="lb">로그인</button><a href="/saytqtul/#/auth">가입하기</a></div></form></details>`;return}
+  const w=okAt?new Date(okAt).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'}):'';
+  el.innerHTML=`<h3>기기 연동</h3><p role="status">${{on:`켜져 있습니다. ${w}에 맞췄습니다.`,busy:'기록을 맞추는 중입니다.',off:'지금은 계정에 닿지 못했습니다. 기록은 이 기기에 있고, 연결되면 다시 맞춥니다.',wait:'가입 승인을 기다리고 있습니다. 그동안 기록은 이 기기에만 저장됩니다.'}[ST]}</p><div class="more">${ST==='wait'?'':`<button data-a="sync"${ST==='busy'?' disabled':''}>지금 맞추기</button>`}<button data-a="out">로그아웃</button></div>`}
+function later(){if(!uid)return;clearTimeout(tm);tm=setTimeout(sync,1200)}
+// 계정이 바뀌면 앞 사람 기록은 따로 치워 두고 섞지 않는다. 로그인 전에 적은 기록(주인 없음)은 로그인한 계정에 합친다
+function own(id){let o=null;try{o=localStorage.getItem(OWN);if(o&&o!==id){localStorage.setItem(KEY+'@'+o,localStorage.getItem(KEY)||'{}');localStorage.setItem(KEY,localStorage.getItem(KEY+'@'+id)||'{}');DB=read();undo=[]}localStorage.setItem(OWN,id)}catch(e){}}
+// 열쇠마다 나중에 고친 쪽을 따른다. 때가 같으면 큰 값
+function mix(R){const rf=R&&typeof R.f==='object'&&R.f?flat(unflat(R.f)):{},rt=cleanT(R&&R.t),f=flat(DB);let mine=false,theirs=false;
+  for(const k of new Set([...Object.keys(f),...Object.keys(rf),...Object.keys(T),...Object.keys(rt)])){const a=T[k]||0,b=rt[k]||0,x=f[k]||0,y=rf[k]||0;if(a===b&&x===y)continue;
+    if(a>b||a===b&&x>y)mine=true;else{theirs=true;if(y)f[k]=y;else delete f[k];if(b)T[k]=b}}
+  if(theirs){DB=unflat(f);save();if(D)paint()}return mine}
+async function sync(){
+  if(!uid)return;if(running){again=true;return}running=true;clearTimeout(tm);tm=0;const me=uid;if(ST!=='wait')setST('busy');
+  try{for(let n=0;n<5;n++){again=false;
+      const g=await sb.from('station_visits').select('data,rev').eq('user_id',me).maybeSingle();if(g.error)throw g.error;if(uid!==me)return;
+      if(!g.data){const p=await sb.from('profiles').select('approved').eq('id',me).maybeSingle();if(uid!==me)return;if(p.data&&!p.data.approved){setST('wait');return}}
+      const mine=mix(g.data&&g.data.data);rev=g.data?g.data.rev:0;
+      if(mine){const row={data:{f:flat(DB),t:{...T}},rev:rev+1,updated_at:new Date().toISOString()};
+        const w=await(g.data?sb.from('station_visits').update(row).eq('user_id',me).eq('rev',rev).select('rev'):sb.from('station_visits').insert({...row,user_id:me}).select('rev'));
+        if(w.error){if(w.error.code==='23505')continue;throw w.error}
+        if(!w.data.length)continue; // 그 사이 다른 기기가 저장했다: 다시 받아 합친다
+        rev=row.rev}
+      if(uid!==me)return;if(!again){okAt=Date.now();setST('on');return}}
+    later();setST('off')
+  }catch(e){if(uid!==me)return;let w=false;try{const p=await sb.from('profiles').select('approved').eq('id',me).maybeSingle();w=!!p.data&&!p.data.approved}catch(x){}if(uid===me)setST(w?'wait':'off')}
+  finally{running=false;if(uid&&(again||uid!==me)){again=false;setTimeout(sync)}}}
+async function peek(){if(!uid||running||document.hidden||ST==='wait')return;const me=uid;try{const g=await sb.from('station_visits').select('rev').eq('user_id',me).maybeSingle();if(uid!==me)return;if(g.error)setST('off');else if(ST==='off'||(g.data?g.data.rev:0)!==rev)sync()}catch(e){if(uid===me)setST('off')}}
+async function enter(user){uid=user.id;rev=null;own(uid);if(D)paint();await sync()}
+function leave(){uid=null;rev=null;clearTimeout(tm);linkKey='';setST('out')}
+async function connect(){if(sb)return sb;sb=await(await lib()).client();sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')setTimeout(()=>uid&&leave());else if(s&&s.user&&s.user.id!==uid)setTimeout(()=>s.user.id!==uid&&enter(s.user))});return sb}
+async function boot(){try{if(!(await lib()).signedIn())return;await connect();const {data}=await sb.auth.getSession();if(data.session&&data.session.user.id!==uid)await enter(data.session.user)}catch(e){console.error(e)}}
+$('recB').addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();const b=$('lb'),x=$('lx');x.hidden=true;b.disabled=true;b.textContent='들어가는 중…';
+  try{await connect();const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error)throw error;if(data.user.id!==uid)await enter(data.user)}
+  catch(z){const y=$('lx');if(y){y.textContent=z&&z.status===400?'이메일이나 비밀번호가 맞지 않습니다.':'로그인하지 못했습니다. 잠시 뒤 다시 해 주십시오.';y.hidden=false;$('lb').disabled=false;$('lb').textContent='로그인'}}});
+document.addEventListener('visibilitychange',()=>{if(!uid){if(!document.hidden)boot()}else if(document.hidden){if(tm&&!running)sync()}else if(ST==='wait')sync();else peek()});
+addEventListener('online',()=>uid&&sync());setInterval(peek,20000);
 let wipeT=0;
 $('recB').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!D)return;const a=b.dataset.a;
   if(b.dataset.go){if(innerWidth<=900)rec(false);const id=b.dataset.go;look(id);if(tool!=='r'){reset();stCard(id)}}
+  else if(a==='sync')sync();
+  else if(a==='out'){b.disabled=true;await sync();try{await sb.auth.signOut({scope:'local'})}catch(x){}if(uid)leave()}
   else if(a==='move'){const m=$('move');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){$('mvT').value=JSON.stringify(DB);m.scrollIntoView({block:'nearest'})}}
   else if(a==='copy'){$('mvT').value=JSON.stringify(DB);try{await navigator.clipboard.writeText($('mvT').value);$('mvM').textContent='복사했습니다.'}catch(x){$('mvT').select();$('mvM').textContent='글을 골라 두었습니다. 직접 복사해 주십시오.'}}
   else if(a==='merge'){let o;try{o=JSON.parse($('mvT').value)}catch(x){}const n=clean(o);if(!Object.keys(n).length){$('mvM').textContent='기록 글이 아닙니다. 처음부터 끝까지 복사했는지 확인해 주십시오.';return}
@@ -332,7 +397,7 @@ async function image(){
 // ---------- 조작 ----------
 $('regs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.r!==REG)region(b.dataset.r)};
 $('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;tool=b.dataset.t;document.querySelectorAll('#tools button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(D){reset();hint()}};
-$('undo').onclick=()=>{if(!undo.length||!D)return;DB=clean(JSON.parse(undo.pop()));save();reset();paint();if(!cur)hint();$('sr').textContent='되돌렸습니다'};
+$('undo').onclick=()=>{if(!undo.length||!D)return;const a=flat(DB),f={...a,...undo.pop()};DB=unflat(f);stamp(a);save();later();reset();paint();if(!cur)hint();$('sr').textContent='되돌렸습니다'};
 const q=$('q'),seek=strict=>{if(!D)return;const v=q.value.trim(),id=[v,v.replace(/역$/,'')].find(n=>D.st[n])||(strict?null:Object.keys(D.st).find(n=>v&&n.startsWith(v)));if(!id)return;q.value='';q.blur();if(innerWidth<=900)rec(false);look(id);if(tool==='r')tap(id);else{reset();stCard(id)}};
 q.addEventListener('input',e=>{if(!e.inputType||e.inputType==='insertReplacementText')seek(true)});q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)seek(false)});
 const ptr=new Map();let last=null,pinch=null,moved=0;
@@ -352,7 +417,7 @@ stage.addEventListener('pointercancel',up);
 stage.addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
 addEventListener('resize',()=>{if(svg&&vb)fit(vb.x+vb.w/2,vb.y+vb.h/2,vb.w)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rec').hidden)rec(false);else if(D){reset();hideCard()}}});
-region(REG);
+region(REG);boot();
 }
 </script>
 </body>
