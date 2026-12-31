@@ -93,6 +93,7 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 .mp .rv{fill:none;stroke:#dfeaf0;stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
 .mp .ln path,.mp .pl path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.42;transition:opacity .4s}
 .mp .ln path.full,.mp .pl path.full{opacity:1;stroke-width:7.5}
+.mp .ln path.lit,.mp .pl path.lit{opacity:1;pointer-events:none;transition:none}
 .mp .tl line{stroke:#1d1d1b;stroke-width:10;stroke-linecap:round;opacity:.1}
 /* 역 동그라미는 노선도와 같은 모양. 아직 못 맞힌 역만 흐리게 둔다 */
 .mp circle{fill:#fff;stroke-width:2.4;stroke-opacity:.42;cursor:pointer;transition:stroke-opacity .3s}
@@ -202,7 +203,20 @@ function draw(t){
     const x=+t.getAttribute('x'),y=+t.getAttribute('y'),d=i=>Math.hypot(P(i)[0]-x,P(i)[1]-y),id=L.sort((a,b)=>d(a)-d(b))[0];(D.lab[id]||=[]).push(t)});
   const by=c=>D.lines.find(l=>l.c.toUpperCase()===(c||'').toUpperCase())?.n;
   D.path=[...svg.querySelectorAll('.ln path'),...svg.querySelectorAll('.pl path')].map(p=>({p,l:p.dataset.l!==undefined?D.lines[+p.dataset.l]?.n:by(p.getAttribute('stroke'))}));
+  for(const o of D.path){o.at=along(o);o.lit=o.p.cloneNode();o.lit.setAttribute('class','lit');o.lit.style.display='none';o.p.after(o.lit)}
 }
+// 노선 선을 따라가며 그 노선 역이 놓인 자리를 찾아, 역마다 앞뒤 역과의 가운데까지를 제 몫으로 나눈다: [[역,시작,끝],…]
+function along({p,l}){const pt=[],t=p.getAttribute('d').match(/[MLQ]|-?[\d.]+/g)||[];let c='',i=0;
+  while(i<t.length){if(/[MLQ]/.test(t[i])){c=t[i++];continue}const n=()=>+t[i++];if(c!=='Q'){pt.push([n(),n()]);continue}
+    const [x0,y0]=pt.at(-1),a=n(),b=n(),x=n(),y=n();for(let k=1;k<=8;k++){const u=k/8,v=1-u;pt.push([v*v*x0+2*v*u*a+u*u*x,v*v*y0+2*v*u*b+u*u*y])}}
+  const at=[];let len=0;const sg=pt.slice(1).map((b,j)=>{const a=pt[j],w=Math.hypot(b[0]-a[0],b[1]-a[1]),s=[a,b,w,len];len+=w;return s});
+  for(const id of D.lines.find(x=>x.n===l)?.ids||[]){if(!D.cir[id])continue;const [x,y]=P(id);let m=null; // 고리 모양 노선은 한 역을 두 번 지난다
+    for(const [a,b,w,s] of sg){const u=w?Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(y-a[1])*(b[1]-a[1]))/w/w)):0,d=Math.hypot(a[0]+(b[0]-a[0])*u-x,a[1]+(b[1]-a[1])*u-y);
+      if(d<9){if(!m||d<m.d)m={d,s:s+w*u}}else if(m){at.push([id,m.s]);m=null}}
+    if(m)at.push([id,m.s])}
+  at.sort((a,b)=>a[1]-b[1]);return at.map(([id,s],j)=>[id,j?(at[j-1][1]+s)/2:0,j<at.length-1?(s+at[j+1][1])/2:len+9])}
+function light(o,on){const d=[];let e=0;for(const [id,a,b] of o.at)if(on(id)){if(d.length&&a-e<.01)d[d.length-1]+=b-a;else d.push(a-e,b-a);e=b}
+  o.lit.style.display=d.length?'':'none';if(d.length)o.lit.setAttribute('stroke-dasharray','0 '+[...d,99999].map(x=>+x.toFixed(2)).join(' '))}
 // 머리글과 화면 자판에 가리지 않는 가운데
 function free(){const t=document.querySelector('header').offsetHeight,v=window.visualViewport,b=(v?v.height+v.offsetTop:innerHeight)-(v&&v.height<innerHeight*.8?0:62);return [t,Math.max(t+90,b)]}
 const width=()=>stage.clientWidth-($('pan').hidden||innerWidth<=900?0:360);
@@ -219,7 +233,7 @@ function paint(){
   for(const id in D.cir){const c=D.cir[id],on=one?id!==O?.id:!!F[id],miss=!one&&G.over&&In.has(id)&&!F[id];
     c.classList.toggle('ok',on&&In.has(id));c.classList.toggle('miss',miss);c.classList.toggle('off',!In.has(id));
     (D.lab[id]||[]).forEach(t=>{t.classList.toggle('on',In.has(id)&&on);t.classList.toggle('miss',miss)})}
-  for(const {p,l} of D.path){const L=D.lines.find(x=>x.n===l);p.classList.toggle('off',!!SCOPE&&l!==SCOPE);p.classList.toggle('full',!one&&!!L&&L.ids.every(i=>F[i]))}
+  for(const o of D.path){const {p,l}=o,L=D.lines.find(x=>x.n===l),off=!!SCOPE&&l!==SCOPE,all=!one&&!!L&&L.ids.every(i=>F[i]);p.classList.toggle('off',off);p.classList.toggle('full',all);light(o,i=>!one&&!off&&!all&&F[i])}
   score();panel();
 }
 function score(){if(!G)return;const n=MODE==='one'?O.n:Object.keys(G.found).length,t=MODE==='one'?O.list.length:G.ids.length;
