@@ -89,30 +89,36 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 @media(max-width:350px){#regs button{padding:0 7px}h1{font-size:15px}#mode button{padding:0 8px}}
 @media(min-width:901px){.grid{gap:5px}.cell{padding:3px 7px 6px;line-height:1.2}.cell span{margin-bottom:3px}#pan{inset:0 0 0 auto;width:360px;max-height:none;border:0;border-inline-start:1px solid var(--line);border-radius:0}body.pan header,body.pan #dock{right:360px}#panX,#panBtn{display:none}#panB{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}#up{flex:0 1 auto;max-height:70%;overflow-y:auto}#low{flex:1 1 0;min-height:0;overflow-y:auto;padding-bottom:16px}#pan .top{padding-top:14px}}
 /* 지도 */
-.mp text{font-family:var(--ui);paint-order:stroke;stroke:#fbf8f1;stroke-linejoin:round;pointer-events:none}
-.mp .sb{fill:none;stroke:#8f8a80;stroke-width:2.2;stroke-dasharray:10 6 2 6;opacity:.4}
+/* 실제 지형 노선도. 글자·선·동그라미는 --k(화면 한 점에 드는 지도 길이)로 키워 확대해도 크기가 비슷하다 */
+.mp{--k:1}
+.mp text{font-family:var(--ui);paint-order:stroke;stroke:#fbf8f1;stroke-linejoin:round;pointer-events:none;display:none;font-size:calc(11px*var(--k));font-weight:600;fill:#1d1d1b;stroke-width:calc(3px*var(--k));transform:translate(calc(var(--dx,0px)*(var(--k) - 1)),calc(var(--dy,0px)*(var(--k) - 1)))}
+.mp .i{font-size:calc(12.5px*var(--k));font-weight:700}
+.mp .sb{fill:none;stroke:#8f8a80;stroke-width:calc(1.8px*var(--k));opacity:.5}
 .mp .rv{fill:none;stroke:#dfeaf0;stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
-.mp .ln path,.mp .pl path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.42;transition:opacity .4s}
-.mp .ln path.full,.mp .pl path.full{opacity:1;stroke-width:7.5}
+.mp .ln path,.mp .pl path{fill:none;stroke-width:calc(5px*var(--k));stroke-linecap:round;stroke-linejoin:round;opacity:.42;transition:opacity .4s}
+.mp .ln path.full,.mp .pl path.full{opacity:1;stroke-width:calc(6.2px*var(--k))}
 .mp .ln path.lit,.mp .pl path.lit{opacity:1;pointer-events:none;transition:none}
-.mp .tl line{stroke:#1d1d1b;stroke-width:10;stroke-linecap:round;opacity:.1}
-/* 역 동그라미는 노선도와 같은 모양. 아직 못 맞힌 역만 흐리게 둔다 */
-.mp circle{fill:#fff;stroke-width:2.4;stroke-opacity:.42;cursor:pointer;transition:stroke-opacity .3s}
-.mp circle.x{stroke:#1d1d1b}
+.mp .tl{display:none}
+/* 아직 못 맞힌 역만 흐리게 둔다 */
+.mp circle{fill:#fff;r:calc(4.2px*var(--k));stroke-width:calc(2.2px*var(--k));stroke-opacity:.42;cursor:pointer;transition:stroke-opacity .3s}
+.mp circle.x{stroke:#1d1d1b;r:calc(5.2px*var(--k))}
 .mp circle.ok{stroke-opacity:1}
 .mp circle.miss{stroke:#b3261e;stroke-opacity:1}
-.mp .r{font-size:10.5px;font-weight:600;fill:#1d1d1b;stroke-width:3px}
-.mp .i{font-size:12.5px;font-weight:700;fill:#1d1d1b;stroke-width:3.5px}
-.mp text{display:none}
 .mp text.on{display:inline}
 .mp text.miss{display:inline;fill:#b3261e}
 .mp .off{opacity:.1!important}
 .mp circle.off{opacity:.28!important}
-.mp .ring{stroke-opacity:1;fill:none;stroke:#d4003b;stroke-width:3.5;pointer-events:none;animation:ring 1.3s ease-in-out infinite}
-@keyframes ring{0%,100%{r:9px}50%{r:15px}}
-.mp .hit{stroke-opacity:1;fill:none;stroke:#00713a;stroke-width:3;pointer-events:none;animation:hit .8s ease-out both}
-@keyframes hit{from{r:6px;opacity:1}to{r:30px;opacity:0}}
-@media(prefers-reduced-motion:reduce){.mp .hit,#play input.no{animation:none}.mp .hit{opacity:0}.mp .ring{animation:none;r:12px}}
+.mp .ring{stroke-opacity:1;fill:none;stroke:#d4003b;stroke-width:calc(3.5px*var(--k));pointer-events:none;animation:ring 1.3s ease-in-out infinite}
+@keyframes ring{0%,100%{r:calc(9px*var(--k))}50%{r:calc(15px*var(--k))}}
+.mp .hit{stroke-opacity:1;fill:none;stroke:#00713a;stroke-width:calc(3px*var(--k));pointer-events:none;animation:hit .8s ease-out both}
+@keyframes hit{from{r:calc(6px*var(--k));opacity:1}to{r:calc(30px*var(--k));opacity:0}}
+/* 노선이나 계통을 다 채웠을 때 */
+#done{position:fixed;z-index:5;left:0;right:0;top:44%;display:grid;justify-items:center;gap:8px;padding:0 16px;pointer-events:none}
+body.pan #done{right:360px}
+#done p{margin:0;padding:12px 24px;border-radius:32px;background:var(--c);color:var(--t);font-size:clamp(20px,5.6vw,30px);font-weight:700;letter-spacing:-.02em;text-align:center;box-shadow:0 0 0 5px var(--paper),0 10px 30px rgba(40,30,10,.25);animation:done 3.2s both}
+@keyframes done{0%{opacity:0;transform:scale(.8)}8%{opacity:1;transform:scale(1.04)}13%,86%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.mp .hit,#play input.no{animation:none}.mp .hit{opacity:0}.mp .ring{animation:none;r:calc(12px*var(--k))}#done p{animation-name:done0}}
+@keyframes done0{0%,90%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -123,6 +129,7 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
   <select id="scope" aria-label="노선 고르기"></select>
   <form id="play"><input id="q" aria-label="역 이름" aria-describedby="say" placeholder="역 이름을 치고 엔터" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div id="score"></div><div id="say" role="status"></div></form>
 </header>
+<div id="done" role="status"></div>
 <div id="stage" aria-label="이름을 가린 노선도. 끌어서 움직이고 두 손가락이나 휠로 확대합니다."></div>
 <div id="msg" role="status">노선도를 펼치는 중…</div>
 <div id="dock"><button id="hint">초성 힌트</button><button id="skip">넘기기</button><button id="give">정답 보기</button><button id="again">처음부터</button><button id="panBtn" aria-expanded="false">노선별</button></div>
@@ -134,6 +141,13 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 const KEY='meiro-stquiz',REGS={'':'수도권',bs:'부산',dg:'대구',dj:'대전',gj:'광주'},ROUND=20;
 // 서울특별시 안에 있는 역. 지형도의 시 경계로 가리고, 경계에 걸친 석수(안양시)는 뺐다. 끝의 공사 중인 역은 개통하면 저절로 들어간다
 const SEOUL=new Set('서울,시청,종각,종로3가,종로5가,동대문,신설동,제기동,청량리,동묘앞,까치산,을지로입구,을지로3가,을지로4가,동대문역사문화공원,신당,상왕십리,왕십리,한양대,뚝섬,성수,건대입구,구의,강변,잠실나루,잠실,잠실새내,종합운동장,삼성,선릉,역삼,강남,교대,서초,방배,사당,낙성대,서울대입구,봉천,신림,신대방,구로디지털단지,대림,신도림,문래,영등포구청,당산,합정,홍대입구,신촌,이대,아현,충정로,용답,신답,도림천,양천구청,신정네거리,용두,구파발,연신내,불광,녹번,홍제,무악재,독립문,경복궁,안국,충무로,동대입구,약수,금호,옥수,압구정,신사,잠원,고속터미널,남부터미널,양재,매봉,도곡,대치,학여울,대청,일원,수서,가락시장,경찰병원,오금,불암산,상계,노원,창동,쌍문,수유,미아,미아사거리,길음,성신여대입구,한성대입구,혜화,명동,회현,숙대입구,삼각지,신용산,이촌,동작,이수,남태령,남영,용산,노량진,대방,영등포,회기,외대앞,신이문,석계,광운대,월계,녹천,신길,구로,가산디지털단지,금천구청,독산,개봉,오류동,구일,온수,방학,도봉,도봉산,방화,개화산,김포공항,송정,마곡,발산,우장산,화곡,신정,목동,오목교,양평(5호선),영등포시장,여의도,여의나루,마포,공덕,애오개,서대문,광화문,청구,신금호,행당,마장,답십리,장한평,군자,아차산,광나루,천호,강동,길동,굽은다리,명일,고덕,상일동,둔촌동,올림픽공원,방이,개롱,거여,마천,강일,응암,역촌,독바위,구산,새절,증산,디지털미디어시티,월드컵경기장,마포구청,망원,상수,광흥창,대흥,효창공원앞,녹사평,이태원,한강진,버티고개,창신,보문,안암,고려대,월곡,상월곡,돌곶이,태릉입구,화랑대,봉화산,신내,수락산,마들,중계,하계,공릉,먹골,중화,상봉,면목,사가정,용마산,중곡,어린이대공원,자양,청담,강남구청,학동,논현,반포,내방,남성,숭실대입구,상도,장승배기,신대방삼거리,보라매,신풍,남구로,천왕,암사역사공원,암사,강동구청,몽촌토성,석촌,송파,문정,장지,복정,개화,공항시장,신방화,마곡나루,양천향교,가양,증미,등촌,염창,신목동,선유도,국회의사당,샛강,노들,흑석,구반포,신반포,사평,신논현,언주,선정릉,삼성중앙,봉은사,삼전,석촌고분,송파나루,한성백제,둔촌오륜,중앙보훈병원,가좌,망우,서강대,수색,양원,중랑,관악산,당곡,보라매공원,보라매병원,서울대벤처타운,서울지방병무청,서원,4.19민주묘지,가오리,북한산보국문,북한산우이,삼양,삼양사거리,솔밭공원,솔샘,정릉,화계,개포동,구룡,대모산입구,서울숲,압구정로데오,한티,양재시민의숲,청계산입구,서빙고,한남,응봉,도림사거리,대림삼거리,신독산,시흥사거리,덕수고등학교,동빙고,국립중앙박물관,동명초교,종암우체국,종암경찰서,장위,북서울꿈의숲,우이천,서울시립과학관,은행사거리,길동생태공원,한영외고,샘터공원,신강일'.split(','));
+// 서울 안에서 도는 노선은 ‘서울 지하철’, 나머지는 ‘수도권 전철’로 적는다
+const METRO=['2호선','6호선','7호선'],label=l=>REG?`${REGS[REG]} ${l}`:METRO.includes(l)?`서울 지하철 ${l}`:/^\d호선/.test(l)?`수도권 전철 ${l}`:l;
+// 한 노선 안의 계통. 다 채웠을 때 화면에만 알리고 오른쪽 완성도에는 넣지 않는다. [노선, 이름, 끝 역, 끝 역], 끝 역이 없으면 그 노선의 지선을 뺀 고리
+const SECT=[['1호선','종로선','서울','청량리'],['1호선','경원선','청량리','연천'],['1호선','경인선','구로','인천'],['1호선','경부-장항선','서울','신창'],
+  ['2호선','성수지선','성수','신설동'],['2호선','신정지선','신도림','까치산'],['2호선','을지로순환선'],['3호선','일산선','지축','대화'],
+  ['4호선','진접선','불암산','진접'],['4호선','과천선','남태령','금정'],['4호선','안산선','금정','오이도'],['5호선','마천지선','강동','마천'],['5호선','하남선','상일동','하남검단산'],['8호선','별내선','암사','별내'],
+  ['수인분당선','분당선','왕십리','수원'],['수인분당선','수인선','수원','인천'],['경의·중앙선','경의선','서울','임진강'],['경의·중앙선','용산선','용산','가좌'],['경의·중앙선','중앙선','청량리','지평']];
 const SAME=[['양평',['5호선','경의·중앙선']]]; // 이름만 같은 다른 역. 이름을 치면 둘 다 맞힌 것으로 본다
 const ALIAS={이수:['총신대입구'],자양:['뚝섬유원지'],디지털미디어시티:['DMC']}; // 다른 이름으로 쳐도 받는다
 const $=i=>document.getElementById(i),stage=$('stage'),q=$('q'),NS='http://www.w3.org/2000/svg';
@@ -174,26 +188,34 @@ function build(S,M,SUB){
   const alt=new Map();for(const id in st){const n=nameOf(id),subs=st[id].map(l=>SUB[n]?.[l]).filter(Boolean);
     for(const a of [...(ALIAS[n]||[]),n,...subs].flatMap(x=>[x,...x.split('·')])){const k=norm(a);if(k&&!by.has(k)){alt.has(k)||alt.set(k,new Set());alt.get(k).add(id)}}}
   alt.forEach((v,k)=>by.set(k,[...v]));
-  return {st,by,soon,lines:[...lines.values()].filter(l=>l.ids.length)};
+  const sect=REG?[]:SECT.map(([l,n,a,b])=>({l,n,ids:a&&route(S,l,a,b)})).filter(x=>!x.ids||x.ids.length);
+  for(const x of sect)if(!x.ids){const out=new Set(sect.filter(y=>y.l===x.l&&y.ids).flatMap(y=>y.ids.slice(1)));x.ids=lines.get(x.l).ids.filter(i=>!out.has(i))}
+  return {st,by,soon,sect,lines:[...lines.values()].filter(l=>l.ids.length)};
 }
+// 한 노선에서 두 역 사이의 역 (가장 짧은 길)
+function route(S,l,a,b){const E={},add=(x,y)=>{(E[x]||=new Set()).add(y);(E[y]||=new Set()).add(x)};for(const n in S)for(const e of S[n])if(e.l===l&&(!e.plan||opened(e.open)))[...e.prev,...e.next].forEach(m=>add(n,m));
+  const from={[a]:a},Q=[a];for(const n of Q)for(const m of E[n]||[])if(!from[m]){from[m]=n;Q.push(m)}
+  if(!from[b]){console.warn('계통을 잇지 못함',l,a,b);return[]}const out=[b];while(out[0]!==a)out.unshift(from[out[0]]);return out.map(n=>idOf(n,l))}
+const opt=L=>L.map(l=>`<option>${esc(l.n)}</option>`).join('');
 async function region(r){
   REG=r;stop();D=null;svg=null;stage.innerHTML='';$('msg').hidden=false;$('msg').textContent='노선도를 펼치는 중…';q.disabled=true;say('');
   document.querySelectorAll('#regs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
-  try{const dir='/subway/'+(r?r+'/':''),c=cache[r]||(cache[r]=await Promise.all([get(dir+'schem.svg','text'),get(dir+'signs.json','json'),get(dir+'meta.json','json'),get(dir+'subname.json','json').catch(()=>({}))]));
+  try{const dir='/subway/'+(r?r+'/':''),c=cache[r]||(cache[r]=await Promise.all([get(dir+'geo.svg','text'),get(dir+'signs.json','json'),get(dir+'meta.json','json'),get(dir+'subname.json','json').catch(()=>({}))]));
     if(REG!==r)return;D=build(c[1],c[2],c[3]);draw(c[0]);$('msg').hidden=true;
     if(!D.lines.some(l=>l.n===SCOPE))SCOPE='';
-    $('scope').innerHTML=`<option value="">모든 노선</option>`+D.lines.map(l=>`<option>${esc(l.n)}</option>`).join('');$('scope').value=SCOPE;q.disabled=false;start();if(matchMedia('(any-pointer:fine)').matches)q.focus({preventScroll:true})
+    $('scope').innerHTML=`<option value="">모든 노선</option>`+(REG?opt(D.lines):`<optgroup label="수도권 전철">${opt(D.lines.filter(l=>!METRO.includes(l.n)))}</optgroup><optgroup label="서울 지하철">${opt(D.lines.filter(l=>METRO.includes(l.n)))}</optgroup>`);$('scope').value=SCOPE;q.disabled=false;start();if(matchMedia('(any-pointer:fine)').matches)q.focus({preventScroll:true})
   }catch(e){console.error(e);if(REG===r){delete cache[r];$('msg').hidden=false;$('msg').textContent='노선도를 불러오지 못했습니다. 새로 고쳐 주십시오.'}}
 }
 
 // ---------- 지도 ----------
-const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+// 멀리서 볼 때는 글자와 동그라미를 조금 줄이고, 당기면 조금 키운다
+const setVB=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const u=vb.w/stage.clientWidth,g=Math.min(1.35,Math.max(.42,u**-.5)),k=(1.12**Math.round(Math.log(u*g)/Math.log(1.12))).toFixed(3);if(svg.style.getPropertyValue('--k')!==k)svg.style.setProperty('--k',k)};
 const fit=(cx,cy,w)=>{const r=stage.clientHeight/stage.clientWidth;vb={x:cx-w/2,y:cy-w*r/2,w,h:w*r};setVB()};
 function zoom(f,px,py){const r=stage.getBoundingClientRect(),fx=(px-r.left)/r.width,fy=(py-r.top)/r.height,nw=Math.min(Math.max(vb.w*f,120),full.w*1.6),k=nw/vb.w;vb.x+=(vb.w-nw)*fx;vb.y+=(vb.h-vb.h*k)*fy;vb.w=nw;vb.h*=k;setVB()}
 const P=id=>[+D.cir[id].getAttribute('cx'),+D.cir[id].getAttribute('cy')];
 function draw(t){
   stage.innerHTML=t;svg=stage.querySelector('svg');svg.setAttribute('class','mp');const [x,y,w,h]=svg.getAttribute('viewBox').split(' ').map(Number);full={x,y,w,h};
-  svg.querySelectorAll('.ov,.xov').forEach(e=>e.remove());
+  svg.querySelectorAll('.ov,.xov,.oov,.xcap').forEach(e=>e.remove());
   svg.querySelectorAll('.pl>g').forEach(g=>{if(!opened(g.dataset.open))g.remove()});
   svg.querySelectorAll('.ln [data-open]').forEach(p=>{if(!opened(p.dataset.open))p.remove()});
   svg.querySelectorAll('title').forEach(e=>e.remove());
@@ -203,15 +225,15 @@ function draw(t){
   for(const id in D.st)if(!D.cir[id])console.warn('점 없는 역',id);
   svg.querySelectorAll('text').forEach(t=>{if(!T.includes(t))t.remove()});
   T.forEach(t=>{const n=t.dataset.n||t.textContent,L=Object.keys(D.cir).filter(i=>nameOf(i)===n);if(!L.length){t.remove();return}
-    const x=+t.getAttribute('x'),y=+t.getAttribute('y'),d=i=>Math.hypot(P(i)[0]-x,P(i)[1]-y),id=L.sort((a,b)=>d(a)-d(b))[0];(D.lab[id]||=[]).push(t)});
+    const x=+t.getAttribute('x'),y=+t.getAttribute('y'),d=i=>Math.hypot(P(i)[0]-x,P(i)[1]-y),id=L.sort((a,b)=>d(a)-d(b))[0];t.style.setProperty('--dx',x-P(id)[0]+'px');t.style.setProperty('--dy',y-P(id)[1]+'px');(D.lab[id]||=[]).push(t)});
   const by=c=>D.lines.find(l=>l.c.toUpperCase()===(c||'').toUpperCase())?.n;
   D.path=[...svg.querySelectorAll('.ln path'),...svg.querySelectorAll('.pl path')].map(p=>({p,l:p.dataset.l!==undefined?D.lines[+p.dataset.l]?.n:by(p.getAttribute('stroke'))}));
   for(const o of D.path){o.at=along(o);o.lit=o.p.cloneNode();o.lit.setAttribute('class','lit');o.lit.style.display='none';o.p.after(o.lit)}
 }
 // 노선 선을 따라가며 그 노선 역이 놓인 자리를 찾아, 역마다 앞뒤 역과의 가운데까지를 제 몫으로 나눈다: [[역,시작,끝],…]
-function along({p,l}){const pt=[],t=p.getAttribute('d').match(/[MLQ]|-?[\d.]+/g)||[];let c='',i=0;
-  while(i<t.length){if(/[MLQ]/.test(t[i])){c=t[i++];continue}const n=()=>+t[i++];if(c!=='Q'){pt.push([n(),n()]);continue}
-    const [x0,y0]=pt.at(-1),a=n(),b=n(),x=n(),y=n();for(let k=1;k<=8;k++){const u=k/8,v=1-u;pt.push([v*v*x0+2*v*u*a+u*u*x,v*v*y0+2*v*u*b+u*u*y])}}
+function along({p,l}){const pt=[],t=p.getAttribute('d').match(/[MLC]|-?[\d.]+/g)||[];let c='',i=0;
+  while(i<t.length){if(/[MLC]/.test(t[i])){c=t[i++];continue}const n=()=>+t[i++];if(c!=='C'){pt.push([n(),n()]);continue}
+    const [x0,y0]=pt.at(-1),a=n(),b=n(),d=n(),e=n(),x=n(),y=n();for(let k=1;k<=8;k++){const u=k/8,v=1-u,f=(p,q,r,s)=>v*v*v*p+3*v*v*u*q+3*v*u*u*r+u*u*u*s;pt.push([f(x0,a,d,x),f(y0,b,e,y)])}}
   const at=[];let len=0;const sg=pt.slice(1).map((b,j)=>{const a=pt[j],w=Math.hypot(b[0]-a[0],b[1]-a[1]),s=[a,b,w,len];len+=w;return s});
   for(const id of D.lines.find(x=>x.n===l)?.ids||[]){if(!D.cir[id])continue;const [x,y]=P(id);let m=null; // 고리 모양 노선은 한 역을 두 번 지난다
     for(const [a,b,w,s] of sg){const u=w?Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(y-a[1])*(b[1]-a[1]))/w/w)):0,d=Math.hypot(a[0]+(b[0]-a[0])*u-x,a[1]+(b[1]-a[1])*u-y);
@@ -224,12 +246,15 @@ function light(o,on){const d=[];let e=0;for(const [id,a,b] of o.at)if(on(id)){if
 function free(){const t=document.querySelector('header').offsetHeight,v=window.visualViewport,b=(v?v.height+v.offsetTop:innerHeight)-(v&&v.height<innerHeight*.8?0:62);return [t,Math.max(t+90,b)]}
 const width=()=>stage.clientWidth-($('pan').hidden||innerWidth<=900?0:360);
 function center(x,y,w){const [t,b]=free(),s=w/stage.clientWidth;fit(x+(stage.clientWidth-width())/2*s,y+(stage.clientHeight/2-(t+b)/2)*s,w)}
-function home(){const C=G.ids.map(P),X=C.map(c=>c[0]),Y=C.map(c=>c[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),[t,b]=free();
-  if(!REG&&!SCOPE&&innerWidth<=700)return center(-20,-40,900);
-  center((x0+x1)/2,(y0+y1)/2,Math.max((x1-x0+130)/width(),(y1-y0+70)/(b-t))*stage.clientWidth)}
+function home(all){const C=G.ids.map(P),X=C.map(c=>c[0]),Y=C.map(c=>c[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),[t,b]=free();
+  const u=Math.max((x1-x0)/(width()-70),(y1-y0)/(b-t-50),.4); // 화면 한 점에 드는 지도 길이
+  // 수도권은 연천에서 신창까지라 다 담으면 서울이 뭉친다. 처음에는 서울(긴 노선은 그 가운데 역) 언저리를 보인다
+  if(!all&&!REG&&!SCOPE)return center(-40,90,Math.max(3500/width(),2300/(b-t),2.2)*stage.clientWidth);
+  if(!all&&u>6){const m=a=>[...a].sort((p,q)=>p-q)[a.length>>1];return center(m(X),m(Y),6*stage.clientWidth)}
+  center((x0+x1)/2,(y0+y1)/2,u*stage.clientWidth)}
 // 맞힌 역이 화면 밖이거나 너무 작으면 그쪽으로 옮긴다
-function look(id){const [x,y]=P(id),r=D.cir[id].getBoundingClientRect(),[t,b]=free(),px=r.x+r.width/2,py=r.y+r.height/2;const small=stage.clientWidth/vb.w<.75;
-  if(small||px<30||px>width()-30||py<t+20||py>b-20)center(x,y,small?Math.min(vb.w,stage.clientWidth/1.15):vb.w);mark(id,'hit')}
+function look(id){const [x,y]=P(id),r=D.cir[id].getBoundingClientRect(),[t,b]=free(),px=r.x+r.width/2,py=r.y+r.height/2;const small=stage.clientWidth/vb.w<.45;
+  if(small||px<30||px>width()-30||py<t+20||py>b-20)center(x,y,small?Math.min(vb.w,stage.clientWidth/.9):vb.w);mark(id,'hit')}
 function mark(id,c){svg.querySelectorAll('.'+c).forEach(e=>e.remove());if(!id)return;const [x,y]=P(id),h=document.createElementNS(NS,'circle');h.setAttribute('class',c);h.setAttribute('cx',x);h.setAttribute('cy',y);h.setAttribute('r',9);svg.append(h);if(c==='hit')h.onanimationend=()=>h.remove()}
 function paint(){
   const F=G.found,one=MODE==='one',In=new Set(G.ids);
@@ -260,17 +285,20 @@ function start(fresh){
   if(fresh)wipe(ids);const s=SV.g[k]||{n:0,h:0,over:0};G.n=s.n;G.h=s.h;G.gave=!!s.over;got(REG).forEach(i=>{if(ids.includes(i))G.found[i]=1});G.over=G.gave||ids.every(i=>G.found[i]);
   home();paint();save();const n=Object.keys(G.found).length;say(G.over?'끝난 판입니다. ‘처음부터’를 누르면 새로 시작합니다.':n?`이어서 합니다. ${ids.length-n}개 남았습니다.`:'아는 역을 아무거나 치십시오. 모르는 역은 동그라미를 누르면 초성이 나옵니다.');
 }
-function ask(){O.id=O.list[O.n];O.hint=0;const [x,y]=P(O.id);center(x,y,Math.min(560,Math.max(330,width()*.9)));paint();mark(O.id,'ring');say(`${D.st[O.id].join(' · ')}, 깜빡이는 역의 이름은?`)}
+function ask(){O.id=O.list[O.n];O.hint=0;const [x,y]=P(O.id);center(x,y,Math.min(1500,Math.max(480,width()*1.3)));paint();mark(O.id,'ring');say(`${D.st[O.id].join(' · ')}, 깜빡이는 역의 이름은?`)}
 function near(a,b){if(a.length<3||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;let j=0;while(j<Math.min(a.length,b.length)-i&&a[a.length-1-j]===b[b.length-1-j])j++;return Math.max(a.length,b.length)-i-j<=1}
+let ct=0;const dark=c=>{const n=parseInt(c.slice(1),16);return(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))>165};
+function cheer(L){if(!L.length)return;clearTimeout(ct);$('done').innerHTML=L.map(([t,c])=>`<p style="--c:${c};--t:${dark(c)?'#1d1d1b':'#fff'}">${esc(t)} 완성</p>`).join('');ct=setTimeout(()=>$('done').innerHTML='',3300)}
 function wrong(t){say(t,'bad');q.classList.remove('no');void q.offsetWidth;q.classList.add('no')}
 function answer(v){
   const k=norm(v);if(!k||!G)return;if(G.over){say('끝난 판입니다. ‘처음부터’를 누르십시오.');return}const hit=D.by.get(k)||[];
   if(MODE==='one'){if(hit.includes(O.id)){O.right++;const id=O.id;next(`맞았습니다! ${nameOf(id)}`,'good')}
     else wrong(near(norm(nameOf(O.id)),k)?`‘${v}’ — 아깝습니다. 한 글자쯤 다릅니다.`:`‘${v}’ — 아닙니다.`);return}
   const mine=hit.filter(i=>G.ids.includes(i)),fresh=mine.filter(i=>!G.found[i]);
-  if(fresh.length){fresh.forEach(i=>{G.found[i]=1;put(i,true)});const full=D.lines.filter(l=>l.ids.includes(fresh[0])&&(!SCOPE||l.n===SCOPE)&&l.ids.every(i=>G.found[i])).map(l=>l.n);
+  if(fresh.length){fresh.forEach(i=>{G.found[i]=1;put(i,true)});const all=l=>(!SCOPE||(l.l||l.n)===SCOPE)&&l.ids.some(i=>fresh.includes(i))&&l.ids.every(i=>G.found[i]),L=D.lines.filter(all),full=L.map(l=>label(l.n));
+    cheer([...L.map(l=>[label(l.n),l.c]),...D.sect.filter(all).map(x=>[`${x.l} ${x.n}`,D.lines.find(l=>l.n===x.l).c])]);
     if(Object.keys(G.found).length===G.ids.length)G.over=true
-    keep();paint();look(fresh[0]);const nm=(norm(nameOf(fresh[0]))===k?'':`${v} → `)+[...new Set(fresh.map(nameOf))].join(', ');say(full.length?`${nm} — ${full.join(', ')} 완성!`:`${nm} — ${D.st[fresh[0]].join(' · ')}`,'good');if(G.over){finish();home()}return}
+    keep();paint();look(fresh[0]);const nm=(norm(nameOf(fresh[0]))===k?'':`${v} → `)+[...new Set(fresh.map(nameOf))].join(', ');say(full.length?`${nm} — ${full.join(', ')} 완성!`:`${nm} — ${D.st[fresh[0]].join(' · ')}`,'good');if(G.over){finish();home(true)}return}
   if(mine.length){say(`${nameOf(mine[0])} — 이미 맞힌 역입니다.`);look(mine[0]);return}
   if(hit.length){wrong(`${nameOf(hit[0])} — ${SCOPE} 역이 아닙니다.`);return}
   if(D.soon.has(k)){wrong(`‘${v}’ — 아직 개통하지 않은 역입니다.`);return}
@@ -291,7 +319,7 @@ function pan(on){on=on||wide();$('pan').hidden=!on;document.body.classList.toggl
 function city(){const L=Object.keys(D.st).filter(i=>SEOUL.has(i)),t=L.length,n=L.filter(i=>(SV.s[REG]?.[i]||0)>0).length;
   return `<div class="cell city${n===t?' full':''}"><b>서울 시내</b><span><em>${n===t?'완성':`${n}/${t}`}</em><em>${pct(n,t)}</em></span><span class="meter" style="margin:0"><i style="--c:var(--good);width:${n/t*100}%"></i></span></div>`}
 function panel(){if(!G||!D||$('pan').hidden)return;const one=MODE==='one',up=$('up').scrollTop;
-  $('panT').textContent=`${REGS[REG]}${SCOPE?' '+SCOPE:''}`;
+  $('panT').textContent=SCOPE?label(SCOPE):REGS[REG];
   $('up').innerHTML=(G.end?`<div id="res">${result()}<button data-a="new">새로 시작</button></div>`:'')
    +(REG||one?'':city())+`<p class="sec"><span>노선별 ${one?'최고 기록':'완성도'}</span>${SCOPE?'<button data-l="">모든 노선으로</button>':''}</p><div class="grid">`
    +D.lines.map(l=>{let n,t;if(one){n=SV.best['one|'+REG+'|'+l.n];t=Math.min(ROUND,new Set(l.ids.map(nameOf)).size)}
