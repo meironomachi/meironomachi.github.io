@@ -133,7 +133,7 @@ async function region(r){
   try{const dir='/subway/'+(r?r+'/':''),c=cache[r]||(cache[r]=await Promise.all([get(dir+'schem.svg','text'),get(dir+'signs.json','json'),get(dir+'meta.json','json')]));
     if(REG!==r)return;D=build(c[1],c[2]);draw(c[0]);$('msg').hidden=true;
     if(!D.lines.some(l=>l.n===SCOPE))SCOPE='';
-    $('scope').innerHTML=`<option value="">모든 노선</option>`+D.lines.map(l=>`<option>${esc(l.n)}</option>`).join('');$('scope').value=SCOPE;q.disabled=false;start()
+    $('scope').innerHTML=`<option value="">모든 노선</option>`+D.lines.map(l=>`<option>${esc(l.n)}</option>`).join('');$('scope').value=SCOPE;q.disabled=false;start();if(matchMedia('(any-pointer:fine)').matches)q.focus({preventScroll:true})
   }catch(e){console.error(e);if(REG===r){delete cache[r];$('msg').hidden=false;$('msg').textContent='노선도를 불러오지 못했습니다. 새로 고쳐 주십시오.'}}
 }
 
@@ -263,7 +263,13 @@ stage.addEventListener('pointercancel',up);
 stage.addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
 let rw=innerWidth;addEventListener('resize',()=>{if(svg&&vb&&innerWidth!==rw){rw=innerWidth;fit(vb.x+vb.w/2,vb.y+vb.h/2,vb.w)}else if(svg&&vb)fit(vb.x+vb.w/2,vb.y+vb.w*stage.clientHeight/stage.clientWidth/2,vb.w)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pan').hidden)$('panX').click()});
-region(REG).then(()=>{if(matchMedia('(pointer:fine)').matches)q.focus()});
+// 어디를 눌러 두었든 글자를 치면 입력칸으로 간다. 자판이 따로 있는 기기는 단추를 누른 뒤에도 커서를 늘 되돌려 둔다
+// (한글은 첫 글자부터 조합되므로, 치기 전에 커서가 와 있어야 첫소리가 안 빠진다). 휴대폰은 화면 자판이 멋대로 뜨지 않게 그대로 둔다
+const keys=matchMedia('(any-pointer:fine)'),toQ=()=>{if(!q.disabled)q.focus({preventScroll:true})},back=()=>keys.matches&&setTimeout(toQ);
+document.addEventListener('keydown',e=>{if(e.target===q||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Backspace'||e.key!==' '&&(e.key.length===1||e.key==='Process'||e.keyCode===229))toQ()},true);
+document.addEventListener('click',e=>{if(e.detail&&e.target!==q&&!e.target.closest('select,a'))back()});
+$('scope').addEventListener('change',back);addEventListener('focus',()=>{if(document.activeElement===document.body)back()});
+region(REG).then(back);
 }
 </script>
 </body>
