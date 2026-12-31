@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>역 이름 맞히기 — MEIRO</title>
+<link rel="icon" href="/icons/stationquiz-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/icons/stationquiz-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/stationquiz-180.png">
 <meta name="description" content="이름을 가린 전철 노선도에 역 이름을 타자로 쳐서 채우는 게임. 수도권, 부산, 대구, 대전, 광주.">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light;--paper:#fbf8f1;--ink:#1d1d1b;--mute:#6d6a63;--line:#ddd7ca;--good:#00713a;--bad:#b3261e;--ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
@@ -157,21 +158,25 @@ const say=(t,c='')=>{$('say').textContent=t;$('say').className=c};
 
 // ---------- 자료 ----------
 const idOf=(n,l)=>SAME.some(([a,L])=>a===n&&L.includes(l))?`${n}(${l})`:n,nameOf=id=>{const s=SAME.find(s=>id.startsWith(s[0]+'('));return s?s[0]:id};
-function build(S,M){
+function build(S,M,SUB){
   const st={},lines=new Map(),soon=new Set();
   for(const [n,c] of [...M.lines.map(a=>[a[0],a[1]]),...M.planned.filter(p=>opened(p[4])).map(p=>[p[1],p[2]])])lines.set(n,{n,c,ids:[]});
   for(const n in S){const L=S[n].filter(e=>!e.plan||opened(e.open));if(!L.length)soon.add(norm(n));
     for(const e of L){const id=idOf(n,e.l);(st[id]||=[]).includes(e.l)||st[id].push(e.l);if(!lines.has(e.l))lines.set(e.l,{n:e.l,c:e.c,ids:[]});const k=lines.get(e.l);k.ids.includes(id)||k.ids.push(id)}}
   const by=new Map(),put=(k,id)=>{k=norm(k);by.has(k)||by.set(k,[]);by.get(k).includes(id)||by.get(k).push(id)};
   for(const id in st)put(nameOf(id),id);
-  for(const id in st){const n=nameOf(id);for(const a of [...(ALIAS[n]||[]),...(n.includes('·')?n.split('·'):[])])if(!by.has(norm(a)))put(a,id)} // 전대·에버랜드 → 에버랜드
+  // 다른 이름(부역명·병기역명, 옛 이름, 가운뎃점으로 이은 이름의 한쪽)으로 쳐도 받는다. 같은 이름의 역이 따로 있으면 그 역이 먼저고,
+  // 한 부역명을 여러 역이 쓰면 모두 맞힌 것으로 본다. 부역명은 노선마다 달라서 지금 다니는 노선 것만 쓴다
+  const alt=new Map();for(const id in st){const n=nameOf(id),subs=st[id].map(l=>SUB[n]?.[l]).filter(Boolean);
+    for(const a of [...(ALIAS[n]||[]),n,...subs].flatMap(x=>[x,...x.split('·')])){const k=norm(a);if(k&&!by.has(k)){alt.has(k)||alt.set(k,new Set());alt.get(k).add(id)}}}
+  alt.forEach((v,k)=>by.set(k,[...v]));
   return {st,by,soon,lines:[...lines.values()].filter(l=>l.ids.length)};
 }
 async function region(r){
   REG=r;stop();D=null;svg=null;stage.innerHTML='';$('msg').hidden=false;$('msg').textContent='노선도를 펼치는 중…';q.disabled=true;say('');
   document.querySelectorAll('#regs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
-  try{const dir='/subway/'+(r?r+'/':''),c=cache[r]||(cache[r]=await Promise.all([get(dir+'schem.svg','text'),get(dir+'signs.json','json'),get(dir+'meta.json','json')]));
-    if(REG!==r)return;D=build(c[1],c[2]);draw(c[0]);$('msg').hidden=true;
+  try{const dir='/subway/'+(r?r+'/':''),c=cache[r]||(cache[r]=await Promise.all([get(dir+'schem.svg','text'),get(dir+'signs.json','json'),get(dir+'meta.json','json'),get(dir+'subname.json','json').catch(()=>({}))]));
+    if(REG!==r)return;D=build(c[1],c[2],c[3]);draw(c[0]);$('msg').hidden=true;
     if(!D.lines.some(l=>l.n===SCOPE))SCOPE='';
     $('scope').innerHTML=`<option value="">모든 노선</option>`+D.lines.map(l=>`<option>${esc(l.n)}</option>`).join('');$('scope').value=SCOPE;q.disabled=false;start();if(matchMedia('(any-pointer:fine)').matches)q.focus({preventScroll:true})
   }catch(e){console.error(e);if(REG===r){delete cache[r];$('msg').hidden=false;$('msg').textContent='노선도를 불러오지 못했습니다. 새로 고쳐 주십시오.'}}
@@ -248,7 +253,7 @@ function answer(v){
   const mine=hit.filter(i=>G.ids.includes(i)),fresh=mine.filter(i=>!G.found[i]);
   if(fresh.length){fresh.forEach(i=>{G.found[i]=1;put(i,true)});const full=D.lines.filter(l=>l.ids.includes(fresh[0])&&(!SCOPE||l.n===SCOPE)&&l.ids.every(i=>G.found[i])).map(l=>l.n);
     if(Object.keys(G.found).length===G.ids.length)G.over=true
-    keep();paint();look(fresh[0]);say(full.length?`${nameOf(fresh[0])} — ${full.join(', ')} 완성!`:`${nameOf(fresh[0])} — ${D.st[fresh[0]].join(' · ')}`,'good');if(G.over){finish();home()}return}
+    keep();paint();look(fresh[0]);const nm=(norm(nameOf(fresh[0]))===k?'':`${v} → `)+[...new Set(fresh.map(nameOf))].join(', ');say(full.length?`${nm} — ${full.join(', ')} 완성!`:`${nm} — ${D.st[fresh[0]].join(' · ')}`,'good');if(G.over){finish();home()}return}
   if(mine.length){say(`${nameOf(mine[0])} — 이미 맞힌 역입니다.`);look(mine[0]);return}
   if(hit.length){wrong(`${nameOf(hit[0])} — ${SCOPE} 역이 아닙니다.`);return}
   if(D.soon.has(k)){wrong(`‘${v}’ — 아직 개통하지 않은 역입니다.`);return}
