@@ -189,7 +189,6 @@ body.city .sd,body.city .legendop{display:none}
 #stage.rt text{font-family:DXGothic30,sans-serif;font-weight:400}
 body.hjm #stage text,body.hjm #ttl,body.hjm #regs button,body.hjm #chips .chip{font-family:"Pretendard Variable",Pretendard,PretendardHJ,var(--ui)!important}
 body.hjm.rtm #stage text,body.hjm.rtm #ttl,body.hjm.rtm #regs button,body.hjm.rtm #chips .chip,body.rtm #sheet .top .hjf,#signs .sign.rsm .hjf,#signs .sign.rkr .hjf{font-family:HJGothic,var(--ui)!important}
-.lnrow>b[style]{white-space:nowrap;letter-spacing:-.06em}
 body.hjm.rtm #stage text{letter-spacing:-.05em}
 #stage .rto{pointer-events:none}
 #stage:not(.rt) .rto{display:none}
@@ -554,8 +553,8 @@ body:has(#sheet.open) :is(#waysheet,#osheet){right:var(--sw)}
 .sign.rl.krn.two .pill{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--c) 50%,var(--c2) 50%) border-box}
 .sign.rl.krn.two .nos{display:flex;flex-direction:column;gap:4px}.sign.rl.krn.two .nos .no{min-width:46px;height:28px;border-radius:14px;font-size:14px}
 .sign.rl.krn.two .ns{display:flex;flex-direction:column;gap:3px}.sign.rl.krn.two .go .n{height:19px;min-width:29px}
-.lnrow{display:flex;align-items:center;background:#fff;color:#111;border-top:1px solid #e3e3e3;border-inline-start:6px solid var(--c);font-family:var(--ui)}
-.lnrow>b{flex:none;width:58px;padding-inline-start:8px;font-size:11.5px}.lnrow>.tt{flex:1}
+.lnrow{display:grid;grid-template-columns:72px 1fr;align-items:center;background:#fff;color:#111;border-top:1px solid #e3e3e3;border-inline-start:6px solid var(--c);font-family:var(--ui)}
+.lnrow>b{grid-row:1/span 4;padding-inline-start:8px;font-size:11.5px;white-space:nowrap;letter-spacing:-.03em}.lnrow>:not(b){grid-column:2;min-width:0}.sign .lnrow>.xpr{padding-bottom:0}.sign .lnrow>.xpr+.tt{border-top:0;padding-top:4px}
 /* GTX-A 수서~동탄: 코레일 판에 짙은 회색 날개 */
 .sign.rl.krn.gts .fr,.sign.rl.krn.gts .to{background:#3f464e;color:#fff}
 /* GTX-A 운정중앙~서울: 검은 띠에 말풍선(꼬리는 다음 역 쪽) */
@@ -844,7 +843,12 @@ function realSign(name,s,tag,c){
   };
   return `<div class="sign rl ${k}${s.op==='krb'?' krb':''}${k==='krn'&&s.op==='gtx'?' gts':''}${s.l==='김포골드라인'?' got':''}${s.l==='신안산선'||s.l==='CTX'?' prt':''}${L>5?' lng':''}${to.length?'':' term'}" ${c}>${tag}<div class="main">${M[k]()}</div>${xpRow(s)}</div>`;
 }
-// 4호선과 수인분당선이 선로를 함께 쓰는 한대앞~오이도: 한 판에 두 색(왼쪽 4호선, 오른쪽 수인분당선)
+// 두 노선이 선로를 함께 쓰는 역: 한 판에 두 색(왼쪽 앞 노선, 오른쪽 뒤 노선). 4호선·수인분당선은 한대앞~오이도
+// 아래는 승강장과 선로를 같이 쓰는 역만 적는다. 청량리·상봉·망우(경춘선)와 대곡(서해선)은 노선마다 승강장이 달라 따로 둔다
+const SHARE={'회기':'경춘선','중랑':'경춘선','곡산':'서해선','백마':'서해선','풍산':'서해선','일산':'서해선'};
+function sharedPair(name,list){if(RETRO||REG)return null;const at=l=>list.find(x=>x.l===l&&x.op==='kr'&&!x.plan),l4=at('4호선'),sb=at('수인분당선');
+  if(l4&&sb&&l4.prev.concat(l4.next).some(n=>sb.prev.concat(sb.next).includes(n)))return[l4,sb];
+  const a=at('경의·중앙선'),b=SHARE[name]&&at(SHARE[name]);return a&&b?[a,b]:null}
 function sharedSign(name,a,b){
   const sb=subOf(name,[a,b]),hj=HJ[name]||'',col=n=>`style="--c:${n.c};--t:${ink(n.c)}"`;
   const side=k=>[...new Set([...a[k],...b[k]])].map((n,i,all)=>{const no=[a,b].filter(x=>x[k].includes(n)).map(x=>[x,((SIGNS[n]||[]).find(y=>y.l===x.l)||{}).no]).filter(x=>x[1]);
@@ -1011,8 +1015,8 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
   const kx=document.getElementById('sktx');kx.hidden=!inList(KTX,name);kx.innerHTML='KTX'+(!REG&&KTXOF[name]?`<small>${esc(KTXOF[name])}</small>`:'');
   document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:list.every(s=>s.plan==='계획')?'계획':'개통 예정';
   document.getElementById('smid').innerHTML=midTags(name,[...ops]);
-  const l4=list.find(x=>x.l==='4호선'),sb=list.find(x=>x.l==='수인분당선'),share=!RETRO&&l4&&sb&&l4.op==='kr'&&l4.prev.concat(l4.next).some(n=>sb.prev.concat(sb.next).includes(n));
-  signsEl.innerHTML=list.map(x=>share&&x===sb?'':share&&x===l4?sharedSign(name,l4,sb):signHTML(name,x)).join('');if(HANJA)hjSigns(name,list.filter(x=>!(share&&x===sb)));sheet.scrollTop=0;sheet.classList.add('open');fitSigns();
+  const pr=sharedPair(name,list);if(pr)list=list.filter(x=>x!==pr[1]);
+  signsEl.innerHTML=list.map(x=>pr&&x===pr[0]?sharedSign(name,...pr):signHTML(name,x)).join('');if(HANJA)hjSigns(name,list);sheet.scrollTop=0;sheet.classList.add('open');fitSigns();
 }
 // 판 크기 맞추기: 판마다 역명과 이웃 역이 시트 높이 안에 들어오게 하고, 좁은 화면은 화면 너비에, 넓은 화면은 모든 판이 한 줄에 담기게 줄인다
 const side=()=>innerWidth>900,sideW=()=>side()&&sheet.classList.contains('open')?sheet.offsetWidth:0;
