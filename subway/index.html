@@ -16,6 +16,10 @@
 @font-face{font-family:KorailNew;src:url(fonts/Korail-600.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:JihacheolR;src:url(fonts/JihacheolFull.woff2) format('woff2');font-display:swap}
 @font-face{font-family:KorailOld;src:url(fonts/KorailOld.woff2) format('woff2');font-display:swap}
+/* 한자용 옛 고딕: 은돋움(GPL-2, fonts/UnDotum.txt). 은돋움에 없는 두 글자만 Noto Sans KR(OFL) */
+@font-face{font-family:HJGothic;src:url(fonts/UnDotum.woff2) format('woff2');font-weight:100 400;font-display:swap}
+@font-face{font-family:HJGothic;src:url(fonts/UnDotum-Bold.woff2) format('woff2');font-weight:500 900;font-display:swap}
+@font-face{font-family:HJGothic;src:url(fonts/NotoSansKR-2.woff2) format('woff2');font-weight:100 900;unicode-range:U+8392,U+8407;font-display:swap}
 @font-face{font-family:DXGothic30;src:url(fonts/DXGothic30.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Jihacheol;src:url(fonts/Jihacheol.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light;--paper:light-dark(#fbf8f1,#16181b);--ink:light-dark(#1d1d1b,#ece9e2);--mute:light-dark(#6d6a63,#9a978f);--river:light-dark(#d7e7ef,#1d3340);--bar:light-dark(rgba(251,248,241,.94),rgba(22,24,27,.94));--line:light-dark(#e3ded3,#2b2e33)}
@@ -180,6 +184,8 @@ body.city .sd,body.city .legendop{display:none}
 .nm{white-space:nowrap}
 /* ---- retro signs ---- */
 #stage.rt text{font-family:DXGothic30,sans-serif;font-weight:400}
+body.hjm #stage text,body.hjm #ttl,body.hjm #regs button,body.hjm #chips .chip,.hjf,#signs .sign .hjf{font-family:HJGothic,var(--ui)!important}
+body.hjm #stage text{letter-spacing:-.05em}
 #stage .rto{pointer-events:none}
 #stage:not(.rt) .rto{display:none}
 #stage.rt .st circle.rc0{stroke:#D6282F}
@@ -277,7 +283,7 @@ body:has(#sheet.open) :is(#waysheet,#osheet){right:var(--sw)}
 <section id="sheet" aria-live="polite" aria-label="역명판">
 <div class="top"><b id="sname"></b><span id="sktx" hidden></span><span id="sinfo"></span><div id="smid"></div><button id="sclose">닫기</button></div>
 <div class="signs" id="signs"></div>
-<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 신안산선·CTX는 Pretendard, 김포골드라인·GTX·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체</p></details>
+<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 신안산선·CTX는 Pretendard, 김포골드라인·GTX·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체 · 한자를 켰을 때 한글이 섞인 이름과 위 서체에 없는 한자는 은돋움</p></details>
 </section>
 
 <style>
@@ -883,7 +889,7 @@ function mapNames(){if(!svg||!SIGNS)return;const old=RETRO&&!REG;svg.setAttribut
   svg.querySelectorAll('text').forEach(t=>{const o=t.dataset.o??=t.textContent;if(!t.dataset.n)t.dataset.n=o;const n=t.dataset.n;
     const was=old&&!t.closest('.pl')?oldHJ(n):null;
     t.textContent=was?(HANJA&&was[2]||was[0]):!HANJA?o:SIGNS[n]?hjOf(n,t)||o:lnHJ(o)})}
-function hjHead(){const T=lnHJ(META&&META.title||'수도권 전철 노선도');document.getElementById('ttl').textContent=T;document.title=T+' — MEIRO';
+function hjHead(){document.body.classList.toggle('hjm',HANJA);const T=lnHJ(META&&META.title||'수도권 전철 노선도');document.getElementById('ttl').textContent=T;document.title=T+' — MEIRO';
   document.querySelectorAll('#regs button').forEach(b=>{b.dataset.o??=b.textContent;b.textContent=lnHJ(b.dataset.o)})}
 function retroMap(){if(!svg)return;stage.classList.toggle('rt',RETRO);mapNames();
   if(!RETRO||svg.dataset.rtDone)return;svg.dataset.rtDone='1';
@@ -970,19 +976,31 @@ const LAST={"1호선":{"서울":{"hol":"00:12","wk":"01:00"},"창동":{"wk":"","
 const midTags=(name,ls)=>ls.flatMap(l=>{const p=ls.length>1?l+' ':'',M=REG?META.mid||{}:MID,m=M[l]&&M[l][name],Z=REG?META.last||{}:LAST,e=Z[l]&&Z[l][name];
   if(m!=null)return[`<span class="mid">${esc(p+(m?m.replaceAll(' ','·')+'행 기종점':'중간종착역'))}</span>`];
   if(e&&e[TTDAY]!=null)return[`<span class="mid">${esc(p)}막차 ${e[TTDAY]?e[TTDAY]+' ':''}종착</span>`];return[]}).join('');
-// 한자를 켜면 역명판 양식은 그대로 두고 역 이름만 한자로 바꾼다(한자가 없는 이름은 한글). 밑에 작게 붙던 한자는 뺀다
-function hjSigns(name,list){{const h=HJ[name];if(h)document.getElementById('sname').textContent=/停車場$|驛$|驛\(/.test(h)?h:h+'驛'}
+// 한자를 켜면 역명판 양식은 그대로 두고 역 이름·부역명·행선지를 한자로 바꾼다(한자가 없는 이름은 한글). 밑에 작게 붙던 한자는 뺀다
+// 글꼴: 한글이 섞인 이름과, 한자가 없는 서체를 쓰는 판의 한자는 이름 전체를 은돋움으로 적는다. 서울남산체는 한자를 갖춰 한자뿐인 이름은 그대로 둔다
+const HANR=/[\u3400-\u9fff\uf900-\ufaff]/;
+function hjFont(x,t=x.textContent){if(HANR.test(t)&&(/[가-힣莒萇]/.test(t)||!/^"?SeoulNamsan/.test(getComputedStyle(x).fontFamily)))x.classList.add('hjf')}
+// 옛 역명 → 한자 (레트로의 행선지)
+let OLDR;const hjWord=(w,l)=>{if(HJ[l+'|'+w]||HJ[w])return w==='서울'?w:HJ[l+'|'+w]||HJ[w];if(!RETRO||REG)return w;
+  OLDR??=Object.fromEntries(Object.values(OLDN).filter(o=>o[2]).map(o=>[o[0],o[2]]));return OLDR[w]||w};
+const hjDest=(t,l)=>t.replace(/^(내선|외선) /,(m,a)=>a==='내선'?'內線 ':'外線 ').replace(/순환/,'循環').replace(/([가-힣0-9.]+(?:·[가-힣0-9.]+)*)행/,(m,a)=>((a!=='서울'&&HJ[a])||a.split('·').map(w=>hjWord(w,l)).join('·'))+'行');
+const XPW={'급행 정차':'急行停車','급행':'急行','직통':'直通','출퇴근':'出退勤','서울역':'서울驛','경원':'京元','경인선':'京仁線','경부선':'京釜線','경부':'京釜','경의선':'京義線','경춘선':'京春線','분당선':'盆唐線','수인선':'水仁線','중앙선':'中央線','공항철도':'空港鐵道','개통 예정':'開通豫定'},XPR=new RegExp(Object.keys(XPW).join('|'),'g');
+function hjSigns(name,list){{const h=HJ[name],e=document.getElementById('sname');e.classList.remove('hjf');if(h){e.textContent=/停車場$|驛$|驛\(/.test(h)?h:h+'驛';hjFont(e)}}
+  document.querySelectorAll('#smid .mid').forEach(e=>{const l=(list.find(s=>e.textContent.startsWith(s.l+' '))||list[0]).l,p=e.textContent.startsWith(l+' ')?l+' ':'';
+    e.textContent=lnHJ(p)+hjDest(e.textContent.slice(p.length),l).replace('기종점','起終點').replace('중간종착역','中間終着驛').replace('종착','終着');hjFont(e)});
   [...signsEl.children].forEach((e,i)=>{const s=list[i];if(!s)return;const rt=e.matches('.rsm,.rkr'),of=n=>rt?oHJ(n,s.l):HJ[s.l+'|'+n]||HJ[n];
-  const put=(x,h)=>{const keep=[...x.children].filter(c=>/^(SMALL|I)$/.test(c.tagName)),at=x.firstElementChild;x.lang='ko-Hani';x.innerHTML=esc(h).replace(/·/g,x.querySelector('br')?'·<br>':'·<wbr>');keep.forEach(c=>c===at&&c.textContent==='←'?x.prepend(c,' '):x.append(' ',c))};
+  const put=(x,h)=>{const keep=[...x.children].filter(c=>/^(SMALL|I)$/.test(c.tagName)),at=x.firstElementChild;x.lang='ko-Hani';hjFont(x,h);x.innerHTML=esc(h).replace(/·/g,x.querySelector('br')?'·<br>':'·<wbr>');keep.forEach(c=>c===at&&c.textContent==='←'?x.prepend(c,' '):x.append(' ',c))};
   const h=of(name);e.querySelectorAll('.nm,.rnm').forEach(x=>{if(h)put(x,h)});if(h)e.querySelectorAll('.hj,.rhj').forEach(x=>x.remove());
+  e.querySelectorAll('.sb,.sub,.rsub,.nm small,.up>small').forEach(x=>{const t=x.textContent,q=/^\(.*\)$/.test(t),u=(q?t.slice(1,-1):t).split(' · ').map(w=>HJ['부|'+w]||w).join(' · ');if(!HANR.test(u))return;x.innerHTML=esc(q?`(${u})`:u).replace(/·/g,'·<wbr>');hjFont(x)});
   e.querySelectorAll('[data-go]').forEach(b=>{const h=of(b.dataset.go);if(!h)return;put(b.querySelector('b,span.n')||b,h);b.querySelectorAll('.h').forEach(x=>x.remove());
-    if(!rt)b.querySelectorAll('span').forEach(x=>{if(!x.children.length&&/[\u3400-\u9fff]/.test(x.textContent))x.remove()})});
-  e.querySelectorAll('.ln,.badge,.no.w,.rln').forEach(x=>{const w=document.createTreeWalker(x,4);for(let t;t=w.nextNode();)t.data=t.data==='국철'?'國鐵':lnHJ(t.data)})})}
+    if(!rt)b.querySelectorAll('span').forEach(x=>{if(!x.children.length&&HANR.test(x.textContent))x.remove()})});
+  e.querySelectorAll('.tts span').forEach(x=>{const t=x.firstChild;t.data=hjDest(t.data,s.l);hjFont(x,t.data)});
+  e.querySelectorAll('.ln,.badge,.no.w,.rln,.tag,.xpr>*,.dgn .bar').forEach(x=>{const w=document.createTreeWalker(x,4);for(let t;t=w.nextNode();)t.data=t.data==='국철'?'國鐵':lnHJ(t.data).replace(XPR,m=>XPW[m]);hjFont(x)})})}
 let curPlan;
 function showSign(name,plKey){curName=name;curPlan=plKey;
   let list=SIGNS[name]||[];if(plKey)list=list.filter(s=>plKey==='st'?!s.plan:s.plan);
   if(!planOn)list=list.filter(s=>!s.plan).length?list.filter(s=>!s.plan):list;
-  document.getElementById('sname').textContent=/(정거장|역|역\(.+\))$/.test(name)?name:name.replace(/(\(.+\))?$/,'역$1');
+  document.getElementById('sname').classList.remove('hjf');document.getElementById('sname').textContent=/(정거장|역|역\(.+\))$/.test(name)?name:name.replace(/(\(.+\))?$/,'역$1');
   const ops=new Set(list.filter(s=>!s.plan).map(s=>s.l));
   const kx=document.getElementById('sktx');kx.hidden=!inList(KTX,name);kx.innerHTML='KTX'+(!REG&&KTXOF[name]?`<small>${esc(KTXOF[name])}</small>`:'');
   document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:list.every(s=>s.plan==='계획')?'계획':'개통 예정';
