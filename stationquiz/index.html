@@ -49,17 +49,32 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 #panB p{margin:0 0 10px}
 #panB .big{font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:2px 0 4px;font-variant-numeric:tabular-nums}
 #panB .sub{font-size:14px;color:var(--mute)}
-.row{display:grid;grid-template-columns:minmax(84px,auto) 1fr auto;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:14px;text-align:left}
-.row b{font-weight:600}
-.row span:last-child{min-width:52px;text-align:right;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
-.row.full span:last-child{color:var(--good);font-weight:700}
-.meter{height:8px;border-radius:4px;overflow:hidden;background:#e9e3d6}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:14px;font-weight:700}
+.sec button{min-height:30px;padding:0 10px;font-size:12.5px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cell{display:block;min-height:44px;padding:5px 7px 7px;border-radius:8px;background:#fff;text-align:left;line-height:1.25}
+.cell b,.cell span{display:block;overflow:hidden;text-overflow:ellipsis}
+.cell b{font-size:12.5px;font-weight:600;letter-spacing:-.02em}
+.cell span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.cell[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cell.full span{color:var(--good);font-weight:700}
+.meter{display:block;height:5px;border-radius:3px;overflow:hidden;background:#e9e3d6}
 .meter i{display:block;height:100%;background:var(--c)}
+#log{list-style:none;margin:0;padding:0}
+#log button{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:0 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:15px;text-align:left}
+#log li:first-child b{font-size:18px}
+#log b{font-weight:600}
+#log i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+#log i+i{margin-inline-start:-5px}
+#log .x b{color:var(--bad)}
+#log small{margin-inline-start:auto;font-size:12.5px;color:var(--mute)}
+#res{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#low{padding-top:16px}
 .names{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px;padding:0;list-style:none}
 .names li{padding:4px 10px;border:1px solid var(--line);border-radius:14px;font-size:13.5px;background:#fff}
 @media(max-width:700px){header{gap:7px 8px;padding-inline:10px}h1{font-size:17px}#mode button{padding:0 11px;font-size:14px}#regs button{padding:0 9px;font-size:14px}#scope{flex:1 1 84px;padding:0 8px}#play{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}#play input{height:48px;font-size:19px;padding:0 14px}#score b{font-size:20px}}
 @media(max-width:350px){#regs button{padding:0 7px}h1{font-size:15px}#mode button{padding:0 8px}}
-@media(min-width:901px){#pan{inset:0 0 0 auto;width:360px;max-height:none;border:0;border-inline-start:1px solid var(--line);border-radius:0}body.pan header,body.pan #dock{right:360px}}
+@media(min-width:901px){.grid{gap:5px}.cell{padding:3px 7px 6px;line-height:1.2}.cell span{margin-bottom:3px}#pan{inset:0 0 0 auto;width:360px;max-height:none;border:0;border-inline-start:1px solid var(--line);border-radius:0}body.pan header,body.pan #dock{right:360px}#panX,#panBtn{display:none}#panB{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}#up{flex:0 1 auto;max-height:66%;overflow-y:auto}#low{flex:1 1 0;min-height:0;overflow-y:auto;padding-bottom:16px}#pan .top{padding-top:14px}}
 /* 지도 */
 .mp text{font-family:var(--ui);paint-order:stroke;stroke:#fbf8f1;stroke-linejoin:round;pointer-events:none}
 .mp .sb{fill:none;stroke:#8f8a80;stroke-width:2.2;stroke-dasharray:10 6 2 6;opacity:.4}
@@ -95,7 +110,7 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 <div id="stage" aria-label="이름을 가린 노선도. 끌어서 움직이고 두 손가락이나 휠로 확대합니다."></div>
 <div id="msg" role="status">노선도를 펼치는 중…</div>
 <div id="dock"><button id="hint">초성 힌트</button><button id="skip">넘기기</button><button id="give">정답 보기</button><button id="again">처음부터</button><button id="panBtn" aria-expanded="false">노선별</button></div>
-<section id="pan" aria-label="현황" hidden><div class="top"><h2 id="panT"></h2><button id="panX">닫기</button></div><div id="panB"></div></section>
+<section id="pan" aria-label="현황" hidden><div class="top"><h2 id="panT"></h2><button id="panX">닫기</button></div><div id="panB"><div id="up"></div><div id="low"></div></div></section>
 
 <script>
 {
@@ -175,7 +190,7 @@ function paint(){
     c.classList.toggle('ok',!one&&!!F[id]&&In.has(id));c.classList.toggle('miss',miss);c.classList.toggle('off',!In.has(id));
     (D.lab[id]||[]).forEach(t=>{t.classList.toggle('on',In.has(id)&&on);t.classList.toggle('miss',miss)})}
   for(const {p,l} of D.path){const L=D.lines.find(x=>x.n===l);p.classList.toggle('off',!!SCOPE&&l!==SCOPE);p.classList.toggle('full',!one&&!!L&&L.ids.every(i=>F[i]))}
-  score();if(!$('pan').hidden&&!G.end)panel();
+  score();panel();
 }
 function score(){if(!G)return;const n=MODE==='one'?O.n:Object.keys(G.found).length,t=MODE==='one'?O.list.length:G.ids.length;
   $('score').innerHTML=`<b>${MODE==='one'?O.right:n}</b><span>/${t}</span><small>${MODE==='one'?`${Math.min(O.n+1,t)}번째 · `:''}${clock(G.ms)}</small>`;
@@ -188,10 +203,10 @@ function keep(){if(G&&MODE==='all'){if(Object.keys(G.found).length||G.h||G.over)
 function start(fresh){
   const ids=SCOPE?D.lines.find(l=>l.n===SCOPE).ids:Object.keys(D.st),k=gk();
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===MODE));
-  armed=0;$('give').textContent='정답 보기';$('again').textContent='처음부터';mark(null,'ring');mark(null,'hit');if(G?.end)pan(false);
+  armed=0;$('give').textContent='정답 보기';$('again').textContent='처음부터';mark(null,'ring');mark(null,'hit');pan(false);
   G={k,ids,found:{},h:0,ms:0,over:false,on:false};O=null;
   if(MODE==='one'){const L=[...ids],seen=new Set(),list=[];while(L.length&&list.length<ROUND){const id=L.splice(Math.floor(Math.random()*L.length),1)[0];if(!seen.has(nameOf(id))){seen.add(nameOf(id));list.push(id)}}
-    O={list,n:0,right:0,miss:[],id:null,hint:0};G.on=true;ask();save();return}
+    O={list,n:0,right:0,miss:[],log:[],id:null,hint:0};G.on=true;ask();save();return}
   if(fresh)delete SV.g[k];const s=SV.g[k];if(s){(s.f||[]).forEach(i=>{if(ids.includes(i))G.found[i]=1});G.h=s.h||0;G.ms=s.ms||0;G.over=!!s.over&&Object.keys(G.found).length<=ids.length}
   home();paint();save();const n=Object.keys(G.found).length;say(G.over?'끝난 판입니다. ‘처음부터’를 누르면 새로 시작합니다.':n?`이어서 합니다. ${ids.length-n}개 남았습니다.`:'아는 역을 아무거나 치십시오. 모르는 역은 동그라미를 누르면 초성이 나옵니다.');
 }
@@ -205,13 +220,13 @@ function answer(v){
   const mine=hit.filter(i=>G.ids.includes(i)),fresh=mine.filter(i=>!G.found[i]);
   if(fresh.length){fresh.forEach(i=>G.found[i]=1);const full=D.lines.filter(l=>l.ids.includes(fresh[0])&&(!SCOPE||l.n===SCOPE)&&l.ids.every(i=>G.found[i])).map(l=>l.n);
     if(Object.keys(G.found).length===G.ids.length){G.over=true;const b=SV.best[G.k];G.rec=!b||G.ms<b;if(G.rec)SV.best[G.k]=G.ms}
-    keep();paint();look(fresh[0]);say(full.length?`${nameOf(fresh[0])} — ${full.join(', ')} 완성!`:`${nameOf(fresh[0])} — ${D.st[fresh[0]].join(' · ')}`,'good');if(G.over){result();home()}return}
+    keep();paint();look(fresh[0]);say(full.length?`${nameOf(fresh[0])} — ${full.join(', ')} 완성!`:`${nameOf(fresh[0])} — ${D.st[fresh[0]].join(' · ')}`,'good');if(G.over){finish();home()}return}
   if(mine.length){say(`${nameOf(mine[0])} — 이미 맞힌 역입니다.`);look(mine[0]);return}
   if(hit.length){wrong(`${nameOf(hit[0])} — ${SCOPE} 역이 아닙니다.`);return}
   if(D.soon.has(k)){wrong(`‘${v}’ — 아직 개통하지 않은 역입니다.`);return}
   wrong(G.ids.some(i=>!G.found[i]&&near(norm(nameOf(i)),k))?`‘${v}’ — 비슷한 이름의 역이 있습니다.`:`‘${v}’ — ${REGS[REG]} 노선도에 없는 역입니다.`)}
 let nt=0;
-function next(t,c){clearTimeout(nt);const g=G,id=O.id;O.id=null;O.n++;mark(null,'ring');mark(id,'hit');paint();say(t,c);G.over=true;nt=setTimeout(()=>{if(G!==g)return;G.over=false;if(O.n<O.list.length)ask();else{G.over=true;const b=SV.best['one|'+G.k];G.rec=b===undefined||O.right>b;if(G.rec)SV.best['one|'+G.k]=O.right;save();score();result()}},c==='good'?900:1900)}
+function next(t,c){clearTimeout(nt);const g=G,id=O.id;O.log.push(id);O.id=null;O.n++;mark(null,'ring');mark(id,'hit');paint();say(t,c);G.over=true;nt=setTimeout(()=>{if(G!==g)return;G.over=false;if(O.n<O.list.length)ask();else{G.over=true;const b=SV.best['one|'+G.k];G.rec=b===undefined||O.right>b;if(G.rec)SV.best['one|'+G.k]=O.right;save();score();finish()}},c==='good'?900:1900)}
 function hint(id){if(!G||G.over)return;G.on=true;
   if(MODE==='one'){O.hint=1;say(`초성은 ${cho(nameOf(O.id))}`);return}
   if(!id){const L=G.ids.filter(i=>!G.found[i]);if(!L.length)return;id=L[Math.floor(Math.random()*L.length)]}
@@ -221,14 +236,24 @@ let armed=0;
 function twice(b,t,f){if(armed&&armed.b===b&&Date.now()-armed.t<4000){armed=0;b.textContent=b.dataset.t;f();return}b.dataset.t=b.dataset.t||b.textContent;b.textContent=t;const a=armed={b,t:Date.now()};setTimeout(()=>{if(armed===a){armed=0;b.textContent=b.dataset.t}},4000)}
 
 // ---------- 현황·결과 ----------
-function pan(on){$('pan').hidden=!on;document.body.classList.toggle('pan',on);$('panBtn').setAttribute('aria-expanded',on)}
-function panel(){G.end=false;$('panT').textContent=MODE==='one'?'고를 노선':'노선별 현황';
-  $('panB').innerHTML=(SCOPE?'<button class="row" data-l=""><b>모든 노선</b><span></span><span></span></button>':'')+D.lines.map(l=>{const n=MODE==='one'?0:l.ids.filter(i=>G.found[i]).length,f=n===l.ids.length,b=MODE==='one'?SV.best['one|'+REG+'|'+l.n]:0;
-    return `<button class="row${f?' full':''}" data-l="${esc(l.n)}" title="이 노선만 하기"><b>${esc(l.n)}</b><span class="meter"><i style="--c:${l.c};width:${MODE==='one'?100:n/l.ids.length*100}%"></i></span><span>${MODE==='one'?(b!==undefined?`최고 ${b}`:`${l.ids.length}역`):f?'완성':`${n}/${l.ids.length}`}</span></button>`}).join('')+'<p class="sub" style="margin-top:12px">노선을 누르면 그 노선만 따로 합니다.</p>'}
-function result(){pan(true);$('panT').textContent='결과';let h;
-  if(MODE==='one')h=`<p class="big">${O.right}/${O.list.length}</p><p class="sub">${clock(G.ms)} 걸렸습니다.${G.rec?' 최고 기록입니다.':` 최고 기록은 ${SV.best['one|'+G.k]}개입니다.`}</p>${O.miss.length?`<p>놓친 역</p><ul class="names">${O.miss.map(i=>`<li>${esc(nameOf(i))}</li>`).join('')}</ul>`:''}`;
-  else{const n=Object.keys(G.found).length,L=G.ids.filter(i=>!G.found[i]);h=`<p class="big">${L.length?`${n}/${G.ids.length}`:'모두 맞혔습니다'}</p><p class="sub">${clock(G.ms)} 걸렸고, 힌트를 ${G.h}번 봤습니다.${!L.length&&G.rec?' 최고 기록입니다.':''}</p>${L.length?`<p>못 맞힌 역 ${L.length}곳</p><ul class="names">${L.map(i=>`<li>${esc(nameOf(i))}</li>`).join('')}</ul>`:''}`}
-  $('panB').innerHTML=h+'<button data-a="new">새로 시작</button>';G.end=true}
+const wide=()=>innerWidth>900; // 넓은 화면에서는 오른쪽 칸을 늘 열어 둔다
+function pan(on){on=on||wide();$('pan').hidden=!on;document.body.classList.toggle('pan',on);$('panBtn').setAttribute('aria-expanded',on)}
+function panel(){if(!G||!D||$('pan').hidden)return;const one=MODE==='one',up=$('up').scrollTop;
+  $('panT').textContent=`${REGS[REG]}${SCOPE?' '+SCOPE:''}`;
+  $('up').innerHTML=(G.end?`<div id="res">${result()}<button data-a="new">새로 시작</button></div>`:'')
+   +`<p class="sec"><span>노선별 ${one?'최고 기록':'완성도'}</span>${SCOPE?'<button data-l="">모든 노선으로</button>':''}</p><div class="grid">`
+   +D.lines.map(l=>{let n,t;if(one){n=SV.best['one|'+REG+'|'+l.n];t=Math.min(ROUND,new Set(l.ids.map(nameOf)).size)}
+     else{const F=!SCOPE||SCOPE===l.n?G.found:Object.fromEntries((SV.g[REG+'|'+l.n]?.f||[]).map(i=>[i,1]));n=l.ids.filter(i=>F[i]).length;t=l.ids.length} // 한 노선만 할 때 다른 칸은 그 노선만 따로 했던 기록
+     const f=n===t;return `<button class="cell${f?' full':''}" data-l="${esc(l.n)}" aria-pressed="${SCOPE===l.n}" title="${esc(l.n)}만 하기"><b>${esc(l.n)}</b><span>${one&&n===undefined?'기록 없음':f&&!one?'완성':`${n}/${t}`}</span><span class="meter" style="margin:0"><i style="--c:${l.c};width:${(n||0)/t*100}%"></i></span></button>`}).join('')+'</div>';
+  const seen=new Set(),L=(one?[...O.log]:Object.keys(G.found)).reverse().filter(i=>{const k=nameOf(i);return !seen.has(k)&&seen.add(k)}),miss=!one&&G.over?G.ids.filter(i=>!G.found[i]):[];
+  const col=i=>D.st[i].map(l=>`<i style="--c:${D.lines.find(x=>x.n===l).c}"></i>`).join('');
+  $('low').innerHTML=(miss.length?`<p class="sec">못 맞힌 역 ${miss.length}곳</p><ul class="names">${miss.map(i=>`<li>${esc(nameOf(i))}</li>`).join('')}</ul>`:'')
+   +`<p class="sec">방금 입력한 역</p>${L.length?`<ol id="log">${L.slice(0,150).map(i=>{const x=one&&O.miss.includes(i);return `<li${x?' class="x"':''}><button data-go="${esc(i)}"><span aria-hidden="true" style="display:flex">${col(i)}</span><b>${esc(nameOf(i))}</b><small>${x?'넘김':esc(D.st[i].length>2?`${D.st[i][0]} 외 ${D.st[i].length-1}`:D.st[i].join(' · '))}</small></button></li>`}).join('')}</ol>`:'<p class="sub">맞힌 역이 여기에 쌓입니다.</p>'}`;
+  $('up').scrollTop=up}
+function finish(){G.end=true;pan(true);panel();$('up').scrollTop=0;$('low').scrollTop=0;$('panB').scrollTop=0}
+function result(){
+  if(MODE==='one')return `<p class="big">${O.right}/${O.list.length}</p><p class="sub">${clock(G.ms)} 걸렸습니다.${G.rec?' 최고 기록입니다.':` 최고 기록은 ${SV.best['one|'+G.k]}개입니다.`}</p>`;
+  const n=Object.keys(G.found).length,t=G.ids.length;return `<p class="big">${n<t?`${n}/${t}`:'모두 맞혔습니다'}</p><p class="sub">${clock(G.ms)} 걸렸고, 힌트를 ${G.h}번 봤습니다.${n===t&&G.rec?' 최고 기록입니다.':''}</p>`}
 
 // ---------- 조작 ----------
 let sent=0,was='';const rest=()=>{if(q.value&&was.endsWith(q.value.trim()))q.value=''};
@@ -237,12 +262,12 @@ $('play').addEventListener('submit',e=>{e.preventDefault();const v=q.value.trim(
 q.addEventListener('compositionend',()=>{if(Date.now()-sent<60)setTimeout(rest)});
 $('hint').onclick=()=>{hint();q.focus({preventScroll:true})};
 $('skip').onclick=()=>{if(!O?.id||G.over)return;const id=O.id;O.miss.push(id);next(`정답은 ${nameOf(id)}입니다.`,'bad');q.focus({preventScroll:true})};
-$('give').onclick=()=>G&&twice($('give'),'한 번 더 누르면 끝납니다',()=>{G.over=true;mark(null,'ring');keep();paint();home();say('이번 판을 마쳤습니다.');result()});
+$('give').onclick=()=>G&&twice($('give'),'한 번 더 누르면 끝납니다',()=>{G.over=true;mark(null,'ring');keep();paint();home();say('이번 판을 마쳤습니다.');finish();home()});
 $('again').onclick=()=>{if(!G)return;const go=()=>{start(true);q.focus({preventScroll:true})};G.over&&!O?.id&&(MODE==='all'||O.n>=O.list.length)||MODE==='all'&&!Object.keys(G.found).length?go():twice($('again'),'한 번 더 누르면 지웁니다',go)};
-$('panBtn').onclick=()=>{if(!G)return;const on=$('pan').hidden||G.end;if(on)panel();pan(on)};
-$('panX').onclick=()=>{pan(false);if(G)G.end=false};
+$('panBtn').onclick=()=>{if(!G)return;pan($('pan').hidden);panel()};
+$('panX').onclick=()=>pan(false);
 function setScope(l){keep();SCOPE=l;$('scope').value=l;start()}
-$('panB').onclick=e=>{const b=e.target.closest('button');if(!b||!G)return;if(b.dataset.a==='new'){pan(false);start(true)}else if(b.dataset.l!==undefined){if(innerWidth<=900)pan(false);setScope(b.dataset.l);if(!$('pan').hidden)panel()}};
+$('panB').onclick=e=>{const b=e.target.closest('button');if(!b||!G)return;if(b.dataset.a==='new')start(true);else if(b.dataset.go){pan(false);if(MODE==='all'||G.end)look(b.dataset.go)}else if(b.dataset.l!==undefined)setScope(b.dataset.l)};
 $('scope').onchange=()=>D&&setScope($('scope').value);
 $('regs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.r!==REG){pan(false);region(b.dataset.r)}};
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b||!D||b.dataset.m===MODE)return;keep();pan(false);MODE=b.dataset.m;start()};
@@ -261,7 +286,7 @@ function at(e){let best=null,bd=18.01;for(const id of G.ids){const b=D.cir[id].g
 stage.addEventListener('pointerup',e=>{if(G&&svg&&ptr.has(e.pointerId)&&ptr.size===1&&moved<6&&MODE==='all'){const id=at(e);if(id)hint(id)}up(e)});
 stage.addEventListener('pointercancel',up);
 stage.addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
-let rw=innerWidth;addEventListener('resize',()=>{if(svg&&vb&&innerWidth!==rw){rw=innerWidth;fit(vb.x+vb.w/2,vb.y+vb.h/2,vb.w)}else if(svg&&vb)fit(vb.x+vb.w/2,vb.y+vb.w*stage.clientHeight/stage.clientWidth/2,vb.w)});
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){pan(false);panel()}if(svg&&vb&&innerWidth!==rw){rw=innerWidth;fit(vb.x+vb.w/2,vb.y+vb.h/2,vb.w)}else if(svg&&vb)fit(vb.x+vb.w/2,vb.y+vb.w*stage.clientHeight/stage.clientWidth/2,vb.w)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pan').hidden)$('panX').click()});
 // 어디를 눌러 두었든 글자를 치면 입력칸으로 간다. 자판이 따로 있는 기기는 단추를 누른 뒤에도 커서를 늘 되돌려 둔다
 // (한글은 첫 글자부터 조합되므로, 치기 전에 커서가 와 있어야 첫소리가 안 빠진다). 휴대폰은 화면 자판이 멋대로 뜨지 않게 그대로 둔다
