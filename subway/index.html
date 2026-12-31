@@ -868,7 +868,7 @@ let RETRO=false;const RED1='#D6282F',KUKC='#0052A4';
 // 레트로 노선도: 1호선 서울~청량리는 옛 빨간색, 일산선·과천선·안산선은 국철(1호선) 색
 const RSEG=[['0','서울','청량리',RED1],['2','지축','대화',KUKC],['3','남태령','오이도',KUKC]];
 // 한자 노선도: 역 이름은 hanja.json, 노선·제목은 아래 낱말로 바꾼다. 한자가 없는 우리말·외래어 이름은 한글로 둔다
-const HJW={'경의·중앙선':'京義·中央線','경의중앙':'京義中央','경춘선':'京春線','수인분당선':'水仁盆唐線','신분당선':'新盆唐線','공항철도':'空港鐵道','공항':'空港','서해선':'西海線','경강선':'京江線','인천':'仁川','의정부경전철':'議政府輕電鐵','용인':'龍仁','우이신설선':'牛耳新設線','신림선':'新林線','김포':'金浦','동북선':'東北線','신안산선':'新安山線','위례선':'慰禮線','도봉산옥정·포천선':'道峯山玉井·抱川線','강동하남남양주선':'江東河南南楊州線','동탄인덕원선':'東灘仁德院線','월곶':'月串','서화성':'西華城','운정':'雲井','청라':'靑羅','용산':'龍山','호매실':'好梅實','동탄':'東灘','부산김해경전철':'釜山金海輕電鐵','동해선':'東海線','양산선':'梁山線','사상':'沙上','하단':'下端','대경선':'大慶線','충청권':'忠淸圈','식장산':'食藏山','수도권':'首都圈','부산권':'釜山圈','대구권':'大邱圈','전북권':'全北圈','부산':'釜山','대구':'大邱','대전':'大田','광주':'光州','전북':'全北','전철':'電鐵','도시철도':'都市鐵道','광역철도':'廣域鐵道','노선도':'路線圖','호선':'號線','단계':'段階','연장':'延長','연결':'連結','추가역':'追加驛','이후':'以後','미정':'未定','계획':'計劃','서울역 방면':'서울驛 方面'};
+const HJW={'경의·중앙선':'京義·中央線','경의중앙':'京義中央','경춘선':'京春線','수인분당선':'水仁盆唐線','신분당선':'新盆唐線','공항철도':'空港鐵道','공항':'空港','서해선':'西海線','경강선':'京江線','인천':'仁川','의정부경전철':'議政府輕電鐵','용인':'龍仁','우이신설선':'牛耳新設線','신림선':'新林線','김포':'金浦','동북선':'東北線','신안산선':'新安山線','위례선':'慰禮線','도봉산옥정·포천선':'道峰山玉井·抱川線','강동하남남양주선':'江東河南南楊州線','동탄인덕원선':'東灘仁德院線','월곶':'月串','서화성':'西華城','운정':'雲井','청라':'靑羅','용산':'龍山','호매실':'好梅實','동탄':'東灘','부산김해경전철':'釜山金海輕電鐵','동해선':'東海線','양산선':'梁山線','사상':'沙上','하단':'下端','대경선':'大慶線','충청권':'忠淸圈','식장산':'食藏山','수도권':'首都圈','부산권':'釜山圈','대구권':'大邱圈','전북권':'全北圈','부산':'釜山','대구':'大邱','대전':'大田','광주':'光州','전북':'全北','전철':'電鐵','도시철도':'都市鐵道','광역철도':'廣域鐵道','노선도':'路線圖','호선':'號線','단계':'段階','연장':'延長','연결':'連結','추가역':'追加驛','이후':'以後','미정':'未定','계획':'計劃','서울역 방면':'서울驛 方面'};
 let HANJA=false;try{const u=new URLSearchParams(location.search).get('hanja');HANJA=u!==null?u!=='0':localStorage.getItem('hanjaOn')==='1'}catch(e){}
 const HJRE=new RegExp(Object.keys(HJW).sort((a,b)=>b.length-a.length).join('|'),'g');
 const lnHJ=t=>HANJA?String(t).replace(HJRE,m=>HJW[m]):t;
@@ -952,7 +952,7 @@ const lnB=s=>esc(s.no||s.l).replace('권 광역철도','권<br>광역철도').re
 const nmB=(name,en,sub,key=name,l='')=>`<span class="nmw"><span class="nm">${esc(name)}</span>${sub?`<span class="sub">(${esc(sub)})</span>`:''}${en?`<span class="en">${esc(en)}</span>`:''}${HJ[l+'|'+key]||HJ[key]?`<span class="hj" lang="ko-Hani">${esc(HJ[l+'|'+key]||HJ[key])}</span>`:''}</span>`;
 (()=>{try{RETRO=localStorage.getItem('retroOn')==='1'}catch(e){}const b=document.getElementById('rtBtn');b.setAttribute('aria-pressed',RETRO);b.onclick=()=>{RETRO=!RETRO;b.setAttribute('aria-pressed',RETRO);if(META)renderChips();retroMap();try{localStorage.setItem('retroOn',RETRO?'1':'0')}catch(e){}if(curName&&sheet.classList.contains('open'))showSign(curName,curPlan)}})();
 (()=>{const b=document.getElementById('hjBtn');b.setAttribute('aria-pressed',HANJA);b.onclick=()=>{HANJA=!HANJA;b.setAttribute('aria-pressed',HANJA);try{localStorage.setItem('hanjaOn',HANJA?'1':'0')}catch(e){}
-  if(location.search)history.replaceState(null,'',location.pathname);if(!META)return;const a=active;hjHead();mapNames();renderChips();if(a!==null){const c=a[0]==='p'?chips.querySelector(`[data-k="${a.slice(2)}"]`):chips.querySelector(`[data-i="${a}"]`);svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(c)c.click()}}})();
+  if(location.search)history.replaceState(null,'',location.pathname);if(!META)return;if(curName&&sheet.classList.contains('open'))showSign(curName,curPlan);const a=active;hjHead();mapNames();renderChips();if(a!==null){const c=a[0]==='p'?chips.querySelector(`[data-k="${a.slice(2)}"]`):chips.querySelector(`[data-i="${a}"]`);svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(c)c.click()}}})();
 (()=>{let on=true;try{on=localStorage.getItem('ttOn')!=='0'}catch(e){}document.body.classList.toggle('nott',!on);const b=document.getElementById('ttBtn');b.setAttribute('aria-pressed',on);b.onclick=()=>{on=!on;document.body.classList.toggle('nott',!on);b.setAttribute('aria-pressed',on);try{localStorage.setItem('ttOn',on?'1':'0')}catch(e){}}})();
 let curName='',TTDAY=([0,6].includes(new Date().getDay())?'hol':'wk');
 const ttRow=(s)=>{if(s.plan)return'';const t=TT[curName]&&TT[curName][s.l];if(!t)return'';const D=t[TTDAY]||t.wk||t.hol;if(!D)return'';
@@ -970,6 +970,14 @@ const LAST={"1호선":{"서울":{"hol":"00:12","wk":"01:00"},"창동":{"wk":"","
 const midTags=(name,ls)=>ls.flatMap(l=>{const p=ls.length>1?l+' ':'',M=REG?META.mid||{}:MID,m=M[l]&&M[l][name],Z=REG?META.last||{}:LAST,e=Z[l]&&Z[l][name];
   if(m!=null)return[`<span class="mid">${esc(p+(m?m.replaceAll(' ','·')+'행 기종점':'중간종착역'))}</span>`];
   if(e&&e[TTDAY]!=null)return[`<span class="mid">${esc(p)}막차 ${e[TTDAY]?e[TTDAY]+' ':''}종착</span>`];return[]}).join('');
+// 한자를 켜면 역명판 양식은 그대로 두고 역 이름만 한자로 바꾼다(한자가 없는 이름은 한글). 밑에 작게 붙던 한자는 뺀다
+function hjSigns(name,list){{const h=HJ[name];if(h)document.getElementById('sname').textContent=/停車場$|驛$|驛\(/.test(h)?h:h+'驛'}
+  [...signsEl.children].forEach((e,i)=>{const s=list[i];if(!s)return;const rt=e.matches('.rsm,.rkr'),of=n=>rt?oHJ(n,s.l):HJ[s.l+'|'+n]||HJ[n];
+  const put=(x,h)=>{const keep=[...x.children].filter(c=>/^(SMALL|I)$/.test(c.tagName)),at=x.firstElementChild;x.lang='ko-Hani';x.innerHTML=esc(h).replace(/·/g,x.querySelector('br')?'·<br>':'·<wbr>');keep.forEach(c=>c===at&&c.textContent==='←'?x.prepend(c,' '):x.append(' ',c))};
+  const h=of(name);e.querySelectorAll('.nm,.rnm').forEach(x=>{if(h)put(x,h)});if(h)e.querySelectorAll('.hj,.rhj').forEach(x=>x.remove());
+  e.querySelectorAll('[data-go]').forEach(b=>{const h=of(b.dataset.go);if(!h)return;put(b.querySelector('b,span.n')||b,h);b.querySelectorAll('.h').forEach(x=>x.remove());
+    if(!rt)b.querySelectorAll('span').forEach(x=>{if(!x.children.length&&/[\u3400-\u9fff]/.test(x.textContent))x.remove()})});
+  e.querySelectorAll('.ln,.badge,.no.w,.rln').forEach(x=>{const w=document.createTreeWalker(x,4);for(let t;t=w.nextNode();)t.data=t.data==='국철'?'國鐵':lnHJ(t.data)})})}
 let curPlan;
 function showSign(name,plKey){curName=name;curPlan=plKey;
   let list=SIGNS[name]||[];if(plKey)list=list.filter(s=>plKey==='st'?!s.plan:s.plan);
@@ -980,7 +988,7 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
   document.getElementById('sinfo').textContent=ops.size?`${ops.size}개 노선`:list.every(s=>s.plan==='계획')?'계획':'개통 예정';
   document.getElementById('smid').innerHTML=midTags(name,[...ops]);
   const l4=list.find(x=>x.l==='4호선'),sb=list.find(x=>x.l==='수인분당선'),share=!RETRO&&l4&&sb&&l4.op==='kr'&&l4.prev.concat(l4.next).some(n=>sb.prev.concat(sb.next).includes(n));
-  signsEl.innerHTML=list.map(x=>share&&x===sb?'':share&&x===l4?sharedSign(name,l4,sb):signHTML(name,x)).join('');sheet.scrollTop=0;sheet.classList.add('open');fitSigns();
+  signsEl.innerHTML=list.map(x=>share&&x===sb?'':share&&x===l4?sharedSign(name,l4,sb):signHTML(name,x)).join('');if(HANJA)hjSigns(name,list.filter(x=>!(share&&x===sb)));sheet.scrollTop=0;sheet.classList.add('open');fitSigns();
 }
 // 판 크기 맞추기: 판마다 역명과 이웃 역이 시트 높이 안에 들어오게 하고, 좁은 화면은 화면 너비에, 넓은 화면은 모든 판이 한 줄에 담기게 줄인다
 const side=()=>innerWidth>900,sideW=()=>side()&&sheet.classList.contains('open')?sheet.offsetWidth:0;
