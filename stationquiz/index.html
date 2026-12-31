@@ -69,6 +69,7 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 .cell span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;margin-bottom:4px}
 .cell[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .cell em{font-style:normal}.cell em+em{float:right;font-weight:600;color:var(--ink)}.cell.full em+em{color:inherit}
+.cell.city{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;min-height:0;border:1px solid var(--line);margin-bottom:8px}.city span{margin:0}.city em+em{float:none;margin-inline-start:10px}.city .meter{grid-column:1/-1}
 .cell.full span{color:var(--good);font-weight:700}
 .meter{display:block;height:5px;border-radius:3px;overflow:hidden;background:#e9e3d6}
 .meter i{display:block;height:100%;background:var(--c)}
@@ -86,7 +87,7 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 .names li{padding:4px 10px;border:1px solid var(--line);border-radius:14px;font-size:13.5px;background:#fff}
 @media(max-width:700px){header{gap:7px 8px;padding-inline:10px}h1{font-size:17px}#mode button{padding:0 11px;font-size:14px}#regs button{padding:0 9px;font-size:14px}#scope{flex:1 1 84px;padding:0 8px}#play{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}#play input{height:48px;font-size:19px;padding:0 14px}#score b{font-size:20px}}
 @media(max-width:350px){#regs button{padding:0 7px}h1{font-size:15px}#mode button{padding:0 8px}}
-@media(min-width:901px){.grid{gap:5px}.cell{padding:3px 7px 6px;line-height:1.2}.cell span{margin-bottom:3px}#pan{inset:0 0 0 auto;width:360px;max-height:none;border:0;border-inline-start:1px solid var(--line);border-radius:0}body.pan header,body.pan #dock{right:360px}#panX,#panBtn{display:none}#panB{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}#up{flex:0 1 auto;max-height:66%;overflow-y:auto}#low{flex:1 1 0;min-height:0;overflow-y:auto;padding-bottom:16px}#pan .top{padding-top:14px}}
+@media(min-width:901px){.grid{gap:5px}.cell{padding:3px 7px 6px;line-height:1.2}.cell span{margin-bottom:3px}#pan{inset:0 0 0 auto;width:360px;max-height:none;border:0;border-inline-start:1px solid var(--line);border-radius:0}body.pan header,body.pan #dock{right:360px}#panX,#panBtn{display:none}#panB{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}#up{flex:0 1 auto;max-height:70%;overflow-y:auto}#low{flex:1 1 0;min-height:0;overflow-y:auto;padding-bottom:16px}#pan .top{padding-top:14px}}
 /* 지도 */
 .mp text{font-family:var(--ui);paint-order:stroke;stroke:#fbf8f1;stroke-linejoin:round;pointer-events:none}
 .mp .sb{fill:none;stroke:#8f8a80;stroke-width:2.2;stroke-dasharray:10 6 2 6;opacity:.4}
@@ -131,6 +132,8 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 {
 // 노선도와 역 자료는 전철 노선도(/subway/)의 것을 그대로 쓴다. 진행은 이 브라우저에 남고, 로그인하면 계정에도 저장해 기기끼리 맞춘다.
 const KEY='meiro-stquiz',REGS={'':'수도권',bs:'부산',dg:'대구',dj:'대전',gj:'광주'},ROUND=20;
+// 서울특별시 안에 있는 역. 지형도의 시 경계로 가리고, 경계에 걸친 석수(안양시)는 뺐다. 끝의 공사 중인 역은 개통하면 저절로 들어간다
+const SEOUL=new Set('서울,시청,종각,종로3가,종로5가,동대문,신설동,제기동,청량리,동묘앞,까치산,을지로입구,을지로3가,을지로4가,동대문역사문화공원,신당,상왕십리,왕십리,한양대,뚝섬,성수,건대입구,구의,강변,잠실나루,잠실,잠실새내,종합운동장,삼성,선릉,역삼,강남,교대,서초,방배,사당,낙성대,서울대입구,봉천,신림,신대방,구로디지털단지,대림,신도림,문래,영등포구청,당산,합정,홍대입구,신촌,이대,아현,충정로,용답,신답,도림천,양천구청,신정네거리,용두,구파발,연신내,불광,녹번,홍제,무악재,독립문,경복궁,안국,충무로,동대입구,약수,금호,옥수,압구정,신사,잠원,고속터미널,남부터미널,양재,매봉,도곡,대치,학여울,대청,일원,수서,가락시장,경찰병원,오금,불암산,상계,노원,창동,쌍문,수유,미아,미아사거리,길음,성신여대입구,한성대입구,혜화,명동,회현,숙대입구,삼각지,신용산,이촌,동작,이수,남태령,남영,용산,노량진,대방,영등포,회기,외대앞,신이문,석계,광운대,월계,녹천,신길,구로,가산디지털단지,금천구청,독산,개봉,오류동,구일,온수,방학,도봉,도봉산,방화,개화산,김포공항,송정,마곡,발산,우장산,화곡,신정,목동,오목교,양평(5호선),영등포시장,여의도,여의나루,마포,공덕,애오개,서대문,광화문,청구,신금호,행당,마장,답십리,장한평,군자,아차산,광나루,천호,강동,길동,굽은다리,명일,고덕,상일동,둔촌동,올림픽공원,방이,개롱,거여,마천,강일,응암,역촌,독바위,구산,새절,증산,디지털미디어시티,월드컵경기장,마포구청,망원,상수,광흥창,대흥,효창공원앞,녹사평,이태원,한강진,버티고개,창신,보문,안암,고려대,월곡,상월곡,돌곶이,태릉입구,화랑대,봉화산,신내,수락산,마들,중계,하계,공릉,먹골,중화,상봉,면목,사가정,용마산,중곡,어린이대공원,자양,청담,강남구청,학동,논현,반포,내방,남성,숭실대입구,상도,장승배기,신대방삼거리,보라매,신풍,남구로,천왕,암사역사공원,암사,강동구청,몽촌토성,석촌,송파,문정,장지,복정,개화,공항시장,신방화,마곡나루,양천향교,가양,증미,등촌,염창,신목동,선유도,국회의사당,샛강,노들,흑석,구반포,신반포,사평,신논현,언주,선정릉,삼성중앙,봉은사,삼전,석촌고분,송파나루,한성백제,둔촌오륜,중앙보훈병원,가좌,망우,서강대,수색,양원,중랑,관악산,당곡,보라매공원,보라매병원,서울대벤처타운,서울지방병무청,서원,4.19민주묘지,가오리,북한산보국문,북한산우이,삼양,삼양사거리,솔밭공원,솔샘,정릉,화계,개포동,구룡,대모산입구,서울숲,압구정로데오,한티,양재시민의숲,청계산입구,서빙고,한남,응봉,도림사거리,대림삼거리,신독산,시흥사거리,덕수고등학교,동빙고,국립중앙박물관,동명초교,종암우체국,종암경찰서,장위,북서울꿈의숲,우이천,서울시립과학관,은행사거리,길동생태공원,한영외고,샘터공원,신강일'.split(','));
 const SAME=[['양평',['5호선','경의·중앙선']]]; // 이름만 같은 다른 역. 이름을 치면 둘 다 맞힌 것으로 본다
 const ALIAS={이수:['총신대입구'],자양:['뚝섬유원지'],디지털미디어시티:['DMC']}; // 다른 이름으로 쳐도 받는다
 const $=i=>document.getElementById(i),stage=$('stage'),q=$('q'),NS='http://www.w3.org/2000/svg';
@@ -285,10 +288,12 @@ function twice(b,t,f){if(armed&&armed.b===b&&Date.now()-armed.t<4000){armed=0;b.
 // ---------- 현황·결과 ----------
 const wide=()=>innerWidth>900; // 넓은 화면에서는 오른쪽 칸을 늘 열어 둔다
 function pan(on){on=on||wide();$('pan').hidden=!on;document.body.classList.toggle('pan',on);$('panBtn').setAttribute('aria-expanded',on)}
+function city(){const L=Object.keys(D.st).filter(i=>SEOUL.has(i)),t=L.length,n=L.filter(i=>(SV.s[REG]?.[i]||0)>0).length;
+  return `<div class="cell city${n===t?' full':''}"><b>서울 시내</b><span><em>${n===t?'완성':`${n}/${t}`}</em><em>${pct(n,t)}</em></span><span class="meter" style="margin:0"><i style="--c:var(--good);width:${n/t*100}%"></i></span></div>`}
 function panel(){if(!G||!D||$('pan').hidden)return;const one=MODE==='one',up=$('up').scrollTop;
   $('panT').textContent=`${REGS[REG]}${SCOPE?' '+SCOPE:''}`;
   $('up').innerHTML=(G.end?`<div id="res">${result()}<button data-a="new">새로 시작</button></div>`:'')
-   +`<p class="sec"><span>노선별 ${one?'최고 기록':'완성도'}</span>${SCOPE?'<button data-l="">모든 노선으로</button>':''}</p><div class="grid">`
+   +(REG||one?'':city())+`<p class="sec"><span>노선별 ${one?'최고 기록':'완성도'}</span>${SCOPE?'<button data-l="">모든 노선으로</button>':''}</p><div class="grid">`
    +D.lines.map(l=>{let n,t;if(one){n=SV.best['one|'+REG+'|'+l.n];t=Math.min(ROUND,new Set(l.ids.map(nameOf)).size)}
      else{n=l.ids.filter(i=>(SV.s[REG]?.[i]||0)>0).length;t=l.ids.length}
      const f=n===t;return `<button class="cell${f?' full':''}" data-l="${esc(l.n)}" aria-pressed="${SCOPE===l.n}" title="${esc(l.n)}만 하기"><b>${esc(l.n)}</b><span>${one&&n===undefined?'기록 없음':`<em>${f&&!one?'완성':`${n}/${t}`}</em><em>${pct(n,t)}</em>`}</span><span class="meter" style="margin:0"><i style="--c:${l.c};width:${(n||0)/t*100}%"></i></span></button>`}).join('')+'</div>';
