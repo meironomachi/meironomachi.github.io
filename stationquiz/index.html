@@ -248,11 +248,12 @@ const width=()=>stage.clientWidth-($('pan').hidden||innerWidth<=900?0:360);
 function center(x,y,w){const [t,b]=free(),s=w/stage.clientWidth;fit(x+(stage.clientWidth-width())/2*s,y+(stage.clientHeight/2-(t+b)/2)*s,w)}
 function home(all){const C=G.ids.map(P),X=C.map(c=>c[0]),Y=C.map(c=>c[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),[t,b]=free();
   const u=Math.max((x1-x0)/(width()-70),(y1-y0)/(b-t-50),.4); // 화면 한 점에 드는 지도 길이
-  // 수도권은 연천에서 신창까지라 다 담으면 서울이 뭉친다. 처음에는 서울(긴 노선은 그 가운데 역) 언저리를 보인다
+  // 수도권은 연천에서 신창까지라 다 담으면 서울이 뭉친다. 처음에는 서울 언저리를 보인다. 한 노선만 할 때는 지도가 움직이지 않으니 그 노선을 다 담는다
   if(!all&&!REG&&!SCOPE)return center(-40,90,Math.max(3500/width(),2300/(b-t),2.2)*stage.clientWidth);
-  if(!all&&u>6){const m=a=>[...a].sort((p,q)=>p-q)[a.length>>1];return center(m(X),m(Y),6*stage.clientWidth)}
   center((x0+x1)/2,(y0+y1)/2,u*stage.clientWidth)}
 // 맞힌 역이 화면 밖이거나 너무 작으면 그쪽으로 옮긴다
+// 맞힌 역 알림. 모든 노선으로 할 때는 그 역을 가운데로 옮기고, 한 노선만 할 때는 지도를 그대로 둔다
+function hitAt(id){if(!SCOPE){const [x,y]=P(id);center(x,y,Math.min(vb.w,stage.clientWidth/.45))}mark(id,'hit')}
 function look(id){const [x,y]=P(id),r=D.cir[id].getBoundingClientRect(),[t,b]=free(),px=r.x+r.width/2,py=r.y+r.height/2;const small=stage.clientWidth/vb.w<.45;
   if(small||px<30||px>width()-30||py<t+20||py>b-20)center(x,y,small?Math.min(vb.w,stage.clientWidth/.9):vb.w);mark(id,'hit')}
 function mark(id,c){svg.querySelectorAll('.'+c).forEach(e=>e.remove());if(!id)return;const [x,y]=P(id),h=document.createElementNS(NS,'circle');h.setAttribute('class',c);h.setAttribute('cx',x);h.setAttribute('cy',y);h.setAttribute('r',9);svg.append(h);if(c==='hit')h.onanimationend=()=>h.remove()}
@@ -298,8 +299,8 @@ function answer(v){
   if(fresh.length){fresh.forEach(i=>{G.found[i]=1;put(i,true)});const all=l=>(!SCOPE||(l.l||l.n)===SCOPE)&&l.ids.some(i=>fresh.includes(i))&&l.ids.every(i=>G.found[i]),L=D.lines.filter(all),full=L.map(l=>label(l.n));
     cheer([...L.map(l=>[label(l.n),l.c]),...D.sect.filter(all).map(x=>[`${x.l} ${x.n}`,D.lines.find(l=>l.n===x.l).c])]);
     if(Object.keys(G.found).length===G.ids.length)G.over=true
-    keep();paint();look(fresh[0]);const nm=(norm(nameOf(fresh[0]))===k?'':`${v} → `)+[...new Set(fresh.map(nameOf))].join(', ');say(full.length?`${nm} — ${full.join(', ')} 완성!`:`${nm} — ${D.st[fresh[0]].join(' · ')}`,'good');if(G.over){finish();home(true)}return}
-  if(mine.length){say(`${nameOf(mine[0])} — 이미 맞힌 역입니다.`);look(mine[0]);return}
+    keep();paint();hitAt(fresh[0]);const nm=(norm(nameOf(fresh[0]))===k?'':`${v} → `)+[...new Set(fresh.map(nameOf))].join(', ');say(full.length?`${nm} — ${full.join(', ')} 완성!`:`${nm} — ${D.st[fresh[0]].join(' · ')}`,'good');if(G.over){finish();home(true)}return}
+  if(mine.length){say(`${nameOf(mine[0])} — 이미 맞힌 역입니다.`);hitAt(mine[0]);return}
   if(hit.length){wrong(`${nameOf(hit[0])} — ${SCOPE} 역이 아닙니다.`);return}
   if(D.soon.has(k)){wrong(`‘${v}’ — 아직 개통하지 않은 역입니다.`);return}
   wrong(`‘${v}’ — ${REGS[REG]} 노선도에 없는 역입니다.`)}
