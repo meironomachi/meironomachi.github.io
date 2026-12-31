@@ -31,7 +31,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 400px}
 #map path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .r path{fill:#fffdf8;stroke:#c3baa8;stroke-width:.8}
 .r .ok{fill:#cfe5d3}
-.r .miss{fill:#f3dcb4}
+.r .hint{fill:#f7e08a}
+.r .miss{fill:#efc3bb}
 .r .now{fill:#dc2a1f;stroke:#8e130b;stroke-width:1.6}
 .r .try{fill:#a9c8ee;stroke:#2563a8;stroke-width:1.6}
 .b{fill:none;stroke:#7a7468;stroke-width:1.5}
@@ -63,7 +64,7 @@ label{font-size:17px;font-weight:600}
 #log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 #log li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 #log button{border:0;padding:0;min-height:0;background:none;text-align:start;font-weight:600;white-space:normal}
-#log span{flex:none;color:var(--good);font-size:14px}#log .m{color:#8a5a00}
+#log span{flex:none;color:var(--good);font-size:14px}#log .h{color:#7d5f00}#log .m{color:var(--bad)}#log span::before{content:'';display:inline-block;width:11px;height:11px;margin-inline-end:6px;border-radius:3px;border:1px solid #0003;background:#cfe5d3;vertical-align:-1px}#log .h::before{background:#f7e08a}#log .m::before{background:#efc3bb}
 #res h2{margin:0;font-size:22px;font-weight:700}
 #res p{margin:4px 0 14px;color:var(--mute)}
 #src{margin:auto 0 0;padding-top:8px;font-size:12px;line-height:1.5;color:var(--mute)}
@@ -73,7 +74,7 @@ label{font-size:17px;font-weight:600}
   main{display:flex;flex-direction:column}#map{flex:1 1 0;min-height:0}
   #side{flex:none;max-height:62%;border:0;border-top:1px solid var(--line);padding:10px 14px max(10px,env(safe-area-inset-bottom));gap:8px}
   label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  form{gap:8px}#q{height:50px;font-size:17px}#q::placeholder{font-size:15px}#say{min-height:22px;font-size:14.5px}#top b{font-size:20px}
+  form{gap:8px}.ac{gap:6px}.ac button{padding:0 11px;font-size:14.5px}#q{height:50px;font-size:17px}#q::placeholder{font-size:15px}#say{min-height:22px;font-size:14.5px}#top b{font-size:20px}
   body:not(.end) #log{display:none}#src{font-size:11px;padding:0}
   #mini{width:84px;height:80px;left:8px;top:8px}#zoom{right:8px;top:8px}
   body.low h1 a,body.low #src,body.low #bar{display:none}body.low header{padding-block:6px}body.low #side{padding-block:8px;gap:6px}
@@ -102,7 +103,7 @@ label{font-size:17px;font-weight:600}
       <label for="q">빨간 곳은 어디입니까?</label>
       <input id="q" placeholder="예: 전남광주통합특별시 담양군" aria-describedby="say" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" disabled>
       <p id="say" role="status">지도를 펼치는 중…</p>
-      <div class="ac"><button class="pri" id="go">확인</button><button type="button" id="hint">초성 힌트</button><button type="button" id="give">정답 보기</button></div>
+      <div class="ac"><button class="pri" id="go">확인</button><button type="button" id="hint">초성 힌트</button><button type="button" id="give">정답 보기</button><button type="button" id="new">처음부터</button></div>
     </form>
     <div id="res" hidden><h2></h2><p></p><div class="ac"><button class="pri" id="again">다시 하기</button><button id="redo">틀린 곳만 다시</button></div></div>
     <ul id="log" aria-label="지난 문제"></ul>
@@ -121,7 +122,7 @@ const OLD=[[/^(전라남도|전남(?!광주)|광주광역시)(?=.)/,'광주광�
   [/^인천(광역시|시)?남구$/,'인천 남구는 2018년에 미추홀구로 바뀌었습니다.'],[/^(경상북도|경북)군위군?$/,'군위군은 2023년에 대구광역시로 옮겼습니다.']];
 const norm=s=>s.normalize('NFC').replace(/[\s·.,\-]/g,''),stem=n=>n.length>2?n.slice(0,-1):n,cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-44032;return k<0||k>11171?c:'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[k/588|0]}).join('');
 const full=r=>r.n==='세종시'?r.s:`${r.s} ${r.n}`,esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
-let SV={scope:'',n:20,best:{}},R=[],G=null,vb,raf=0,moved=false;
+let SV={scope:'',n:20,best:{},cur:{}},R=[],G=null,vb,raf=0,moved=false;
 try{Object.assign(SV,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch{}};
 const say=(t,c='')=>{$('say').textContent=t;$('say').className=c};
@@ -160,16 +161,22 @@ $('here').onclick=()=>{if(G?.r)look(G.r);q.focus({preventScroll:true})};
 // ---------- 게임 ----------
 const mix=L=>{L=[...L];for(let i=L.length;i>1;){const j=Math.random()*i--|0;[L[i],L[j]]=[L[j],L[i]]}return L};
 const bk=()=>`${SV.scope}|${SV.n}`;
-function start(list){clearTimeout(nt);const L=list||R.filter(r=>!SV.scope||r.s===SV.scope);
+const id=r=>`${r.s}|${r.n}`;
+// 풀던 판을 고른 범위·문제 수마다 하나씩 이 브라우저에 남긴다
+function keep(){if(!G)return;SV.cur[bk()]={L:G.L.map(id),d:[...G.done].map(([r,c])=>[id(r),c]),h:G.wait?0:G.hint,redo:G.redo};save()}
+function resume(c){const at=new Map(R.map(r=>[id(r),r])),L=c.L.map(x=>at.get(x)),d=c.d.map(([x,k])=>[at.get(x),k]);if(!L.length||L.includes(undefined)||d.some(x=>!x[0]))return false;
+  Object.assign(G,{L,i:d.length,done:new Map(d),redo:c.redo,right:d.filter(x=>x[1]!=='miss').length,log:d.map(([r,k])=>[r,k!=='miss']).reverse()});return d.length>0||c.h>0}
+function start(list,fresh){clearTimeout(nt);const L=list||R.filter(r=>!SV.scope||r.s===SV.scope),old=!list&&!fresh&&SV.cur[bk()];
   G={L:list||!SV.n?mix(L):mix(L).slice(0,SV.n),i:0,right:0,done:new Map(),log:[],redo:!!list,r:null,tries:0};
   document.body.classList.remove('end');$('res').hidden=true;$('play').hidden=false;$('scope').value=SV.scope;
-  for(const b of $('len').children)b.setAttribute('aria-pressed',+b.dataset.n===SV.n);save();next()}
+  for(const b of $('len').children)b.setAttribute('aria-pressed',+b.dataset.n===SV.n);let on=false;if(old)try{on=resume(old)}catch{}
+  next();if(on&&G.r){G.hint=old.h;keep();say(old.h?`이어서 합니다. ${hintText()}`:`이어서 합니다. ${G.i}곳을 풀었습니다.`)}}
 let nt=0;
 function next(){clearTimeout(nt);if(G.i>=G.L.length)return end();G.r=G.L[G.i];G.tries=0;G.hint=0;G.wait=false;tag();q.value='';q.classList.remove('no');q.disabled=false;$('go').textContent='확인';$('hint').disabled=$('give').disabled=false;
-  paint();look(G.r);score();say('시·도와 시·군·구를 함께 적으십시오.');q.focus({preventScroll:true})}
+  paint();look(G.r);score();keep();say('시·도와 시·군·구를 함께 적으십시오.');q.focus({preventScroll:true})}
 function score(){const n=G.L.length;$('no').innerHTML=`${Math.min(G.i+1,n)}<em> / ${n}</em>`;$('sc').textContent=`맞힌 곳 ${G.right}`;$('bar').firstChild.style.width=G.done.size/n*100+'%';
-  $('log').innerHTML=G.log.map(([r,ok],i)=>`<li><button type="button" data-i="${i}">${esc(full(r))}</button><span class="${ok?'':'m'}">${ok?'맞힘':'못 맞힘'}</span></li>`).join('')}
-function settle(ok){const r=G.r;G.done.set(r,ok?'ok':'miss');G.log.unshift([r,ok]);if(ok)G.right++;G.wait=true;q.classList.remove('no');$('hint').disabled=$('give').disabled=true;$('go').textContent=G.i+1<G.L.length?'다음':'결과 보기';score();tag(r,ok?'#00713a':'#8e130b');
+  $('log').innerHTML=G.log.map(([r,ok],i)=>`<li><button type="button" data-i="${i}">${esc(full(r))}</button><span class="${{ok:'',hint:'h',miss:'m'}[G.done.get(r)]}">${{ok:'맞힘',hint:'힌트 보고 맞힘',miss:'못 맞힘'}[G.done.get(r)]}</span></li>`).join('')}
+function settle(ok){const r=G.r;G.done.set(r,!ok?'miss':G.hint?'hint':'ok');G.log.unshift([r,ok]);if(ok)G.right++;G.wait=true;q.classList.remove('no');$('hint').disabled=$('give').disabled=true;$('go').textContent=G.i+1<G.L.length?'다음':'결과 보기';score();keep();tag(r,!ok?'#8e130b':G.hint?'#6b5100':'#00713a');
   if(ok){G.r=null;paint();G.r=r;nt=setTimeout(step,1100)}}
 function step(){G.i++;next()}
 // 적은 글을 시·도와 시·군·구로 나눈다
@@ -189,13 +196,16 @@ function answer(v){const k=norm(v);if(!k)return;const o=OLD.find(([x])=>x.test(k
   G.tries++;const r=p.r;cls(r,'try');r.p.parentNode.append(r.p,G.r.p);tag(r,'#1d4f8a');const g=G.r;setTimeout(()=>{if(G.r===g&&!G.wait){if($('tag').r===r)tag();cls(r,G.done.get(r))}else if(r!==G.r)cls(r,G.done.get(r))},2200);
   wrong(p.s===G.r.s?`${r.n}은(는) 파란 곳입니다. ${p.s}인 것은 맞습니다.`:`${full(r)}은(는) 다른 곳입니다.`)}
 $('play').onsubmit=e=>{e.preventDefault();if(!G)return;if(G.wait){step();return}answer(q.value);q.focus({preventScroll:true})};
-$('hint').onclick=()=>{if(!G||G.wait)return;G.hint++;say(G.hint>1||G.r.n==='세종시'?`${G.r.s} · ${cho(G.r.n)}`:`초성은 ${cho(G.r.n)}. 한 번 더 누르면 시·도를 알려 줍니다.`);q.focus({preventScroll:true})};
+const hintText=()=>G.hint>1||G.r.n==='세종시'?`${G.r.s} · ${cho(G.r.n)}`:`초성은 ${cho(G.r.n)}. 한 번 더 누르면 시·도를 알려 줍니다.`;
+$('hint').onclick=()=>{if(!G||G.wait)return;G.hint++;keep();say(hintText());q.focus({preventScroll:true})};
 $('give').onclick=()=>{if(!G||G.wait)return;settle(false);say(`정답은 ${full(G.r)}입니다.`);q.focus({preventScroll:true})};
 $('log').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=G.log[b.dataset.i][0];if(document.body.classList.contains('end')){look(r);tag(r,'#1d1d1b')}else{moved=true;fly(box(r.b,Math.min(W(),H())*.3));if(!G.wait)tag(r,'#1d1d1b')}};
-function end(){G.r=null;const n=G.L.length,b=SV.best[bk()],rec=!G.redo&&(b===undefined||G.right>b);if(rec)SV.best[bk()]=G.right;save();tag();paint();fly(whole());score();document.body.classList.add('end');$('play').hidden=true;$('res').hidden=false;
-  $('res').querySelector('h2').textContent=`${n}곳 가운데 ${G.right}곳을 맞혔습니다`;$('res').querySelector('p').textContent=G.redo?'틀린 곳만 다시 풀었습니다.':rec?(b===undefined?'첫 기록입니다.':`새 기록입니다. 앞선 기록은 ${b}곳입니다.`):`최고 기록은 ${b}곳입니다.`;
+function end(){G.r=null;const n=G.L.length,b=SV.best[bk()],rec=!G.redo&&(b===undefined||G.right>b);if(rec)SV.best[bk()]=G.right;delete SV.cur[bk()];save();tag();paint();fly(whole());score();document.body.classList.add('end');$('play').hidden=true;$('res').hidden=false;
+  $('res').querySelector('h2').textContent=`${n}곳 가운데 ${G.right}곳을 맞혔습니다`;const hn=[...G.done.values()].filter(x=>x==='hint').length;$('res').querySelector('p').textContent=G.redo?'틀린 곳만 다시 풀었습니다.':rec?(b===undefined?'첫 기록입니다.':`새 기록입니다. 앞선 기록은 ${b}곳입니다.`):`최고 기록은 ${b}곳입니다.`;if(hn)$('res').querySelector('p').textContent+=` 힌트를 본 곳은 ${hn}곳입니다.`;
   $('redo').hidden=G.right===n;$('again').focus({preventScroll:true})}
-$('again').onclick=()=>start();$('redo').onclick=()=>start(G.log.filter(x=>!x[1]).map(x=>x[0]));
+$('again').onclick=()=>start(null,true);
+let arm=0;$('new').onclick=()=>{const b=$('new');clearTimeout(arm);if(b.textContent==='처음부터'){b.textContent='한 번 더 누르면 처음부터';arm=setTimeout(()=>b.textContent='처음부터',4000)}else{b.textContent='처음부터';start(null,true)}q.focus({preventScroll:true})};
+$('redo').onclick=()=>start(G.log.filter(x=>!x[1]).map(x=>x[0]));
 $('scope').onchange=()=>{SV.scope=$('scope').value;start()};
 $('len').onclick=e=>{const b=e.target.closest('button');if(b&&R.length){SV.n=+b.dataset.n;start()}};
 function size(){const v=visualViewport;document.body.style.setProperty('--vh',(v?v.height:innerHeight)+'px');document.body.classList.toggle('low',(v?v.height:innerHeight)<560);scrollTo(0,0);if(!vb||!G)return;if(moved){const k=px(),x=vb.x+vb.w/2,y=vb.y+vb.h/2;vb={x:x-W()*k/2,y:y-H()*k/2,w:W()*k,h:H()*k};setVB()}else if(G.r)look(G.r,true);else fly(whole(),true)}
