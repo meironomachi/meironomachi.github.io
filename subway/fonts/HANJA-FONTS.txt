@@ -1,5 +1,6 @@
-UnDotum.woff2, UnDotum-Bold.woff2
+UnDotum-Medium.woff2, UnDotum-Bold.woff2
   은 글꼴 1.0.2 의 은돋움(UnDotum, UnDotum Bold)에서 이 사이트에 쓰는 글자만 남긴 것.
+  UnDotum-Medium 은 보통 굵기의 획을 조금 굵힌 수정본(1000분의 7~14, 획이 많은 글자는 덜, 2026-12-31).
   Copyright 1998-2008 Koaunghi Un; 2003 Park, Won-kyu; 2003 Jungshik Shin
   License: GNU GPL version 2 - https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
   Source: http://archive.ubuntu.com/ubuntu/pool/universe/f/fonts-unfonts-core/
