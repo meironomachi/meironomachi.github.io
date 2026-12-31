@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>가본 역 — MEIRO</title>
+<meta name="description" content="전철 노선도에 가본 역과 지나간 역을 표시해 모으는 미니앱. 수도권, 부산, 대구, 대전, 광주.">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--paper:#fbf8f1;--ink:#1d1d1b;--mute:#6d6a63;--line:#ddd7ca;--stamp:#c8321f;--ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--ui);overflow:hidden;word-break:keep-all}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:20px;background:var(--paper);cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid #00713a;outline-offset:2px}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage svg{width:100%;height:100%;display:block}
+#msg{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;pointer-events:none}
+header{position:fixed;inset:0 0 auto;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:rgba(251,248,241,.93);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decoration:none;margin-bottom:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;min-height:38px}
+.seg button:focus-visible{outline-offset:-3px}
+#q{width:128px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--paper);font-size:16px}
+#recBtn{margin-inline-start:auto;font-weight:600;font-variant-numeric:tabular-nums}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 10px max(12px,env(safe-area-inset-bottom));pointer-events:none}
+#dock>*{pointer-events:auto}
+#card{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(60,45,20,.13)}
+#card p{margin:0}
+#card .t{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+#card .t b{font-size:18px;font-weight:700;letter-spacing:-.01em}
+#card .t span,#card .sub{font-size:13px;color:var(--mute)}
+#card .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#card .acts button{flex:1 1 auto}
+#card .go{background:var(--stamp);border-color:var(--stamp);color:#fff;font-weight:600}
+#card label{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;min-height:28px;cursor:pointer}
+#card label input{width:18px;height:18px;margin:0;accent-color:var(--stamp)}
+.leg{display:flex;align-items:center;gap:7px;font-size:13.5px;margin-top:5px}
+.leg i{flex:none;width:18px;height:6px;border-radius:3px;background:var(--c)}
+#bar{display:flex;gap:8px}
+#tools button{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 14px;font-weight:600}
+#tools i{flex:none;width:13px;height:13px;border-radius:50%;border:3px solid var(--stamp);background:#fff}
+#tools [data-t="2"] i{background:var(--stamp)}
+#tools [data-t="r"] i{width:20px;height:6px;border:0;border-radius:3px;background:var(--stamp)}
+#undo{width:46px;min-height:46px;padding:0;border-radius:23px;display:grid;place-items:center}
+#rec{position:fixed;z-index:6;inset:auto 0 0;max-height:78%;display:flex;flex-direction:column;background:var(--paper);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(60,45,20,.16)}
+#rec .top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px}
+#rec h2{margin:0;font-size:17px;font-weight:700}
+#rec .body{overflow-y:auto;padding:0 16px max(18px,env(safe-area-inset-bottom))}
+.sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.sum b{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.sum span{font-size:14px;color:var(--mute)}
+.meter{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#e9e3d6}
+.meter i{background:var(--c,var(--stamp))}
+.meter i+i{opacity:.42}
+.lines{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.lines li{border-bottom:1px solid var(--line)}
+.lines summary{display:grid;grid-template-columns:minmax(84px,auto) 1fr auto;align-items:center;gap:12px;min-height:46px;cursor:pointer;list-style:none;font-size:14px}
+.lines summary::-webkit-details-marker{display:none}
+.lines .n{font-weight:600}
+.lines .c{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.lines .full .c{color:var(--stamp);font-weight:700}
+.left{display:flex;flex-wrap:wrap;gap:4px;padding:2px 0 14px}
+.left button{min-height:34px;padding:0 10px;font-size:13px}
+.left p{margin:0;font-size:13.5px;color:var(--mute)}
+.more{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+#move{margin-top:12px}
+#move p,.fine{font-size:13px;color:var(--mute);margin:12px 0 0}
+#move textarea{width:100%;height:88px;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;resize:vertical;word-break:break-all}
+#sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){header{gap:7px 8px;padding-inline:10px}#q{width:auto;flex:1 1 90px}#regs button{padding:0 10px;font-size:14px}h1{font-size:17px}#recBtn{order:1}.seg#regs{order:2}#q{order:3}}
+@media(max-width:380px){#dock{padding-inline:8px}#bar{gap:6px}#tools button{padding:0 8px;gap:5px;font-size:13.5px}#tools i{width:11px;height:11px}#tools [data-t="r"] i{width:14px}#undo{width:42px}}
+@media(min-width:901px){#rec{inset:0 0 0 auto;width:380px;max-height:none;border:0;border-inline-start:1px solid var(--line);border-radius:0}body.rec #dock{right:380px}#rec .top{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="mapcss">
+.mp text{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;paint-order:stroke;stroke:#fbf8f1;stroke-linejoin:round;pointer-events:none}
+.mp .sb{fill:none;stroke:#8f8a80;stroke-width:2.2;stroke-dasharray:10 6 2 6;opacity:.4}
+.mp .rv{fill:none;stroke:#dfeaf0;stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
+.mp .ln path,.mp .pl path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.3}
+.mp .tl line{stroke:#1d1d1b;stroke-width:10;stroke-linecap:round;opacity:.1}
+.mp .ride path{fill:none;stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}
+.mp .pv path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mp .pv .k{stroke:#1d1d1b;stroke-width:13}
+.mp .pv .w{stroke-width:7}
+.mp .st circle,.mp .pl circle{fill:#fbf8f1;stroke:#a39d90;stroke-width:2;cursor:pointer}
+.mp circle.v1,.mp circle.v1.x{fill:#fff;stroke:#c8321f;stroke-width:3.4}
+.mp circle.v2,.mp circle.v2.x{fill:#c8321f;stroke:#c8321f;stroke-width:3.4}
+.mp circle.pick{stroke:#1d1d1b;stroke-width:5}
+.mp .r{font-size:10.5px;font-weight:500;fill:#77736a;stroke-width:3px}
+.mp .i{font-size:12.5px;font-weight:600;fill:#5d5a52;stroke-width:3.5px}
+.mp text.m1{fill:#1d1d1b}
+.mp text.m2{fill:#1d1d1b;font-weight:700}
+.mp .no{display:none}
+.mp .hit{fill:none;stroke:#1d1d1b;stroke-width:2.5;animation:hit .9s ease-out 2 both}
+@keyframes hit{from{r:6px;opacity:1}to{r:30px;opacity:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" title="meiro.kr 처음으로">← MEIRO</a>가본 역</h1>
+  <div class="seg" id="regs" role="group" aria-label="권역"><button data-r="">수도권</button><button data-r="bs">부산</button><button data-r="dg">대구</button><button data-r="dj">대전</button><button data-r="gj">광주</button></div>
+  <input id="q" list="names" placeholder="역 찾기" aria-label="역 찾기" autocomplete="off"><datalist id="names"></datalist>
+  <button id="recBtn" aria-expanded="false" aria-controls="rec">기록</button>
+</header>
+<div id="stage" aria-label="노선도. 끌어서 움직이고 두 손가락이나 휠로 확대합니다."></div>
+<div id="msg" role="status">노선도를 펼치는 중…</div>
+<div id="dock">
+  <div id="card" hidden></div>
+  <div id="bar">
+    <div class="seg" id="tools" role="group" aria-label="표시할 것">
+      <button data-t="2" aria-pressed="true"><i></i>가본 역</button><button data-t="1" aria-pressed="false"><i></i>지나간 역</button><button data-t="r" aria-pressed="false"><i></i>탄 구간</button>
+    </div>
+    <button id="undo" aria-label="되돌리기" title="되돌리기" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button>
+  </div>
+</div>
+<section id="rec" aria-label="기록" hidden><div class="top"><h2 id="recT"></h2><button id="recX">닫기</button></div><div class="body" id="recB"></div></section>
+<div id="sr" aria-live="polite"></div>
+
+<script>
+{
+// 노선도와 역 자료는 전철 노선도(/subway/)의 것을 그대로 쓴다. 기록은 이 브라우저에만 남는다.
+// 기록 모양: {권역: {s:{역:1 지나감|2 가봄}, e:{'노선|역|역':1 탄 구간}}}
+const KEY='meiro-stations',REGS={'':'수도권',bs:'부산',dg:'대구',dj:'대전',gj:'광주'};
+const SAME=[['양평',['5호선','경의·중앙선']]]; // 이름만 같은 다른 역은 따로 센다
+const RARE=new Set(['경춘선|광운대|상봉']);    // 하루 두어 번만 다니는 구간은 다른 길이 없을 때만 권한다
+const $=i=>document.getElementById(i),stage=$('stage'),card=$('card'),NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(u,t)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r[t]()});
+const today=()=>new Date(Date.now()+324e5).toISOString().slice(0,10),opened=d=>!!d&&d<=today();
+let REG='',DB=read(),D=null,svg,vb,full,tool='2',pick=null,routes=[],ri=0,undo=[],cur=null;const cache={};
+try{const r=localStorage.getItem(KEY+'-reg');if(r in REGS)REG=r}catch(e){}
+
+// ---------- 기록 ----------
+function clean(o){const out={};if(!o||typeof o!=='object')return out;
+  for(const r in REGS){const a=o[r];if(!a||typeof a!=='object')continue;const s={},e={};
+    for(const [k,v] of Object.entries(a.s||{}))if(v===1||v===2)s[k]=v;
+    for(const k of Object.keys(a.e||{}))if(k.split('|').length===3)e[k]=1;out[r]={s,e}}
+  return out}
+function read(){try{return clean(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {}}}
+const my=()=>DB[REG]||(DB[REG]={s:{},e:{}});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){$('sr').textContent='이 브라우저에 기록을 저장하지 못했습니다.';return false}}
+function change(f){undo.push(JSON.stringify(DB));if(undo.length>40)undo.shift();f();save();paint()}
+const setSt=(id,v)=>{const m=my();if(v)m.s[id]=v;else{delete m.s[id];for(const k in m.e)if(k.split('|').slice(1).includes(id))delete m.e[k]}};
+addEventListener('storage',e=>{if(e.key===KEY){DB=read();undo=[];if(D)paint()}});
+
+// ---------- 자료 ----------
+const idOf=(n,l)=>SAME.some(([a,L])=>a===n&&L.includes(l))?`${n}(${l})`:n;
+async function region(r){
+  REG=r;try{localStorage.setItem(KEY+'-reg',r)}catch(e){}
+  document.querySelectorAll('#regs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+  D=null;svg=null;stage.innerHTML='';$('msg').hidden=false;$('msg').textContent='노선도를 펼치는 중…';reset();hideCard();
+  try{
+    const dir='/subway/'+(r?r+'/':'');
+    const c=cache[r]||(cache[r]=await Promise.all([get(dir+'schem.svg','text'),get(dir+'signs.json','json'),get(dir+'meta.json','json')]));
+    if(REG!==r)return;
+    D=build(c[1],c[2]);draw(c[0]);$('msg').hidden=true;
+    $('names').innerHTML=Object.keys(D.st).sort((a,b)=>a.localeCompare(b,'ko')).map(n=>`<option value="${esc(n)}">`).join('');
+    paint();hint();
+  }catch(e){console.error(e);if(REG===r){delete cache[r];$('msg').hidden=false;$('msg').textContent='노선도를 불러오지 못했습니다. 새로 고쳐 주십시오.'}}
+}
+function build(S,M){
+  const st={},lines=new Map(),nodes=new Map();
+  for(const [n,c] of [...M.lines.map(a=>[a[0],a[1]]),...M.planned.filter(p=>opened(p[4])).map(p=>[p[1],p[2]])])lines.set(n,{n,c,ids:[]});
+  const live=n=>(S[n]||[]).filter(e=>!e.plan||opened(e.open));
+  for(const n in S)for(const e of live(n)){const id=idOf(n,e.l);(st[id]||=[]).includes(e.l)||st[id].push(e.l);
+    if(!lines.has(e.l))lines.set(e.l,{n:e.l,c:e.c,ids:[]});const L=lines.get(e.l);L.ids.includes(id)||L.ids.push(id);
+    const k=e.l+'|'+id;nodes.has(k)||nodes.set(k,{l:e.l,id,to:new Map()})}
+  for(const n in S)for(const e of live(n))for(const m of [...(e.prev||[]),...(e.next||[])]){
+    const a=e.l+'|'+idOf(n,e.l),b=e.l+'|'+idOf(m,e.l);if(!nodes.has(b))continue;
+    const w=RARE.has(e.l+'|'+[n,m].sort().join('|'))?40:1;nodes.get(a).to.set(b,w);if(!e.ow&&REG)nodes.get(b).to.set(a,w)}
+  return {st,lines:[...lines.values()].filter(l=>l.ids.length),nodes,color:l=>lines.get(l).c};
+}
+
+// ---------- 지도 ----------
+const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+const fit=(cx,cy,w)=>{const r=stage.clientHeight/stage.clientWidth;vb={x:cx-w/2,y:cy-w*r/2,w,h:w*r};setVB()};
+function zoom(f,px,py){const r=stage.getBoundingClientRect(),fx=(px-r.left)/r.width,fy=(py-r.top)/r.height,nw=Math.min(Math.max(vb.w*f,120),full.w*1.6),k=nw/vb.w;
+  vb.x+=(vb.w-nw)*fx;vb.y+=(vb.h-vb.h*k)*fy;vb.w=nw;vb.h*=k;setVB()}
+function draw(t){
+  stage.innerHTML=t;svg=stage.querySelector('svg');svg.setAttribute('class','mp');
+  const [x,y,w,h]=svg.getAttribute('viewBox').split(' ').map(Number);full={x,y,w,h};
+  svg.querySelectorAll('.ov,.xov').forEach(e=>e.remove());
+  svg.querySelectorAll('.pl>g').forEach(g=>{if(!opened(g.dataset.open))g.remove()});
+  svg.querySelectorAll('.ln [data-open]').forEach(p=>{if(!opened(p.dataset.open))p.remove()});
+  D.cir={};D.lab={};const names=[...svg.querySelectorAll('.lbl text')];
+  svg.querySelectorAll('circle').forEach(c=>{const n=c.dataset.n;if(!n){c.remove();return}
+    const l=c.dataset.l?D.lines[+c.dataset.l.split(' ')[0]]?.n:'',id=idOf(n,l||'');
+    if(!D.st[id]){c.remove();return}c.dataset.id=id;c.removeAttribute('stroke');D.cir[id]=c});
+  for(const id in D.st)if(!D.cir[id])console.warn('점 없는 역',id);
+  const P=c=>[+c.getAttribute('cx'),+c.getAttribute('cy')];
+  names.forEach(t=>{const n=t.dataset.n||t.textContent,ids=Object.keys(D.cir).filter(i=>i===n||i.startsWith(n+'('));
+    const same=SAME.some(s=>s[0]===n)?ids:ids.filter(i=>i===n);if(!same.length){t.remove();return}
+    const x=+t.getAttribute('x'),y=+t.getAttribute('y'),d=i=>{const p=P(D.cir[i]);return Math.hypot(p[0]-x,p[1]-y)};
+    const id=same.sort((a,b)=>d(a)-d(b))[0];t.dataset.id=id;(D.lab[id]||=[]).push(t)});
+  D.paths={};svg.querySelectorAll('.ln path,.pl path').forEach(p=>{(D.paths[(p.getAttribute('stroke')||'').toUpperCase()]||=[]).push({p})});
+  const g=c=>{const e=document.createElementNS(NS,'g');e.setAttribute('class',c);svg.querySelector('.st').before(e);return e};
+  D.ride=g('ride');D.pv=g('pv');
+  const W=stage.clientWidth;REG?fit(full.x+full.w/2,full.y+full.h/2,Math.max(full.w,full.h*W/stage.clientHeight)*1.05):fit(-20,40,Math.max(700,Math.min(1200,W*1.2)));
+}
+// 두 역 사이의 선을 노선 그림에서 잘라 온다. 순환선처럼 같은 역을 두 번 지나는 선도 있어 가장 짧은 토막을 고른다
+const eCache=new Map();
+function segD(l,a,b){
+  const key=REG+l+'|'+a+'|'+b;if(eCache.has(key))return eCache.get(key);
+  const pt=i=>[+D.cir[i].getAttribute('cx'),+D.cir[i].getAttribute('cy')],A=pt(a),B=pt(b);let best=null;
+  for(const q of D.paths[D.color(l).toUpperCase()]||[]){
+    if(!q.s){const L=q.p.getTotalLength(),n=Math.max(2,Math.ceil(L/3)+1);q.s=Array.from({length:n},(_,k)=>{const o=q.p.getPointAtLength(L*k/(n-1));return[o.x,o.y]});q.u=L/(n-1)}
+    const near=T=>{const d=q.s.map(o=>Math.hypot(o[0]-T[0],o[1]-T[1]));return d.map((v,k)=>[v,k]).filter(([v,k])=>v<17&&v<=(d[k-1]??1e9)&&v<=(d[k+1]??1e9))};
+    const na=near(A),nb=near(B);for(const [da,i] of na)for(const [db,j] of nb){const c=Math.abs(i-j)*q.u+(da+db)*4;if(i!==j&&(!best||c<best.c))best={c,q,i,j}}}
+  let P=[A,B];if(best&&best.c<Math.hypot(A[0]-B[0],A[1]-B[1])*3+140){const {q,i,j}=best;P=i<j?q.s.slice(i,j+1):q.s.slice(j,i+1)}
+  const d='M'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');eCache.set(key,d);return d}
+const eKey=(l,a,b)=>l+'|'+[a,b].sort().join('|');
+const okEdge=k=>{const [l,a,b]=k.split('|');return D.st[a]?.includes(l)&&D.st[b]?.includes(l)};
+function paint(){
+  const m=my();
+  for(const id in D.cir){const v=m.s[id]||0,c=D.cir[id];c.classList.toggle('v1',v===1);c.classList.toggle('v2',v===2);
+    (D.lab[id]||[]).forEach(t=>{t.classList.toggle('m1',v===1);t.classList.toggle('m2',v===2)})}
+  D.ride.innerHTML=Object.keys(m.e).filter(okEdge).map(k=>{const [l,a,b]=k.split('|');return `<path d="${segD(l,a,b)}" stroke="${D.color(l)}"/>`}).join('');
+  $('undo').disabled=!undo.length;const c=count(Object.keys(D.st));$('recBtn').textContent=`기록 ${c.v+c.p}/${c.n}`;
+  if(!$('rec').hidden)drawRec();
+  if(cur&&!card.hidden)stCard(cur);
+}
+const count=ids=>{const s=my().s;let v=0,p=0;for(const i of ids)s[i]===2?v++:s[i]===1&&p++;return{v,p,n:ids.length}};
+const pct=c=>c.n?((c.v+c.p)/c.n*100):0,pctT=c=>{const x=pct(c);return x>0&&x<10?x.toFixed(1):x<100&&x>99?'99':String(Math.round(x))};
+function look(id){const c=D.cir[id],x=+c.getAttribute('cx'),y=+c.getAttribute('cy');const w=Math.min(vb.w,420);fit(x,y,w);hit(id)}
+function hit(id){const c=D.cir[id];svg.querySelectorAll('.hit').forEach(e=>e.remove());const h=document.createElementNS(NS,'circle');h.setAttribute('class','hit');h.setAttribute('cx',c.getAttribute('cx'));h.setAttribute('cy',c.getAttribute('cy'));h.setAttribute('r',6);h.style.pointerEvents='none';svg.appendChild(h);h.onanimationend=()=>h.remove()}
+
+// ---------- 카드 ----------
+const NAME={0:'안 가봄',1:'지나감',2:'가봄'};
+function hideCard(){card.hidden=true;cur=null}
+function hint(){cur=null;card.hidden=false;card.innerHTML=tool==='r'
+  ?'<p>탄 역을 누르고, 이어서 내린 역을 누르십시오.</p><p class="sub">그 사이의 역은 지나간 역으로 적힙니다.</p>'
+  :`<p>${tool==='2'?'내려 본 역을':'지나가기만 한 역을'} 누르십시오. 한 번 더 누르면 지워집니다.</p>${Object.keys(my().s).length?'':'<p class="sub">여러 역을 한꺼번에 적으려면 ‘탄 구간’을 고르십시오.</p>'}`}
+function stCard(id){cur=id;const v=my().s[id]||0;card.hidden=false;
+  card.innerHTML=`<p class="t"><b>${esc(id)}</b><span>${esc(D.st[id].join(' · '))}</span></p><div class="acts seg0">${[2,1,0].map(k=>`<button data-v="${k}" aria-pressed="${v===k}">${NAME[k]}</button>`).join('')}</div>`;
+  $('sr').textContent=`${id} ${NAME[v]}`}
+card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v!==undefined){const id=cur,v=+b.dataset.v;if((my().s[id]||0)!==v)change(()=>setSt(id,v))}
+  else if(b.dataset.a==='alt'){ri=(ri+1)%routes.length;showRoute()}
+  else if(b.dataset.a==='no'){reset();hint()}
+  else if(b.dataset.a==='ok')record()});
+
+// ---------- 탄 구간 ----------
+function reset(){pick=null;routes=[];if(svg){svg.querySelectorAll('.pick').forEach(c=>c.classList.remove('pick'));if(D?.pv)D.pv.innerHTML=''}}
+function dij(from,to,xf,only,ban){ // 한 노선만(only), 또는 첫 구간을 막고(ban) 찾을 수도 있다
+  const dist=new Map(),prev=new Map(),pq=[],done=new Set(),put=(k,d,p)=>{if(!(dist.get(k)<=d)){dist.set(k,d);prev.set(k,p);pq.push([d,k])}};
+  for(const l of D.st[from])if(!only||l===only)put(l+'|'+from,0,null);
+  while(pq.length){let m=0;for(let i=1;i<pq.length;i++)if(pq[i][0]<pq[m][0])m=i;const [d,k]=pq.splice(m,1)[0];if(done.has(k))continue;done.add(k);const n=D.nodes.get(k);
+    if(n.id===to){const P=[];let q=k;while(q){P.unshift(D.nodes.get(q));q=prev.get(q)}return mk(P)}
+    for(const [t,w] of n.to)if(!(ban&&ban.has(eKey(n.l,n.id,D.nodes.get(t).id))))put(t,d+w,k);
+    if(!only)for(const l of D.st[n.id])if(l!==n.l)put(l+'|'+n.id,d+xf,k)}
+  return null}
+function mk(P){const legs=[];for(const n of P){const L=legs[legs.length-1];if(L&&L.l===n.l)L.ids.push(n.id);else legs.push({l:n.l,ids:[n.id]})}
+  const g=legs.filter(L=>L.ids.length>1);return g.length?{legs:g,hops:g.reduce((a,L)=>a+L.ids.length-1,0)}:null}
+function find(a,b){
+  const out=[],seen=new Set(),add=r=>{if(!r)return;const k=r.legs.map(L=>L.l+L.ids.join()).join('/');if(!seen.has(k)){seen.add(k);out.push(r)}};
+  const same=D.st[a].filter(l=>D.st[b].includes(l)).map(l=>dij(a,b,0,l)).filter(Boolean).sort((x,y)=>x.hops-y.hops);same.forEach(add);
+  // 순환선: 반대쪽으로 도는 길
+  same.forEach(r=>{const L=r.legs[0];add(dij(a,b,0,L.l,new Set([eKey(L.l,L.ids[0],L.ids[1])])))});
+  [4,60,1].forEach(x=>add(dij(a,b,x)));
+  if(!same.length||out.length<2)return out;
+  const top=out[0];return [top,...out.slice(1).filter(r=>r.hops<=Math.max(top.hops*4,45))]}
+function showRoute(){
+  const r=routes[ri],a=r.legs[0].ids[0],b=r.legs.at(-1).ids.at(-1),segs=r.legs.flatMap(L=>L.ids.slice(1).map((n,i)=>[segD(L.l,L.ids[i],n),D.color(L.l)]));
+  D.pv.innerHTML=segs.map(s=>`<path class="k" d="${s[0]}"/>`).join('')+segs.map(s=>`<path class="w" d="${s[0]}" stroke="${s[1]}"/>`).join('');
+  const x=card.querySelector('#xf')?.checked;cur=null;card.hidden=false;
+  card.innerHTML=`<p class="t"><b>${esc(a)} → ${esc(b)}</b><span>${r.hops}역 이동${r.legs.length>1?` · 환승 ${r.legs.length-1}번`:''}</span></p>
+    ${r.legs.map(L=>`<p class="leg"><i style="--c:${D.color(L.l)}"></i><span>${esc(L.l)} ${esc(L.ids[0])} → ${esc(L.ids.at(-1))}${L.ids.length>2?` <span class="sub">(${esc(L.ids[1])} 쪽)</span>`:''}</span></p>`).join('')}
+    ${r.legs.length>1?`<label><input type="checkbox" id="xf"${x?' checked':''}>갈아탄 역도 가본 역으로 적기</label>`:''}
+    <div class="acts"><button class="go" data-a="ok">적기</button>${routes.length>1?`<button data-a="alt">다른 길 (${ri+1}/${routes.length})</button>`:''}<button data-a="no">취소</button></div>`;
+  const C=r.legs.flatMap(L=>L.ids).map(i=>D.cir[i]).map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]),X=C.map(c=>c[0]),Y=C.map(c=>c[1]);
+  const W=stage.clientWidth,H=stage.clientHeight,t=document.querySelector('header').offsetHeight,bot=H-$('dock').offsetHeight,x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+  const s=Math.max((x1-x0+50)/W,(y1-y0+50)/Math.max(120,bot-t),.4);fit((x0+x1)/2,(y0+y1)/2+(H/2-(t+bot)/2)*s,s*W)}
+function record(){const r=routes[ri],x=!!card.querySelector('#xf')?.checked,ends=new Set([r.legs[0].ids[0],r.legs.at(-1).ids.at(-1)]);if(x)r.legs.slice(1).forEach(L=>ends.add(L.ids[0]));
+  let n=0;change(()=>{const m=my();for(const L of r.legs){L.ids.forEach((id,i)=>{const v=ends.has(id)?2:1;if((m.s[id]||0)<v){if(!m.s[id])n++;m.s[id]=v}if(i)m.e[eKey(L.l,L.ids[i-1],id)]=1})}});
+  reset();cur=null;card.hidden=false;card.innerHTML=`<p>${n?`새 역 ${n}곳을 적었습니다.`:'탄 구간을 적었습니다. 새 역은 없습니다.'}</p><p class="sub">다음 구간의 탄 역을 누르십시오.</p>`;$('sr').textContent=card.textContent}
+function tap(id){hit(id);
+  if(tool!=='r'){const v=+tool,o=my().s[id]||0;cur=id;card.hidden=false;change(()=>setSt(id,o===v?0:v));return}
+  if(!pick){reset();pick=id;D.cir[id].classList.add('pick');cur=null;card.hidden=false;card.innerHTML=`<p class="t"><b>${esc(id)}</b><span>에서 탔습니다</span></p><p class="sub">내린 역을 누르십시오.</p><div class="acts"><button data-a="no">취소</button></div>`;return}
+  if(pick===id){reset();hint();return}
+  const a=pick;reset();routes=find(a,id);ri=0;
+  if(!routes.length){card.innerHTML=`<p>${esc(a)}에서 ${esc(id)}까지 이어지는 길을 찾지 못했습니다.</p>`;return}
+  D.cir[a].classList.add('pick');D.cir[id].classList.add('pick');showRoute()}
+
+// ---------- 기록 칸 ----------
+function drawRec(){
+  const all=Object.keys(D.st),c=count(all),openL=new Set([...document.querySelectorAll('#recB details[open]')].map(d=>d.dataset.l)),top=$('recB').scrollTop,mv=$('move')&&!$('move').hidden;
+  const meter=(c,col)=>`<span class="meter"${col?` style="--c:${col}"`:''}><i style="width:${c.v/c.n*100}%"></i><i style="width:${c.p/c.n*100}%"></i></span>`;
+  $('recT').textContent=REGS[REG]+' 기록';
+  $('recB').innerHTML=`<div class="sum"><b>${pctT(c)}%</b><span>${c.n}개 역 가운데 가봄 ${c.v} · 지나감 ${c.p}</span></div>${meter(c)}
+  <ul class="lines">${D.lines.map(L=>{const k=count(L.ids),f=k.v+k.p===k.n,left=L.ids.filter(i=>!my().s[i]);
+    return `<li><details data-l="${esc(L.n)}"${openL.has(L.n)?' open':''}${f?' class="full"':''}><summary><span class="n">${esc(L.n)}</span>${meter(k,L.c)}<span class="c">${f?'완주':`${k.v+k.p}/${k.n}`}</span></summary><div class="left">${f?'<p>모든 역을 가보거나 지나갔습니다.</p>':`<p style="flex:1 0 100%">남은 역 ${left.length}곳</p>`+left.map(i=>`<button data-go="${esc(i)}">${esc(i)}</button>`).join('')}</div></details></li>`}).join('')}</ul>
+  <div class="more"><button data-a="img">그림으로 저장</button><button data-a="move" aria-expanded="${!!mv}">다른 기기로 옮기기</button><button data-a="wipe">${REGS[REG]} 기록 지우기</button></div>
+  <div id="move"${mv?'':' hidden'}><p>아래 글을 복사해 다른 기기의 이 칸에 붙여 넣고 ‘합치기’를 누르십시오. 모든 권역의 기록이 들어 있습니다.</p><textarea id="mvT" aria-label="기록 글" spellcheck="false"></textarea><div class="more" style="margin:0"><button data-a="copy">복사</button><button data-a="merge">합치기</button></div><p id="mvM" role="status"></p></div>
+  <p class="fine">기록은 이 브라우저에만 저장됩니다. 방문 기록과 사이트 자료를 지우면 함께 사라집니다.</p>`;
+  if(mv)$('mvT').value=JSON.stringify(DB);$('recB').scrollTop=top}
+function rec(on){$('rec').hidden=!on;document.body.classList.toggle('rec',on);$('recBtn').setAttribute('aria-expanded',on);if(on&&D)drawRec()}
+$('recBtn').onclick=()=>rec($('rec').hidden);$('recX').onclick=()=>{rec(false);$('recBtn').focus()};
+let wipeT=0;
+$('recB').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!D)return;const a=b.dataset.a;
+  if(b.dataset.go){if(innerWidth<=900)rec(false);const id=b.dataset.go;look(id);if(tool!=='r'){reset();stCard(id)}}
+  else if(a==='move'){const m=$('move');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){$('mvT').value=JSON.stringify(DB);m.scrollIntoView({block:'nearest'})}}
+  else if(a==='copy'){$('mvT').value=JSON.stringify(DB);try{await navigator.clipboard.writeText($('mvT').value);$('mvM').textContent='복사했습니다.'}catch(x){$('mvT').select();$('mvM').textContent='글을 골라 두었습니다. 직접 복사해 주십시오.'}}
+  else if(a==='merge'){let o;try{o=JSON.parse($('mvT').value)}catch(x){}const n=clean(o);if(!Object.keys(n).length){$('mvM').textContent='기록 글이 아닙니다. 처음부터 끝까지 복사했는지 확인해 주십시오.';return}
+    change(()=>{for(const r in n){const t=DB[r]||(DB[r]={s:{},e:{}});for(const k in n[r].s)t.s[k]=Math.max(t.s[k]||0,n[r].s[k]);Object.assign(t.e,n[r].e)}});$('mvM').textContent='합쳤습니다. 두 기록에 다르게 적힌 역은 ‘가봄’으로 남겼습니다.'}
+  else if(a==='wipe'){if(Date.now()-wipeT<4000){wipeT=0;change(()=>{DB[REG]={s:{},e:{}}});hint()}else{wipeT=Date.now();b.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{if(b.isConnected)b.textContent=REGS[REG]+' 기록 지우기'},4000)}}
+  else if(a==='img'){b.disabled=true;b.textContent='그리는 중…';try{await image()}catch(x){console.error(x);$('sr').textContent='그림을 만들지 못했습니다.';b.textContent='그림을 만들지 못했습니다';b.disabled=false;return}b.disabled=false;b.textContent='그림으로 저장'}});
+async function image(){
+  const c=count(Object.keys(D.st)),W=REG?2400:3600,k=W/full.w,mh=Math.round(full.h*k),hd=Math.round(W*.085),s=svg.cloneNode(true);
+  s.querySelectorAll('.pv,.hit').forEach(e=>e.remove());s.querySelectorAll('.pick').forEach(e=>e.classList.remove('pick'));
+  s.setAttribute('viewBox',`${full.x} ${full.y} ${full.w} ${full.h}`);s.setAttribute('width',W);s.setAttribute('height',mh);
+  const y=document.createElementNS(NS,'style');y.textContent=$('mapcss').textContent;s.prepend(y);
+  const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:'image/svg+xml'})),im=new Image();
+  try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
+    const v=document.createElement('canvas');v.width=W;v.height=mh+hd;const g=v.getContext('2d');g.fillStyle='#fbf8f1';g.fillRect(0,0,W,v.height);g.drawImage(im,0,hd,W,mh);
+    const F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif',p=W*.025;g.fillStyle='#1d1d1b';g.font=`700 ${W*.028}px ${F}`;g.fillText(`${REGS[REG]} 전철, 내가 가본 역`,p,hd*.52);
+    g.fillStyle='#6d6a63';g.font=`500 ${W*.015}px ${F}`;g.fillText(`${c.n}개 역 가운데 가봄 ${c.v} · 지나감 ${c.p}`,p,hd*.86);
+    g.textAlign='right';g.fillStyle='#c8321f';g.font=`700 ${W*.045}px ${F}`;g.fillText(pctT(c)+'%',W-p,hd*.72);
+    const bl=await new Promise(r=>v.toBlob(r,'image/png'));if(!bl)throw Error('png');
+    const f=new File([bl],`가본역_${REGS[REG]}_${today()}.png`,{type:'image/png'});
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3e4)
+  }finally{URL.revokeObjectURL(u)}}
+
+// ---------- 조작 ----------
+$('regs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.r!==REG)region(b.dataset.r)};
+$('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;tool=b.dataset.t;document.querySelectorAll('#tools button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(D){reset();hint()}};
+$('undo').onclick=()=>{if(!undo.length||!D)return;DB=clean(JSON.parse(undo.pop()));save();reset();paint();if(!cur)hint();$('sr').textContent='되돌렸습니다'};
+const q=$('q'),seek=strict=>{if(!D)return;const v=q.value.trim(),id=[v,v.replace(/역$/,'')].find(n=>D.st[n])||(strict?null:Object.keys(D.st).find(n=>v&&n.startsWith(v)));if(!id)return;q.value='';q.blur();if(innerWidth<=900)rec(false);look(id);if(tool==='r')tap(id);else{reset();stCard(id)}};
+q.addEventListener('input',e=>{if(!e.inputType||e.inputType==='insertReplacementText')seek(true)});q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)seek(false)});
+const ptr=new Map();let last=null,pinch=null,moved=0;
+stage.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});last={x:e.clientX,y:e.clientY};pinch=null;moved=ptr.size>1?99:0});
+stage.addEventListener('pointermove',e=>{if(!svg||!ptr.has(e.pointerId))return;
+  if(ptr.size===1&&moved<6){moved+=Math.abs(e.clientX-last.x)+Math.abs(e.clientY-last.y);if(moved>=6)stage.setPointerCapture(e.pointerId)}
+  ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=stage.getBoundingClientRect();
+  if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),x=(a.x+b.x)/2,y=(a.y+b.y)/2;if(pinch){zoom(pinch.d/d,x,y);const s=vb.w/r.width;vb.x-=(x-pinch.x)*s;vb.y-=(y-pinch.y)*s;setVB()}pinch={d,x,y};return}
+  if(last){const s=vb.w/r.width;vb.x-=(e.clientX-last.x)*s;vb.y-=(e.clientY-last.y)*s;setVB();last={x:e.clientX,y:e.clientY}}});
+const up=e=>{ptr.delete(e.pointerId);pinch=null;const p=[...ptr.values()][0];last=p?{...p}:null};
+// 이름 글자를 눌렀으면 그 역, 아니면 화면에서 18px 안의 가장 가까운 점
+function at(e){const x=e.clientX,y=e.clientY,off=q=>{const b=q.getBoundingClientRect();return Math.hypot(Math.max(b.left-x,0,x-b.right),Math.max(b.top-y,0,y-b.bottom))};
+  let best=null,bd=18.01;for(const id in D.cir){const d=off(D.cir[id]);if(d<bd){bd=d;best=id}}if(bd===0)return best;
+  for(const id in D.lab)for(const t of D.lab[id])if(off(t)===0)return id;return best}
+stage.addEventListener('pointerup',e=>{if(D&&svg&&ptr.has(e.pointerId)&&ptr.size===1&&moved<6){const id=at(e);if(id)tap(id)}up(e)});
+stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',e=>{if(!svg)return;e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+addEventListener('resize',()=>{if(svg&&vb)fit(vb.x+vb.w/2,vb.y+vb.h/2,vb.w)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rec').hidden)rec(false);else if(D){reset();hideCard()}}});
+region(REG);
+}
+</script>
+</body>
+</html>

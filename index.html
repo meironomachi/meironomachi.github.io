@@ -296,8 +296,9 @@ const REPOS = [
   { name: "plan",           emoji: "₩",   nm: "하루얼마",      c: "#0031b0", href: "/plan/",                     g: "돈",       title: "하루얼마 — 오늘 쓸 수 있는 돈을 계산하는 소비 계획" },
   { name: "pay",            emoji: "💰",  nm: "MEIROPAY",      c: "#c08418", href: "/pay/",                      g: "돈",       title: "MEIROPAY — 근무 시간으로 월급을 세전·세후로 계산" },
 
-  { name: "compass",        emoji: "🧭",  nm: "테스트 모음",   c: "#1f6feb", href: "/compass/",                  g: "놀이",     pub: true, title: "테스트 모음 — 정당 스펙트럼, 노래 가사 퀴즈, 국어정서법" },
-  { name: "define",         emoji: "✎",   nm: "정의 퀴즈",     c: "#2a9bc4", href: "/define/",                   g: "놀이",     title: "정의 쓰기 퀴즈 — 단어의 뜻을 내 말로 써 보는 어휘 퀴즈" },
+  { name: "compass",        emoji: "🧭",  nm: "테스트 모음",   c: "#1f6feb", href: "/compass/",                  g: "미니게임",     pub: true, title: "테스트 모음 — 정당 스펙트럼, 노래 가사 퀴즈, 국어정서법" },
+  { name: "define",         emoji: "✎",   nm: "정의 퀴즈",     c: "#2a9bc4", href: "/define/",                   g: "미니게임",     title: "정의 쓰기 퀴즈 — 단어의 뜻을 내 말로 써 보는 어휘 퀴즈" },
+  { name: "stations",       emoji: "🎫",  nm: "가본 역",       c: "#c8321f", href: "/stations/",                 g: "미니게임",     pub: true, title: "가본 역 — 전철 노선도에 가본 역과 지나간 역을 표시해 모으는 미니앱" },
 
   { name: "subway",         emoji: "🚇",  nm: "전철 노선도",   c: "#00a84d", href: "/subway/",                   g: "찾아보기", pub: true, title: "수도권 전철 노선도 — 25개 노선 659개 역, 운영사별 역명판과 첫막차" },
   { name: "nightbus",       emoji: "🦉",  nm: "심야버스 노선도", c: "#2b3a78", href: "/nightbus/",              g: "찾아보기", pub: true, title: "서울 심야버스 노선도 — 올빼미버스 14개 노선의 전철역·랜드마크·환승 거점" },
@@ -314,7 +315,7 @@ const REPOS = [
 
 // 로그인했을 때만 사이트 목록을 보여 줌 (판정은 /meiro.js 의 signedIn)
 
-const GROUPS = ["글", "돈", "놀이", "찾아보기", "계정"];
+const GROUPS = ["글", "돈", "미니게임", "찾아보기", "계정"];
 
 /** 잠긴 아이콘을 눌렀을 때: 다른 데로 보내지 않고 바로 이 자리의 로그인 칸으로 */
 function toLogin(e) {
