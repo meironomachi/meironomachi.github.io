@@ -48,6 +48,19 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 400px}
 #top b{font-size:24px;font-weight:700;letter-spacing:-.02em}
 #top span{color:var(--mute)}
 #top em{font-style:normal;color:var(--mute);font-size:16px;font-weight:500}
+#linkBtn{min-height:32px;padding:0 11px;font-size:13px;margin-inline-start:12px}
+#linkBtn.on::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:6px;border-radius:50%;background:var(--good)}
+#link{width:min(380px,100% - 32px);margin-top:max(16px,12vh);padding:18px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px}
+#link::backdrop{background:#1d1d1b55}
+#link h2{margin:0 0 6px;font-size:18px}
+#link p{margin:0;font-size:14px;color:var(--mute)}
+#link .er{color:var(--bad);margin-top:8px}
+#link form{display:block}
+#link label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:block;margin-top:8px;font-size:13px;font-weight:400;color:var(--mute)}
+#link input{display:block;width:100%;height:44px;margin-top:3px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px}
+#link .more{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+#link a{color:var(--ink);font-size:14px;padding:8px 4px}
+#link .x{margin-inline-start:auto}
 #bar{height:5px;border-radius:3px;background:#e9e3d6;overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:var(--good);transition:width .2s}
 form{display:grid;gap:10px}
@@ -97,7 +110,7 @@ label{font-size:17px;font-weight:600}
     <div id="zoom"><button id="all">전국</button><button id="here">문제로</button></div>
   </div>
   <section id="side">
-    <div id="top"><b id="no"></b><span id="sc"></span></div>
+    <div id="top"><b id="no"></b><div><span id="sc"></span><button id="linkBtn">기기 연동</button></div></div>
     <div id="bar"><i></i></div>
     <form id="play">
       <label for="q">빨간 곳은 어디입니까?</label>
@@ -110,6 +123,7 @@ label{font-size:17px;font-weight:600}
     <p id="src">2026년 10월 1일 기준 230곳. 경계: 통계청 <a href="https://sgis.kostat.go.kr" target="_blank" rel="noopener">SGIS</a> 행정동 경계(공공누리 제1유형)를 <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a>가 가공한 것(<a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a>)을 줄여 그렸습니다.</p>
   </section>
 </main>
+<dialog id="link" aria-label="기기 연동"></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='meiro-region',NS='http://www.w3.org/2000/svg',map=$('map'),big=$('big'),q=$('q');
@@ -123,8 +137,15 @@ const OLD=[[/^(전라남도|전남(?!광주)|광주광역시)(?=.)/,'광주광�
 const norm=s=>s.normalize('NFC').replace(/[\s·.,\-]/g,''),stem=n=>n.length>2?n.slice(0,-1):n,cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-44032;return k<0||k>11171?c:'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[k/588|0]}).join('');
 const full=r=>r.n==='세종시'?r.s:`${r.s} ${r.n}`,esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 let SV={scope:'',n:20,best:{},cur:{}},R=[],G=null,vb,raf=0,moved=false;
-try{Object.assign(SV,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch{}};
+// 풀던 판: {t: 시작한 때, L: 문제 차례, d: 푼 곳과 결과, h: 본 힌트, redo} · 끝낸 판: {t, end: 1}
+function clean(o){const best={},cur={},ok=k=>/^[가-힣]*\|\d+$/.test(k),str=x=>typeof x==='string';if(o&&typeof o==='object'){
+  for(const k in o.best||{})if(ok(k)&&Number.isFinite(o.best[k]))best[k]=o.best[k];
+  for(const k in o.cur||{}){const c=o.cur[k];if(!ok(k)||!c||typeof c!=='object')continue;const t=Number.isFinite(c.t)&&c.t>0?c.t:1;if(c.end){cur[k]={t,end:1};continue}
+    if(Array.isArray(c.L)&&c.L.every(str)&&Array.isArray(c.d)&&c.d.length<=c.L.length&&c.d.every(x=>Array.isArray(x)&&str(x[0])&&['ok','hint','miss'].includes(x[1])))cur[k]={t,L:c.L,d:c.d,h:Number.isFinite(c.h)?c.h:0,redo:!!c.redo}}}
+  return{best,cur}}
+const read=t=>{try{return JSON.parse(t||'{}')||{}}catch{return{}}};
+{const o=read(localStorage.getItem(KEY));SV={scope:typeof o.scope==='string'?o.scope:'',n:o.n===0?0:20,...clean(o)}}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch{}},save=()=>{store();later()};
 const say=(t,c='')=>{$('say').textContent=t;$('say').className=c};
 
 // ---------- 지도 ----------
@@ -163,11 +184,13 @@ const mix=L=>{L=[...L];for(let i=L.length;i>1;){const j=Math.random()*i--|0;[L[i
 const bk=()=>`${SV.scope}|${SV.n}`;
 const id=r=>`${r.s}|${r.n}`;
 // 풀던 판을 고른 범위·문제 수마다 하나씩 이 브라우저에 남긴다
-function keep(){if(!G)return;SV.cur[bk()]={L:G.L.map(id),d:[...G.done].map(([r,c])=>[id(r),c]),h:G.wait?0:G.hint,redo:G.redo};save()}
+// 새 판은 한 문제라도 풀거나 힌트를 봐야 남긴다(t). 열어 보기만 한 판이 다른 기기에서 풀던 판을 덮지 않게
+const stamp=()=>Math.max(Date.now(),(SV.cur[bk()]?.t||0)+1);
+function keep(){if(!G?.t)return;SV.cur[bk()]={t:G.t,L:G.L.map(id),d:[...G.done].map(([r,c])=>[id(r),c]),h:G.wait?0:G.hint,redo:G.redo};save()}
 function resume(c){const at=new Map(R.map(r=>[id(r),r])),L=c.L.map(x=>at.get(x)),d=c.d.map(([x,k])=>[at.get(x),k]);if(!L.length||L.includes(undefined)||d.some(x=>!x[0]))return false;
-  Object.assign(G,{L,i:d.length,done:new Map(d),redo:c.redo,right:d.filter(x=>x[1]!=='miss').length,log:d.map(([r,k])=>[r,k!=='miss']).reverse()});return d.length>0||c.h>0}
-function start(list,fresh){clearTimeout(nt);const L=list||R.filter(r=>!SV.scope||r.s===SV.scope),old=!list&&!fresh&&SV.cur[bk()];
-  G={L:list||!SV.n?mix(L):mix(L).slice(0,SV.n),i:0,right:0,done:new Map(),log:[],redo:!!list,r:null,tries:0};
+  Object.assign(G,{t:c.t,L,i:d.length,done:new Map(d),redo:c.redo,right:d.filter(x=>x[1]!=='miss').length,log:d.map(([r,k])=>[r,k!=='miss']).reverse()});return d.length>0||c.h>0}
+function start(list,fresh){clearTimeout(nt);const L=list||R.filter(r=>!SV.scope||r.s===SV.scope),had=SV.cur[bk()],old=!list&&!fresh&&had&&!had.end&&had;
+  G={L:list||!SV.n?mix(L):mix(L).slice(0,SV.n),i:0,right:0,done:new Map(),log:[],redo:!!list,t:list||fresh?stamp():0,r:null,tries:0};
   document.body.classList.remove('end');$('res').hidden=true;$('play').hidden=false;$('scope').value=SV.scope;
   for(const b of $('len').children)b.setAttribute('aria-pressed',+b.dataset.n===SV.n);let on=false;if(old)try{on=resume(old)}catch{}
   next();if(on&&G.r){G.hint=old.h;keep();say(old.h?`이어서 합니다. ${hintText()}`:`이어서 합니다. ${G.i}곳을 풀었습니다.`)}}
@@ -176,7 +199,7 @@ function next(){clearTimeout(nt);if(G.i>=G.L.length)return end();G.r=G.L[G.i];G.
   paint();look(G.r);score();keep();say('시·도와 시·군·구를 함께 적으십시오.');q.focus({preventScroll:true})}
 function score(){const n=G.L.length;$('no').innerHTML=`${Math.min(G.i+1,n)}<em> / ${n}</em>`;$('sc').textContent=`맞힌 곳 ${G.right}`;$('bar').firstChild.style.width=G.done.size/n*100+'%';
   $('log').innerHTML=G.log.map(([r,ok],i)=>`<li><button type="button" data-i="${i}">${esc(full(r))}</button><span class="${{ok:'',hint:'h',miss:'m'}[G.done.get(r)]}">${{ok:'맞힘',hint:'힌트 보고 맞힘',miss:'못 맞힘'}[G.done.get(r)]}</span></li>`).join('')}
-function settle(ok){const r=G.r;G.done.set(r,!ok?'miss':G.hint?'hint':'ok');G.log.unshift([r,ok]);if(ok)G.right++;G.wait=true;q.classList.remove('no');$('hint').disabled=$('give').disabled=true;$('go').textContent=G.i+1<G.L.length?'다음':'결과 보기';score();keep();tag(r,!ok?'#8e130b':G.hint?'#6b5100':'#00713a');
+function settle(ok){G.t||=stamp();const r=G.r;G.done.set(r,!ok?'miss':G.hint?'hint':'ok');G.log.unshift([r,ok]);if(ok)G.right++;G.wait=true;q.classList.remove('no');$('hint').disabled=$('give').disabled=true;$('go').textContent=G.i+1<G.L.length?'다음':'결과 보기';score();keep();tag(r,!ok?'#8e130b':G.hint?'#6b5100':'#00713a');
   if(ok){G.r=null;paint();G.r=r;nt=setTimeout(step,1100)}}
 function step(){G.i++;next()}
 // 적은 글을 시·도와 시·군·구로 나눈다
@@ -197,13 +220,13 @@ function answer(v){const k=norm(v);if(!k)return;const o=OLD.find(([x])=>x.test(k
   wrong(p.s===G.r.s?`${r.n}은(는) 파란 곳입니다. ${p.s}인 것은 맞습니다.`:`${full(r)}은(는) 다른 곳입니다.`)}
 $('play').onsubmit=e=>{e.preventDefault();if(!G)return;if(G.wait){step();return}answer(q.value);q.focus({preventScroll:true})};
 const hintText=()=>G.hint>1||G.r.n==='세종시'?`${G.r.s} · ${cho(G.r.n)}`:`초성은 ${cho(G.r.n)}. 한 번 더 누르면 시·도를 알려 줍니다.`;
-$('hint').onclick=()=>{if(!G||G.wait)return;G.hint++;keep();say(hintText());q.focus({preventScroll:true})};
+$('hint').onclick=()=>{if(!G||G.wait)return;G.hint++;G.t||=stamp();keep();say(hintText());q.focus({preventScroll:true})};
 $('give').onclick=()=>{if(!G||G.wait)return;settle(false);say(`정답은 ${full(G.r)}입니다.`);q.focus({preventScroll:true})};
 $('log').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=G.log[b.dataset.i][0];if(document.body.classList.contains('end')){look(r);tag(r,'#1d1d1b')}else{moved=true;fly(box(r.b,Math.min(W(),H())*.3));if(!G.wait)tag(r,'#1d1d1b')}};
-function end(){G.r=null;const n=G.L.length,b=SV.best[bk()],rec=!G.redo&&(b===undefined||G.right>b);if(rec)SV.best[bk()]=G.right;delete SV.cur[bk()];save();tag();paint();fly(whole());score();document.body.classList.add('end');$('play').hidden=true;$('res').hidden=false;
+function end(){G.r=null;const n=G.L.length,b=SV.best[bk()],rec=!G.redo&&(b===undefined||G.right>b);if(rec)SV.best[bk()]=G.right;SV.cur[bk()]={t:G.t||stamp(),end:1};save();tag();paint();fly(whole());score();document.body.classList.add('end');$('play').hidden=true;$('res').hidden=false;
   $('res').querySelector('h2').textContent=`${n}곳 가운데 ${G.right}곳을 맞혔습니다`;const hn=[...G.done.values()].filter(x=>x==='hint').length;$('res').querySelector('p').textContent=G.redo?'틀린 곳만 다시 풀었습니다.':rec?(b===undefined?'첫 기록입니다.':`새 기록입니다. 앞선 기록은 ${b}곳입니다.`):`최고 기록은 ${b}곳입니다.`;if(hn)$('res').querySelector('p').textContent+=` 힌트를 본 곳은 ${hn}곳입니다.`;
   $('redo').hidden=G.right===n;$('again').focus({preventScroll:true})}
-$('again').onclick=()=>start(null,true);
+$('again').onclick=()=>{const c=SV.cur[bk()];start(null,!(c&&!c.end&&c.t>G.t))};
 let arm=0;$('new').onclick=()=>{const b=$('new');clearTimeout(arm);if(b.textContent==='처음부터'){b.textContent='한 번 더 누르면 처음부터';arm=setTimeout(()=>b.textContent='처음부터',4000)}else{b.textContent='처음부터';start(null,true)}q.focus({preventScroll:true})};
 $('redo').onclick=()=>start(G.log.filter(x=>!x[1]).map(x=>x[0]));
 $('scope').onchange=()=>{SV.scope=$('scope').value;start()};
@@ -211,12 +234,70 @@ $('len').onclick=e=>{const b=e.target.closest('button');if(b&&R.length){SV.n=+b.
 function size(){const v=visualViewport;document.body.style.setProperty('--vh',(v?v.height:innerHeight)+'px');document.body.classList.toggle('low',(v?v.height:innerHeight)<560);scrollTo(0,0);if(!vb||!G)return;if(moved){const k=px(),x=vb.x+vb.w/2,y=vb.y+vb.h/2;vb={x:x-W()*k/2,y:y-H()*k/2,w:W()*k,h:H()*k};setVB()}else if(G.r)look(G.r,true);else fly(whole(),true)}
 (window.visualViewport||window).addEventListener('resize',size);addEventListener('resize',size);
 
+// ---------- 기기 연동 (meiro 계정). 역 이름 맞히기(/stationquiz/)와 같은 방식 ----------
+// 상태: out 로그인 안 함 · on 저장됨 · busy 맞추는 중 · off 연결 안 됨 · wait 승인 대기
+const TB='region_quiz',OWN=KEY+'-own';let ST='out',sb=null,uid=null,rev=null,running=false,again=false,tm=0,okAt=0,first=false;
+const lib=()=>import('/meiro.js?v=1');
+function later(){if(!uid)return;clearTimeout(tm);tm=setTimeout(sync,1200)}
+function setST(v){const was=ST;ST=v;if(v!=='out'||was!=='out')drawLink()}
+function drawLink(){const el=$('link'),b=$('linkBtn');b.classList.toggle('on',ST==='on'||ST==='busy');b.textContent=ST==='on'||ST==='busy'?'연동 중':ST==='off'?'연동 끊김':'기기 연동';
+  if(ST==='out'){el.innerHTML=`<h2>기기 연동</h2><p>MEIRO 계정으로 로그인하면 풀던 판과 최고 기록이 휴대폰과 PC에서 이어집니다.</p>
+    <form id="lf"><label>이메일<input id="le" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false"></label><label>비밀번호<input id="lp" type="password" minlength="6" required autocomplete="current-password"></label><p class="er" id="lx" role="alert" hidden></p><div class="more"><button class="pri" id="lb">로그인</button><a href="/saytqtul/#/auth">가입하기</a><button type="button" class="x" data-s="x">닫기</button></div></form>`;return}
+  const w=okAt?new Date(okAt).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'}):'';
+  el.innerHTML=`<h2>기기 연동</h2><p role="status">${{on:`켜져 있습니다. ${w}에 맞췄습니다.`,busy:'기록을 맞추는 중입니다.',off:'지금은 계정에 닿지 못했습니다. 기록은 이 기기에 있고, 연결되면 다시 맞춥니다.',wait:'가입 승인을 기다리고 있습니다. 그동안 기록은 이 기기에만 저장됩니다.'}[ST]}</p><div class="more">${ST==='wait'?'':`<button data-s="sync"${ST==='busy'?' disabled':''}>지금 맞추기</button>`}<button data-s="out">로그아웃</button><button class="x" data-s="x">닫기</button></div>`}
+// 두 기록을 합친다. 같은 판(t가 같음)이면 더 푼 쪽을, 다른 판이면 나중에 시작한 쪽을 따른다
+// 로그인하기 전에 한 판(first)은 더 많이 푼 쪽을 남겨, 잠깐 해 본 판이 계정에 있던 판을 덮지 않게 한다
+const deep=c=>c&&!c.end?c.d.length+(c.h?.5:0):0,sort=v=>Array.isArray(v)?v.map(sort):v&&typeof v==='object'?Object.keys(v).sort().map(k=>[k,sort(v[k])]):v,js=v=>JSON.stringify(sort(v));
+function pick(a,b,first){if(!a||!b)return a||b;if(a.t===b.t){if(a.end||b.end)return a.end?a:b;return deep(a)===deep(b)?a.h===b.h?js(a)>js(b)?a:b:a.h>b.h?a:b:deep(a)>deep(b)?a:b}
+  const n=a.t>b.t?a:b;if(!first||deep(a)===deep(b))return n;const m=deep(a)>deep(b)?a:b;return m===n?n:{...m,t:n.t+1}}
+function merge(o,first){const R0=clean(o),A=clean(SV),best={},cur={},keys=(a,b)=>new Set([...Object.keys(a),...Object.keys(b)]);
+  for(const k of keys(R0.best,A.best))best[k]=Math.max(R0.best[k]??0,A.best[k]??0);for(const k of keys(R0.cur,A.cur))cur[k]=pick(R0.cur[k],A.cur[k],first);
+  const M={best,cur};if(js(M)!==js(A)){Object.assign(SV,M);store();adopt()}return js(M)!==js(R0)}
+// 다른 기기에서 온 판을 지금 화면에 입힌다. 결과를 보고 있을 때는 건드리지 않는다
+function adopt(){if(!R.length||!G||document.body.classList.contains('end'))return;const c=SV.cur[bk()];if(!c||c.end&&c.t!==G.t)return;
+  if(c.end){start();say('다른 기기에서 이 판을 끝냈습니다. 새 판입니다.');return}
+  if(c.t===G.t&&c.d.length===G.done.size){if(!G.wait&&c.h>G.hint){G.hint=c.h;say(hintText())}return}
+  if(c.t!==G.t&&G.t>c.t)return;start();if(G.r&&!G.hint)say(`다른 기기에서 풀던 판을 이어서 합니다. ${G.i}곳을 풀었습니다.`)}
+// 계정이 바뀌면 앞 사람 기록은 따로 치워 두고 섞지 않는다
+function own(id){try{const o=localStorage.getItem(OWN);first=!o;if(o&&o!==id){localStorage.setItem(KEY+'@'+o,JSON.stringify(SV));Object.assign(SV,clean(read(localStorage.getItem(KEY+'@'+id))));store();localStorage.setItem(OWN,id);if(R.length)start()}}catch(e){}}
+async function sync(){
+  if(!uid)return;if(running){again=true;return}running=true;clearTimeout(tm);tm=0;const me=uid;if(ST!=='wait')setST('busy');
+  try{for(let n=0;n<5;n++){again=false;
+      const g=await sb.from(TB).select('data,rev').eq('user_id',me).maybeSingle();if(g.error)throw g.error;if(uid!==me)return;
+      if(!g.data){const p=await sb.from('profiles').select('approved').eq('id',me).maybeSingle();if(uid!==me)return;if(p.data&&!p.data.approved){setST('wait');return}}
+      const mine=merge(g.data&&g.data.data,first);if(first){first=false;try{localStorage.setItem(OWN,me)}catch(e){}}rev=g.data?g.data.rev:0;
+      if(mine){const row={data:clean(SV),rev:rev+1,updated_at:new Date().toISOString()};
+        const w=await(g.data?sb.from(TB).update(row).eq('user_id',me).eq('rev',rev).select('rev'):sb.from(TB).insert({...row,user_id:me}).select('rev'));
+        if(w.error){if(w.error.code==='23505')continue;throw w.error}
+        if(!w.data.length)continue; // 그 사이 다른 기기가 저장했다: 다시 받아 합친다
+        rev=row.rev}
+      if(uid!==me)return;if(!again){okAt=Date.now();setST('on');return}}
+    later();setST('off')
+  }catch(e){if(uid!==me)return;let w=false;try{const p=await sb.from('profiles').select('approved').eq('id',me).maybeSingle();w=!!p.data&&!p.data.approved}catch(x){}if(uid===me)setST(w?'wait':'off')}
+  finally{running=false;if(uid&&(again||uid!==me)){again=false;setTimeout(sync)}}}
+async function peek(){if(!uid||running||document.hidden||ST==='wait')return;const me=uid;try{const g=await sb.from(TB).select('rev').eq('user_id',me).maybeSingle();if(uid!==me)return;if(g.error)setST('off');else if(ST==='off'||(g.data?g.data.rev:0)!==rev)sync()}catch(e){if(uid===me)setST('off')}}
+async function enter(user){uid=user.id;rev=null;own(uid);await sync()}
+function leave(){uid=null;rev=null;clearTimeout(tm);tm=0;setST('out')}
+async function connect(){if(sb)return sb;sb=await(await lib()).client();sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')setTimeout(()=>uid&&leave());else if(s&&s.user&&s.user.id!==uid)setTimeout(()=>s.user.id!==uid&&enter(s.user))});return sb}
+async function boot(){try{if(!(await lib()).signedIn())return;await connect();const {data}=await sb.auth.getSession();if(data.session&&data.session.user.id!==uid)await enter(data.session.user)}catch(e){console.error(e)}}
+$('linkBtn').onclick=()=>{drawLink();$('link').showModal()};
+$('link').addEventListener('close',()=>q.focus({preventScroll:true}));
+$('link').addEventListener('submit',async e=>{e.preventDefault();const b=$('lb'),x=$('lx');x.hidden=true;b.disabled=true;b.textContent='들어가는 중…';
+  try{await connect();const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error)throw error;if(data.user.id!==uid)await enter(data.user)}
+  catch(z){const y=$('lx');if(y){y.textContent=z&&z.status===400?'이메일이나 비밀번호가 맞지 않습니다.':'로그인하지 못했습니다. 잠시 뒤 다시 해 주십시오.';y.hidden=false;$('lb').disabled=false;$('lb').textContent='로그인'}}});
+$('link').addEventListener('click',async e=>{const b=e.target.closest('[data-s]');if(!b){if(e.target===$('link')){const r=$('link').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('link').close()}return}
+  if(b.dataset.s==='x')return $('link').close();if(b.dataset.s==='sync')return sync();b.disabled=true;await sync();try{await sb.auth.signOut({scope:'local'})}catch(x){}if(uid)leave()});
+document.addEventListener('visibilitychange',()=>{if(!uid){if(!document.hidden)boot()}else if(document.hidden){if(tm&&!running)sync()}else if(ST==='wait')sync();else peek()});
+addEventListener('online',()=>uid&&sync());setInterval(peek,20000);
+// 같은 브라우저의 다른 창에서 푼 것도 합친다
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)merge(read(e.newValue))});
+
 async function load(){say('지도를 펼치는 중…');try{const r=await fetch('map.json');if(!r.ok)throw r.status;const D=await r.json(),g=big.querySelector('.r');g.innerHTML='';
   R=D.r.map(([s,n,a,d])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);g.append(p);const b=p.getBBox();return{s,n,a,p,b:[b.x,b.y,b.x+b.width,b.y+b.height]}});
   big.querySelector('.b').setAttribute('d',D.b);$('mini').firstChild.setAttribute('d',D.r.map(x=>x[3]).join(''));
   NAT=union(R);$('mini').setAttribute('viewBox',`${NAT[0]-200} ${NAT[1]-200} ${NAT[2]-NAT[0]+400} ${NAT[3]-NAT[1]+400}`);ALL=box(NAT,10);
   $('scope').innerHTML=`<option value="">전국</option>`+SIDO.map(a=>a[0]).filter(s=>s!=='세종특별자치시').map(s=>`<option value="${s}">${s} (${R.filter(r=>r.s===s).length})</option>`).join('');
-  if(SV.scope&&!R.some(r=>r.s===SV.scope))SV.scope='';size();start()}
+  if(SV.scope&&!R.some(r=>r.s===SV.scope))SV.scope='';size();start();boot()}
   catch(e){console.error(e);say('지도를 받지 못했습니다. 인터넷 연결을 확인하고 새로 고치십시오.','bad')}}
 load();
 }
