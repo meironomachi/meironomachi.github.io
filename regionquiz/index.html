@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>시군구 맞히기 — MEIRO</title>
+<link rel="icon" href="/icons/regionquiz-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/icons/regionquiz-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/regionquiz-180.png">
+<meta name="description" content="지도에 빨갛게 칠한 시·군·구의 이름을 맞히는 게임. 시·도까지 함께 적는다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--paper:#fbf8f1;--ink:#1d1d1b;--mute:#6d6a63;--line:#ddd7ca;--good:#00713a;--bad:#b3261e;--sea:#dfeaf0;--ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;height:var(--vh,100dvh);overflow:hidden;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:15px/1.45 var(--ui);word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+button,select{min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:20px;background:var(--paper);cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--good);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line)}
+h1{margin:0 auto 0 0;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decoration:none;margin-bottom:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px}
+.seg button:focus-visible{outline-offset:-3px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 400px}
+#map{position:relative;overflow:hidden;background:var(--sea);touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+#big{display:block;width:100%;height:100%}
+#map path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.r path{fill:#fffdf8;stroke:#c3baa8;stroke-width:.8}
+.r .ok{fill:#cfe5d3}
+.r .miss{fill:#f3dcb4}
+.r .now{fill:#dc2a1f;stroke:#8e130b;stroke-width:1.6}
+.r .try{fill:#a9c8ee;stroke:#2563a8;stroke-width:1.6}
+.b{fill:none;stroke:#7a7468;stroke-width:1.5}
+#map text{font-family:var(--ui);font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#fffdf8;stroke-linejoin:round;pointer-events:none}
+/* 당겨 보고 있을 때 전국에서 어디쯤인지 */
+#mini{position:absolute;left:12px;top:12px;width:118px;height:112px;border:1px solid var(--line);border-radius:10px;background:var(--sea)}
+#mini path{fill:#fffdf8;stroke:#fffdf8;stroke-width:.6}
+#mini rect{fill:#dc2a1f22;stroke:#dc2a1f;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+#zoom button{min-height:40px;min-width:44px;padding:0 10px;font-weight:600}
+#side{border-inline-start:1px solid var(--line);padding:24px 24px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+#top{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
+#top b{font-size:24px;font-weight:700;letter-spacing:-.02em}
+#top span{color:var(--mute)}
+#top em{font-style:normal;color:var(--mute);font-size:16px;font-weight:500}
+#bar{height:5px;border-radius:3px;background:#e9e3d6;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--good);transition:width .2s}
+form{display:grid;gap:10px}
+label{font-size:17px;font-weight:600}
+#q{width:100%;height:54px;padding:0 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:19px;font-weight:600}
+#q::placeholder{font-weight:400;font-size:15.5px;color:#8b877d;letter-spacing:-.02em}
+#q.no{animation:no .3s;border-color:var(--bad)}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#say{margin:0;min-height:44px;font-weight:600}
+#say.good{color:var(--good)}#say.bad{color:var(--bad)}
+.ac{display:flex;flex-wrap:wrap;gap:8px}
+.ac button{min-height:44px;padding:0 16px}
+.pri{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+#log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#log li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+#log button{border:0;padding:0;min-height:0;background:none;text-align:start;font-weight:600;white-space:normal}
+#log span{flex:none;color:var(--good);font-size:14px}#log .m{color:#8a5a00}
+#res h2{margin:0;font-size:22px;font-weight:700}
+#res p{margin:4px 0 14px;color:var(--mute)}
+#src{margin:auto 0 0;padding-top:8px;font-size:12px;line-height:1.5;color:var(--mute)}
+#src a{color:inherit}
+@media(max-width:800px){
+  header{gap:8px;padding-bottom:8px}header select{flex:1}
+  main{display:flex;flex-direction:column}#map{flex:1 1 0;min-height:0}
+  #side{flex:none;max-height:62%;border:0;border-top:1px solid var(--line);padding:10px 14px max(10px,env(safe-area-inset-bottom));gap:8px}
+  label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  form{gap:8px}#q{height:50px;font-size:17px}#q::placeholder{font-size:15px}#say{min-height:22px;font-size:14.5px}#top b{font-size:20px}
+  body:not(.end) #log{display:none}#src{font-size:11px;padding:0}
+  #mini{width:84px;height:80px;left:8px;top:8px}#zoom{right:8px;top:8px}
+  body.low h1 a,body.low #src,body.low #bar{display:none}body.low header{padding-block:6px}body.low #side{padding-block:8px;gap:6px}
+}
+/* 화면 자판이 올라와 낮아지면 지도 자리를 남기려고 고르는 칸을 접는다 */
+@media(max-width:800px){body.low header .seg,body.low header select{display:none}}
+@media(prefers-reduced-motion:reduce){#q.no{animation:none}#bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" title="meiro.kr 처음으로">← MEIRO</a>시군구 맞히기</h1>
+  <select id="scope" aria-label="지역 고르기"></select>
+  <div class="seg" id="len" role="group" aria-label="문제 수"><button data-n="20">20문제</button><button data-n="0">모두</button></div>
+</header>
+<main>
+  <div id="map" role="img" aria-label="시·군·구 지도. 맞힐 곳이 빨갛게 칠해져 있습니다. 끌어서 움직이고 두 손가락이나 휠로 확대합니다.">
+    <svg id="big"><g class="r"></g><path class="b"/><text id="tag"></text></svg>
+    <svg id="mini" hidden><path/><rect/></svg>
+    <div id="zoom"><button id="all">전국</button><button id="here">문제로</button></div>
+  </div>
+  <section id="side">
+    <div id="top"><b id="no"></b><span id="sc"></span></div>
+    <div id="bar"><i></i></div>
+    <form id="play">
+      <label for="q">빨간 곳은 어디입니까?</label>
+      <input id="q" placeholder="예: 전남광주통합특별시 담양군" aria-describedby="say" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" disabled>
+      <p id="say" role="status">지도를 펼치는 중…</p>
+      <div class="ac"><button class="pri" id="go">확인</button><button type="button" id="hint">초성 힌트</button><button type="button" id="give">정답 보기</button></div>
+    </form>
+    <div id="res" hidden><h2></h2><p></p><div class="ac"><button class="pri" id="again">다시 하기</button><button id="redo">틀린 곳만 다시</button></div></div>
+    <ul id="log" aria-label="지난 문제"></ul>
+    <p id="src">2026년 10월 1일 기준 230곳. 경계: 통계청 <a href="https://sgis.kostat.go.kr" target="_blank" rel="noopener">SGIS</a> 행정동 경계(공공누리 제1유형)를 <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a>가 가공한 것(<a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a>)을 줄여 그렸습니다.</p>
+  </section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='meiro-region',NS='http://www.w3.org/2000/svg',map=$('map'),big=$('big'),q=$('q');
+// 시·도 이름과 줄임말. 첫째가 정식 이름
+const SIDO=[['서울특별시','서울시','서울'],['부산광역시','부산시','부산'],['대구광역시','대구시','대구'],['인천광역시','인천시','인천'],['대전광역시','대전시','대전'],['울산광역시','울산시','울산'],['세종특별자치시','세종시','세종'],['경기도','경기'],['강원특별자치도','강원도','강원'],['충청북도','충북'],['충청남도','충남'],['전북특별자치도','전라북도','전북도','전북'],['전남광주통합특별시','전남광주특별시','광주특별시','전남광주시','전남광주'],['경상북도','경북'],['경상남도','경남'],['제주특별자치도','제주도','제주']];
+const ALIAS=SIDO.flatMap(a=>a.map(x=>[x,a[0]])).sort((a,b)=>b[0].length-a[0].length);
+// 이름이 바뀐 곳. 옛 이름으로 적으면 틀린 것으로 치지 않고 알려 준다
+const OLD=[[/^(전라남도|전남(?!광주)|광주광역시|광주(?!특별|시$))(?=.)/,'광주광역시와 전라남도는 2026년 7월에 합쳐져 전남광주통합특별시가 되었습니다. ‘전남광주’로 줄여 적어도 됩니다.'],
+  [/^인천(광역시|시)?(중구|동구)$/,'인천 중구와 동구는 2026년 7월에 제물포구와 영종구로 바뀌었습니다.'],[/^인천(광역시|시)?서구$/,'인천 서구는 2026년 7월에 서해구와 검단구로 나뉘었습니다.'],
+  [/^인천(광역시|시)?남구$/,'인천 남구는 2018년에 미추홀구로 바뀌었습니다.'],[/^(경상북도|경북)군위군?$/,'군위군은 2023년에 대구광역시로 옮겼습니다.']];
+const norm=s=>s.normalize('NFC').replace(/[\s·.,\-]/g,''),stem=n=>n.length>2?n.slice(0,-1):n,cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-44032;return k<0||k>11171?c:'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[k/588|0]}).join('');
+const full=r=>r.n==='세종시'?r.s:`${r.s} ${r.n}`,esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+let SV={scope:'',n:20,best:{}},R=[],G=null,vb,raf=0,moved=false;
+try{Object.assign(SV,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch{}};
+const say=(t,c='')=>{$('say').textContent=t;$('say').className=c};
+
+// ---------- 지도 ----------
+const W=()=>map.clientWidth||1,H=()=>map.clientHeight||1;
+const px=()=>Math.max(vb.w/W(),vb.h/H()); // 화면 한 점에 드는 지도 길이
+function setVB(){big.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const k=px(),t=$('tag');t.setAttribute('font-size',15*k);t.setAttribute('stroke-width',4*k);if(t.r)t.setAttribute('y',t.r.b[1]-7*k>vb.y+24*k?t.r.b[1]-7*k:t.r.b[3]+18*k);
+  $('mini').toggleAttribute('hidden',vb.w*vb.h>ALL.w*ALL.h*.45);const m=$('mini').lastChild;for(const [a,v] of [['x',vb.x],['y',vb.y],['width',vb.w],['height',vb.h]])m.setAttribute(a,v)}
+let ALL,NAT;
+// 두 점(왼쪽 위, 오른쪽 아래)이 다 들게. min은 화면 한 점의 지도 길이 하한
+function box([a,b,c,d],pad,min=0){const w=W(),h=H(),k=Math.max((c-a)/Math.max(60,w-pad*2),(d-b)/Math.max(60,h-pad*2),min);return{x:(a+c)/2-w*k/2,y:(b+d)/2-h*k/2,w:w*k,h:h*k}}
+function fly(to,now){cancelAnimationFrame(raf);if(now||!vb||matchMedia('(prefers-reduced-motion:reduce)').matches){vb=to;setVB();return}
+  const f=vb,t0=performance.now(),D=550,cx=o=>o.x+o.w/2,cy=o=>o.y+o.h/2;(function s(t){const u=Math.max(0,Math.min(1,(t-t0)/D)),e=u<.5?4*u**3:1-(2-2*u)**3/2,w=f.w*(to.w/f.w)**e,h=f.h*(to.h/f.h)**e,g=to.w===f.w?e:(w-f.w)/(to.w-f.w),x=cx(f)+(cx(to)-cx(f))*g,y=cy(f)+(cy(to)-cy(f))*g;vb={x:x-w/2,y:y-h/2,w,h};if(u<1)raf=requestAnimationFrame(s);else vb=to;setVB()})(t0)}
+const union=L=>L.reduce((o,r)=>[Math.min(o[0],r.b[0]),Math.min(o[1],r.b[1]),Math.max(o[2],r.b[2]),Math.max(o[3],r.b[3])],[1e9,1e9,-1e9,-1e9]);
+const whole=()=>box(SV.scope?union(R.filter(r=>r.s===SV.scope)):NAT,14);
+// 고른 범위를 통째로 보이되, 문제가 작아 안 보이면 알아볼 만큼만 당긴다
+function look(r,now){const a=whole(),k=a.w/W(),d=Math.sqrt(r.a*400),want=Math.min(H()*.16,64);
+  const seen=r.b[0]>a.x&&r.b[1]>a.y&&r.b[2]<a.x+a.w&&r.b[3]<a.y+a.h;moved=false;
+  if(seen&&d/k>=Math.min(22,H()*.07))return fly(a,now);
+  fly(box(r.b,Math.min(W(),H())*.16,Math.min(k,d/want)),now)}
+const cls=(r,...c)=>r.p.setAttribute('class',c.filter(Boolean).join(' '));
+function paint(){for(const r of R)cls(r,G&&G.done.get(r),G&&r===G.r&&'now');if(G?.r)G.r.p.parentNode.append(G.r.p)}
+function tag(r,c){const t=$('tag');t.r=r;t.textContent=r?r.n:'';if(r){t.setAttribute('x',(r.b[0]+r.b[2])/2);t.setAttribute('fill',c);setVB()}}
+function zoom(f,x,y){const r=map.getBoundingClientRect(),u=(x-r.left)/r.width,v=(y-r.top)/r.height,w=Math.min(ALL.w*1.5,Math.max(400,vb.w*f)),k=w/vb.w;cancelAnimationFrame(raf);moved=true;vb={x:vb.x+vb.w*(1-k)*u,y:vb.y+vb.h*(1-k)*v,w,h:vb.h*k};setVB()}
+const P=new Map();let pin=0;
+map.addEventListener('pointerdown',e=>{if(e.target.closest('button')||!vb)return;P.set(e.pointerId,[e.clientX,e.clientY]);map.setPointerCapture(e.pointerId);pin=0});
+map.addEventListener('mousedown',e=>{if(!e.target.closest('button'))e.preventDefault()}); // 글 칸의 커서를 잃지 않는다
+map.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY],k=px()/(P.size);cancelAnimationFrame(raf);moved=true;vb={...vb,x:vb.x-(n[0]-o[0])*k,y:vb.y-(n[1]-o[1])*k};P.set(e.pointerId,n);
+  if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pin)zoom(pin/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pin=d}setVB()});
+for(const t of ['pointerup','pointercancel'])map.addEventListener(t,e=>{P.delete(e.pointerId);pin=0});
+map.addEventListener('wheel',e=>{if(!vb)return;e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+$('all').onclick=()=>{moved=true;fly(box(NAT,10));q.focus({preventScroll:true})};
+$('here').onclick=()=>{if(G?.r)look(G.r);q.focus({preventScroll:true})};
+
+// ---------- 게임 ----------
+const mix=L=>{L=[...L];for(let i=L.length;i>1;){const j=Math.random()*i--|0;[L[i],L[j]]=[L[j],L[i]]}return L};
+const bk=()=>`${SV.scope}|${SV.n}`;
+function start(list){clearTimeout(nt);const L=list||R.filter(r=>!SV.scope||r.s===SV.scope);
+  G={L:list||!SV.n?mix(L):mix(L).slice(0,SV.n),i:0,right:0,done:new Map(),log:[],redo:!!list,r:null,tries:0};
+  document.body.classList.remove('end');$('res').hidden=true;$('play').hidden=false;$('scope').value=SV.scope;
+  for(const b of $('len').children)b.setAttribute('aria-pressed',+b.dataset.n===SV.n);save();next()}
+let nt=0;
+function next(){clearTimeout(nt);if(G.i>=G.L.length)return end();G.r=G.L[G.i];G.tries=0;G.hint=0;G.wait=false;tag();q.value='';q.classList.remove('no');q.disabled=false;$('go').textContent='확인';$('hint').disabled=$('give').disabled=false;
+  paint();look(G.r);score();say('시·도와 시·군·구를 함께 적으십시오.');q.focus({preventScroll:true})}
+function score(){const n=G.L.length;$('no').innerHTML=`${Math.min(G.i+1,n)}<em> / ${n}</em>`;$('sc').textContent=`맞힌 곳 ${G.right}`;$('bar').firstChild.style.width=G.done.size/n*100+'%';
+  $('log').innerHTML=G.log.map(([r,ok],i)=>`<li><button type="button" data-i="${i}">${esc(full(r))}</button><span class="${ok?'':'m'}">${ok?'맞힘':'못 맞힘'}</span></li>`).join('')}
+function settle(ok){const r=G.r;G.done.set(r,ok?'ok':'miss');G.log.unshift([r,ok]);if(ok)G.right++;G.wait=true;q.classList.remove('no');$('hint').disabled=$('give').disabled=true;$('go').textContent=G.i+1<G.L.length?'다음':'결과 보기';score();tag(r,ok?'#00713a':'#8e130b');
+  if(ok){G.r=null;paint();G.r=r;nt=setTimeout(step,1100)}}
+function step(){G.i++;next()}
+// 적은 글을 시·도와 시·군·구로 나눈다
+function parse(k){for(const [a,s] of ALIAS)if(k.startsWith(a)){const t=k.slice(a.length),L=R.filter(r=>r.s===s);if(s==='세종특별자치시'){if(!t||t==='세종시'||t==='세종')return{s,r:L[0]};continue}if(!t)return{s};
+    return{s,t,r:L.find(r=>r.n===t)||L.find(r=>stem(r.n)===t),gu:L.find(r=>/시$/.test(r.n)&&t.startsWith(r.n)&&/구$/.test(t))}}return{}}
+function wrong(t){say(t,'bad');q.classList.remove('no');void q.offsetWidth;q.classList.add('no');q.select()}
+function answer(v){const k=norm(v);if(!k)return;const o=OLD.find(([x])=>x.test(k)),same=R.filter(r=>r.n===k||stem(r.n)===k);
+  const p=parse(k);
+  if(p.r&&p.r===G.r){settle(true);say(`맞았습니다! ${full(G.r)}`,'good');return}
+  if(!p.r&&same.length&&(!p.s||!p.t)){say('시·도 이름도 앞에 적으십시오. 예: 경기 수원시');q.focus();return} // 틀린 것으로 치지 않는다
+  if(o&&!p.r){say(o[1]);q.select();return}
+  if(p.s&&!p.t&&!p.r){say('시·군·구 이름까지 적으십시오.');q.focus();return}
+  if(p.gu){say(`구가 딸린 시는 시 이름까지만 적습니다. 예: ${p.s} ${p.gu.n}`);q.select();return}
+  if(!p.s){wrong(`‘${v.trim()}’ — 시·도 이름을 알아볼 수 없습니다.`);return}
+  if(!p.r){wrong(`${p.s}에 ‘${p.t}’은(는) 없습니다.`);return}
+  // 다른 곳을 적었으면 그곳을 파랗게 잠깐 보여 준다
+  G.tries++;const r=p.r;cls(r,'try');r.p.parentNode.append(r.p,G.r.p);tag(r,'#1d4f8a');const g=G.r;setTimeout(()=>{if(G.r===g&&!G.wait){if($('tag').r===r)tag();cls(r,G.done.get(r))}else if(r!==G.r)cls(r,G.done.get(r))},2200);
+  wrong(p.s===G.r.s?`${r.n}은(는) 파란 곳입니다. ${p.s}인 것은 맞습니다.`:`${full(r)}은(는) 다른 곳입니다.`)}
+$('play').onsubmit=e=>{e.preventDefault();if(!G)return;if(G.wait){step();return}answer(q.value);q.focus({preventScroll:true})};
+$('hint').onclick=()=>{if(!G||G.wait)return;G.hint++;say(G.hint>1||G.r.n==='세종시'?`${G.r.s} · ${cho(G.r.n)}`:`초성은 ${cho(G.r.n)}. 한 번 더 누르면 시·도를 알려 줍니다.`);q.focus({preventScroll:true})};
+$('give').onclick=()=>{if(!G||G.wait)return;settle(false);say(`정답은 ${full(G.r)}입니다.`);q.focus({preventScroll:true})};
+$('log').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=G.log[b.dataset.i][0];if(document.body.classList.contains('end')){look(r);tag(r,'#1d1d1b')}else{moved=true;fly(box(r.b,Math.min(W(),H())*.3));if(!G.wait)tag(r,'#1d1d1b')}};
+function end(){G.r=null;const n=G.L.length,b=SV.best[bk()],rec=!G.redo&&(b===undefined||G.right>b);if(rec)SV.best[bk()]=G.right;save();tag();paint();fly(whole());score();document.body.classList.add('end');$('play').hidden=true;$('res').hidden=false;
+  $('res').querySelector('h2').textContent=`${n}곳 가운데 ${G.right}곳을 맞혔습니다`;$('res').querySelector('p').textContent=G.redo?'틀린 곳만 다시 풀었습니다.':rec?(b===undefined?'첫 기록입니다.':`새 기록입니다. 앞선 기록은 ${b}곳입니다.`):`최고 기록은 ${b}곳입니다.`;
+  $('redo').hidden=G.right===n;$('again').focus({preventScroll:true})}
+$('again').onclick=()=>start();$('redo').onclick=()=>start(G.log.filter(x=>!x[1]).map(x=>x[0]));
+$('scope').onchange=()=>{SV.scope=$('scope').value;start()};
+$('len').onclick=e=>{const b=e.target.closest('button');if(b&&R.length){SV.n=+b.dataset.n;start()}};
+function size(){const v=visualViewport;document.body.style.setProperty('--vh',(v?v.height:innerHeight)+'px');document.body.classList.toggle('low',(v?v.height:innerHeight)<560);scrollTo(0,0);if(!vb||!G)return;if(moved){const k=px(),x=vb.x+vb.w/2,y=vb.y+vb.h/2;vb={x:x-W()*k/2,y:y-H()*k/2,w:W()*k,h:H()*k};setVB()}else if(G.r)look(G.r,true);else fly(whole(),true)}
+(window.visualViewport||window).addEventListener('resize',size);addEventListener('resize',size);
+
+async function load(){say('지도를 펼치는 중…');try{const r=await fetch('map.json');if(!r.ok)throw r.status;const D=await r.json(),g=big.querySelector('.r');g.innerHTML='';
+  R=D.r.map(([s,n,a,d])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);g.append(p);const b=p.getBBox();return{s,n,a,p,b:[b.x,b.y,b.x+b.width,b.y+b.height]}});
+  big.querySelector('.b').setAttribute('d',D.b);$('mini').firstChild.setAttribute('d',D.r.map(x=>x[3]).join(''));
+  NAT=union(R);$('mini').setAttribute('viewBox',`${NAT[0]-200} ${NAT[1]-200} ${NAT[2]-NAT[0]+400} ${NAT[3]-NAT[1]+400}`);ALL=box(NAT,10);
+  $('scope').innerHTML=`<option value="">전국</option>`+SIDO.map(a=>a[0]).filter(s=>s!=='세종특별자치시').map(s=>`<option value="${s}">${s} (${R.filter(r=>r.s===s).length})</option>`).join('');
+  if(SV.scope&&!R.some(r=>r.s===SV.scope))SV.scope='';size();start()}
+  catch(e){console.error(e);say('지도를 받지 못했습니다. 인터넷 연결을 확인하고 새로 고치십시오.','bad')}}
+load();
+}
+</script>
+</body>
+</html>
