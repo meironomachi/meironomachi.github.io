@@ -1047,6 +1047,8 @@ let G=null;
 const mainLn=l=>l.replace(/^(\d호선|신분당선|서해선|경강선|GTX-A) .+$/,'$1');
 // 갈림길에서 되돌아가는 곳: 같은 노선이어도 갈아타야 한다
 const TURN={'신분당선|광교중앙':['광교','수원월드컵경기장']};
+// 하루 두어 번만 다녀 길찾기에서 빼는 구간 (경춘선 광운대~상봉: 평일 왕복 2회)
+const RARE=new Set(['경춘선|광운대|상봉']);
 const turns=(ln,a,st,b)=>{const t=TURN[ln+'|'+st];return !!t&&t.includes(a)&&t.includes(b)};
 // 지나는 개통 예정 연장 구간의 이름
 function extOf(ln,stops){const X=new Set();for(let i=1;i<stops.length;i++){const hit=(SIGNS[stops[i-1]]||[]).filter(e=>mainLn(e.l)===ln&&(!e.plan||planOn)&&[...(e.prev||[]),...(e.next||[])].includes(stops[i]));
@@ -1060,6 +1062,7 @@ function buildGraph(){
     if(!byStation.get(st).includes(k))byStation.get(st).push(k);}
   for(const [st,arr] of Object.entries(SIGNS))for(const e of arr){ if(e.plan&&!planOn)continue;
     for(const n of new Set([...(e.prev||[]),...(e.next||[])])){
+      if(RARE.has(e.l+'|'+[st,n].sort().join('|')))continue;
       const a=key(st,mainLn(e.l)),b=key(n,mainLn(e.l)); if(nodes.has(a)&&nodes.has(b)){nodes.get(a).to.push(b);if(REG)nodes.get(b).to.push(a)}}} // 새로 끼어들 역(대전 용두)은 이웃 역 쪽에 아직 적혀 있지 않다
   return {nodes,byStation};
 }
