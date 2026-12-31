@@ -154,11 +154,18 @@ main.wrap{padding-bottom:80px}
 .app.off .nm{color:var(--muted);font-weight:500}
 .app.off:hover .icon,.app.off:focus-visible .icon{filter:grayscale(.45);opacity:1}
 @media (prefers-reduced-motion: reduce){.app .icon{transition:none}.app:hover .icon{transform:none}}
-/* 아이콘 묶음 */
-.grp{margin-top:20px}
-.grp:first-child{margin-top:14px}
-.grp h3{margin:0 0 2px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
-.grp .apps{margin-top:10px}
+/* 폴더: 누르면 그 줄 바로 아래로 펼쳐짐 (dense 라서 뒤의 폴더가 빈칸을 채움) */
+.folders{grid-auto-flow:row dense}
+button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
+.folder .icon{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:2px;padding:15%;
+  font-size:clamp(14px,4vw,17px);background:var(--tile);border-color:var(--line)}
+.folder[aria-expanded="true"] .icon{border-color:var(--g700);box-shadow:0 0 0 2px var(--g700)}
+.folder[aria-expanded="true"] .nm{color:var(--g700)}
+.shelf{grid-column:1/-1;border-radius:20px;background:var(--tile);padding:16px 10px 18px;transform-origin:top;animation:unfold .2s ease-out}
+.shelf[hidden]{display:none}
+.shelf .apps{margin:0}
+@keyframes unfold{from{opacity:0;transform:scale(.94) translateY(-10px)}}
+@media (prefers-reduced-motion: reduce){.shelf{animation:none}}
 /* 로그인해야 열리는 아이콘 */
 .app .icon{position:relative}
 .app .pin{position:absolute;right:-3px;bottom:-3px;font-size:15px;line-height:1;
@@ -355,11 +362,33 @@ function drawList() {
     </a></li>`;
   };
 
-  document.getElementById("apps").innerHTML = GROUPS.map(g => {
+  document.getElementById("apps").innerHTML = `<ul class="apps folders">${GROUPS.map((g, i) => {
     const here = REPOS.filter(r => r.g === g);
-    if (!here.length) return "";
-    return `<section class="grp"><h3>${esc(g)}</h3><ul class="apps">${here.map(card).join("")}</ul></section>`;
-  }).join("");
+    if (here.length < 2) return here.map(card).join(""); // 하나뿐이면 폴더 없이 바로
+    const mini = here.slice(0, 4).map(r => `<span>${r.emoji}</span>`).join("");
+    return `<li><button type="button" class="app folder" aria-expanded="false" aria-controls="shelf-${i}" data-g="${esc(g)}">
+        <span class="icon" aria-hidden="true">${mini}</span><span class="nm">${esc(g)}</span></button></li>
+      <li class="shelf" id="shelf-${i}" hidden><ul class="apps" aria-label="${esc(g)}">${here.map(card).join("")}</ul></li>`;
+  }).join("")}</ul>`;
+
+  // 한 번에 하나만 펼침. 펼쳐 둔 폴더는 이 기기에 기억
+  const folders = [...document.querySelectorAll(".folder")];
+  const show = (g) => folders.forEach(b => {
+    const on = b.dataset.g === g;
+    b.setAttribute("aria-expanded", String(on));
+    document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+  });
+  const keep = (g) => { show(g); try { localStorage.setItem("meiro-folder", g); } catch (e) {} };
+  folders.forEach(b => { b.onclick = () => keep(b.getAttribute("aria-expanded") === "true" ? "" : b.dataset.g); });
+  document.getElementById("apps").onkeydown = (e) => {
+    const b = e.key === "Escape" && folders.find(x => x.getAttribute("aria-expanded") === "true");
+    if (b) { keep(""); b.focus(); }
+  };
+  // 주소가 #repo-이름 이면 그 아이콘이 든 폴더를 펼침
+  const asked = REPOS.find(r => `#repo-${r.name}` === location.hash);
+  let last = ""; try { last = localStorage.getItem("meiro-folder") || ""; } catch (e) {}
+  show(asked ? asked.g : last);
+  if (asked) document.getElementById(`repo-${asked.name}`).scrollIntoView({ block: "center" });
 
   if (!open) document.querySelectorAll(".app.locked").forEach(a => { a.onclick = toLogin; });
 }
