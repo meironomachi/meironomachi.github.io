@@ -44,6 +44,16 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 #dock button{pointer-events:auto;min-height:44px;font-weight:600}
 #pan{position:fixed;z-index:6;inset:auto 0 0;max-height:72%;display:flex;flex-direction:column;background:var(--paper);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(60,45,20,.16)}
 #pan .top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px}
+#linkBtn{margin-inline-start:auto;margin-inline-end:6px;min-height:32px;padding:0 11px;font-size:13px}
+#linkBtn.on::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:6px;border-radius:50%;background:var(--good)}
+#link{flex:none;margin-bottom:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#link p{margin:0;font-size:13.5px;color:var(--mute)}
+#link .er{color:var(--bad);margin-top:8px}
+#link label{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+#link input{display:block;width:100%;height:42px;margin-top:3px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px}
+#link .more{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+#link a{color:var(--ink);font-size:13.5px;padding:8px 4px}
+#link .go{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 #pan h2{margin:0;font-size:17px;font-weight:700}
 #panB{overflow-y:auto;padding:0 16px max(18px,env(safe-area-inset-bottom))}
 #panB p{margin:0 0 10px}
@@ -113,11 +123,11 @@ h1 a{display:block;font-size:11.5px;font-weight:700;color:var(--mute);text-decor
 <div id="stage" aria-label="이름을 가린 노선도. 끌어서 움직이고 두 손가락이나 휠로 확대합니다."></div>
 <div id="msg" role="status">노선도를 펼치는 중…</div>
 <div id="dock"><button id="hint">초성 힌트</button><button id="skip">넘기기</button><button id="give">정답 보기</button><button id="again">처음부터</button><button id="panBtn" aria-expanded="false">노선별</button></div>
-<section id="pan" aria-label="현황" hidden><div class="top"><h2 id="panT"></h2><button id="panX">닫기</button></div><div id="panB"><div id="up"></div><div id="low"></div></div></section>
+<section id="pan" aria-label="현황" hidden><div class="top"><h2 id="panT"></h2><button id="linkBtn" aria-expanded="false" aria-controls="link">기기 연동</button><button id="panX">닫기</button></div><div id="panB"><div id="link" hidden></div><div id="up"></div><div id="low"></div></div></section>
 
 <script>
 {
-// 노선도와 역 자료는 전철 노선도(/subway/)의 것을 그대로 쓴다. 진행은 이 브라우저에만 남는다.
+// 노선도와 역 자료는 전철 노선도(/subway/)의 것을 그대로 쓴다. 진행은 이 브라우저에 남고, 로그인하면 계정에도 저장해 기기끼리 맞춘다.
 const KEY='meiro-stquiz',REGS={'':'수도권',bs:'부산',dg:'대구',dj:'대전',gj:'광주'},ROUND=20;
 const SAME=[['양평',['5호선','경의·중앙선']]]; // 이름만 같은 다른 역. 이름을 치면 둘 다 맞힌 것으로 본다
 const ALIAS={이수:['총신대입구'],자양:['뚝섬유원지'],디지털미디어시티:['DMC']}; // 다른 이름으로 쳐도 받는다
@@ -129,9 +139,15 @@ const norm=s=>{const a=s.normalize('NFC').toLowerCase().replace(/[^0-9a-z가-힣
 // 10% 아래는 소수 한 자리까지, 다 맞히기 전에는 100%로 올려 적지 않는다
 const pct=(n,t)=>{const x=t?n/t*100:0;return (x<10?+x.toFixed(1):x<100?Math.min(99,Math.round(x)):100)+'%'};
 const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)]:c}).join('');
+// 한 판: {n:‘처음부터’를 누른 때(누른 적 없으면 0), f:[맞힌 역, 맞힌 차례대로], h:힌트 수, over:끝남}
+function clean(o){const g={},best={},num=v=>Number.isFinite(v)&&v>0?v:0;if(o&&typeof o==='object'){
+  for(const k in o.g||{}){const a=o.g[k];if(a&&typeof a==='object')g[k]={n:num(a.n),f:Array.isArray(a.f)?[...new Set(a.f.filter(x=>typeof x==='string'))].slice(0,2000):[],h:num(a.h),over:a.over?1:0}}
+  for(const k in o.best||{})if(k.startsWith('one|')&&Number.isFinite(o.best[k]))best[k]=o.best[k]}
+  return {g,best}}
 let SV={g:{},best:{}},REG='',MODE='all',SCOPE='',D=null,svg,vb,full,G=null,O=null;const cache={};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');SV={g:o.g||{},best:o.best||{}};if(o.reg in REGS)REG=o.reg;if(o.mode==='one')MODE='one';SCOPE=typeof o.scope==='string'?o.scope:''}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...SV,reg:REG,mode:MODE,scope:SCOPE}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');SV=clean(o);if(o.reg in REGS)REG=o.reg;if(o.mode==='one')MODE='one';SCOPE=typeof o.scope==='string'?o.scope:''}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({...SV,reg:REG,mode:MODE,scope:SCOPE}))}catch(e){}};
+const save=()=>{store();later()};
 const say=(t,c='')=>{$('say').textContent=t;$('say').className=c};
 
 // ---------- 자료 ----------
@@ -203,15 +219,15 @@ function score(){if(!G)return;const n=MODE==='one'?O.n:Object.keys(G.found).leng
 // ---------- 게임 ----------
 const gk=()=>REG+'|'+SCOPE;
 function stop(){keep();G=null;O=null}
-function keep(){if(G&&MODE==='all'){if(Object.keys(G.found).length||G.h||G.over)SV.g[G.k]={f:Object.keys(G.found),h:G.h,over:G.over?1:0};else delete SV.g[G.k]}save()}
+function keep(){if(G&&MODE==='all'){if(Object.keys(G.found).length||G.h||G.over||G.n)SV.g[G.k]={n:G.n,f:Object.keys(G.found),h:G.h,over:G.over?1:0};else delete SV.g[G.k]}save()}
 function start(fresh){
   const ids=SCOPE?D.lines.find(l=>l.n===SCOPE).ids:Object.keys(D.st),k=gk();
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===MODE));
   armed=0;$('give').textContent='정답 보기';$('again').textContent='처음부터';mark(null,'ring');mark(null,'hit');pan(false);
-  G={k,ids,found:{},h:0,over:false};O=null;
+  G={k,ids,found:{},n:0,h:0,over:false};O=null;
   if(MODE==='one'){const L=[...ids],seen=new Set(),list=[];while(L.length&&list.length<ROUND){const id=L.splice(Math.floor(Math.random()*L.length),1)[0];if(!seen.has(nameOf(id))){seen.add(nameOf(id));list.push(id)}}
     O={list,n:0,right:0,miss:[],log:[],id:null,hint:0};ask();save();return}
-  if(fresh)delete SV.g[k];const s=SV.g[k];if(s){(s.f||[]).forEach(i=>{if(ids.includes(i))G.found[i]=1});G.h=s.h||0;G.over=!!s.over&&Object.keys(G.found).length<=ids.length}
+  if(fresh&&SV.g[k]&&(SV.g[k].f.length||SV.g[k].h||SV.g[k].over))SV.g[k]={n:Math.max(Date.now(),SV.g[k].n+1),f:[],h:0,over:0};const s=SV.g[k];if(s){G.n=s.n;(s.f||[]).forEach(i=>{if(ids.includes(i))G.found[i]=1});G.h=s.h||0;G.over=!!s.over||ids.every(i=>G.found[i])}
   home();paint();save();const n=Object.keys(G.found).length;say(G.over?'끝난 판입니다. ‘처음부터’를 누르면 새로 시작합니다.':n?`이어서 합니다. ${ids.length-n}개 남았습니다.`:'아는 역을 아무거나 치십시오. 모르는 역은 동그라미를 누르면 초성이 나옵니다.');
 }
 function ask(){O.id=O.list[O.n];O.hint=0;const [x,y]=P(O.id);center(x,y,Math.min(560,Math.max(330,width()*.9)));paint();mark(O.id,'ring');say(`${D.st[O.id].join(' · ')}, 깜빡이는 역의 이름은?`)}
@@ -294,10 +310,65 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pan').hidden)$('panX').c
 // 어디를 눌러 두었든 글자를 치면 입력칸으로 간다. 자판이 따로 있는 기기는 단추를 누른 뒤에도 커서를 늘 되돌려 둔다
 // (한글은 첫 글자부터 조합되므로, 치기 전에 커서가 와 있어야 첫소리가 안 빠진다). 휴대폰은 화면 자판이 멋대로 뜨지 않게 그대로 둔다
 const keys=matchMedia('(any-pointer:fine)'),toQ=()=>{if(!q.disabled)q.focus({preventScroll:true})},back=()=>keys.matches&&setTimeout(toQ);
-document.addEventListener('keydown',e=>{if(e.target===q||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Backspace'||e.key!==' '&&(e.key.length===1||e.key==='Process'||e.keyCode===229))toQ()},true);
-document.addEventListener('click',e=>{if(e.detail&&e.target!==q&&!e.target.closest('select,a'))back()});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Backspace'||e.key!==' '&&(e.key.length===1||e.key==='Process'||e.keyCode===229))toQ()},true);
+document.addEventListener('click',e=>{if(e.detail&&e.target!==q&&!e.target.closest('select,a,#link,#linkBtn'))back()});
 $('scope').addEventListener('change',back);addEventListener('focus',()=>{if(document.activeElement===document.body)back()});
-region(REG).then(back);
+
+// ---------- 기기 연동 (meiro 계정). 가본 역(/stations/)과 같은 방식 ----------
+// 상태: out 로그인 안 함 · on 저장됨 · busy 맞추는 중 · off 연결 안 됨 · wait 승인 대기
+const TB='station_quiz',OWN=KEY+'-own';let ST='out',sb=null,uid=null,rev=null,running=false,again=false,tm=0,okAt=0;
+const lib=()=>import('/meiro.js?v=1');
+function later(){if(!uid)return;clearTimeout(tm);tm=setTimeout(sync,1200)}
+function setST(v){const was=ST;ST=v;if(v!=='out'||was!=='out')drawLink()}
+function drawLink(){const el=$('link'),b=$('linkBtn');b.classList.toggle('on',ST==='on'||ST==='busy');b.textContent=ST==='on'||ST==='busy'?'연동 중':ST==='off'?'연동 끊김':'기기 연동';
+  if(ST==='out'){el.innerHTML=`<p>MEIRO 계정으로 로그인하면 하던 판과 최고 기록이 휴대폰과 PC에서 이어집니다. 지금 이 기기의 기록도 합쳐집니다.</p>
+    <form id="lf"><label>이메일<input id="le" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false"></label><label>비밀번호<input id="lp" type="password" minlength="6" required autocomplete="current-password"></label><p class="er" id="lx" role="alert" hidden></p><div class="more"><button class="go" id="lb">로그인</button><a href="/saytqtul/#/auth">가입하기</a></div></form>`;return}
+  const w=okAt?new Date(okAt).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'}):'';
+  el.innerHTML=`<p role="status">${{on:`켜져 있습니다. ${w}에 맞췄습니다.`,busy:'기록을 맞추는 중입니다.',off:'지금은 계정에 닿지 못했습니다. 기록은 이 기기에 있고, 연결되면 다시 맞춥니다.',wait:'가입 승인을 기다리고 있습니다. 그동안 기록은 이 기기에만 저장됩니다.'}[ST]}</p><div class="more">${ST==='wait'?'':`<button data-s="sync"${ST==='busy'?' disabled':''}>지금 맞추기</button>`}<button data-s="out">로그아웃</button></div>`}
+// 두 기록을 합친다. ‘처음부터’를 더 늦게 누른 판이 이기고, 같은 판이면 맞힌 역을 모두 모은다. 차례는 받은 쪽을 먼저 둔다(기기마다 엇갈리지 않게)
+function mix(o){const R=clean(o),A=clean(SV);let mine=false;const g={},best={};
+  for(const k of new Set([...Object.keys(R.g),...Object.keys(A.g)])){const l=A.g[k],t=R.g[k];if(!t||l&&l.n>t.n){g[k]=l;mine=true;continue}if(!l||t.n>l.n){g[k]=t;continue}
+    const x=l.f.filter(i=>!t.f.includes(i));if(x.length||l.h>t.h||l.over>t.over)mine=true;g[k]={n:t.n,f:[...t.f,...x],h:Math.max(l.h,t.h),over:l.over||t.over}}
+  for(const k of new Set([...Object.keys(R.best),...Object.keys(A.best)])){const l=A.best[k]??-1,t=R.best[k]??-1;if(l>t)mine=true;best[k]=Math.max(l,t)}
+  const flat=v=>JSON.stringify([Object.entries(v.g).sort((a,b)=>a[0]<b[0]?-1:1),Object.entries(v.best).sort((a,b)=>a[0]<b[0]?-1:1)]),theirs=flat({g,best})!==flat(A);
+  if(theirs){SV={g,best};store();adopt()}return mine}
+// 다른 기기에서 온 기록을 지금 판에 입힌다
+function adopt(){if(!D||!G)return;if(MODE==='one'){panel();return}const s=SV.g[G.k];if((s?s.n:0)!==G.n){start();say('다른 기기에서 새로 시작한 판으로 바꿨습니다.');return}if(!s)return;
+  const was=Object.keys(G.found).length,over=G.over;G.found={};s.f.forEach(i=>{if(G.ids.includes(i))G.found[i]=1});G.h=s.h;G.over=!!s.over||G.ids.every(i=>G.found[i]);paint();
+  const n=Object.keys(G.found).length-was;if(G.over&&!over){keep();finish()}else if(n>0)say(`다른 기기에서 맞힌 역 ${n}개를 합쳤습니다.`)}
+// 계정이 바뀌면 앞 사람 기록은 따로 치워 두고 섞지 않는다. 로그인 전에 한 기록(주인 없음)은 로그인한 계정에 합친다
+function own(id){try{const o=localStorage.getItem(OWN);if(o&&o!==id){keep();localStorage.setItem(KEY+'@'+o,JSON.stringify(SV));SV=clean(JSON.parse(localStorage.getItem(KEY+'@'+id)||'{}'));store();if(D)G=null,start()}localStorage.setItem(OWN,id)}catch(e){}}
+async function sync(){
+  if(!uid)return;if(running){again=true;return}running=true;clearTimeout(tm);tm=0;const me=uid;if(ST!=='wait')setST('busy');
+  try{for(let n=0;n<5;n++){again=false;
+      const g=await sb.from(TB).select('data,rev').eq('user_id',me).maybeSingle();if(g.error)throw g.error;if(uid!==me)return;
+      if(!g.data){const p=await sb.from('profiles').select('approved').eq('id',me).maybeSingle();if(uid!==me)return;if(p.data&&!p.data.approved){setST('wait');return}}
+      const mine=mix(g.data&&g.data.data);rev=g.data?g.data.rev:0;
+      if(mine){const row={data:clean(SV),rev:rev+1,updated_at:new Date().toISOString()};
+        const w=await(g.data?sb.from(TB).update(row).eq('user_id',me).eq('rev',rev).select('rev'):sb.from(TB).insert({...row,user_id:me}).select('rev'));
+        if(w.error){if(w.error.code==='23505')continue;throw w.error}
+        if(!w.data.length)continue; // 그 사이 다른 기기가 저장했다: 다시 받아 합친다
+        rev=row.rev}
+      if(uid!==me)return;if(!again){okAt=Date.now();setST('on');return}}
+    later();setST('off')
+  }catch(e){if(uid!==me)return;let w=false;try{const p=await sb.from('profiles').select('approved').eq('id',me).maybeSingle();w=!!p.data&&!p.data.approved}catch(x){}if(uid===me)setST(w?'wait':'off')}
+  finally{running=false;if(uid&&(again||uid!==me)){again=false;setTimeout(sync)}}}
+async function peek(){if(!uid||running||document.hidden||ST==='wait')return;const me=uid;try{const g=await sb.from(TB).select('rev').eq('user_id',me).maybeSingle();if(uid!==me)return;if(g.error)setST('off');else if(ST==='off'||(g.data?g.data.rev:0)!==rev)sync()}catch(e){if(uid===me)setST('off')}}
+async function enter(user){uid=user.id;rev=null;own(uid);await sync()}
+function leave(){uid=null;rev=null;clearTimeout(tm);tm=0;setST('out')}
+async function connect(){if(sb)return sb;sb=await(await lib()).client();sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')setTimeout(()=>uid&&leave());else if(s&&s.user&&s.user.id!==uid)setTimeout(()=>s.user.id!==uid&&enter(s.user))});return sb}
+async function boot(){try{if(!(await lib()).signedIn())return;await connect();const {data}=await sb.auth.getSession();if(data.session&&data.session.user.id!==uid)await enter(data.session.user)}catch(e){console.error(e)}}
+const linkShow=on=>{$('link').hidden=!on;$('linkBtn').setAttribute('aria-expanded',on)};
+$('linkBtn').onclick=()=>{linkShow($('link').hidden);if(!$('link').hidden){$('panB').scrollTop=0;if(keys.matches)$('le')?.focus()}else back()};
+$('link').addEventListener('submit',async e=>{e.preventDefault();const b=$('lb'),x=$('lx');x.hidden=true;b.disabled=true;b.textContent='들어가는 중…';
+  try{await connect();const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error)throw error;if(data.user.id!==uid)await enter(data.user);back()}
+  catch(z){const y=$('lx');if(y){y.textContent=z&&z.status===400?'이메일이나 비밀번호가 맞지 않습니다.':'로그인하지 못했습니다. 잠시 뒤 다시 해 주십시오.';y.hidden=false;$('lb').disabled=false;$('lb').textContent='로그인'}}});
+$('link').addEventListener('click',async e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='sync')return sync();b.disabled=true;await sync();try{await sb.auth.signOut({scope:'local'})}catch(x){}if(uid)leave()});
+document.addEventListener('visibilitychange',()=>{if(!uid){if(!document.hidden)boot()}else if(document.hidden){if(tm&&!running)sync()}else if(ST==='wait')sync();else peek()});
+addEventListener('online',()=>uid&&sync());setInterval(peek,20000);
+// 같은 브라우저의 다른 창에서 한 것도 합친다. 다른 계정으로 바뀌는 중이면 섞지 않고 그대로 둔다
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;let o=null;try{o=JSON.parse(e.newValue);if(uid&&localStorage.getItem(OWN)!==uid)return}catch(x){return}mix(o)});
+drawLink();region(REG).then(back);boot();
 }
 </script>
 </body>
