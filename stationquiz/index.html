@@ -124,7 +124,6 @@ const get=(u,t)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '
 const opened=d=>!!d&&d<=new Date(Date.now()+324e5).toISOString().slice(0,10);
 const norm=s=>{const a=s.normalize('NFC').toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');return a.length>1?a.replace(/역$/,''):a};
 const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)]:c}).join('');
-const clock=ms=>{const s=Math.floor(ms/1000),p=n=>String(n).padStart(2,'0');return s>=3600?`${Math.floor(s/3600)}:${p(Math.floor(s/60)%60)}:${p(s%60)}`:`${Math.floor(s/60)}:${p(s%60)}`};
 let SV={g:{},best:{}},REG='',MODE='all',SCOPE='',D=null,svg,vb,full,G=null,O=null;const cache={};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');SV={g:o.g||{},best:o.best||{}};if(o.reg in REGS)REG=o.reg;if(o.mode==='one')MODE='one';SCOPE=typeof o.scope==='string'?o.scope:''}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...SV,reg:REG,mode:MODE,scope:SCOPE}))}catch(e){}};
@@ -193,33 +192,33 @@ function paint(){
   score();panel();
 }
 function score(){if(!G)return;const n=MODE==='one'?O.n:Object.keys(G.found).length,t=MODE==='one'?O.list.length:G.ids.length;
-  $('score').innerHTML=`<b>${MODE==='one'?O.right:n}</b><span>/${t}</span><small>${MODE==='one'?`${Math.min(O.n+1,t)}번째 · `:''}${clock(G.ms)}</small>`;
+  $('score').innerHTML=`<b>${MODE==='one'?O.right:n}</b><span>/${t}</span>${MODE==='one'?`<small>${Math.min(O.n+1,t)}번째</small>`:''}`;
   $('hint').disabled=$('give').disabled=$('skip').disabled=G.over;$('skip').hidden=MODE!=='one';$('give').hidden=MODE==='one'}
 
 // ---------- 게임 ----------
 const gk=()=>REG+'|'+SCOPE;
 function stop(){keep();G=null;O=null}
-function keep(){if(G&&MODE==='all'){if(Object.keys(G.found).length||G.h||G.over)SV.g[G.k]={f:Object.keys(G.found),h:G.h,ms:G.ms,over:G.over?1:0};else delete SV.g[G.k]}save()}
+function keep(){if(G&&MODE==='all'){if(Object.keys(G.found).length||G.h||G.over)SV.g[G.k]={f:Object.keys(G.found),h:G.h,over:G.over?1:0};else delete SV.g[G.k]}save()}
 function start(fresh){
   const ids=SCOPE?D.lines.find(l=>l.n===SCOPE).ids:Object.keys(D.st),k=gk();
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===MODE));
   armed=0;$('give').textContent='정답 보기';$('again').textContent='처음부터';mark(null,'ring');mark(null,'hit');pan(false);
-  G={k,ids,found:{},h:0,ms:0,over:false,on:false};O=null;
+  G={k,ids,found:{},h:0,over:false};O=null;
   if(MODE==='one'){const L=[...ids],seen=new Set(),list=[];while(L.length&&list.length<ROUND){const id=L.splice(Math.floor(Math.random()*L.length),1)[0];if(!seen.has(nameOf(id))){seen.add(nameOf(id));list.push(id)}}
-    O={list,n:0,right:0,miss:[],log:[],id:null,hint:0};G.on=true;ask();save();return}
-  if(fresh)delete SV.g[k];const s=SV.g[k];if(s){(s.f||[]).forEach(i=>{if(ids.includes(i))G.found[i]=1});G.h=s.h||0;G.ms=s.ms||0;G.over=!!s.over&&Object.keys(G.found).length<=ids.length}
+    O={list,n:0,right:0,miss:[],log:[],id:null,hint:0};ask();save();return}
+  if(fresh)delete SV.g[k];const s=SV.g[k];if(s){(s.f||[]).forEach(i=>{if(ids.includes(i))G.found[i]=1});G.h=s.h||0;G.over=!!s.over&&Object.keys(G.found).length<=ids.length}
   home();paint();save();const n=Object.keys(G.found).length;say(G.over?'끝난 판입니다. ‘처음부터’를 누르면 새로 시작합니다.':n?`이어서 합니다. ${ids.length-n}개 남았습니다.`:'아는 역을 아무거나 치십시오. 모르는 역은 동그라미를 누르면 초성이 나옵니다.');
 }
 function ask(){O.id=O.list[O.n];O.hint=0;const [x,y]=P(O.id);center(x,y,Math.min(560,Math.max(330,width()*.9)));paint();mark(O.id,'ring');say(`${D.st[O.id].join(' · ')}, 깜빡이는 역의 이름은?`)}
 function near(a,b){if(a.length<3||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;let j=0;while(j<Math.min(a.length,b.length)-i&&a[a.length-1-j]===b[b.length-1-j])j++;return Math.max(a.length,b.length)-i-j<=1}
 function wrong(t){say(t,'bad');q.classList.remove('no');void q.offsetWidth;q.classList.add('no')}
 function answer(v){
-  const k=norm(v);if(!k||!G)return;if(G.over){say('끝난 판입니다. ‘처음부터’를 누르십시오.');return}G.on=true;const hit=D.by.get(k)||[];
+  const k=norm(v);if(!k||!G)return;if(G.over){say('끝난 판입니다. ‘처음부터’를 누르십시오.');return}const hit=D.by.get(k)||[];
   if(MODE==='one'){if(hit.includes(O.id)){O.right++;const id=O.id;next(`맞았습니다! ${nameOf(id)}`,'good')}
     else wrong(near(norm(nameOf(O.id)),k)?`‘${v}’ — 아깝습니다. 한 글자쯤 다릅니다.`:`‘${v}’ — 아닙니다.`);return}
   const mine=hit.filter(i=>G.ids.includes(i)),fresh=mine.filter(i=>!G.found[i]);
   if(fresh.length){fresh.forEach(i=>G.found[i]=1);const full=D.lines.filter(l=>l.ids.includes(fresh[0])&&(!SCOPE||l.n===SCOPE)&&l.ids.every(i=>G.found[i])).map(l=>l.n);
-    if(Object.keys(G.found).length===G.ids.length){G.over=true;const b=SV.best[G.k];G.rec=!b||G.ms<b;if(G.rec)SV.best[G.k]=G.ms}
+    if(Object.keys(G.found).length===G.ids.length)G.over=true
     keep();paint();look(fresh[0]);say(full.length?`${nameOf(fresh[0])} — ${full.join(', ')} 완성!`:`${nameOf(fresh[0])} — ${D.st[fresh[0]].join(' · ')}`,'good');if(G.over){finish();home()}return}
   if(mine.length){say(`${nameOf(mine[0])} — 이미 맞힌 역입니다.`);look(mine[0]);return}
   if(hit.length){wrong(`${nameOf(hit[0])} — ${SCOPE} 역이 아닙니다.`);return}
@@ -227,7 +226,7 @@ function answer(v){
   wrong(G.ids.some(i=>!G.found[i]&&near(norm(nameOf(i)),k))?`‘${v}’ — 비슷한 이름의 역이 있습니다.`:`‘${v}’ — ${REGS[REG]} 노선도에 없는 역입니다.`)}
 let nt=0;
 function next(t,c){clearTimeout(nt);const g=G,id=O.id;O.log.push(id);O.id=null;O.n++;mark(null,'ring');mark(id,'hit');paint();say(t,c);G.over=true;nt=setTimeout(()=>{if(G!==g)return;G.over=false;if(O.n<O.list.length)ask();else{G.over=true;const b=SV.best['one|'+G.k];G.rec=b===undefined||O.right>b;if(G.rec)SV.best['one|'+G.k]=O.right;save();score();finish()}},c==='good'?900:1900)}
-function hint(id){if(!G||G.over)return;G.on=true;
+function hint(id){if(!G||G.over)return;
   if(MODE==='one'){O.hint=1;say(`초성은 ${cho(nameOf(O.id))}`);return}
   if(!id){const L=G.ids.filter(i=>!G.found[i]);if(!L.length)return;id=L[Math.floor(Math.random()*L.length)]}
   if(G.found[id]){say(`${nameOf(id)} — ${D.st[id].join(' · ')}`);return}
@@ -252,8 +251,8 @@ function panel(){if(!G||!D||$('pan').hidden)return;const one=MODE==='one',up=$('
   $('up').scrollTop=up}
 function finish(){G.end=true;pan(true);panel();$('up').scrollTop=0;$('low').scrollTop=0;$('panB').scrollTop=0}
 function result(){
-  if(MODE==='one')return `<p class="big">${O.right}/${O.list.length}</p><p class="sub">${clock(G.ms)} 걸렸습니다.${G.rec?' 최고 기록입니다.':` 최고 기록은 ${SV.best['one|'+G.k]}개입니다.`}</p>`;
-  const n=Object.keys(G.found).length,t=G.ids.length;return `<p class="big">${n<t?`${n}/${t}`:'모두 맞혔습니다'}</p><p class="sub">${clock(G.ms)} 걸렸고, 힌트를 ${G.h}번 봤습니다.${n===t&&G.rec?' 최고 기록입니다.':''}</p>`}
+  if(MODE==='one')return `<p class="big">${O.right}/${O.list.length}</p><p class="sub">${G.rec?'최고 기록입니다.':`최고 기록은 ${SV.best['one|'+G.k]}개입니다.`}</p>`;
+  const n=Object.keys(G.found).length,t=G.ids.length;return `<p class="big">${n<t?`${n}/${t}`:'모두 맞혔습니다'}</p><p class="sub">힌트를 ${G.h}번 봤습니다.</p>`}
 
 // ---------- 조작 ----------
 let sent=0,was='';const rest=()=>{if(q.value&&was.endsWith(q.value.trim()))q.value=''};
@@ -271,7 +270,6 @@ $('panB').onclick=e=>{const b=e.target.closest('button');if(!b||!G)return;if(b.d
 $('scope').onchange=()=>D&&setScope($('scope').value);
 $('regs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.r!==REG){pan(false);region(b.dataset.r)}};
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b||!D||b.dataset.m===MODE)return;keep();pan(false);MODE=b.dataset.m;start()};
-setInterval(()=>{if(!G||!G.on||G.over&&!(O&&O.n<O.list.length)||document.hidden)return;G.ms+=1000;score()},1000);
 addEventListener('pagehide',keep);document.addEventListener('visibilitychange',()=>document.hidden&&keep());
 const ptr=new Map();let last=null,pinch=null,moved=0;
 stage.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});last={x:e.clientX,y:e.clientY};pinch=null;moved=ptr.size>1?99:0});
