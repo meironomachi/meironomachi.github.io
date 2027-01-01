@@ -42,7 +42,12 @@ const VARS = `:host{--c-card:var(--card,#fff);--c-fg:var(--fg,var(--ink,#1d2230)
 *{box-sizing:border-box}button,a{font:inherit;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button{border:0;background:none;cursor:pointer}:focus-visible{outline:2px solid var(--c-main);outline-offset:2px}
 .pop{position:absolute;background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;box-shadow:0 12px 32px -12px rgba(0,0,0,.35);padding:6px;text-align:left}
-.pop[hidden]{display:none}.pop a,.pop button{display:flex;align-items:center;width:100%;min-height:44px;padding:0 12px;border-radius:9px;font-size:15px}
+/* 창은 사라지지 않고 흐려졌다 떠오름 */
+.pop{transition:opacity .2s ease,transform .28s cubic-bezier(.2,.9,.25,1),visibility .2s}
+.pop[hidden]{display:block;visibility:hidden;opacity:0;pointer-events:none}
+.pop a,.pop button{transition:background-color .18s ease}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.pop a,.pop button{display:flex;align-items:center;width:100%;min-height:44px;padding:0 12px;border-radius:9px;font-size:15px}
 .pop a:hover,.pop button:hover{background:var(--c-soft)}`;
 
 /* ---------- 지금 로그인한 사람 ---------- */
@@ -113,7 +118,8 @@ class MeiroAccount extends HTMLElement {
       .chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:3px 12px 3px 4px;border:1px solid var(--c-line);border-radius:99px;background:var(--c-card);font-weight:600}
       .chip i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c-main);color:var(--c-on);font-style:normal;font-weight:700}
       .chip span{max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip.in{padding:3px 16px;color:var(--c-main)}
-      .pop{z-index:60;top:calc(100% + 6px);right:0;width:max-content;min-width:210px;max-width:min(300px,calc(100vw - 32px))}
+      .pop{z-index:60;top:calc(100% + 6px);right:0;width:max-content;min-width:210px;max-width:min(300px,calc(100vw - 32px));transform-origin:top right}.pop[hidden]{transform:translateY(-6px) scale(.97)}
+      .chip{transition:background-color .18s ease}.chip:hover{background:color-mix(in srgb,var(--c-main) 6%,var(--c-card))}
       .me{margin:0;padding:8px 12px 10px;border-bottom:1px solid var(--c-line);margin-bottom:4px}.me b{display:block;font-size:16px}.me small{display:block;font-size:13px;color:var(--c-mute);overflow-wrap:anywhere}
     </style>`;
     if (!who) {
@@ -167,34 +173,82 @@ function bottomNav() {
   const page = document.createElement("style");
   page.textContent = `:root.meiro-in{--meiro-nav:calc(58px + env(safe-area-inset-bottom,0px))}
     :root.meiro-in body{padding-bottom:var(--meiro-nav)}:root:not(.meiro-in) :is(meiro-nav,meiro-day){display:none}:root:not(.meiro-in) meiro-sites{visibility:hidden}
+    /* 사이트마다 같은 부드러운 움직임 */
+    :where(.btn){transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}:where(.btn:active){transform:scale(.97)}
+    :where(dialog[open]){animation:meiro-pop .24s cubic-bezier(.2,.9,.25,1)}:where(dialog[open])::backdrop{animation:meiro-fade .24s ease}
+    @keyframes meiro-pop{from{opacity:0;transform:translateY(10px) scale(.98)}}@keyframes meiro-fade{from{opacity:0}}
+    @media (prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation:none}}
     @media print{meiro-nav,meiro-account,meiro-sites,meiro-day{display:none}}`;
   document.head.append(page);
   const bar = document.createElement("meiro-nav");
   const root = bar.attachShadow({ mode: "open" });
   const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const on = (m) => (m.sites ? m.sites.some((s) => s.path === here) : m.id === "today" && !here);
+  /** 지금 자리. 첫 화면은 목록(#list)으로 내려갔으면 '전체' */
+  const current = () => MENU.findIndex((m) => (m.sites ? m.sites.some((s) => s.path === here) : !here && m.id === (location.hash === "#list" ? "all" : "today")));
   root.innerHTML = `<style>${VARS}
       :host{position:fixed;z-index:40;inset:auto 0 0;background:var(--c-card);border-top:1px solid var(--c-line);padding-bottom:env(safe-area-inset-bottom,0px)}
-      nav{display:flex;max-width:560px;height:57px;margin:0 auto}.it{position:relative;flex:1}
-      .it>a,.it>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;padding:0;font-size:12px;font-weight:600;color:var(--c-mute)}
+      nav{display:flex;max-width:560px;height:57px;margin:0 auto}.it{position:relative;flex:1}nav{position:relative}
+      .pill{position:absolute;top:5px;left:0;width:25%;height:47px;pointer-events:none;transition:transform .42s cubic-bezier(.3,1.25,.4,1),opacity .25s ease}
+      .pill::before{content:"";display:block;width:76px;max-width:calc(100% - 8px);height:100%;margin:0 auto;border-radius:16px;background:var(--c-soft)}
+      .it>a,.it>button{transition:color .25s ease,transform .15s ease}.it>a:active,.it>button:active{transform:scale(.94)}
+      .it>a,.it>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;padding:0;font-size:12px;font-weight:600;color:var(--c-mute);border-radius:16px}
       .it svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-      .it>.on,.it>[aria-expanded="true"]{color:var(--c-main)}
-      .pop{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:190px}
+      .it>.on{color:var(--c-main)}
+      .pop{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);transform-origin:bottom;width:190px}.pop[hidden]{transform:translate(-50%,8px) scale(.97)}
       .pop a{flex-direction:column;align-items:flex-start;justify-content:center;min-height:52px;line-height:1.35;font-weight:600}.pop small{font-size:12px;font-weight:400;color:var(--c-mute)}
       .pop a[aria-current]{background:var(--c-soft);color:var(--c-main)}
-    </style><nav aria-label="MEIRO 메뉴">${MENU.map((m) => `<div class="it">${m.sites
-      ? `<button type="button" class="${on(m) ? "on" : ""}" aria-expanded="false" aria-controls="p-${m.id}">${svg(m.icon)}${m.name}</button>
+    </style><nav aria-label="MEIRO 메뉴"><span class="pill" aria-hidden="true"></span>${MENU.map((m, i) => `<div class="it" data-i="${i}">${m.sites
+      ? `<button type="button" aria-expanded="false" aria-controls="p-${m.id}">${svg(m.icon)}${m.name}</button>
         <div class="pop" id="p-${m.id}" hidden>${m.sites.map((s) => `<a href="/${s.path}/" ${s.path === here ? 'aria-current="page"' : ""}>${s.name}<small>${s.sub}</small></a>`).join("")}</div>`
-      : `<a href="${m.href}" class="${on(m) ? "on" : ""}" ${on(m) ? 'aria-current="page"' : ""}>${svg(m.icon)}${m.name}</a>`}</div>`).join("")}</nav>`;
-  const show = (btn) => root.querySelectorAll("button").forEach((b) => {
-    const open = b === btn && b.getAttribute("aria-expanded") !== "true";
-    b.setAttribute("aria-expanded", String(open));
-    b.nextElementSibling.hidden = !open;
+      : `<a href="${m.href}">${svg(m.icon)}${m.name}</a>`}</div>`).join("")}</nav>`;
+  const pill = root.querySelector(".pill"), tops = [...root.querySelectorAll(".it > a, .it > button")];
+  /** 둥근 사각형을 i번째로 옮김. -1 이면 감춤 */
+  const light = (i) => {
+    if (i >= 0) pill.style.transform = `translateX(${i * 100}%)`;
+    pill.style.opacity = i >= 0 ? 1 : 0;
+    tops.forEach((b, n) => b.classList.toggle("on", n === i));
+  };
+  const settle = () => {
+    const now = current();
+    light(now);
+    tops.forEach((b, n) => (b.tagName === "A" && n === now ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+    try { sessionStorage.setItem("meiro-nav-at", now); } catch { /* 움직임만 없어짐 */ }
+  };
+  const show = (btn) => {
+    let opened = -1;
+    root.querySelectorAll("button").forEach((b) => {
+      const open = b === btn && b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      b.nextElementSibling.hidden = !open;
+      if (open) opened = tops.indexOf(b);
+    });
+    light(opened >= 0 ? opened : current());
+  };
+  root.addEventListener("click", (e) => {
+    const link = e.target.closest("a"), i = Number(e.target.closest(".it")?.dataset.i ?? -1);
+    if (!link) { show(e.target.closest("button")); return; }
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    show(null);
+    light(i);
+    if (here || MENU[i].sites) return;
+    // 첫 화면 안에서는 새로 열지 않고 부드럽게 오르내림
+    e.preventDefault();
+    history.replaceState(null, "", MENU[i].href);
+    settle();
+    const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    if (MENU[i].id === "all") document.getElementById("list")?.scrollIntoView({ behavior: smooth }); else scrollTo({ top: 0, behavior: smooth });
   });
-  root.addEventListener("click", (e) => show(e.target.closest("button")));
   document.addEventListener("click", (e) => { if (!e.composedPath().includes(bar)) show(null); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(null); });
+  addEventListener("hashchange", () => { if (!here) settle(); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { show(null); settle(); } }); // 뒤로 가기로 돌아왔을 때
+  // 앞 사이트에서 켜져 있던 자리에서 미끄러져 옴
+  let was = null;
+  try { was = sessionStorage.getItem("meiro-nav-at"); } catch { /* 없음 */ }
   document.body.append(bar);
+  light(was === null ? current() : Number(was));
+  pill.getBoundingClientRect(); // 처음 자리를 먼저 그려 둬야 움직임이 보임
+  requestAnimationFrame(settle);
 }
 
 bottomNav();

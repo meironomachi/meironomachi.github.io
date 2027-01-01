@@ -103,7 +103,7 @@ main.wrap{padding-bottom:80px}
 .part{margin-top:44px}
 /* TODAY 요약 */
 .fold{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
-.fold svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.fold svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s ease}
 .fold[aria-expanded="true"] svg{transform:rotate(180deg)}
 .part-head h2:has(.fold){flex:1}
 .folded .tgrid{display:none}
@@ -267,7 +267,21 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
     (() => { const b = document.getElementById("today-fold"), box = document.getElementById("today");
       const set = (open) => { b.setAttribute("aria-expanded", open); box.classList.toggle("folded", !open); };
       try { set(localStorage.getItem("meiro-today-folded") !== "1"); } catch { /* 기억은 선택 사항 */ }
-      b.onclick = () => { const open = box.classList.contains("folded"); set(open); try { localStorage.setItem("meiro-today-folded", open ? "0" : "1"); } catch { /* 위와 같음 */ } };
+      b.onclick = () => {
+        const open = b.getAttribute("aria-expanded") === "false", grid = document.getElementById("today-grid");
+        // 높이가 부드럽게 바뀌도록. 접을 때는 다 줄어든 뒤에 감춤
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches || !grid.animate;
+        if (grid.getAnimations) grid.getAnimations().forEach((a) => a.cancel());
+        if (open) set(true);
+        if (!still) {
+          const full = { height: `${grid.offsetHeight}px`, opacity: 1, marginTop: "12px", paddingBlock: "4px" }, none = { height: "0px", opacity: 0, marginTop: "0px", paddingBlock: "0px" };
+          grid.style.overflow = "hidden";
+          const a = grid.animate(open ? [none, full] : [full, none], { duration: 280, easing: "cubic-bezier(.3,.8,.3,1)" });
+          b.setAttribute("aria-expanded", open);
+          a.onfinish = () => { grid.style.overflow = ""; if (!open) set(false); };
+        } else set(open);
+        try { localStorage.setItem("meiro-today-folded", open ? "0" : "1"); } catch { /* 위와 같음 */ }
+      };
     })();</script>
     <div class="tgrid" id="today-grid"><p class="tmuted">불러오는 중…</p></div>
   </section>
@@ -509,7 +523,7 @@ const meiroClient = sharedClient; // TODAY 칸이 먼저 만들어 두면 그걸
 </script>
 
 <script type="module" src="/today.js?v=11"></script>
-<script type="module" src="/nav.js?v=2"></script>
+<script type="module" src="/nav.js?v=3"></script>
 <script type="module" src="/feedback.js?v=3"></script>
 </body>
 </html>
