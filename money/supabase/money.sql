@@ -172,3 +172,7 @@ ALTER TABLE public.money_transactions ADD COLUMN IF NOT EXISTS carry_month text;
 -- 계좌마다 한 달에 한 줄만
 CREATE UNIQUE INDEX IF NOT EXISTS money_tx_carry
   ON public.money_transactions (user_id, account_id, carry_month) WHERE carry_month IS NOT NULL;
+
+-- PAY에서 계산한 전월 급여를 넣은 줄: 어느 달 근무분인지 (한 달에 한 줄)
+ALTER TABLE public.money_transactions ADD COLUMN IF NOT EXISTS pay_month text CHECK (pay_month IS NULL OR pay_month ~ '^[0-9]{4}-(0[1-9]|1[0-2])$');
+CREATE UNIQUE INDEX IF NOT EXISTS money_tx_pay ON public.money_transactions (user_id, pay_month) WHERE pay_month IS NOT NULL;

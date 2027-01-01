@@ -1,11 +1,12 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612291214";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011207";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
   isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxByAccount, safeboxInterestRows, safeboxInterestTotal, effectiveKind, dailyFlow, debtStatus, frequentEntries,
-  recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat,
-} from "./money.js?v=202612291214";
+  recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat, payNet, payPlan,
+} from "./money.js?v=202701011207";
+import { monthSummary as paySummary } from "../../pay/js/pay.js";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -242,14 +243,37 @@ async function syncCarry(m) {
   return true;
 }
 
+/* ---------- PAY 급여 ----------
+   PAY(../pay)에서 계산한 전월 급여(세후)를 이 달의 '급여' 예정 한 줄로 넣고, PAY가 바뀌면 금액을 따라 맞춘다.
+   은행 파일을 가져오면 실제 입금으로 확정된다. 지운 달은 다시 만들지 않는다 */
+const payOff = (from) => `money-pay-off-${from}`;
+async function syncPay(m) {
+  const from = shiftMonth(m, -1);
+  const cat = base.categories.find((c) => c.kind === "income" && c.name === "급여");
+  if (!cat || !base.accounts.length || remember(payOff(from)) || base.recurring.some((r) => r.category_id === cat.id && recurringActive(r, m))) return false;
+  const since = kstDay(new Date(Date.parse(`${from}-01T00:00:00+09:00`) - 7 * 86400000).toISOString()); // 주휴수당은 전달 마지막 주부터 봄
+  const [places, shifts, months, bonuses, recent] = await Promise.all([
+    selectAll(() => sb.from("pay_places").select("*")),
+    selectAll(() => sb.from("pay_shifts").select("*").gte("work_date", since).lt("work_date", `${m}-01`)),
+    selectAll(() => sb.from("pay_months").select("*").eq("month", from)),
+    selectAll(() => sb.from("pay_bonuses").select("*")),
+    selectAll(() => sb.from("money_transactions").select("*").eq("category_id", cat.id).gte("occurred_at", monthRange(from)[0]).lt("occurred_at", monthRange(shiftMonth(m, 1))[1])),
+  ]);
+  const plan = payPlan({ month: m, net: payNet(paySummary(shifts, places, from, months, bonuses)), recent, categoryId: cat.id, accountId: base.accounts[0].id });
+  if (!plan) return false;
+  const q = sb.from("money_transactions");
+  const { error } = await (plan.insert ? q.insert(plan.insert) : plan.remove ? q.delete().eq("id", plan.remove) : q.update(plan.update).eq("id", plan.id));
+  return !error;
+}
+
 // 그려 둔 뒤에 맞추고, 달라졌을 때만 다시 그린다 (첫 화면이 늦어지지 않게).
 // 다시 그리기는 달마다 한 번까지. 쓰기가 막혀 '달라짐'이 계속 참이어도 맴돌지 않는다
 const carryDrew = new Set();
 function syncCarryLater(m, route) {
   const here = () => (location.hash.split("?")[0] || "#/");
   const was = here();
-  syncCarry(m).then((changed) => {
-    if (!changed || carryDrew.has(m)) return;
+  Promise.all([syncCarry(m), m === thisMonth() ? syncPay(m).catch(() => false) : false]).then((done) => {
+    if (!done.some(Boolean) || carryDrew.has(m)) return;
     carryDrew.add(m);
     if (here() === was && was === route) rerender();
   }).catch(() => {});
@@ -600,6 +624,7 @@ async function renderList(params) {
       if (error) { toast("지우지 못했습니다. 다시 해 주십시오.", "error"); syncSel(); return; }
     }
     if (pairs.length) await sb.from("money_transactions").delete().in("pair_id", pairs);
+    for (const t of chosen) if (t.pay_month) remember(payOff(t.pay_month), "1");
     toast(`${ids.length}건을 지웠어요`);
     rerender();
   };
@@ -674,6 +699,7 @@ async function txDialog(tx) {
     <label class="check planned-check"><input type="checkbox" id="t-planned" ${tx?.planned ? "checked" : ""} ${tx?.source === "import" ? "disabled" : ""}> 예정 내역 <span class="muted small">(합계·잔액에 안 넣음)</span></label>
     <label class="check" id="rule-wrap" hidden><input type="checkbox" id="t-rule" checked> <span id="rule-text"></span></label>
     ${tx?.source === "import" ? `<p class="muted small">은행 파일에서 가져온 내역이에요${tx.tx_type ? ` (${esc(tx.tx_type)})` : ""}. 금액·계좌·시각은 파일 기준이라 고칠 수 없습니다.</p>` : ""}
+    ${tx?.pay_month && tx.planned ? `<p class="muted small"><a href="../pay/">PAY</a>에서 계산한 ${Number(tx.pay_month.slice(5))}월 급여(세후)입니다. 금액은 PAY를 따라 저절로 맞춰지고, 은행 파일을 가져오면 실제 입금액으로 확정됩니다.</p>` : ""}
     <div class="actions">${editing ? '<button class="btn ghost danger" type="button" id="t-del">삭제</button><span style="flex:1"></span>' : ""}${tx?.planned ? '<button class="btn outline" type="button" id="t-confirm">확정</button>' : ""}<button class="btn primary" type="submit" id="t-save">저장</button></div>
   </form>`;
   document.body.append(dlg);
@@ -757,6 +783,7 @@ async function txDialog(tx) {
     const q = sb.from("money_transactions").delete();
     const { error } = await (tx.pair_id ? q.eq("pair_id", tx.pair_id) : q.eq("id", tx.id));
     if (error) { toast("지우지 못했습니다.", "error"); return; }
+    if (tx.pay_month) remember(payOff(tx.pay_month), "1");
     dlg.close(); toast("지웠습니다"); rerender();
   });
   $("#t-confirm", dlg)?.addEventListener("click", () => { $("#t-planned", dlg).checked = false; $("#tx-form", dlg).requestSubmit(); });
@@ -1511,7 +1538,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202612291214");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202701011207");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
@@ -1727,6 +1754,9 @@ async function previewImport(box, accountId, items) {
   const fixes = []; // 이미 있는 내역인데 이번 파일에서 거래 상대·거래구분을 다르게(더 바르게) 읽은 것
   // 손으로 넣은 내역(예정으로 적어 둔 적금 넣기 같은 짝도 포함)과 파일 내역이 같으면 하나로 합치고 확정
   const manuals = existing.filter((t) => t.source === "manual" && (!t.pair_id || t.planned));
+  // PAY 급여 예정은 날짜가 며칠 어긋날 수 있어 파일 기간 밖의 것도 봄
+  const payRows = await selectAll(() => sb.from("money_transactions").select("*").not("pay_month", "is", null));
+  manuals.push(...payRows.filter((t) => t.source === "manual" && !manuals.some((x) => x.id === t.id)));
   const taken = new Set();
   const fresh = [], merges = [];
   let dup = 0;
@@ -1781,7 +1811,7 @@ async function previewImport(box, accountId, items) {
       if (error) { toast("저장하지 못했습니다. 다시 시도해 주십시오.", "error"); $("#i-save").disabled = false; $("#i-save").textContent = "다시 저장"; return; }
     }
     for (const { manual, t } of merges) {
-      await sb.from("money_transactions").update({ occurred_at: t.occurred_at, balance_after: t.balance_after, tx_type: t.tx_type, import_key: t.import_key, source: "import", place: manual.place || t.place, planned: false }).eq("id", manual.id);
+      await sb.from("money_transactions").update({ occurred_at: t.occurred_at, amount: t.amount, balance_after: t.balance_after, tx_type: t.tx_type, import_key: t.import_key, source: "import", place: manual.place || t.place, planned: false }).eq("id", manual.id);
       // 예정으로 적어 둔 짝(적금 넣기·이체)의 반대쪽도 확정
       if (manual.planned && manual.pair_id) await sb.from("money_transactions").update({ planned: false }).eq("pair_id", manual.pair_id);
     }

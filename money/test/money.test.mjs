@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace, ruleFits, DEFAULT_CATEGORIES,
   findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtStatus, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, isSafebox, safeboxRows, safeboxBalance, safeboxMiscounted, safeboxByAccount, isSafeboxInterest, safeboxInterestRows, safeboxInterestTotal, safeboxFixes, effectiveKind, dailyFlow, frequentEntries, signedWon, isReal, debtText,
+  payNet, payPlan,
 } from "../js/money.js";
 
 // 보내 주신 카카오뱅크 캡처와 같은 모양 (내용 칸은 예시)
@@ -888,4 +889,28 @@ test("일별 흐름에도 세이프박스가 안 들어간다", () => {
 test("'자주 쓴 곳' 에도 세이프박스가 안 뜬다", () => {
   const txs = [sbox({ amount: -300000, kind: "expense" }), sbox({ amount: -200000, kind: "expense", occurred_at: "2026-12-11T09:00:00+09:00" })];
   assert.deepEqual(frequentEntries(txs).map((e) => e.place), []);
+});
+
+test("PAY 급여: 일당은 빼고, 손으로 적은 예정을 맞추고, 확정된 것은 그대로", () => {
+  assert.equal(payNet({ byPlace: [{ place: { pay_kind: "hourly" }, net: 748460 }, { place: { pay_kind: "daily" }, net: 108360 }] }), 748460);
+  const at = (s) => `${s}T03:00:00.000Z`, inc = (o) => ({ kind: "income", planned: false, source: "import", memo: "", ...o });
+  const last = inc({ id: "l", amount: 748458, account_id: "a2", occurred_at: at("2026-12-10") });
+  const run = (recent, net = 951600) => payPlan({ month: "2027-01", net, recent, categoryId: "c", accountId: "a1" });
+  const made = run([last]).insert;
+  assert.deepEqual([made.amount, made.account_id, made.occurred_at, made.planned, made.pay_month, made.memo], [951600, "a2", "2027-01-10T00:00:00.000Z", true, "2026-12", "PAY 12월 급여"]);
+  assert.equal(run([]).insert.account_id, "a1");
+  const noted = inc({ id: "n", amount: 915750, planned: true, source: "manual", occurred_at: at("2027-01-09") });
+  assert.deepEqual(run([last, noted]), { id: "n", update: { amount: 951600, pay_month: "2026-12", memo: "PAY 12월 급여" } });
+  const linked = { ...noted, pay_month: "2026-12" };
+  assert.deepEqual(run([linked]), { id: "n", update: { amount: 951600 } });
+  assert.equal(run([{ ...linked, amount: 951600 }]), null);
+  assert.deepEqual(run([linked], 0), { remove: "n" });
+  assert.equal(run([{ ...linked, planned: false }]), null);
+  assert.deepEqual(run([inc({ id: "g", amount: 951598, occurred_at: at("2027-01-08") })]), { id: "g", update: { pay_month: "2026-12" } });
+  // 은행 파일과 합치기: 금액이 조금 달라도 같은 급여, 많이 다르면 아님
+  const row = { ...linked, amount: 951600, account_id: "a" };
+  const bank = (amount, d) => ({ account_id: "a", amount, occurred_at: at(d) });
+  assert.equal(findManualMatch(bank(951598, "2027-01-12"), [row])?.id, "n");
+  assert.equal(findManualMatch(bank(107390, "2027-01-09"), [row]), null);
+  assert.equal(findManualMatch(bank(951598, "2027-01-25"), [row]), null);
 });

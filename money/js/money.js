@@ -362,9 +362,41 @@ export function findTransferPairs(txs) {
   return pairs;
 }
 
+/* ---------- PAY 급여 ---------- */
+const nearPay = (a, b) => a > 0 && b > 0 && Math.abs(a - b) <= a * 0.03;
+/** PAY(../pay)의 한 달 요약에서 다음 달에 받을 돈. 일당은 일한 달에 바로 받으므로 뺌 */
+export const payNet = (summary) => Math.round(summary.byPlace.filter((x) => x.place.pay_kind !== "daily").reduce((s, x) => s + x.net, 0));
+/** month 에 받을 전월 급여(net)를 예정 한 줄로 맞추려면 할 일: { insert } | { update, id } | { remove } | null
+ *  recent = 그달과 지난달의 급여 내역. 이미 들어온(확정된) 급여는 건드리지 않음 */
+export function payPlan({ month, net, recent, categoryId, accountId }) {
+  const from = shiftMonth(month, -1), memo = `PAY ${Number(from.slice(5))}월 급여`;
+  const row = recent.find((t) => t.pay_month === from);
+  if (row) {
+    if (!row.planned || row.amount === net) return null;
+    return net > 0 ? { id: row.id, update: { amount: net } } : { remove: row.id };
+  }
+  if (!(net > 0)) return null;
+  const mine = recent.filter((t) => t.kind === "income" && !t.pay_month && !t.pair_id && !t.recurring_id && kstMonth(t.occurred_at) === month)
+    .sort((a, b) => Math.abs(a.amount - net) - Math.abs(b.amount - net));
+  const got = mine.find((t) => !t.planned && nearPay(net, t.amount));
+  if (got) return { id: got.id, update: { pay_month: from } };
+  // 손으로 적어 둔 급여 예정이 있으면 새로 만들지 않고 그 줄의 금액을 맞춤
+  const noted = mine.find((t) => t.planned && t.source === "manual");
+  if (noted) return { id: noted.id, update: { amount: net, pay_month: from, ...(noted.memo ? {} : { memo }) } };
+  // 날짜와 계좌는 지난달 급여를 따름 (없으면 10일)
+  const last = recent.filter((t) => t.kind === "income" && !t.planned && kstMonth(t.occurred_at) === from).sort((a, b) => b.amount - a.amount)[0];
+  return { insert: {
+    account_id: last?.account_id ?? accountId, occurred_at: `${recurringDay({ day: last ? Number(kstDay(last.occurred_at).slice(8)) : 10 }, month)}T00:00:00.000Z`,
+    amount: net, kind: "income", category_id: categoryId, place: "", memo, planned: true, pay_month: from,
+  } };
+}
+
 /** 미리 손으로 넣은 거래 중 파일의 거래와 같은 것 (같은 계좌·같은 금액·이틀 안, 가장 가까운 것) */
 export function findManualMatch(t, manuals, taken = new Set()) {
-  return manuals.filter((m) => !taken.has(m.id) && m.account_id === t.account_id && m.amount === t.amount && within(m.occurred_at, t.occurred_at, 2 * 86400000))
+  // PAY 급여 예정은 계산값이라 실제 입금과 조금 다를 수 있음 → 금액 3%·날짜 10일까지 같은 급여로 봄
+  const same = (m) => (m.amount === t.amount && within(m.occurred_at, t.occurred_at, 2 * 86400000))
+    || (m.pay_month && nearPay(m.amount, t.amount) && within(m.occurred_at, t.occurred_at, 10 * 86400000));
+  return manuals.filter((m) => !taken.has(m.id) && m.account_id === t.account_id && same(m))
     .sort((a, b) => Math.abs(Date.parse(a.occurred_at) - Date.parse(t.occurred_at)) - Math.abs(Date.parse(b.occurred_at) - Date.parse(t.occurred_at)))[0] ?? null;
 }
 
