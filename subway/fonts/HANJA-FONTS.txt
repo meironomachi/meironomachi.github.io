@@ -28,3 +28,5 @@ HanjaTextbook-2.woff2
   LXGW WenKai TC 에서 坮, 椧 두 글자만. Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC). License: SIL Open Font License 1.1
 HanjaTextbook-Ko.woff2
   Gowun Batang Bold 의 한글. Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang). License: SIL Open Font License 1.1
+Jihacheol-hj.woff2, KorailOld-hj.woff2
+  JihacheolFull.woff2, KorailOld.woff2 에서 한글만 남기고, 한자와 높이가 맞게 위아래로 옮긴 것. 레트로 한자 판에서 한자에 섞인 한글에 쓴다.

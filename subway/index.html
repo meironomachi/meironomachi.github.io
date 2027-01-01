@@ -27,6 +27,9 @@
 @font-face{font-family:HJGothic;src:url(fonts/NotoSansKR-zk-500.woff2) format('woff2');font-weight:100 500;unicode-range:U+503B,U+5167,U+576E,U+5C19,U+5CF4,U+6236,U+677B,U+6927,U+6B77,U+6C76,U+6D11,U+6EAB,U+784F,U+78FB,U+7A05,U+8351,U+8392,U+840A,U+8A75,U+9DD7,U+9EC3;font-display:swap}
 @font-face{font-family:HJGothic;src:url(fonts/ZenKaku-700.woff2) format('woff2');font-weight:600 900;font-display:swap}
 @font-face{font-family:HJGothic;src:url(fonts/NotoSansKR-zk-700.woff2) format('woff2');font-weight:600 900;unicode-range:U+503B,U+5167,U+576E,U+5C19,U+5CF4,U+6236,U+677B,U+6927,U+6B77,U+6C76,U+6D11,U+6EAB,U+784F,U+78FB,U+7A05,U+8351,U+8392,U+840A,U+8A75,U+9DD7,U+9EC3;font-display:swap}
+/* 한자에 섞어 쓸 한글: 옛 지하철체·옛 코레일체를 한자와 높이가 맞게 위아래로 옮긴 것 */
+@font-face{font-family:JihacheolHJ;src:url(fonts/Jihacheol-hj.woff2) format('woff2');font-display:swap}
+@font-face{font-family:KorailOldHJ;src:url(fonts/KorailOld-hj.woff2) format('woff2');font-display:swap}
 @font-face{font-family:DXGothic30;src:url(fonts/DXGothic30.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Jihacheol;src:url(fonts/Jihacheol.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light;--paper:light-dark(#ffffff,#16181b);--ink:light-dark(#1d1d1b,#ece9e2);--mute:light-dark(#6d6a63,#9a978f);--river:light-dark(#d7e7ef,#1d3340);--bar:light-dark(rgba(255,255,255,.94),rgba(22,24,27,.94));--line:light-dark(#e1e4e9,#2b2e33)}
@@ -192,7 +195,9 @@ body.city .sd,body.city .legendop{display:none}
 /* ---- retro signs ---- */
 #stage.rt text{font-family:DXGothic30,sans-serif;font-weight:400}
 body.hjm #stage text,body.hjm #ttl,body.hjm #regs button,body.hjm #chips .chip{font-family:"Pretendard Variable",Pretendard,PretendardHJ,var(--ui)!important}
-body.hjm.rtm #stage text,body.hjm.rtm #ttl,body.hjm.rtm #regs button,body.hjm.rtm #chips .chip,body.rtm #sheet .top .hjf,#signs .sign.rsm .hjf,#signs .sign.rkr .hjf{font-family:HJGothic,var(--ui)!important}
+body.hjm.rtm #stage text,body.hjm.rtm #ttl,body.hjm.rtm #regs button,body.hjm.rtm #chips .chip,body.rtm #sheet .top .hjf,#signs .sign.rsm .hjf,#signs .sign.rkr .hjf{font-family:HJGothic,var(--hko,DXGothic30),var(--ui)!important}
+/* 한자에 섞인 한글은 그 판이 쓰던 옛 글꼴로. 굵기가 하나뿐이라 억지로 굵히지 않는다 */
+#signs .sign.rsm{--hko:JihacheolHJ,DXGothic30}#signs .sign.rkr,#signs .sign.rsm.ko{--hko:KorailOldHJ,DXGothic30}#signs .sign :is(.tt,.xpr){--hko:DXGothic30}#signs .sign:is(.rsm,.rkr) .hjf{font-synthesis:none}
 body.hjm.rtm #stage text{letter-spacing:-.03em;font-weight:500}
 #signs .sign.rsm .hjf,#signs .sign.rkr .hjf{font-weight:700}#signs .sign.rsm .tts .hjf,#signs .sign.rkr .tts .hjf{font-weight:500}
 #stage .rto{pointer-events:none}
@@ -207,7 +212,7 @@ body.hjm.rtm #stage text{letter-spacing:-.03em;font-weight:500}
 .rnmw{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
 .sign.rsm .rnm{font-size:40px;white-space:nowrap;letter-spacing:.02em}
 .rnmw .rsub{font-size:16px;white-space:nowrap;margin-top:2px}
-.rnmw .rhj{font:500 14px/1.2 HJGothic,var(--ui);white-space:nowrap;margin-top:3px;opacity:.85}
+.rnmw .rhj{font:500 14px/1.2 HJGothic,var(--hko,DXGothic30),var(--ui);white-space:nowrap;margin-top:3px;opacity:.85}
 .rnmw .ren{font-size:14px;margin-top:2px}
 .sign.rsm .rbar{display:flex;justify-content:space-between;gap:12px;background:var(--c);color:var(--t);padding:9px 14px;font-size:17px}
 .sign.rsm .rbar .go,.sign.rkr .go{all:unset;cursor:pointer}
@@ -226,14 +231,14 @@ body.hjm.rtm #stage text{letter-spacing:-.03em;font-weight:500}
 .sign.rkr .rule.b{background:#2a78d6;margin:7px 0 0}
 .sign.rkr .rmid{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 14px 0}
 .sign.rkr .rnm{font-size:var(--fs,30px);letter-spacing:var(--ls,.42em);margin-right:calc(-1 * var(--ls,.42em));white-space:nowrap;line-height:1.05}
-.sign.rkr .rhj{font:500 14px/1.2 HJGothic,var(--ui);letter-spacing:var(--hs,.9em);margin-right:calc(-1 * var(--hs,.9em));margin-top:3px;white-space:nowrap}
+.sign.rkr .rhj{font:500 14px/1.2 HJGothic,var(--hko,DXGothic30),var(--ui);letter-spacing:var(--hs,.9em);margin-right:calc(-1 * var(--hs,.9em));margin-top:3px;white-space:nowrap}
 .sign.rkr .ren{font:700 13px/1.2 Arial,Helvetica,sans-serif;margin-top:3px}
 .sign.rkr .rsub{font-size:13px;margin-top:2px;opacity:.85;white-space:nowrap}
 .sign.rkr .rnb{display:grid;grid-template-columns:1fr 1fr;position:relative}
 .sign.rkr .rnb>div{padding:6px 12px 8px;display:flex;flex-direction:column;gap:2px}
 .sign.rkr .rnb>div+div{border-left:4px solid #2a78d6;align-items:flex-end;text-align:right}
 .sign.rkr .rnb .n{font-size:15px;letter-spacing:.12em;white-space:nowrap}
-.sign.rkr .rnb .h{font:500 10.5px/1.2 HJGothic,var(--ui);letter-spacing:.2em;white-space:nowrap}
+.sign.rkr .rnb .h{font:500 10.5px/1.2 HJGothic,var(--hko,DXGothic30),var(--ui);letter-spacing:.2em;white-space:nowrap}
 .sign.rkr .rnb .e{font:700 10px/1.2 Arial,Helvetica,sans-serif}
 .sign.rkr .rnb .a{font:700 16px/1 Arial,sans-serif;margin-top:2px}
 .sign.rkr .rnb .one{margin-bottom:4px}
