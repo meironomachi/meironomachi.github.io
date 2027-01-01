@@ -1,14 +1,14 @@
-/* 하루얼마 — 흰 바탕 + #0031B0, Pretendard, 다크모드 */
+/* 하루얼마 — 흰 바탕 + 먹남색 #2C3E5C, Pretendard, 다크모드 */
 :root {
   --bg: #f6f7fb;
   --fg: #1d2230;
   --card: #ffffff;
   --muted: #f0f2f7;
   --muted-fg: #6b7180;
-  --primary: #0031b0;
+  --primary: #2c3e5c;
   --primary-fg: #ffffff;
-  --accent: #e8edfb;
-  --accent-fg: #0031b0;
+  --accent: #e9edf3;
+  --accent-fg: #2c3e5c;
   --border: #e3e5ec;
   --in: #0a7f55;
   --out: #d4342c;
@@ -16,7 +16,7 @@
   --warn-bg: #fff4e5;
   --danger: #d4342c;
   --danger-bg: #fdeceb;
-  --shadow: 0 1px 2px rgba(29, 34, 48, .04), 0 12px 32px -18px rgba(0, 49, 176, .22);
+  --shadow: 0 1px 2px rgba(29, 34, 48, .04), 0 12px 32px -18px rgba(44, 62, 92, .22);
   --radius: 16px;
   --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   color-scheme: light;
@@ -24,7 +24,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #18181a; --fg: #ececec; --card: #232326; --muted: #2e2e32; --muted-fg: #a9a9ad;
-    --primary: #8ea6ff; --primary-fg: #121a33; --accent: #2f3550; --accent-fg: #c3d0ff;
+    --primary: #a9bbd8; --primary-fg: #161e2c; --accent: #303a4b; --accent-fg: #cfdbee;
     --border: rgba(255, 255, 255, .1); --in: #4fd1a0; --out: #ff7b72; --warn: #ffb35c; --warn-bg: #3a2c18;
     --danger: #ff7b72; --danger-bg: #3d2120; --shadow: 0 12px 32px -16px rgba(0, 0, 0, .6);
     color-scheme: dark;
@@ -32,7 +32,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #18181a; --fg: #ececec; --card: #232326; --muted: #2e2e32; --muted-fg: #a9a9ad;
-  --primary: #8ea6ff; --primary-fg: #121a33; --accent: #2f3550; --accent-fg: #c3d0ff;
+  --primary: #a9bbd8; --primary-fg: #161e2c; --accent: #303a4b; --accent-fg: #cfdbee;
   --border: rgba(255, 255, 255, .1); --in: #4fd1a0; --out: #ff7b72; --warn: #ffb35c; --warn-bg: #3a2c18;
   --danger: #ff7b72; --danger-bg: #3d2120; --shadow: 0 12px 32px -16px rgba(0, 0, 0, .6);
   color-scheme: dark;
@@ -75,7 +75,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .tabbar a svg { width: 17px; height: 17px; }
 .tabbar a.on { background: var(--accent); color: var(--accent-fg); }
 .fab { position: fixed; z-index: 7; right: max(18px, calc(50vw - 300px + 18px)); bottom: calc(20px + var(--meiro-nav, env(safe-area-inset-bottom))); width: 58px; height: 58px; border-radius: 50%; border: 0;
-  background: var(--primary); color: var(--primary-fg); box-shadow: 0 10px 24px -8px rgba(0, 49, 176, .55); cursor: pointer; display: grid; place-items: center; transition: transform .15s; }
+  background: var(--primary); color: var(--primary-fg); box-shadow: 0 10px 24px -8px rgba(44, 62, 92, .55); cursor: pointer; display: grid; place-items: center; transition: transform .15s; }
 .fab svg { width: 28px; height: 28px; stroke-width: 2.4; }
 .fab:active { transform: scale(.94); }
 
@@ -100,7 +100,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .link { border: 0; background: none; padding: 0 0 0 6px; color: var(--primary); font-size: 13px; font-weight: 600; cursor: pointer; }
 
 /* 오늘 큰 숫자 */
-.hero { background: linear-gradient(160deg, var(--primary), color-mix(in srgb, var(--primary) 70%, #4a2bd8)); color: var(--primary-fg); border: 0; gap: 8px; padding: 22px 20px 18px; }
+.hero { background: linear-gradient(160deg, #172236, #33486a); color: var(--primary-fg); border: 0; gap: 8px; padding: 22px 20px 18px; }
 .hero .eyebrow { font-size: 14px; font-weight: 600; opacity: .85; }
 .hero .big { font-size: clamp(36px, 11vw, 48px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .hero .sub { opacity: .9; }
@@ -111,8 +111,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .hero .muted { color: inherit; opacity: .85; }
 .hero.over { background: linear-gradient(160deg, #c2352c, #e0603a); }
 :root[data-theme="dark"] .hero, :root[data-theme="dark"] .hero.over { color: #fff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { color: #fff; background: linear-gradient(160deg, #2a47c9, #4a2bd8); } :root:not([data-theme="light"]) .hero.over { background: linear-gradient(160deg, #a52c25, #c4532f); } }
-:root[data-theme="dark"] .hero { background: linear-gradient(160deg, #2a47c9, #4a2bd8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { color: #fff; background: linear-gradient(160deg, #24334e, #3d5479); } :root:not([data-theme="light"]) .hero.over { background: linear-gradient(160deg, #a52c25, #c4532f); } }
+:root[data-theme="dark"] .hero { background: linear-gradient(160deg, #24334e, #3d5479); }
 :root[data-theme="dark"] .hero.over { background: linear-gradient(160deg, #a52c25, #c4532f); }
 
 .warn { background: var(--danger-bg); border-color: transparent; }

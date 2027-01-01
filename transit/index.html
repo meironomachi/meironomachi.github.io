@@ -14,7 +14,7 @@
   try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <style>
-:root{--bg:#fff;--ink:#1d2230;--muted:#626a7c;--line:#dde2ee;--on:#0031b0;color-scheme:light}
+:root{--bg:#fff;--ink:#1d2230;--muted:#626a7c;--line:#dde2ee;--on:#2c3e5c;color-scheme:light}
 :root[data-theme="dark"]{--bg:#161a26;--ink:#e8ebf5;--muted:#a3abc2;--line:#2c3350;--on:#a9bbff;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a26;--ink:#e8ebf5;--muted:#a3abc2;--line:#2c3350;--on:#a9bbff;color-scheme:dark}}
 *{box-sizing:border-box}

@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011655";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011710";
 import {
   KIND_NAME, safeColor, kstDay, isDay, isMonth, shiftMonth, plainText, textStats, num,
   RICH_MARK, postFields, sameFields, isBlank, draftKey, readLocalDraft, pickResume, filterPosts, monthReport,
-} from "./note.js?v=202701011655";
-import { richEditor, toHtml, sanitize } from "./richtext.js?v=202701011655";
-import { docId, docToHtml } from "./gdoc.js?v=202701011655";
+} from "./note.js?v=202701011710";
+import { richEditor, toHtml, sanitize } from "./richtext.js?v=202701011710";
+import { docId, docToHtml } from "./gdoc.js?v=202701011710";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const BUCKET = "diary-photos"; // 일기장과 같은 사진 저장소 (내 폴더 안 note/ 아래)

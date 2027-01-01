@@ -1,17 +1,17 @@
-/* MEIROBOOK: 일기장(STDL)과 같은 바탕 — 흰 바탕 + #0031B0, Pretendard, 다크모드 */
+/* MEIROBOOK: 일기장(STDL)과 같은 바탕 — 흰 바탕 + 먹남색 #2C3E5C, Pretendard, 다크모드 */
 :root {
   --bg: #ffffff;
   --fg: #1d2230;
   --card: #ffffff;
   --muted: #f4f5f9;
   --muted-fg: #6b7180;
-  --primary: #0031b0;
+  --primary: #2c3e5c;
   --primary-fg: #ffffff;
-  --accent: #e8edfb;
-  --accent-fg: #0031b0;
+  --accent: #e9edf3;
+  --accent-fg: #2c3e5c;
   --border: #e3e5ec;
   --danger: #d4342c;
-  --shadow: 0 1px 2px rgba(29, 34, 48, .04), 0 12px 32px -16px rgba(0, 49, 176, .18);
+  --shadow: 0 1px 2px rgba(29, 34, 48, .04), 0 12px 32px -16px rgba(44, 62, 92, .18);
   --radius: 12px;
   --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   color-scheme: light;
@@ -19,14 +19,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #1f1f21; --fg: #ececec; --card: #29292c; --muted: #333336; --muted-fg: #a9a9ad;
-    --primary: #8ea6ff; --primary-fg: #121a33; --accent: #2f3550; --accent-fg: #c3d0ff;
+    --primary: #a9bbd8; --primary-fg: #161e2c; --accent: #303a4b; --accent-fg: #cfdbee;
     --border: rgba(255, 255, 255, .1); --danger: #ff7b72; --shadow: 0 12px 32px -16px rgba(0, 0, 0, .6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #1f1f21; --fg: #ececec; --card: #29292c; --muted: #333336; --muted-fg: #a9a9ad;
-  --primary: #8ea6ff; --primary-fg: #121a33; --accent: #2f3550; --accent-fg: #c3d0ff;
+  --primary: #a9bbd8; --primary-fg: #161e2c; --accent: #303a4b; --accent-fg: #cfdbee;
   --border: rgba(255, 255, 255, .1); --danger: #ff7b72; --shadow: 0 12px 32px -16px rgba(0, 0, 0, .6);
   color-scheme: dark;
 }

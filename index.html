@@ -20,27 +20,27 @@
 <style>
 /* Layout: bioscience 메인과 같은 틀. 상단 바로가기 바 + 초록 히어로 + 저장소 카드 목록(왼쪽 내용 | 오른쪽 버튼) + 최근 커밋 */
 :root{
-  --g900:#0b1f5c; --g800:#002a95; --g700:#0031b0; --g600:#0031b0; --g500:#3d63d6;
-  --g200:#c9d5f6; --g100:#e3e9fb; --g50:#f1f4fd;
+  --g900:#172236; --g800:#22314a; --g700:#2c3e5c; --g600:#2c3e5c; --g500:#55698a;
+  --g200:#cdd6e3; --g100:#e5eaf1; --g50:#f2f5f9;
   --ink:#1d2230; --muted:#5b6478; --line:#dde2ee; --bg:#fbfcff; --card:#ffffff;
   --bar:rgba(255,255,255,.94); --on-accent:#ffffff;
-  --hero-a:#00227a; --hero-b:#0031b0; --tile:#eef0f4;
+  --hero-a:#172236; --hero-b:#33486a; --tile:#eef0f4;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --g900:#dbe4ff; --g800:#c3d0ff; --g700:#a9bbff; --g600:#3d5fd9; --g500:#8ea6ff;
-    --g200:#2b3560; --g100:#1f2745; --g50:#1a2039;
+    --g900:#e0e8f4; --g800:#cfdbee; --g700:#a9bbd8; --g600:#506a94; --g500:#8fa4c6;
+    --g200:#323d52; --g100:#242c3b; --g50:#1d2330;
     --ink:#e6e9f2; --muted:#a2a9bb; --line:#2c3350; --bg:#12141c; --card:#181c28;
     --bar:rgba(18,20,28,.94); --on-accent:#ffffff;
-    --hero-a:#0a1a4d; --hero-b:#1b3aa0; --tile:#232838; color-scheme:dark;
+    --hero-a:#141c2b; --hero-b:#2f4363; --tile:#232838; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --g900:#dbe4ff; --g800:#c3d0ff; --g700:#a9bbff; --g600:#3d5fd9; --g500:#8ea6ff;
-  --g200:#2b3560; --g100:#1f2745; --g50:#1a2039;
+  --g900:#e0e8f4; --g800:#cfdbee; --g700:#a9bbd8; --g600:#506a94; --g500:#8fa4c6;
+  --g200:#323d52; --g100:#242c3b; --g50:#1d2330;
   --ink:#e6e9f2; --muted:#a2a9bb; --line:#2c3350; --bg:#12141c; --card:#181c28;
   --bar:rgba(18,20,28,.94); --on-accent:#ffffff;
-  --hero-a:#0a1a4d; --hero-b:#1b3aa0; --tile:#232838; color-scheme:dark;
+  --hero-a:#141c2b; --hero-b:#2f4363; --tile:#232838; color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{margin:0}
@@ -67,7 +67,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
 .hero-btns{display:flex;gap:8px;margin-top:8px}
 .hero-btns button{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:9px;cursor:pointer}
-.hero-save{border:0;background:#fff;color:#0031b0}
+.hero-save{border:0;background:#fff;color:#2c3e5c}
 .hero-cancel{border:1px solid rgba(255,255,255,.6);background:none;color:#fff}
 .sitebar .right{display:flex;align-items:center;gap:6px;min-width:0}
 .theme{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;
@@ -94,7 +94,7 @@ header.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color
 .hero .meta span{background:rgba(0,0,0,.18);padding:4px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .hero .cta a{text-decoration:none;font-weight:700;border-radius:8px;padding:10px 20px;font-size:15px}
-.hero .cta .solve{background:#fff;color:#0031b0}
+.hero .cta .solve{background:#fff;color:#2c3e5c}
 .hero .cta .solve:hover{background:#f1f4fd}
 .hero .cta .list{color:#fff;border:1px solid rgba(255,255,255,.5)}
 .hero .cta .list:hover{background:rgba(255,255,255,.12)}
@@ -324,10 +324,10 @@ const REPOS = [
   { name: "library",        emoji: "📚",  nm: "MEIROBOOK",     c: "#2f7d4f", href: "/library/",                  g: "기록",       title: "MEIROBOOK — 읽은 책과 독서 기록" },
 
   { name: "money",          emoji: "💵",  nm: "$TDL",          c: "#1f8a4c", href: "/money/",                    g: "돈",       title: "$TDL — 수입·지출·부채를 적는 가계부" },
-  { name: "plan",           emoji: "₩",   nm: "하루얼마",      c: "#0031b0", href: "/plan/",                     g: "돈",       title: "하루얼마 — 오늘 쓸 수 있는 돈을 계산하는 소비 계획" },
+  { name: "plan",           emoji: "₩",   nm: "하루얼마",      c: "#2c3e5c", href: "/plan/",                     g: "돈",       title: "하루얼마 — 오늘 쓸 수 있는 돈을 계산하는 소비 계획" },
   { name: "pay",            emoji: "💰",  nm: "MEIROPAY",      c: "#c08418", href: "/pay/",                      g: "돈",       title: "MEIROPAY — 근무 시간으로 월급을 세전·세후로 계산" },
 
-  { name: "transit",        emoji: "🚦",  nm: "교통 모아보기", c: "#0031b0", href: "/transit/",                  g: "교통", pub: true, title: "교통 모아보기 — 전철 노선도, 실시간 전철, 심야버스, 가본 역을 탭으로 오가며 보는 곳" },
+  { name: "transit",        emoji: "🚦",  nm: "교통 모아보기", c: "#2c3e5c", href: "/transit/",                  g: "교통", pub: true, title: "교통 모아보기 — 전철 노선도, 실시간 전철, 심야버스, 가본 역을 탭으로 오가며 보는 곳" },
   { name: "subway",         emoji: "🚇",  nm: "전철 노선도",   c: "#00a84d", href: "/subway/",                   g: "교통", pub: true, title: "수도권 전철 노선도 — 25개 노선 659개 역, 운영사별 역명판과 첫막차" },
   { name: "subway-live",    emoji: "🚉",  nm: "실시간 전철",   c: "#0052a4", href: "https://seoul.metro-live.workers.dev/", g: "교통", pub: true, title: "실시간 전철 노선도 — 역을 누르면 곧 들어올 열차를 보여 주는 노선도" },
   { name: "nightbus",       emoji: "🦉",  nm: "심야버스 노선도", c: "#2b3a78", href: "/nightbus/",              g: "교통", pub: true, title: "서울 심야버스 노선도 — 올빼미버스 14개 노선의 전철역·랜드마크·환승 거점" },
@@ -522,8 +522,8 @@ const meiroClient = sharedClient; // TODAY 칸이 먼저 만들어 두면 그걸
 })();
 </script>
 
-<script type="module" src="/today.js?v=11"></script>
-<script type="module" src="/nav.js?v=3"></script>
-<script type="module" src="/feedback.js?v=3"></script>
+<script type="module" src="/today.js?v=12"></script>
+<script type="module" src="/nav.js?v=4"></script>
+<script type="module" src="/feedback.js?v=4"></script>
 </body>
 </html>

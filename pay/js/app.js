@@ -1,9 +1,9 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011657";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011710";
 import {
   MIN_WAGE_2026, RATES, TAX_TYPES, DAILY_TAX_TYPES, taxName, taxTypesOf, isDaily, NO_TIME, hasTime, won, hoursText, hoursShort, isDay, isMonth, shiftMonth, monthCells, dow,
   shiftPay, monthSummary, compare, dayTotals, weeklyPlan, weeklyPick, addDays, bonusWhen,
-} from "./pay.js?v=202701011657";
+} from "./pay.js?v=202701011710";
 
 const app = document.getElementById("app");
 let sb = null;

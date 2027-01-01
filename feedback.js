@@ -6,7 +6,7 @@ import { esc, sharedClient, client as newClient } from "./meiro.js?v=1";
 const css = `
 .meiro-fb{max-width:960px;margin:56px auto 0;padding:32px max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left));
   border-top:1px solid var(--border,var(--line,#e3e5ec));color:var(--fg,var(--ink,#1d2230));font-family:inherit}
-.meiro-fb h2{margin:0;font-size:15px;font-weight:800;letter-spacing:.24em;color:var(--primary,var(--g700,#0031b0))}
+.meiro-fb h2{margin:0;font-size:15px;font-weight:800;letter-spacing:.24em;color:var(--primary,var(--g700,#2c3e5c))}
 .meiro-fb form{display:grid;gap:10px}
 .meiro-fb .fb-who{font-size:13px;color:var(--muted-fg,var(--muted,#6b7180));margin:0}
 .meiro-fb .fb-who b{color:var(--fg,var(--ink,#1d2230))}
@@ -14,13 +14,13 @@ const css = `
   border:1px solid var(--border,var(--line,#e3e5ec));border-radius:8px;padding:9px 12px}
 .meiro-fb input{max-width:280px}
 .meiro-fb textarea{min-height:96px;resize:vertical;line-height:1.6}
-.meiro-fb input:focus,.meiro-fb textarea:focus{outline:2px solid var(--primary,var(--g700,#0031b0));outline-offset:-1px}
+.meiro-fb input:focus,.meiro-fb textarea:focus{outline:2px solid var(--primary,var(--g700,#2c3e5c));outline-offset:-1px}
 .meiro-fb .fb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .meiro-fb .fb-count{font-size:12px;color:var(--muted-fg,var(--muted,#6b7180));font-variant-numeric:tabular-nums}
 .meiro-fb button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:8px;padding:9px 22px;cursor:pointer;
-  background:var(--primary,var(--g700,#0031b0));color:var(--primary-fg,var(--on-accent,#fff))}
+  background:var(--primary,var(--g700,#2c3e5c));color:var(--primary-fg,var(--on-accent,#fff))}
 .meiro-fb button:disabled{opacity:.45;cursor:default}
-.meiro-fb .fb-done{margin:0;font-size:14px;color:var(--primary,var(--g700,#0031b0));font-weight:600}
+.meiro-fb .fb-done{margin:0;font-size:14px;color:var(--primary,var(--g700,#2c3e5c));font-weight:600}
 .meiro-fb .fb-err{margin:0;font-size:14px;color:var(--danger,#d4342c)}
 `;
 

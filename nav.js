@@ -37,7 +37,7 @@ const DAYS = [
 
 /* 사이트마다 이름이 다른 색 변수를 한 벌로 */
 const VARS = `:host{--c-card:var(--card,#fff);--c-fg:var(--fg,var(--ink,#1d2230));--c-mute:var(--muted-fg,var(--muted,#6b7180));
-  --c-line:var(--border,var(--line,#e3e5ec));--c-main:var(--primary,var(--g700,#0031b0));--c-on:var(--primary-fg,var(--on-accent,#fff));
+  --c-line:var(--border,var(--line,#e3e5ec));--c-main:var(--primary,var(--g700,#2c3e5c));--c-on:var(--primary-fg,var(--on-accent,#fff));
   --c-soft:color-mix(in srgb,var(--c-main) 10%,transparent);font-family:inherit;color:var(--c-fg)}
 *{box-sizing:border-box}button,a{font:inherit;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button{border:0;background:none;cursor:pointer}:focus-visible{outline:2px solid var(--c-main);outline-offset:2px}

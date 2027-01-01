@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011657";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011710";
 import {
   STATUSES, statusName, COLORS, colorOf, GENRES, QUESTIONS, parseHighlights, shelve, doneInYear,
   progressText, progressRatio, bigCover, spineHue, plainText, ymd,
   sessionMs, isPaused, minutesByDay, streak, readingLevel, clockOf, durationOf, dayKey, dayStartMs,
-} from "./library.js?v=202701011657";
-import { richEditor, toHtml } from "./richtext.js?v=202701011657";
+} from "./library.js?v=202701011710";
+import { richEditor, toHtml } from "./richtext.js?v=202701011710";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const app = document.getElementById("app");

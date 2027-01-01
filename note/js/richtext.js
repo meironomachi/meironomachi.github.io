@@ -1,6 +1,6 @@
 // 글쓰기 도구: 굵게·기울임·밑줄·취소선, 글자 크기, 배치, 목록·인용·구분선, 형광펜·글씨 색, 각주.
 // 저장·표시 전에 허용한 서식만 남김. 일기장·노트·책장이 같은 파일을 씀(맨 위 import 줄만 다름)
-import { RICH_MARK, isRich, plainText } from "./note.js?v=202701011655";
+import { RICH_MARK, isRich, plainText } from "./note.js?v=202701011710";
 
 export const HIGHLIGHTS = [
   { name: "노랑", value: "rgba(255, 212, 0, 0.45)" },

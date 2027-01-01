@@ -1,7 +1,7 @@
 // meiro.kr 첫 화면 'TODAY' 요약: 돈($TDL) · 근무(MEIROPAY) · 일기·글(일기장·MEIRONOTE) · 할 일과 습관(일기장) · 독서(MEIROBOOK)
 // 각 사이트와 같은 Supabase 로그인을 씀. 일기 본문은 가져오지 않음.
-import { effectiveKind, won } from "/money/js/money.js?v=202701011655";
-import { materializeRecurring, syncCarry, syncPay } from "/money/js/sync.js?v=202701011655";
+import { effectiveKind, won } from "/money/js/money.js?v=202701011710";
+import { materializeRecurring, syncCarry, syncPay } from "/money/js/sync.js?v=202701011710";
 import { activeIntervals } from "/library/js/library.js";
 
 import { esc, client as newClient } from "./meiro.js?v=1";
