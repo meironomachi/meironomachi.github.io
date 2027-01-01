@@ -155,15 +155,13 @@ main.wrap{padding-bottom:80px}
 /* 폴더: 누르면 그 줄 바로 아래로 펼쳐짐 (dense 라서 뒤의 폴더가 빈칸을 채움) */
 .folders{grid-auto-flow:row dense}
 button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
-.folder .icon{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:2px;padding:15%;
+.folder .icon{transition:transform .13s ease,box-shadow .28s ease,border-color .28s ease;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:2px;padding:15%;
   font-size:clamp(14px,4vw,17px);background:var(--tile);border-color:var(--line)}
 .folder[aria-expanded="true"] .icon{border-color:var(--g700);box-shadow:0 0 0 2px var(--g700)}
 .folder[aria-expanded="true"] .nm{color:var(--g700)}
-.shelf{grid-column:1/-1;border-radius:20px;background:var(--tile);padding:16px 10px 18px;transform-origin:top;animation:unfold .2s ease-out}
+.shelf{grid-column:1/-1;border-radius:20px;background:var(--tile);padding:16px 10px 18px}
 .shelf[hidden]{display:none}
 .shelf .apps{margin:0}
-@keyframes unfold{from{opacity:0;transform:scale(.94) translateY(-10px)}}
-@media (prefers-reduced-motion: reduce){.shelf{animation:none}}
 /* 로그인해야 열리는 아이콘 */
 .app .icon{position:relative}
 .app .pin{position:absolute;right:-3px;bottom:-3px;font-size:15px;line-height:1;
@@ -221,7 +219,7 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
 .cal[hidden]{display:none}
 .cal ul{list-style:none;margin:0;padding:0}
 .cal li{display:flex;gap:10px;line-height:1.85;min-width:0}
-.cal li span{flex:none;min-width:76px;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal li span{flex:none;min-width:58px;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cal li b{min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cal-f{display:flex;gap:16px}
 .cal-b{min-height:32px;padding:0;border:0;background:none;color:rgba(255,255,255,.85);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4);cursor:pointer}
@@ -233,8 +231,8 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
 .cal-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
 .cal-list span{min-width:0;overflow-wrap:anywhere;font-weight:600}.cal-list small{display:block;font-weight:400;color:var(--muted)}
 .cal-d label{font-weight:700}
-.cal-d input{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
-.cal-m{min-height:1.72em;margin:6px 0}
+.cal-d textarea{display:block;resize:vertical;line-height:1.5;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.cal-m{white-space:pre-line;min-height:1.72em;margin:6px 0}
 .cal-d details{color:var(--muted)}.cal-d summary{cursor:pointer;min-height:32px}.cal-d ol{margin:0 0 8px;padding-left:20px}.cal-d details p{margin:0}.cal-d a{color:var(--g700)}
 .cal-a{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .cal-a button,.cal-list button{flex:none;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
@@ -426,12 +424,26 @@ function drawList() {
 
   // 한 번에 하나만 펼침. 펼쳐 둔 폴더는 이 기기에 기억
   const folders = [...document.querySelectorAll(".folder")];
-  const show = (g) => folders.forEach(b => {
+  // 펼칠 때도 접을 때도 높이가 스르르 바뀜. 도중에 다시 누르면 그 높이에서 이어 감
+  const slide = (s, on, move) => {
+    if (!s.getAnimations?.().length && s.hidden === !on) return;
+    const shut = { height: "0px", paddingTop: "0px", paddingBottom: "0px", marginTop: `-${getComputedStyle(s.parentElement).rowGap}`, opacity: 0 };
+    const look = () => { const c = getComputedStyle(s); return { height: `${s.offsetHeight}px`, paddingTop: c.paddingTop, paddingBottom: c.paddingBottom, marginTop: c.marginTop, opacity: c.opacity }; };
+    const from = s.hidden ? shut : look();
+    s.getAnimations?.().forEach(a => a.cancel());
+    s.hidden = false; s.inert = !on;
+    const end = () => { s.style.overflow = ""; s.hidden = !on; };
+    if (!move || !s.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return end();
+    const to = on ? look() : shut;
+    s.style.overflow = "hidden";
+    s.animate([from, to], { duration: 280, easing: "cubic-bezier(.3,.7,.2,1)" }).onfinish = end;
+  };
+  const show = (g, move) => folders.forEach(b => {
     const on = b.dataset.g === g;
     b.setAttribute("aria-expanded", String(on));
-    document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+    slide(document.getElementById(b.getAttribute("aria-controls")), on, move);
   });
-  const keep = (g) => { show(g); try { localStorage.setItem("meiro-folder", g); } catch (e) {} };
+  const keep = (g) => { show(g, true); try { localStorage.setItem("meiro-folder", g); } catch (e) {} };
   folders.forEach(b => { b.onclick = () => keep(b.getAttribute("aria-expanded") === "true" ? "" : b.dataset.g); });
   document.getElementById("apps").onkeydown = (e) => {
     const b = e.key === "Escape" && folders.find(x => x.getAttribute("aria-expanded") === "true");
@@ -550,7 +562,7 @@ const meiroClient = sharedClient; // TODAY 칸이 먼저 만들어 두면 그걸
 </script>
 
 <script type="module" src="/today.js?v=12"></script>
-<script type="module" src="/calendar.js?v=1"></script>
+<script type="module" src="/calendar.js?v=2"></script>
 <script type="module" src="/nav.js?v=4"></script>
 <script type="module" src="/feedback.js?v=4"></script>
 </body>
