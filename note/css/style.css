@@ -103,7 +103,22 @@ label.field { display: grid; gap: 4px; font-size: 13px; color: var(--muted-fg); 
 .section-head h3 { font-size: 15px; }
 .lined { background-image: repeating-linear-gradient(transparent 0 31px, var(--border) 31px 32px); line-height: 32px; }
 /* 본문 서식 */
-.rt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--muted); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; }
+.rt-tools { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding-bottom: 6px; background: var(--card); }
+.rt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--muted); }
+@media (max-width: 639px) { .rt-bar { flex-wrap: nowrap; overflow-x: auto; contain: inline-size; scrollbar-width: none; } .rt-bar > * { flex: none; } }
+.rt-note { flex: 1; min-width: 0; height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; font-size: 16px; }
+/* 각주 번호와 아래에 모은 각주 */
+.editor, .content, .review { counter-reset: rt-note; }
+[data-note] { counter-increment: rt-note; display: inline-block; font-size: 0; line-height: 1; vertical-align: super; cursor: pointer; user-select: none; }
+[data-note]::after { content: counter(rt-note) ")"; display: inline-block; padding: 5px 2px; margin: -5px 0; font-size: 11px; color: var(--primary); }
+.rt-notes { margin: 20px 0 0; padding: 10px 0 0 22px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.6; text-align: left; white-space: normal; overflow-wrap: anywhere; color: var(--muted-fg); }
+.rt-foot li { cursor: pointer; }
+.editor ul, .editor ol, .content ul, .content ol:not(.rt-notes), .review ul, .review ol:not(.rt-notes) { margin: 8px 0 0; padding-left: 24px; white-space: normal; }
+.editor blockquote, .content blockquote, .review blockquote { margin: 8px 0 0; padding-left: 14px; border-left: 3px solid var(--border); color: var(--muted-fg); }
+.editor hr, .content hr, .review hr { margin: 16px 0; border: 0; border-top: 1px solid var(--border); }
+.lined.editor :is(ul, ol, blockquote), .lined.content :is(ul, blockquote, ol:not(.rt-notes)) { margin-top: 0; }
+.lined.editor hr, .lined.content hr { margin: 15px 0 16px; }
+.rt-btn[data-cmd="undo"], .rt-btn[data-cmd="redo"] { font-size: 20px; line-height: 1; }
 .rt-btn { min-width: 32px; height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--fg); }
 .rt-btn:hover { background: var(--card); }
 .rt-btn[aria-pressed="true"], .rt-btn[aria-expanded="true"] { background: var(--card); color: var(--primary); box-shadow: inset 0 0 0 1px var(--border); }

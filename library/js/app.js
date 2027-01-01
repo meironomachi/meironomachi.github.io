@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011157";
 import {
   STATUSES, statusName, COLORS, colorOf, GENRES, QUESTIONS, parseHighlights, shelve, doneInYear,
   progressText, progressRatio, bigCover, spineHue, plainText, ymd,
   sessionMs, isPaused, minutesByDay, streak, readingLevel, clockOf, durationOf, dayKey, dayStartMs,
-} from "./library.js?v=202612260343";
-import { richEditor, toHtml } from "./richtext.js?v=202612260343";
+} from "./library.js?v=202701011157";
+import { richEditor, toHtml } from "./richtext.js?v=202701011157";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const app = document.getElementById("app");
@@ -622,7 +622,7 @@ async function renderEdit(id) {
   $("#f-finished").onchange = (e) => { f.finished_on = e.target.value; changed(); };
   $("#f-format").onchange = (e) => { f.format = e.target.value; $("#pages-field").hidden = f.format !== "paper"; changed(); };
   $("#f-pages").oninput = (e) => { f.total_pages = e.target.value; changed(); };
-  richEditor($("#review"), f.review ?? "", (v) => { f.review = v; changed(); });
+  richEditor($("#review"), f.review ?? "", (v) => { f.review = v; changed(); }, { placeholder: "자유롭게 감상을 남겨 보세요…", paper: "lined" });
 
   $("#cancel").onclick = () => { clearTimeout(timer); dirty = false; try { localStorage.removeItem(key); } catch { /* 없어도 됨 */ } };
   $("#edit").onsubmit = async (e) => {

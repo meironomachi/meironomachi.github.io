@@ -1,9 +1,9 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011157";
 import {
   KIND_NAME, safeColor, kstDay, isDay, isMonth, shiftMonth, plainText, textStats, num,
   postFields, sameFields, isBlank, draftKey, readLocalDraft, pickResume, filterPosts, monthReport,
-} from "./note.js?v=202612260343";
-import { richEditor, toHtml } from "./richtext.js?v=202612260343";
+} from "./note.js?v=202701011157";
+import { richEditor, toHtml } from "./richtext.js?v=202701011157";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const BUCKET = "diary-photos"; // 일기장과 같은 사진 저장소 (내 폴더 안 note/ 아래)
@@ -553,7 +553,7 @@ async function renderEdit(id, params) {
     $("#folder").onchange = onFolder;
     $("#title").oninput = (e) => { f.title = e.target.value; changed(); };
     $("#purpose").oninput = (e) => { f.purpose = e.target.value; changed(); };
-    richEditor($("#content"), f.content, (v) => { f.content = v; changed(); });
+    richEditor($("#content"), f.content, (v) => { f.content = v; changed(); }, { placeholder: "글을 적어 보세요…", paper: "lined" });
     photosEditor($("#photos"));
     $("#history-btn").onclick = async () => {
       await autoSave();

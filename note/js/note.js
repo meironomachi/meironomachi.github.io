@@ -23,7 +23,8 @@ export function plainText(content) {
   if (!isRich(content)) return content ?? "";
   return content.slice(RICH_MARK.length)
     .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<\/(div|p)>/gi, "\n")
+    .replace(/<\/(div|p|li|blockquote)>/gi, "\n")
+    .replace(/<span data-note="([^"]*)"><\/span>/g, "[$1]")
     .replace(/<[^>]*>/g, "")
     .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (m) => ENTITIES[m])
     .replace(/\n+$/, "");
