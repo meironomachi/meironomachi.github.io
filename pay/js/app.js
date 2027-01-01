@@ -1,9 +1,9 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011525";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011657";
 import {
   MIN_WAGE_2026, RATES, TAX_TYPES, DAILY_TAX_TYPES, taxName, taxTypesOf, isDaily, NO_TIME, hasTime, won, hoursText, hoursShort, isDay, isMonth, shiftMonth, monthCells, dow,
   shiftPay, monthSummary, compare, dayTotals, weeklyPlan, weeklyPick, addDays, bonusWhen,
-} from "./pay.js?v=202701011525";
+} from "./pay.js?v=202701011657";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -62,6 +62,7 @@ function shell(current, inner) {
   return `<main class="wrap">
     <header class="top">
       <h1 class="pay-mark"><a href="#/">${brand()}</a></h1>
+      <meiro-sites></meiro-sites>
       <meiro-account></meiro-account>
     </header>
     <nav class="tabs" aria-label="MEIROPAY 메뉴">${TABS.map((t) => `<a href="#${t.path}" ${t.path === current ? 'aria-current="page"' : ""}>${icon(t.icon)}${t.label}</a>`).join("")}</nav>
@@ -345,6 +346,7 @@ function dayDialog(day, editId = null) {
     const place0 = (e ? placeOf(e.place_id) : placeOf(state.shifts.at(-1)?.place_id)) ?? state.places[0]; // 마지막으로 적은 곳
     dlg.innerHTML = `<h2>${dayName(day)}</h2>
       <button class="btn ghost sm dialog-close" type="button" aria-label="닫기">닫기</button>
+      <meiro-day date="${day}"></meiro-day>
       ${shifts.length ? `<ul class="shift-list">${shifts.map((s) => {
         const p = placeOf(s.place_id), r = shiftPay(s, p);
         return `<li style="--c:${p.color}" class="${s.id === editing ? "editing" : ""}">
@@ -686,7 +688,7 @@ async function route() {
   try {
     await loadAll();
     if (path === "/places") return renderPlaces(params);
-    if (isDay(params.get("day"))) { renderCalendar(new URLSearchParams({ month: params.get("day").slice(0, 7) })); return dayDialog(params.get("day")); }
+    if (isDay(params.get("day"))) { renderCalendar(new URLSearchParams({ month: params.get("day").slice(0, 7) })); return state.places.length ? dayDialog(params.get("day")) : undefined; }
     return renderCalendar(params);
   } catch {
     app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오. 계속되면 데이터베이스 설정(pay.sql)을 확인해 주십시오.</p></div>');

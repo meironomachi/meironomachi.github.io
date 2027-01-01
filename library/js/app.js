@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011525";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011657";
 import {
   STATUSES, statusName, COLORS, colorOf, GENRES, QUESTIONS, parseHighlights, shelve, doneInYear,
   progressText, progressRatio, bigCover, spineHue, plainText, ymd,
   sessionMs, isPaused, minutesByDay, streak, readingLevel, clockOf, durationOf, dayKey, dayStartMs,
-} from "./library.js?v=202701011525";
-import { richEditor, toHtml } from "./richtext.js?v=202701011525";
+} from "./library.js?v=202701011657";
+import { richEditor, toHtml } from "./richtext.js?v=202701011657";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const app = document.getElementById("app");
@@ -68,6 +68,7 @@ function shell(current, inner) {
   return `<main class="wrap">
     <header class="top">
       <h1 class="lib-mark"><a href="#/">MEIRO<span>BOOK</span></a></h1>
+      <meiro-sites></meiro-sites>
       <meiro-account></meiro-account>
     </header>
     <nav class="tabs" aria-label="서재 메뉴">${TABS.map((t) => `<a href="#${t.path}" ${t.path === current ? 'aria-current="page"' : ""}>${icon(t.icon)}${t.label}</a>`).join("")}</nav>
@@ -163,10 +164,11 @@ function renderLogin() {
 }
 
 /* ---------- 서재 ---------- */
-async function renderShelf() {
+async function renderShelf(params) {
   document.title = "MEIROBOOK";
   app.innerHTML = shell("/", loading());
-  const year = thisYear();
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? params.get("d") : null; // 다른 사이트에서 날짜를 눌러 온 경우
+  const year = day ? Number(day.slice(0, 4)) : thisYear();
   const [books, { data: yearSessions }] = await Promise.all([
     loadBooks(),
     sb.from("reading_sessions").select("started_at, ended_at, pauses").gte("started_at", new Date(dayStartMs(`${year}-01-01`) - 86400000).toISOString()),
@@ -194,9 +196,10 @@ async function renderShelf() {
   $("main").insertAdjacentHTML("beforeend", `
     <div class="year-head">
       <p class="year-count"><b>${year}년</b>에 읽은 책 <b class="num">${doneInYear(books, year)}</b>권</p>
-      <p class="year-stats">${days ? `<span class="streak"><b>${days}일</b>째 읽는 중</span>` : ` `}${yearMin ? `<span class="muted">올해 독서 ${durationOf(yearMin * 60000)}</span>` : ""}</p>
+      <p class="year-stats">${days ? `<span class="streak"><b>${days}일</b>째 읽는 중</span>` : ` `}${yearMin ? `<span class="muted">${year === thisYear() ? "올해" : `${year}년`} 독서 ${durationOf(yearMin * 60000)}</span>` : ""}</p>
     </div>
     ${readingCalendar(byDay, year)}
+    <p class="rc-day" id="rc-day" role="status" hidden></p>
     ${books.length ? "" : `<div class="paper notice"><h2>서재가 비어 있습니다</h2><p>첫 책을 추가해 보십시오.</p><p style="margin-top:20px"><a class="btn primary" href="#/add">${icon("plus")}책 추가</a></p></div>`}
     ${small(s.reading, "읽는 중")}
     ${done}
@@ -204,8 +207,18 @@ async function renderShelf() {
     ${small(s.dropped, "그만둠")}`);
   bindCovers();
   const rc = $("#rc");
-  const todayCell = $("#rc .today");
+  const todayCell = $(day ? `#rc [data-d="${day}"]` : "#rc .today");
   if (rc && todayCell) rc.scrollLeft = Math.max(0, todayCell.offsetLeft - rc.clientWidth + 48); // 휴대폰에서는 이번 주가 보이게
+  // 칸을 누르면 그날 읽은 시간과 같은 날의 다른 기록
+  const pick = (d) => {
+    const min = byDay[d] ?? 0, [, mo, da] = d.split("-").map(Number);
+    $$("#rc .on").forEach((c) => c.classList.remove("on"));
+    $(`#rc [data-d="${d}"]`)?.classList.add("on");
+    $("#rc-day").hidden = false;
+    $("#rc-day").innerHTML = `<b>${mo}월 ${da}일</b> ${min ? durationOf(min * 60000) : "읽은 기록 없음"} <meiro-day date="${d}"></meiro-day>`;
+  };
+  rc?.addEventListener("click", (e) => { const d = e.target.dataset.d; if (d && d <= dayKey(Date.now())) pick(d); });
+  if (day) pick(day);
 }
 
 /* ---------- 책 추가 ---------- */
@@ -431,7 +444,7 @@ function readingCalendar(byDay, year) {
         if (!d) return "<i></i>";
         const min = byDay[d] ?? 0;
         const [, mo, da] = d.split("-").map(Number);
-        return `<i class="lv${readingLevel(min)} ${d > today ? "future" : ""} ${d === today ? "today" : ""}" title="${mo}월 ${da}일${min ? ` · ${durationOf(min * 60000)}` : ""}"></i>`;
+        return `<i class="lv${readingLevel(min)} ${d > today ? "future" : ""} ${d === today ? "today" : ""}" data-d="${d}" title="${mo}월 ${da}일${min ? ` · ${durationOf(min * 60000)}` : ""}"></i>`;
       }).join("")}</div>
     </div></div>
     <p class="rc-legend muted small">적게 <i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i> 많이 · 하루는 새벽 6시에 바뀝니다</p>`;
@@ -695,7 +708,7 @@ async function route() {
       if (parts[2] === "highlights") return await renderHighlights(parts[1]);
       return await renderBook(parts[1], params);
     }
-    return await renderShelf();
+    return await renderShelf(params);
   } catch {
     app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오. 계속되면 데이터베이스 설정(library.sql)을 확인해 주십시오.</p></div>');
   }

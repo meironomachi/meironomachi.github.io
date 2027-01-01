@@ -2,7 +2,7 @@
 // base = { accounts, categories, recurring }
 import { recall, remember } from "../../meiro.js?v=1";
 import { monthSummary as paySummary } from "../../pay/js/pay.js";
-import { accountBalance, kstDay, monthRange, payNet, payPlan, recurringActive, recurringDueMonths, recurringTx, shiftMonth } from "./money.js?v=202701011525";
+import { accountBalance, kstDay, monthRange, payNet, payPlan, recurringActive, recurringDueMonths, recurringTx, shiftMonth } from "./money.js?v=202701011655";
 
 // Supabase는 한 번에 최대 1,000줄만 돌려줌 → 다 받을 때까지 나눠서 읽음
 export async function selectAll(build, size = 1000) {

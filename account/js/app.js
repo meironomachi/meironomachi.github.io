@@ -1,15 +1,8 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011525";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011655";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 // meiro.kr의 로그인하는 사이트(일기장, MEIROBOOK, $TDL, MEIRONOTE, MEIROPAY)가 함께 쓰는 회원 관리
 const PHOTO_BUCKET = "diary-photos";
-const SITES = {
-  saytqtul: { name: "일기장", href: "/saytqtul/#/calendar" },
-  library: { name: "MEIROBOOK", href: "/library/" },
-  money: { name: "$TDL", href: "/money/" },
-  note: { name: "MEIRONOTE", href: "/note/" },
-  pay: { name: "MEIROPAY", href: "/pay/" },
-};
 const app = document.getElementById("app");
 let sb = null;
 const state = { user: null, profile: null, isAdmin: false };
@@ -43,16 +36,6 @@ const ICON = {
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
 
-/* ---------- 어느 사이트에서 왔는지 (돌아가기 버튼) ---------- */
-function fromSite() {
-  const q = new URLSearchParams(location.search).get("from");
-  try {
-    if (q && SITES[q]) sessionStorage.setItem("meiro-account-from", q);
-    const saved = sessionStorage.getItem("meiro-account-from");
-    return SITES[saved] ? SITES[saved] : null;
-  } catch { return SITES[q] ?? null; }
-}
-
 /* ---------- 주소(#/경로) ---------- */
 const path = () => location.hash.replace(/^#/, "").split("?")[0] || "/";
 const go = (hash, replace = false) => {
@@ -66,16 +49,12 @@ initTheme(); // 밝기 단추는 /meiro.js 가 맡음 ([data-act="theme"])
 
 /* ---------- 공통 틀 ---------- */
 function shell(current, inner, counts = {}) {
-  const back = fromSite();
   const tabs = [{ path: "/", label: "내 정보", icon: "user" },
     ...(state.isAdmin ? [{ path: "/members", label: "회원 목록", icon: "users", n: counts.pending }, { path: "/feedback", label: "피드백", icon: "message", n: counts.unread }] : [])];
   return `<main class="wrap narrow">
     <header class="top">
       <h1 class="acc-mark"><a href="#/">회원 관리</a></h1>
-      <div class="who">
-        ${back ? `<a class="btn outline sm" href="${back.href}">${icon("left")}${esc(back.name)}</a>` : ""}
-        <meiro-account></meiro-account>
-      </div>
+      <meiro-account></meiro-account>
     </header>
     <nav class="tabs" aria-label="회원 관리 메뉴">${tabs.map((t) => `<a href="#${t.path}" ${t.path === current ? 'aria-current="page"' : ""}>${icon(t.icon)}${t.label}${t.n ? `<span class="count">${t.n}</span>` : ""}</a>`).join("")}</nav>
     ${inner}
@@ -376,7 +355,6 @@ async function route() {
 }
 
 async function start() {
-  fromSite();
   if ((!SUPABASE_URL || !SUPABASE_ANON_KEY) && !window.__ACCOUNT_TEST_CLIENT__) {
     app.innerHTML = '<main class="auth"><div class="paper notice"><h2>연결 준비 중</h2><p>js/config.js에 Supabase 주소와 키를 넣어 주십시오.</p></div></main>';
     return;

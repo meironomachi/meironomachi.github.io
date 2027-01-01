@@ -1,12 +1,12 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011525";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011655";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
   isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxByAccount, safeboxInterestRows, safeboxInterestTotal, effectiveKind, dailyFlow, debtStatus, frequentEntries,
   recurringDay, recurringActive, recurringTotals, goalStatus, inflowByCat, CARRY_CAT, withCarry,
-} from "./money.js?v=202701011525";
-import { selectAll, materializeRecurring, syncCarry, syncPay, forgetPay } from "./sync.js?v=202701011525";
+} from "./money.js?v=202701011655";
+import { selectAll, materializeRecurring, syncCarry, syncPay, forgetPay } from "./sync.js?v=202701011655";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -93,6 +93,7 @@ function shell(current, inner) {
   return `<main class="wrap">
     <header class="top">
       <h1 class="money-mark"><a href="#/"><span>$</span>TDL</a></h1>
+      <meiro-sites></meiro-sites>
       <meiro-account></meiro-account>
     </header>
     <nav class="tabs" aria-label="가계부 메뉴">${TABS.map((t) => `<a href="#${t.path}" ${t.path === current ? 'aria-current="page"' : ""}>${icon(t.icon)}${t.label}</a>`).join("")}</nav>
@@ -470,7 +471,7 @@ function txList(txs) {
   return days.map((d) => {
     const list = txs.filter((t) => kstDay(t.occurred_at) === d);
     const out = list.filter((t) => effectiveKind(t) === "expense" && !t.planned).reduce((s, t) => s - t.amount, 0);
-    return `<div class="day"><h4>${dayLabel(d)}${out ? `<span>지출 ${won(out)}</span>` : ""}</h4><ul class="tx-list">${list.map(txRow).join("")}</ul></div>`;
+    return `<div class="day"><h4><b>${dayLabel(d)}<a href="/saytqtul/#/calendar?date=${d}" aria-label="${dayLabel(d)} 일기">일기</a></b>${out ? `<span>지출 ${won(out)}</span>` : ""}</h4><ul class="tx-list">${list.map(txRow).join("")}</ul></div>`;
   }).join("");
 }
 let shown = [];
@@ -480,13 +481,15 @@ function bindTxRows(pick) {
 }
 
 async function renderList(params) {
-  const m = params.get("m") || thisMonth();
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? params.get("d") : null; // 다른 사이트에서 날짜를 눌러 온 경우 그날만
+  const m = day ? day.slice(0, 7) : params.get("m") || thisMonth();
   document.title = `내역 ${monthLabel(m)} — $TDL`;
   app.innerHTML = shell("/list", loading());
   bindShell();
-  const txs = await loadMonth(m);
+  const txs = (await loadMonth(m)).filter((t) => !day || kstDay(t.occurred_at) === day);
   shown = txs;
   fill(`${monthNav("/list", m)}
+    ${day ? `<div class="day-only"><b>${dayLabel(day)} 내역만</b><span><meiro-day date="${day}"></meiro-day> <a class="btn ghost sm" href="#/list?m=${m}">이 달 전체</a></span></div>` : ""}
     <div class="filters">
       <input class="input" id="q" type="search" placeholder="어디서, 메모 검색" aria-label="내역 검색" value="${esc(params.get("q") ?? "")}">
       <select class="input" id="f-acc" aria-label="계좌"><option value="">모든 계좌</option>${base.accounts.map((a) => `<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select>
@@ -1462,7 +1465,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202701011525");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202701011655");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
