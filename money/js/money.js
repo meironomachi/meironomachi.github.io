@@ -401,6 +401,16 @@ export function findManualMatch(t, manuals, taken = new Set()) {
 }
 
 /* ---------- 합계와 예산 ---------- */
+/** 수입에 더해 보여 주는 이월금 (분류처럼 다룸) */
+export const CARRY_CAT = { id: "carry", kind: "income", name: "전월 이월금", color: "#868e96" };
+/** 적금·예금·보증금처럼 당장 쓸 돈이 아닌 계좌 (하루얼마 plan/js/tdl.js 와 같은 잣대) */
+export const isLocked = (a) => !!(a.saving_plan || a.saving_match || /적금|예금|저축|보증금|청약/.test(a.name ?? ""));
+/** 그달 수입에 이월금을 넣어 셈하도록, 쓸 수 있는 계좌의 이월 줄을 수입으로 바꿔 돌려줌.
+ *  화면의 월 합계에만 쓴다. 계좌 잔액에 쓰면 두 번 세진다 */
+export function withCarry(txs, accounts) {
+  const open = new Set(accounts.filter((a) => !isLocked(a)).map((a) => a.id));
+  return txs.map((t) => (t.kind === "carry" && open.has(t.account_id) ? { ...t, kind: "income", category_id: CARRY_CAT.id } : t));
+}
 /** 한 달 요약: 수입·지출(이체·저축·취소 빼고), 저축, 분류별 지출 */
 export function monthSummary(txs) {
   let income = 0, expense = 0, saving = 0;

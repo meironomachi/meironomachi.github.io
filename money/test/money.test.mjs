@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {
   parseBankRows, parseAmount, parseKstDateTime, kstDay, kstMonth, monthRange, shiftMonth, importKey, classify, normalizePlace, ruleFits, DEFAULT_CATEGORIES,
   findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, monthSummary, budgetStatus, budgetFor, budgetAmount, debtTotal, debtStatus, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, inflowByCat, isSafebox, safeboxRows, safeboxBalance, safeboxMiscounted, safeboxByAccount, isSafeboxInterest, safeboxInterestRows, safeboxInterestTotal, safeboxFixes, effectiveKind, dailyFlow, frequentEntries, signedWon, isReal, debtText,
-  payNet, payPlan,
+  payNet, payPlan, withCarry, CARRY_CAT,
 } from "../js/money.js";
 
 // 보내 주신 카카오뱅크 캡처와 같은 모양 (내용 칸은 예시)
@@ -913,4 +913,15 @@ test("PAY 급여: 일당은 빼고, 손으로 적은 예정을 맞추고, 확정
   assert.equal(findManualMatch(bank(951598, "2027-01-12"), [row])?.id, "n");
   assert.equal(findManualMatch(bank(107390, "2027-01-09"), [row]), null);
   assert.equal(findManualMatch(bank(951598, "2027-01-25"), [row]), null);
+});
+
+test("월 수입에는 쓸 수 있는 계좌의 이월금만 들어감", () => {
+  const accounts = [{ id: "a", name: "통장" }, { id: "s", name: "하나", saving_match: "적금" }, { id: "d", name: "보증금" }];
+  const carry = (account_id, amount) => ({ kind: "carry", account_id, amount, category_id: null, occurred_at: "2026-12-31T15:00:00.000Z", planned: false });
+  const txs = [carry("a", 3967), carry("a", -1000), carry("s", 250000), carry("d", 1000000), { kind: "income", account_id: "a", amount: 10000, category_id: "c", occurred_at: "2027-01-02T03:00:00.000Z" },
+    { kind: "expense", account_id: "a", amount: -5000, category_id: "f", occurred_at: "2027-01-02T03:00:00.000Z" }];
+  const s = monthSummary(withCarry(txs, accounts));
+  assert.deepEqual([s.income, s.expense, s.net], [12967, 5000, 7967]);
+  assert.equal(CARRY_CAT.id, "carry");
+  assert.equal(txs[0].kind, "carry"); // 원래 줄은 그대로
 });

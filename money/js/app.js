@@ -1,11 +1,11 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011207";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011241";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
   isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxByAccount, safeboxInterestRows, safeboxInterestTotal, effectiveKind, dailyFlow, debtStatus, frequentEntries,
-  recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat, payNet, payPlan,
-} from "./money.js?v=202701011207";
+  recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat, CARRY_CAT, withCarry, payNet, payPlan,
+} from "./money.js?v=202701011241";
 import { monthSummary as paySummary } from "../../pay/js/pay.js";
 
 const app = document.getElementById("app");
@@ -219,7 +219,8 @@ function plannedSection(txs) {
 /* ---------- 전월 이월금 ----------
    그 달 장부만 봐도 읽히도록, 달마다 계좌마다 '전월 이월금' 한 줄을 적어 둔다.
    금액은 그 달 1일 0시(한국) 직전까지의 그 계좌 잔액.
-   이 줄은 잔액·합계에 안 들어간다 (money.js 의 isReal 에서 뺌). 안 그러면 두 번 세진다.
+   이 줄은 계좌 잔액에 안 들어간다 (money.js 의 isReal 에서 뺌). 안 그러면 두 번 세진다.
+   월 수입 합계에는 withCarry 로 넣는다.
    뒤늦게 지난달 내역을 가져오면 이월금도 달라지므로 그 달을 볼 때마다 다시 맞춘다. */
 async function syncCarry(m) {
   const at = monthRange(m)[0];
@@ -298,8 +299,10 @@ async function renderMonth(params) {
   const debts0 = dRes.data ?? [];
   const debt = debtTotal(debts0, pRes.data ?? [], kstDay(new Date().toISOString()), debtTxs);
   shown = txs;
-  const s = monthSummary(txs), p = monthSummary(prev);
-  const flow = dailyFlow(txs, m, kstDay(new Date().toISOString()));
+  // 수입에는 전월 이월금도 넣는다 (적금·보증금 계좌의 이월금은 빼고)
+  const sumTxs = withCarry(txs, base.accounts), sumPrev = withCarry(prev, base.accounts);
+  const s = monthSummary(sumTxs), p = monthSummary(sumPrev);
+  const flow = dailyFlow(sumTxs, m, kstDay(new Date().toISOString()));
   // 그 달 예산이 따로 있으면 그것, 없으면 기본 예산
   const bud = (id) => budgetAmount(base.budgets, id, m);
   const totalAmt = bud(null);
@@ -310,9 +313,9 @@ async function renderMonth(params) {
     .filter((r) => r.spent || r.budget).sort((a, b) => b.spent - a.spent);
   const none = s.byCat.none ?? 0;
   // 수입·저축 목표와 이 달의 고정 항목
-  const inflow = inflowByCat(txs), prevInflow = inflowByCat(prev);
+  const inflow = inflowByCat(sumTxs), prevInflow = inflowByCat(sumPrev);
   const incomeNone = txs.filter((t) => effectiveKind(t) === "income" && !t.category_id && !t.planned).reduce((sum, t) => sum + t.amount, 0);
-  const incomeRows = base.categories.filter((c) => c.kind === "income")
+  const incomeRows = [...base.categories.filter((c) => c.kind === "income"), CARRY_CAT]
     .map((c) => ({ c, amt: inflow[c.id] ?? 0, before: prevInflow[c.id] ?? 0, budget: bud(c.id) }))
     .filter((r) => r.amt || r.budget).sort((a, b) => b.amt - a.amt);
   const goals = base.categories.filter((c) => c.kind === "income" || c.kind === "saving")
@@ -324,7 +327,7 @@ async function renderMonth(params) {
 
   fill(`${monthNav("/", m)}
     <section class="stats3">
-      <div><span>수입</span><b class="in">${won(s.income)}</b>${changeRate(s.income, p.income) !== null ? `<small class="${s.income >= p.income ? "good" : ""}">지난달보다 ${Math.abs(changeRate(s.income, p.income))}% ${s.income >= p.income ? "더" : "덜"} 들어옴</small>` : ""}</div>
+      <div><span>수입</span><b class="in">${won(s.income)}</b>${inflow[CARRY_CAT.id] ? `<small>전월 이월금 ${won(inflow[CARRY_CAT.id])} 포함</small>` : ""}${changeRate(s.income, p.income) !== null ? `<small class="${s.income >= p.income ? "good" : ""}">지난달보다 ${Math.abs(changeRate(s.income, p.income))}% ${s.income >= p.income ? "더" : "덜"} 들어옴</small>` : ""}</div>
       <div><span>지출</span><b>${won(s.expense)}</b>${changeRate(s.expense, p.expense) !== null ? `<small class="${s.expense > p.expense ? "up" : "down"}">지난달보다 ${Math.abs(changeRate(s.expense, p.expense))}% ${s.expense > p.expense ? "더" : "덜"} 씀</small>` : ""}</div>
       <div><span>남은 돈</span><b class="${s.net < 0 ? "neg" : ""}">${signedWon(s.net)}</b>${spendRate(s.expense, s.income) !== null ? `<small class="${spendRate(s.expense, s.income) > 100 ? "up" : ""}">수입의 ${spendRate(s.expense, s.income)}%를 씀</small>` : ""}${s.saving ? `<small>저축 ${won(s.saving)}</small>` : ""}</div>
     </section>
@@ -502,7 +505,7 @@ function catDetails({ key, title, m, total, rows, none }) {
   const body = rows.length || none ? `<ul class="cat-rows">${rows.map((r) => {
       const st = income ? goalStatus(r.amt, r.budget) : budgetStatus(r.amt, r.budget), ch = changeRate(r.amt, r.before);
       const color = income ? r.c.color : st.state === "over" ? "var(--danger)" : st.state === "warn" ? "var(--warn)" : r.c.color;
-      return `<li><a href="#/list?m=${m}&c=${r.c.id}">
+      return `<li><a href="#/list?m=${m}&${r.c === CARRY_CAT ? "k=carry" : `c=${r.c.id}`}">
         <span class="cat-name"><i class="dot" style="background:${r.c.color}"></i>${esc(r.c.name)}</span>
         <span class="cat-amt">${won(r.amt)}${r.budget ? `<span class="muted"> / ${won(r.budget)}${income ? " 목표" : ""}</span>` : ""}</span>
         <span class="cat-bar ${st.state}"><span style="width:${pct(r.amt)}%;background:${color}"></span>${r.budget ? `<i class="cap" style="left:${pct(r.budget)}%"></i>` : ""}</span>
@@ -586,8 +589,8 @@ async function renderList(params) {
     const list = txs.filter((t) => (!q || `${t.place} ${t.memo} ${t.tx_type}`.toLowerCase().includes(q)) && (!acc || t.account_id === acc)
       && (!cat || (cat === "none" ? !t.category_id && t.kind === (kind || "expense") : t.category_id === cat)) && (!kind || t.kind === kind));
     const real = list.filter(isReal), plannedN = list.filter((t) => t.planned).length;
-    const out = real.filter((t) => effectiveKind(t) === "expense").reduce((s, t) => s - t.amount, 0), inc = real.filter((t) => effectiveKind(t) === "income").reduce((s, t) => s + t.amount, 0);
-    $("#count").textContent = `${real.length}건 · 지출 ${won(out)} · 수입 ${won(inc)}${plannedN ? ` · 예정 ${plannedN}건(합계 제외)` : ""}`;
+    const out = real.filter((t) => effectiveKind(t) === "expense").reduce((s, t) => s - t.amount, 0), inc = withCarry(list, base.accounts).filter((t) => isReal(t) && effectiveKind(t) === "income").reduce((s, t) => s + t.amount, 0);
+    $("#count").textContent = `${list.length - plannedN}건 · 지출 ${won(out)} · 수입 ${won(inc)}${plannedN ? ` · 예정 ${plannedN}건(합계 제외)` : ""}`;
     $("#rows").innerHTML = list.length ? txList(list) : '<p class="empty">내역이 없습니다.</p>';
     visible = list;
     $("#rows").classList.toggle("selecting", selecting);
@@ -1538,7 +1541,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202701011207");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202701011241");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
