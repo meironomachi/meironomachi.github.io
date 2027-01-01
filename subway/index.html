@@ -269,12 +269,12 @@ body.nott .tt{display:none}
 @media(max-width:700px){#sheet .top{padding:2px 12px}.signs{flex-direction:column;flex-wrap:nowrap;align-items:center;padding:0 12px 4px}}
 /* PC: 역명판을 오른쪽 칸에 세로로 쌓는다. 머리글과 바닥글 사이를 쓴다(--hd·--ft 는 아래 스크립트가 잰다) */
 @media(min-width:901px){
-:root{--sw:clamp(400px,30vw,460px)}
+:root{--sw:clamp(320px,23vw,350px)}
 #sheet{left:auto;top:var(--hd,72px);bottom:var(--ft,84px);width:var(--sw);max-height:none;border-top:0;border-inline-start:1px solid var(--line);padding-bottom:14px;transform:translateX(110%);scroll-snap-type:none}
-#sheet .top{height:auto;min-height:46px;padding:7px 16px;flex-wrap:wrap}
+#sheet .top{height:auto;min-height:42px;padding:6px 12px;flex-wrap:wrap}
 #sheet .top #smid{order:9;flex:1 0 100%;flex-wrap:wrap;overflow:visible}#sheet .top #smid:empty{display:none}#sheet .top #smid .mid{white-space:normal}
-#sheet .top b{font-size:17px}
-.signs{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:14px;padding:4px 16px 10px}
+#sheet .top b{font-size:16px}
+.signs{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px;padding:2px 12px 8px}
 .signs .sign{min-width:100%}.signs .sign.bsn,.signs .sign.dgn{width:max(100%,var(--bw,384px))}
 body:has(#sheet.open) :is(#waysheet,#osheet){right:var(--sw)}
 }
@@ -1025,7 +1025,7 @@ function showSign(name,plKey){curName=name;curPlan=plKey;
 const side=()=>innerWidth>900,sideW=()=>side()&&sheet.classList.contains('open')?sheet.offsetWidth:0;
 function fitSigns(){const E=[...signsEl.children];if(!E.length||!sheet.classList.contains('open'))return;
   E.forEach(e=>{e.style.removeProperty('--rg');e.style.removeProperty('--ah')});
-  if(side()){const W=signsEl.clientWidth-32;E.forEach(e=>{e.style.setProperty('--z',1);for(let i=0;i<4;i++){fitRing(e);const z=+e.style.getPropertyValue('--z'),w=e.getBoundingClientRect().width;if(w<=W+.5)break;e.style.setProperty('--z',Math.floor(z*W/w*1000)/1000)}});return}
+  if(side()){const W=signsEl.clientWidth-24;E.forEach(e=>{e.style.setProperty('--z',.8);for(let i=0;i<4;i++){fitRing(e);const z=+e.style.getPropertyValue('--z'),w=e.getBoundingClientRect().width;if(w<=W+.5)break;e.style.setProperty('--z',Math.floor(z*W/w*1000)/1000)}});return}
   fitRow(E);E.forEach(fitRing)}
 // 부산 판의 원과 띠: 브라우저의 최소 글자 크기 때문에 글자가 덜 줄어도 넘치지 않게, 글자를 재어 원과 띠를 키운다
 function fitRing(e){const g=e.querySelector('.ring');if(!g)return;const z=g.getBoundingClientRect().width/g.offsetWidth||1;
