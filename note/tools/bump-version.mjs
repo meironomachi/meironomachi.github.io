@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const v = new Date().toISOString().replace(/\D/g, "").slice(0, 12);
-const files = ["index.html", "js/app.js", "js/richtext.js"];
+const files = ["index.html", "js/app.js", "js/richtext.js", "js/gdoc.js"];
 for (const f of files) {
   const before = readFileSync(f, "utf8");
   const after = before

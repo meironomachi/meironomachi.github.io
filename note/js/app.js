@@ -1,9 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011157";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011159";
 import {
   KIND_NAME, safeColor, kstDay, isDay, isMonth, shiftMonth, plainText, textStats, num,
-  postFields, sameFields, isBlank, draftKey, readLocalDraft, pickResume, filterPosts, monthReport,
-} from "./note.js?v=202701011157";
-import { richEditor, toHtml } from "./richtext.js?v=202701011157";
+  RICH_MARK, postFields, sameFields, isBlank, draftKey, readLocalDraft, pickResume, filterPosts, monthReport,
+} from "./note.js?v=202701011159";
+import { richEditor, toHtml, sanitize } from "./richtext.js?v=202701011159";
+import { docId, docToHtml } from "./gdoc.js?v=202701011159";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const BUCKET = "diary-photos"; // 일기장과 같은 사진 저장소 (내 폴더 안 note/ 아래)
@@ -511,6 +512,28 @@ async function renderEdit(id, params) {
     } catch { btn.disabled = false; btn.textContent = post?.status === "published" ? "고친 내용 올리기" : "올리기"; toast("올리지 못했습니다.", "error"); serverDirty = true; }
   }
 
+  // 구글 독스 링크 → 본문. 쓰던 내용이 있으면 먼저 임시저장 버전으로 남겨서 되돌릴 수 있게 함
+  let importing = false;
+  async function importDoc(input) {
+    if (importing) return;
+    importing = true;
+    input.disabled = true;
+    setStatus("구글 독스에서 가져오는 중…");
+    try {
+      const { data, error } = await sb.functions.invoke("gdoc-import", { body: { id: docId(input.value) } });
+      if (error || data?.error) { toast(data?.error ?? "구글 독스에서 가져오지 못했습니다.", "error"); setStatus("가져오지 못했습니다"); return; }
+      const content = RICH_MARK + sanitize(docToHtml(data.html));
+      if (!plainText(content).trim()) { toast("문서가 비어 있습니다.", "error"); setStatus("가져오지 못했습니다"); return; }
+      if (plainText(f.content).trim()) await saveVersion("manual");
+      f = { ...f, title: f.title.trim() ? f.title : data.title, content };
+      if (!input.isConnected) return; // 그 사이 다른 화면으로 나감
+      draw(); changed();
+      await autoSave();
+      toast(data.images ? `백업했습니다. 사진 ${data.images}장은 가져오지 못했으니 '사진 추가'로 넣어 주십시오.` : "백업했습니다");
+    } catch { toast("구글 독스에서 가져오지 못했습니다.", "error"); setStatus("가져오지 못했습니다"); }
+    finally { importing = false; input.disabled = false; }
+  }
+
   const draw = () => {
     const published = post?.status === "published";
     $("main").lastElementChild.outerHTML = `<section class="paper entry editing">
@@ -523,6 +546,7 @@ async function renderEdit(id, params) {
           <label class="field">날짜<input class="input" type="date" id="day" value="${f.written_on}" required></label>
           <label class="field">폴더<select class="input" id="folder"><option value="">폴더 없음</option>${state.folders.map((x) => `<option value="${x.id}" ${x.id === f.folder_id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}<option value="+">+ 새 폴더…</option></select></label>
         </div>
+        <label class="field">구글 독스에서 가져오기<input class="input" id="gdoc" type="url" inputmode="url" autocomplete="off" placeholder="문서 링크를 붙여넣으면 자동으로 백업됩니다"></label>
         <input class="input title-input" id="title" placeholder="제목" value="${esc(f.title)}" aria-label="제목">
         <label class="field purpose-field">목적<input class="input" id="purpose" placeholder="이 글을 쓰는 목적 (예: 수업 과제 제출용, 공모전 초안)" value="${esc(f.purpose)}"></label>
         <div id="photos"></div>
@@ -538,6 +562,7 @@ async function renderEdit(id, params) {
       </div>
     </section>`;
     drawCounts();
+    $("#gdoc").oninput = (e) => { if (docId(e.target.value)) importDoc(e.target); };
     $("#day").onchange = (e) => { if (isDay(e.target.value)) { f.written_on = e.target.value; changed(); } };
     const onFolder = async (e) => {
       if (e.target.value !== "+") { f.folder_id = e.target.value || null; changed(); return; }

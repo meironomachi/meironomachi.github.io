@@ -69,6 +69,7 @@ class Query {
 window.__NOTE_DB__ = db;
 window.__NOTE_LOG__ = [];
 window.__NOTE_TEST_CLIENT__ = {
+  functions: { invoke: async (name, { body }) => ({ data: await window.__GDOC__?.(body.id) ?? { error: "없음" }, error: null }) },
   from: (t) => new Query(t),
   storage: { from: () => ({
     createSignedUrls: async (paths) => ({ data: paths.map((p) => ({ path: p, signedUrl: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#9bb0e8"/></svg>') })) }),
