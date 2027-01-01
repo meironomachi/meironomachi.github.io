@@ -13,6 +13,8 @@
 <script>
   // 저장된 화면 테마(meiro.kr 전체 공통)를 먼저 적용해서 깜빡이지 않게 함
   try { const t = localStorage.getItem("meiro-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // 로그인해 둔 기기면 처음부터 로그인한 모습으로 (이름은 /nav.js 와 같이 씀)
+  try { if (JSON.parse(localStorage.getItem("sb-eonixnwmqpiktmcaeznf-auth-token")).refresh_token) document.documentElement.classList.add("meiro-in"); } catch (e) {}
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -52,20 +54,21 @@ body{background:var(--bg);color:var(--ink);
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:60;background:var(--bar)}
 .sitebar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:50;background:var(--bar);backdrop-filter:blur(6px);
   border-bottom:1px solid var(--line);font-size:14px}
-.sitebar .in{max-width:920px;margin:0 auto;padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sitebar .in{margin:0 auto;padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sitebar .home{display:flex;align-items:center;color:var(--g800);text-decoration:none}
 .sitebar .logo{width:30px;height:30px;display:block}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.hero-pen{margin-top:10px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);
-  background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
-.hero-pen:hover{color:var(--g700);border-color:var(--g600)}
+.hero-pen{display:inline-grid;place-items:center;width:36px;height:36px;margin:-8px 0 -8px 2px;padding:0;border:0;border-radius:50%;background:none;color:#fff;vertical-align:middle;cursor:pointer}
+.hero-pen[hidden]{display:none}
+.hero-pen:hover{background:rgba(255,255,255,.16)}
+.hero-pen svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .hero-edit{margin-top:12px;max-width:520px}
 .hero-edit textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;
   border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
 .hero-btns{display:flex;gap:8px;margin-top:8px}
 .hero-btns button{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:9px;cursor:pointer}
-.hero-save{border:0;background:var(--g600);color:var(--on-accent)}
-.hero-cancel{border:1px solid var(--line);background:none;color:var(--muted)}
+.hero-save{border:0;background:#fff;color:#0031b0}
+.hero-cancel{border:1px solid rgba(255,255,255,.6);background:none;color:#fff}
 .sitebar .right{display:flex;align-items:center;gap:6px;min-width:0}
 .theme{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;
   border:1px solid var(--line);background:var(--card);color:var(--g700);cursor:pointer;padding:0}
@@ -77,14 +80,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 :root[data-theme="dark"] .theme .moon{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .theme .sun{display:block}:root:not([data-theme="light"]) .theme .moon{display:none}}
 button:focus-visible{outline:3px solid var(--g500);outline-offset:2px}
-header.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;padding-block:56px 44px}
+header.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;padding-block:24px}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.hero .intro{flex:1 1 260px;min-width:0}
+.hero .guest{flex:1 1 100%}
+.meiro-in .hero .guest{display:none} /* 로그인하면 사이트 수와 단추는 없음 */
+.sitebar .in,.hero .wrap{max-width:880px} /* 본문 글줄과 왼쪽 끝을 맞춤 */
 .hero .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
   padding:3px 12px;border-radius:999px;font-size:13px;letter-spacing:.04em}
-.hero h1{font-size:34px;line-height:1.3;margin:0 0 8px;font-weight:800;text-wrap:balance}
-.hero p{margin:0;opacity:.9}
-.hero .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.hero h1{font-size:24px;line-height:1.3;margin:0 0 2px;font-weight:800;text-wrap:balance}
+.hero p{margin:0;font-size:14px;color:rgba(255,255,255,.9)}
+.hero .meta{margin-top:4px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
 .hero .meta span{background:rgba(0,0,0,.18);padding:4px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .hero .cta a{text-decoration:none;font-weight:700;border-radius:8px;padding:10px 20px;font-size:15px}
 .hero .cta .solve{background:#fff;color:#0031b0}
 .hero .cta .solve:hover{background:#f1f4fd}
@@ -99,6 +107,7 @@ main.wrap{padding-bottom:80px}
 .fold[aria-expanded="true"] svg{transform:rotate(180deg)}
 .part-head h2:has(.fold){flex:1}
 .folded .tgrid{display:none}
+.part.today{margin-top:24px}
 .tgrid{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
 .tlines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));column-gap:32px}
 .tline{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;font-size:14px;color:var(--ink);text-decoration:none}
@@ -189,18 +198,22 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
 .lock .lock-foot .dot{padding:0 6px;color:var(--line)}
 @media (max-width:680px){.hero h1{font-size:27px}}
 /* 한국 표준시 시계: 날짜는 작게, 시·분·초는 숫자마다 연한 회색 칸, 바뀔 때 페이드 */
-.kst{margin-top:30px;text-align:center}
-.kst .date{margin:0;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.kst .digits{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px}
-.kst .dg{position:relative;width:clamp(27px,7vw,40px);height:clamp(38px,9.5vw,54px);border-radius:8px;background:var(--tile);overflow:hidden;
-  font-size:clamp(22px,6vw,34px);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.kst{text-align:right}
+.hero .kst .date{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kst .digits{display:flex;justify-content:flex-end;align-items:center;gap:3px;margin-top:4px}
+.kst .dg{position:relative;width:26px;height:36px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;
+  font-size:21px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
 .kst .dg span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
 .kst .dg span.out{opacity:0}
 .kst .dg span.in{opacity:0}
-.kst .colon{font-size:clamp(18px,5vw,28px);font-weight:700;color:var(--muted);padding:0 2px;line-height:1}
-.kst .pair{display:flex;gap:6px}
-.kst .src{margin:10px 0 0;font-size:12px;color:var(--muted);letter-spacing:.04em}
-@media (max-width:400px){.kst .digits,.kst .pair{gap:4px}}
+.kst .colon{font-size:18px;font-weight:700;color:#fff;padding:0 2px;line-height:1}
+.kst .pair{display:flex;gap:3px}
+@media (max-width:600px){
+  .kst{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .hero .kst .date{font-size:13px}
+  .kst .digits{margin:0}.kst .digits,.kst .pair{gap:2px}
+  .kst .dg{width:20px;height:28px;border-radius:5px;font-size:16px}.kst .colon{font-size:15px;padding:0 1px}
+}
 @media (prefers-reduced-motion: reduce){.kst .dg span{transition:none}}
 </style>
 </head>
@@ -221,8 +234,9 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
 
 <header class="hero gut" id="top">
   <div class="wrap">
+    <div class="intro">
     <h1>MEIROSPACE</h1>
-    <p id="hero-text">내게 필요해서 하나씩 만든 것들을 모아 두는 곳.</p>
+    <p><span id="hero-text">내게 필요해서 하나씩 만든 것들을 모아 두는 곳.</span><button class="hero-pen" id="hero-pen" type="button" hidden aria-label="소개 문장 고치기" title="소개 문장 고치기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3"/></svg></button></p>
     <form class="hero-edit" id="hero-edit" hidden>
       <label class="sr-only" for="hero-input">소개 문장</label>
       <textarea id="hero-input" rows="2" maxlength="200"></textarea>
@@ -231,22 +245,22 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
         <button class="hero-cancel" type="button">취소</button>
       </div>
     </form>
-    <button class="hero-pen" id="hero-pen" type="button" hidden aria-label="소개 문장 고치기" title="소개 문장 고치기">✎ 고치기</button>
+    </div>
+    <section class="kst" aria-label="한국 표준시">
+      <p class="date" id="kst-date"></p>
+      <div class="digits" id="kst-digits" role="timer" aria-live="off"></div>
+    </section>
+    <div class="guest">
     <div class="meta" id="meta"></div>
     <div class="cta">
       <a class="solve" href="#list-lock">LISTS 보기 →</a>
       <a class="join" id="hero-join" href="/saytqtul/#/auth" hidden>가입하기</a>
     </div>
+    </div>
   </div>
 </header>
 
 <main class="wrap gut">
-  <section class="kst" aria-label="한국 표준시">
-    <p class="date" id="kst-date"></p>
-    <div class="digits" id="kst-digits" role="timer" aria-live="off"></div>
-    <p class="src">한국 표준시 (KST)</p>
-  </section>
-
   <section class="part today" id="today" data-meiro-sb-wait aria-label="오늘 요약">
     <div class="part-head"><h2><button type="button" class="fold" id="today-fold" aria-expanded="true" aria-controls="today-grid">TODAY<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2></div>
     <script>/* 접어 둔 것을 기억. 그리기 전에 적용해 깜빡이지 않게 */
