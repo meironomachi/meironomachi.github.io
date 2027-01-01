@@ -19,13 +19,14 @@
 @font-face{font-family:KorailNew;src:url(fonts/Korail-600.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:JihacheolR;src:url(fonts/JihacheolFull.woff2) format('woff2');font-display:swap}
 @font-face{font-family:KorailOld;src:url(fonts/KorailOld.woff2) format('woff2');font-display:swap}
-/* 한자: 지금 판은 Pretendard(한자는 Pretendard JP, OFL), 레트로는 은돋움 */
+/* 한자: 지금 판은 Pretendard(한자는 Pretendard JP, OFL), 레트로는 Zen Kaku Gothic New(OFL) */
 @font-face{font-family:PretendardHJ;src:url(fonts/PretendardJP-Hanja.woff2) format('woff2');font-weight:400 800;font-display:swap}
 @font-face{font-family:PretendardHJ;src:url(fonts/NotoSansKR-2.woff2) format('woff2');font-weight:100 900;unicode-range:U+8392,U+8407;font-display:swap}
-/* 한자용 옛 고딕: 은돋움(GPL-2, fonts/HANJA-FONTS.txt). 은돋움에 없는 두 글자만 Noto Sans KR(OFL) */
-@font-face{font-family:HJGothic;src:url(fonts/UnDotum-Medium.woff2) format('woff2');font-weight:100 400;font-display:swap}
-@font-face{font-family:HJGothic;src:url(fonts/UnDotum-Bold.woff2) format('woff2');font-weight:500 900;font-display:swap}
-@font-face{font-family:HJGothic;src:url(fonts/NotoSansKR-2.woff2) format('woff2');font-weight:100 900;unicode-range:U+8392,U+8407;font-display:swap}
+/* 레트로 한자: Zen Kaku Gothic New. 없는 한자 21자만 Noto Sans KR (둘 다 OFL, fonts/HANJA-FONTS.txt) */
+@font-face{font-family:HJGothic;src:url(fonts/ZenKaku-500.woff2) format('woff2');font-weight:100 500;font-display:swap}
+@font-face{font-family:HJGothic;src:url(fonts/NotoSansKR-zk-500.woff2) format('woff2');font-weight:100 500;unicode-range:U+503B,U+5167,U+576E,U+5C19,U+5CF4,U+6236,U+677B,U+6927,U+6B77,U+6C76,U+6D11,U+6EAB,U+784F,U+78FB,U+7A05,U+8351,U+8392,U+840A,U+8A75,U+9DD7,U+9EC3;font-display:swap}
+@font-face{font-family:HJGothic;src:url(fonts/ZenKaku-700.woff2) format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:HJGothic;src:url(fonts/NotoSansKR-zk-700.woff2) format('woff2');font-weight:600 900;unicode-range:U+503B,U+5167,U+576E,U+5C19,U+5CF4,U+6236,U+677B,U+6927,U+6B77,U+6C76,U+6D11,U+6EAB,U+784F,U+78FB,U+7A05,U+8351,U+8392,U+840A,U+8A75,U+9DD7,U+9EC3;font-display:swap}
 @font-face{font-family:DXGothic30;src:url(fonts/DXGothic30.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Jihacheol;src:url(fonts/Jihacheol.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light;--paper:light-dark(#ffffff,#16181b);--ink:light-dark(#1d1d1b,#ece9e2);--mute:light-dark(#6d6a63,#9a978f);--river:light-dark(#d7e7ef,#1d3340);--bar:light-dark(rgba(255,255,255,.94),rgba(22,24,27,.94));--line:light-dark(#e1e4e9,#2b2e33)}
@@ -192,7 +193,8 @@ body.city .sd,body.city .legendop{display:none}
 #stage.rt text{font-family:DXGothic30,sans-serif;font-weight:400}
 body.hjm #stage text,body.hjm #ttl,body.hjm #regs button,body.hjm #chips .chip{font-family:"Pretendard Variable",Pretendard,PretendardHJ,var(--ui)!important}
 body.hjm.rtm #stage text,body.hjm.rtm #ttl,body.hjm.rtm #regs button,body.hjm.rtm #chips .chip,body.rtm #sheet .top .hjf,#signs .sign.rsm .hjf,#signs .sign.rkr .hjf{font-family:HJGothic,var(--ui)!important}
-body.hjm.rtm #stage text{letter-spacing:-.05em}
+body.hjm.rtm #stage text{letter-spacing:-.03em;font-weight:500}
+#signs .sign.rsm .hjf,#signs .sign.rkr .hjf{font-weight:700}#signs .sign.rsm .tts .hjf,#signs .sign.rkr .tts .hjf{font-weight:500}
 #stage .rto{pointer-events:none}
 #stage:not(.rt) .rto{display:none}
 #stage.rt .st circle.rc0{stroke:#D6282F}
@@ -205,7 +207,7 @@ body.hjm.rtm #stage text{letter-spacing:-.05em}
 .rnmw{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
 .sign.rsm .rnm{font-size:40px;white-space:nowrap;letter-spacing:.02em}
 .rnmw .rsub{font-size:16px;white-space:nowrap;margin-top:2px}
-.rnmw .rhj{font:600 14px/1.2 "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;white-space:nowrap;margin-top:3px;opacity:.85}
+.rnmw .rhj{font:500 14px/1.2 HJGothic,var(--ui);white-space:nowrap;margin-top:3px;opacity:.85}
 .rnmw .ren{font-size:14px;margin-top:2px}
 .sign.rsm .rbar{display:flex;justify-content:space-between;gap:12px;background:var(--c);color:var(--t);padding:9px 14px;font-size:17px}
 .sign.rsm .rbar .go,.sign.rkr .go{all:unset;cursor:pointer}
@@ -224,14 +226,14 @@ body.hjm.rtm #stage text{letter-spacing:-.05em}
 .sign.rkr .rule.b{background:#2a78d6;margin:7px 0 0}
 .sign.rkr .rmid{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 14px 0}
 .sign.rkr .rnm{font-size:var(--fs,30px);letter-spacing:var(--ls,.42em);margin-right:calc(-1 * var(--ls,.42em));white-space:nowrap;line-height:1.05}
-.sign.rkr .rhj{font:500 14px/1.2 "Noto Serif CJK KR","Apple SD Gothic Neo",serif;letter-spacing:var(--hs,.9em);margin-right:calc(-1 * var(--hs,.9em));margin-top:3px;white-space:nowrap}
+.sign.rkr .rhj{font:500 14px/1.2 HJGothic,var(--ui);letter-spacing:var(--hs,.9em);margin-right:calc(-1 * var(--hs,.9em));margin-top:3px;white-space:nowrap}
 .sign.rkr .ren{font:700 13px/1.2 Arial,Helvetica,sans-serif;margin-top:3px}
 .sign.rkr .rsub{font-size:13px;margin-top:2px;opacity:.85;white-space:nowrap}
 .sign.rkr .rnb{display:grid;grid-template-columns:1fr 1fr;position:relative}
 .sign.rkr .rnb>div{padding:6px 12px 8px;display:flex;flex-direction:column;gap:2px}
 .sign.rkr .rnb>div+div{border-left:4px solid #2a78d6;align-items:flex-end;text-align:right}
 .sign.rkr .rnb .n{font-size:15px;letter-spacing:.12em;white-space:nowrap}
-.sign.rkr .rnb .h{font:500 10.5px/1.2 "Noto Serif CJK KR",serif;letter-spacing:.2em;white-space:nowrap}
+.sign.rkr .rnb .h{font:500 10.5px/1.2 HJGothic,var(--ui);letter-spacing:.2em;white-space:nowrap}
 .sign.rkr .rnb .e{font:700 10px/1.2 Arial,Helvetica,sans-serif}
 .sign.rkr .rnb .a{font:700 16px/1 Arial,sans-serif;margin-top:2px}
 .sign.rkr .rnb .one{margin-bottom:4px}
@@ -290,7 +292,7 @@ body:has(#sheet.open) :is(#waysheet,#osheet){right:var(--sw)}
 <section id="sheet" aria-live="polite" aria-label="역명판">
 <div class="top"><b id="sname"></b><span id="sktx" hidden></span><span id="sinfo"></span><div id="smid"></div><button id="sclose">닫기</button></div>
 <div class="signs" id="signs"></div>
-<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 신안산선·CTX는 Pretendard, 김포골드라인·GTX·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체 · 위 서체에 없는 한자는 Pretendard(레트로는 은돋움)</p></details>
+<details class="legendop"><summary></summary><p>서울교통공사(9호선 포함)·신림선·인천교통공사·우이신설선은 서울남산체, 한국철도공사·서해선 소사~원시(서해철도)는 코레일체(2025 개정판), 신분당선은 지하철체, 신안산선·CTX는 Pretendard, 김포골드라인·GTX·공항철도는 기기 기본 고딕(애플 기기는 Apple SD 산돌고딕 Neo, 그 밖에는 Pretendard) · 기타 운영사는 기본 서체 · 위 서체에 없는 한자는 Pretendard(레트로는 Zen Kaku Gothic New)</p></details>
 </section>
 
 <style>
@@ -989,7 +991,7 @@ const midTags=(name,ls)=>ls.flatMap(l=>{const p=ls.length>1?l+' ':'',M=REG?META.
   if(m!=null)return[`<span class="mid">${esc(p+(m?m.replaceAll(' ','·')+'행 기종점':'중간종착역'))}</span>`];
   if(e&&e[TTDAY]!=null)return[`<span class="mid">${esc(p)}막차 ${e[TTDAY]?e[TTDAY]+' ':''}종착</span>`];return[]}).join('');
 // 한자를 켜면 역명판 양식은 그대로 두고 역 이름·부역명·행선지를 한자로 바꾼다(한자가 없는 이름은 한글). 밑에 작게 붙던 한자는 뺀다
-// 글꼴: 판마다 쓰던 서체를 그대로 둔다. 서울남산체는 한자도 갖췄고, 한자가 없는 서체(코레일체 등)는 한자만 PretendardHJ(한자만 든 글꼴)로 채운다. 레트로 판은 이름 전체를 은돋움으로 적는다
+// 글꼴: 판마다 쓰던 서체를 그대로 둔다. 서울남산체는 한자도 갖췄고, 한자가 없는 서체(코레일체 등)는 한자만 PretendardHJ(한자만 든 글꼴)로 채운다. 레트로 판은 이름 전체를 Zen Kaku Gothic New 로 적는다
 const HANR=/[\u3400-\u9fff\uf900-\ufaff]/;
 function hjFont(x,t=x.textContent){if(!HANR.test(t))return;if(x.closest('.rsm,.rkr')||RETRO&&!x.closest('.sign')){x.classList.add('hjf');return}
   const f=getComputedStyle(x).fontFamily;if(!f.includes('PretendardHJ'))x.style.fontFamily=/^"?SeoulNamsan/.test(f)?f.replace(/^[^,]+/,'$&,PretendardHJ'):'PretendardHJ,'+f}

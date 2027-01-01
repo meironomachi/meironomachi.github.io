@@ -1,9 +1,8 @@
-UnDotum-Medium.woff2, UnDotum-Bold.woff2
-  은 글꼴 1.0.2 의 은돋움(UnDotum, UnDotum Bold)에서 이 사이트에 쓰는 글자만 남긴 것.
-  UnDotum-Medium 은 보통 굵기의 획을 조금 굵힌 수정본(1000분의 7~14, 획이 많은 글자는 덜, 2026-12-31).
-  Copyright 1998-2008 Koaunghi Un; 2003 Park, Won-kyu; 2003 Jungshik Shin
-  License: GNU GPL version 2 - https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-  Source: http://archive.ubuntu.com/ubuntu/pool/universe/f/fonts-unfonts-core/
+ZenKaku-500.woff2, ZenKaku-700.woff2
+  Zen Kaku Gothic New (Medium, Bold) 에서 이 사이트에 쓰는 한자·숫자·기호만 남긴 것. 레트로 역명판과 레트로 한자 노선도에 쓴다.
+  Copyright 2022 The Zen Kaku Gothic Project Authors (https://github.com/googlefonts/zen-kakugothic). License: SIL Open Font License 1.1
+NotoSansKR-zk-500.woff2, NotoSansKR-zk-700.woff2
+  Zen Kaku Gothic New 에 없는 한자 21자를 Noto Sans KR 에서 가져온 것. License: SIL Open Font License 1.1
 NotoSansKR-2.woff2
   Noto Sans KR 에서 莒, 萇 두 글자만 남긴 것. License: SIL Open Font License 1.1 - https://openfontlicense.org
   Source: https://github.com/google/fonts/tree/main/ofl/notosanskr
@@ -16,7 +15,10 @@ HanjaMyeongjo.woff2
   Noto Serif KR (굵기 700). License: SIL Open Font License 1.1
   Source: https://github.com/google/fonts/tree/main/ofl/notoserifkr
 HanjaHaeseo.woff2
-  은 글꼴 1.0.2 의 은궁서(UnGungseo). 저작권·라이선스·출처는 위 은돋움과 같음 (GNU GPL version 2)
+  은 글꼴 1.0.2 의 은궁서(UnGungseo).
+  Copyright 1998-2008 Koaunghi Un; 2003 Park, Won-kyu; 2003 Jungshik Shin
+  License: GNU GPL version 2 - https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+  Source: http://archive.ubuntu.com/ubuntu/pool/universe/f/fonts-unfonts-core/
 HanjaHaeseo-2.woff2
   全字庫正楷體(TW-Kai) 에서 莒, 萇 두 글자만. Copyright (c) 2026 Ministry of Digital Affairs, Republic of China (Taiwan). License: SIL Open Font License 1.1
   Source: https://www.cns11643.gov.tw , https://github.com/IvanaGyro/cns11643-webfonts
