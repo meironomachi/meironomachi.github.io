@@ -215,6 +215,32 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
   .kst .dg{width:20px;height:28px;border-radius:5px;font-size:16px}.kst .colon{font-size:15px;padding:0 1px}
 }
 @media (prefers-reduced-motion: reduce){.kst .dg span{transition:none}}
+/* 시계 아래 구글 캘린더 일정 */
+.kst:has(.cal:not([hidden])){width:300px}
+.cal{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2);text-align:left;font-size:14px}
+.cal[hidden]{display:none}
+.cal ul{list-style:none;margin:0;padding:0}
+.cal li{display:flex;gap:10px;line-height:1.85;min-width:0}
+.cal li span{flex:none;min-width:76px;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal li b{min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-f{display:flex;gap:16px}
+.cal-b{min-height:32px;padding:0;border:0;background:none;color:rgba(255,255,255,.85);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4);cursor:pointer}
+.cal-b:hover{color:#fff}
+.cal-d{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:14px}
+.cal-d::backdrop{background:rgba(0,0,0,.4)}
+.cal-d h2{margin:0 0 10px;font-size:19px}
+.cal-list{list-style:none;margin:0 0 14px;padding:0}.cal-list:empty{display:none}
+.cal-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.cal-list span{min-width:0;overflow-wrap:anywhere;font-weight:600}.cal-list small{display:block;font-weight:400;color:var(--muted)}
+.cal-d label{font-weight:700}
+.cal-d input{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.cal-m{min-height:1.72em;margin:6px 0}
+.cal-d details{color:var(--muted)}.cal-d summary{cursor:pointer;min-height:32px}.cal-d ol{margin:0 0 8px;padding-left:20px}.cal-d details p{margin:0}.cal-d a{color:var(--g700)}
+.cal-a{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.cal-a button,.cal-list button{flex:none;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cal-list button{min-height:34px;padding:0 12px;font-size:13px}
+.cal-a .cal-s{border:0;background:var(--g600);color:var(--on-accent)}.cal-a .cal-s:disabled{opacity:.5}
+@media (max-width:600px){.kst:has(.cal:not([hidden])){width:auto;min-width:0}.cal{flex:1 1 100%;min-width:0;margin-top:2px}}
 </style>
 </head>
 <body>
@@ -249,6 +275,7 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
     <section class="kst" aria-label="한국 표준시">
       <p class="date" id="kst-date"></p>
       <div class="digits" id="kst-digits" role="timer" aria-live="off"></div>
+      <div class="cal" id="cal" aria-label="구글 캘린더 일정" role="group" hidden><p>일정을 불러오는 중…</p></div>
     </section>
     <div class="guest">
     <div class="meta" id="meta"></div>
@@ -523,6 +550,7 @@ const meiroClient = sharedClient; // TODAY 칸이 먼저 만들어 두면 그걸
 </script>
 
 <script type="module" src="/today.js?v=12"></script>
+<script type="module" src="/calendar.js?v=1"></script>
 <script type="module" src="/nav.js?v=4"></script>
 <script type="module" src="/feedback.js?v=4"></script>
 </body>
