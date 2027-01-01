@@ -94,6 +94,11 @@ header.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color
 main.wrap{padding-bottom:80px}
 .part{margin-top:44px}
 /* TODAY 요약 */
+.fold{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.fold svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.fold[aria-expanded="true"] svg{transform:rotate(180deg)}
+.part-head h2:has(.fold){flex:1}
+.folded .tgrid{display:none}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:18px}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
 .tcard h3{margin:0 0 2px;font-size:16px}
@@ -249,8 +254,14 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
   </section>
 
   <section class="part today" id="today" data-meiro-sb-wait aria-label="오늘 요약">
-    <div class="part-head"><h2>TODAY</h2></div>
-    <div class="tgrid"><p class="tmuted">불러오는 중…</p></div>
+    <div class="part-head"><h2><button type="button" class="fold" id="today-fold" aria-expanded="true" aria-controls="today-grid">TODAY<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2></div>
+    <script>/* 접어 둔 것을 기억. 그리기 전에 적용해 깜빡이지 않게 */
+    (() => { const b = document.getElementById("today-fold"), box = document.getElementById("today");
+      const set = (open) => { b.setAttribute("aria-expanded", open); box.classList.toggle("folded", !open); };
+      try { set(localStorage.getItem("meiro-today-folded") !== "1"); } catch { /* 기억은 선택 사항 */ }
+      b.onclick = () => { const open = box.classList.contains("folded"); set(open); try { localStorage.setItem("meiro-today-folded", open ? "0" : "1"); } catch { /* 위와 같음 */ } };
+    })();</script>
+    <div class="tgrid" id="today-grid"><p class="tmuted">불러오는 중…</p></div>
   </section>
 
   <section class="part" id="list">
