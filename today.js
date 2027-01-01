@@ -2,14 +2,17 @@
 // 각 사이트와 같은 Supabase 로그인을 씀. 일기 본문은 가져오지 않음.
 import { effectiveKind, won } from "/money/js/money.js?v=202701011655";
 import { materializeRecurring, syncCarry, syncPay } from "/money/js/sync.js?v=202701011655";
-import { dayKey, minutesByDay } from "/library/js/library.js";
+import { activeIntervals } from "/library/js/library.js";
 
 import { esc, client as newClient } from "./meiro.js?v=1";
 
 const box = document.getElementById("today");
 const pad = (n) => String(n).padStart(2, "0");
 const kst = (d = new Date()) => { const k = new Date(d.getTime() + 9 * 3600000); return `${k.getUTCFullYear()}-${pad(k.getUTCMonth() + 1)}-${pad(k.getUTCDate())}`; };
-const kstDayOf = (iso) => kst(new Date(iso));
+/* TODAY 의 하루는 새벽 4시에 바뀜: 4시 전까지는 아직 어제 */
+const TURN = 4 * 3600000;
+const dayOf = (ms) => kst(new Date(ms - TURN));
+const dayStart = (day) => Date.parse(`${day}T00:00:00+09:00`) + TURN;
 const addDays = (ymd, n) => { const t = new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10) + n)); return t.toISOString().slice(0, 10); };
 
 async function client() {
@@ -28,8 +31,9 @@ const dayName = (day, today) => { const n = Math.round((Date.parse(day) - Date.p
 
 /* ---------- 돈: 오늘 쓴 돈 ---------- */
 async function moneyLine(sb, today) {
-  const at = (day) => new Date(`${day}T00:00:00+09:00`).toISOString();
-  const txs = rows(await sb.from("money_transactions").select("amount, kind, planned, place, tx_type, memo, category_id, account_id").gte("occurred_at", at(today)).lt("occurred_at", at(addDays(today, 1))));
+  const from = Date.parse(`${today}T00:00:00+09:00`);
+  const txs = rows(await sb.from("money_transactions").select("occurred_at, amount, kind, planned, place, tx_type, memo, category_id, account_id").gte("occurred_at", new Date(from).toISOString()).lt("occurred_at", new Date(from + 86400000 + TURN).toISOString()))
+    .filter((t) => { const ms = Date.parse(t.occurred_at); return ms === from || (ms !== from + 86400000 && dayOf(ms) === today); }); // 0시 정각은 시각 없이 날짜만 적힌 내역이라 그 날짜로 셈
   return line("💵", "오늘 쓴 돈", "/money/", won(txs.filter((t) => !t.planned && effectiveKind(t) === "expense").reduce((a, t) => a - t.amount, 0)));
 }
 
@@ -81,15 +85,17 @@ async function diaryParts(sb, today) {
 }
 
 /* ---------- 독서: 오늘 읽은 시간 ---------- */
-async function bookLine(sb) {
-  const sessions = rows(await sb.from("reading_sessions").select("started_at, ended_at, pauses").gte("started_at", new Date(Date.now() - 2 * 86400000).toISOString()));
-  return line("📖", "오늘 읽은 시간", "/library/", minutes(minutesByDay(sessions)[dayKey(Date.now())] ?? 0)); // 독서의 하루는 새벽 6시부터
+async function bookLine(sb, today) {
+  const from = dayStart(today), to = from + 86400000;
+  const sessions = rows(await sb.from("reading_sessions").select("started_at, ended_at, pauses").gte("started_at", new Date(from - 86400000).toISOString()));
+  const ms = sessions.flatMap((s) => activeIntervals(s)).reduce((sum, [a, b]) => sum + Math.max(0, Math.min(b, to) - Math.max(a, from)), 0);
+  return line("📖", "오늘 읽은 시간", "/library/", minutes(Math.round(ms / 60000)));
 }
 
 /* ---------- 그리기 ---------- */
 async function draw() {
   if (!box) return;
-  const today = kst();
+  const today = dayOf(Date.now());
   let sb = null, session = null;
   try { sb = await client(); session = (await sb.auth.getSession()).data.session; } catch { /* 연결 실패 → 로그인 안내 */ }
   const grid = box.querySelector(".tgrid");
@@ -100,15 +106,15 @@ async function draw() {
       moneyLine(sb, today).catch(() => failed("💵", "오늘 쓴 돈", "/money/")),
       payLine(sb, today).catch(() => failed("💰", "다음 근무", "/pay/")),
       diaryParts(sb, today).catch(() => [failed("📝", "오늘 일기", "/saytqtul/"), ""]),
-      bookLine(sb).catch(() => failed("📖", "오늘 읽은 시간", "/library/")),
+      bookLine(sb, today).catch(() => failed("📖", "오늘 읽은 시간", "/library/")),
     ]);
     grid.innerHTML = `<div class="tlines">${money}${pay}${diary}${book}</div>${checks}`;
-    syncMoney(sb, today.slice(0, 7)).catch(() => {}); // $TDL·하루얼마가 새 달에도 맞게
+    syncMoney(sb, kst().slice(0, 7)).catch(() => {}); // $TDL·하루얼마가 새 달에도 맞게
   }
 }
 
 try { localStorage.removeItem("meiro-todomate"); } catch { /* 예전 투두메이트 연결은 쓰지 않으므로 지움 */ }
 draw();
-// 자정이 지나면 날짜가 바뀌므로 다시 그림
-let day = kst();
-setInterval(() => { if (kst() !== day) { day = kst(); draw(); } }, 60000);
+// 새벽 4시가 지나면 날짜가 바뀌므로 다시 그림
+let day = dayOf(Date.now());
+setInterval(() => { const now = dayOf(Date.now()); if (now !== day) { day = now; draw(); } }, 60000);
