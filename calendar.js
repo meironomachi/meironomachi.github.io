@@ -8,6 +8,11 @@ const pad = (n) => String(n).padStart(2, "0");
 const hm = (ms) => { const d = new Date(ms + KST); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; };
 let feeds = [], events = [], open = false, loadedAt = 0, seq = 0;
 
+/** 아이콘 단추. 이름은 화면 읽기와 길게 눌렀을 때 나옴 */
+const icon = (act, name, d, attr = "", text = "") => `<button type="button" class="cal-i" data-${act} aria-label="${name}" title="${name}" ${attr}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${text}</button>`;
+const tools = () => icon("again", "일정 새로고침", "M20 11a8 8 0 1 0-2.3 6.7M20 4.5V11h-6.5")
+  + icon("set", "캘린더 설정", "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-2.8 1.2v.1a2 2 0 1 1-4 0V21a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.9l.1-.1A1.7 1.7 0 0 0 3.100 14H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.200-2.900l-.1-.1a2 2 0 1 1 2.900-2.800l.1.100A1.700 1.700 0 0 0 10 3.100V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 2.900 1.200l.1-.1a2 2 0 1 1 2.800 2.900l-.1.1a1.700 1.700 0 0 0 1.200 2.800h.1a2 2 0 1 1 0 4H21a1.700 1.700 0 0 0-1.600 1Z");
+
 async function call(body) {
   const sb = window.__TODAY_TEST_CLIENT__ ?? await client();
   const { data, error } = await sb.functions.invoke("calendar", { body });
@@ -25,7 +30,7 @@ function when(e, now) {
   return !e.allDay && dayNo(e.e) === dayNo(now) ? `~${hm(e.e)}` : "하루 종일";
 }
 
-function draw() {
+function draw(miss = false) {
   const now = Date.now();
   const rest = events.filter((e) => Math.max(e.e, e.s + 60000) > now && dayNo(e.s) <= dayNo(now)) // 오늘 것 가운데 안 끝난 것
     .sort((a, b) => b.allDay - a.allDay || a.s - b.s);
@@ -34,13 +39,22 @@ function draw() {
   const some = open ? rest : rest.slice(0, SHOW), more = rest.length - SHOW;
   box.innerHTML = `${some.length ? `<ul>${some.map((e) => `<li><span>${when(e, now)}</span><b${e.where ? ` title="${esc(e.where)}"` : ""}>${esc(e.title)}</b></li>`).join("")}</ul>` : bad.length === feeds.length ? "" : `<p>${events.length ? "오늘 남은 일정이 없습니다" : "오늘 일정이 없습니다"}</p>`}
     ${bad.length ? `<p>${esc(bad.map((f) => f.name).join(", "))} 일정을 불러오지 못했습니다</p>` : ""}
-    <div class="cal-f">${more > 0 ? `<button type="button" class="cal-b" data-more aria-expanded="${open}">${open ? "접기" : `${more}개 더`}</button>` : ""}<button type="button" class="cal-b" data-set>캘린더 설정</button></div>`;
+    ${miss ? "<p>새로 받지 못했습니다. 잠시 뒤 다시 눌러 주십시오</p>" : ""}
+    <div class="cal-f">${more > 0 ? icon("more", open ? "접기" : `${more}개 더 보기`, open ? "M5 12h14" : "M12 5v14M5 12h14", `aria-expanded="${open}"`, open ? "" : more) : ""}${tools()}</div>`;
 }
 
-async function load() {
-  const my = ++seq;
-  try { await call({}); if (my === seq) draw(); }
-  catch (e) { if (my === seq && !loadedAt) box.innerHTML = `<p>${esc(e.message)}</p><div class="cal-f"><button type="button" class="cal-b" data-again>다시 불러오기</button></div>`; }
+async function load(byHand = false) {
+  const my = ++seq, turn = box.querySelector("[data-again]");
+  if (byHand) { turn.classList.add("on"); turn.setAttribute("aria-busy", "true"); }
+  const spin = byHand && new Promise((r) => setTimeout(r, 600)); // 눌린 것이 보이게 한 바퀴는 돎
+  let err = null;
+  try { await call({}); } catch (e) { err = e; }
+  await spin;
+  if (my !== seq) return turn?.classList.remove("on");
+  if (!err) draw();
+  else if (!loadedAt) box.innerHTML = `<p>${esc(err.message)}</p><div class="cal-f">${tools()}</div>`;
+  else if (byHand) draw(true);
+  if (byHand) box.querySelector("[data-again]")?.focus({ preventScroll: true });
 }
 
 /* ---------- 연결 창 ---------- */
@@ -88,7 +102,7 @@ if (box && signedIn()) {
   box.hidden = false;
   box.onclick = (e) => {
     if (e.target.closest("[data-set]")) settings();
-    else if (e.target.closest("[data-again]")) load();
+    else if (e.target.closest("[data-again]")) { if (!e.target.closest(".on")) load(true); }
     else if (e.target.closest("[data-more]")) { open = !open; draw(); box.querySelector("[data-more]").focus(); }
   };
   load();

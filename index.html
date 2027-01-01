@@ -219,9 +219,16 @@ button.app{width:100%;border:0;background:none;font:inherit;cursor:pointer}
 .cal[hidden]{display:none}
 .cal ul{list-style:none;margin:0;padding:0}
 .cal li{display:flex;gap:10px;line-height:1.85;min-width:0}
-.cal li span{flex:none;min-width:58px;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal li span{flex:none;min-width:62px;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cal li b{min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cal-f{display:flex;gap:16px}
+.cal-f{display:flex;align-items:center;gap:4px;margin:2px -8px -6px}
+.cal-i{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:36px;height:36px;padding:0 8px;border:0;border-radius:10px;background:none;color:rgba(255,255,255,.85);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .2s,transform .15s}
+.cal-i:hover{background:rgba(255,255,255,.14);color:#fff}.cal-i:active{transform:scale(.92)}
+.cal-i:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.cal-i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cal-i.on svg{animation:cal-turn .6s linear infinite}
+@keyframes cal-turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.cal-i.on svg{animation:none;opacity:.5}}
 .cal-b{min-height:32px;padding:0;border:0;background:none;color:rgba(255,255,255,.85);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4);cursor:pointer}
 .cal-b:hover{color:#fff}
 .cal-d{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:14px}
@@ -562,7 +569,7 @@ const meiroClient = sharedClient; // TODAY 칸이 먼저 만들어 두면 그걸
 </script>
 
 <script type="module" src="/today.js?v=12"></script>
-<script type="module" src="/calendar.js?v=2"></script>
+<script type="module" src="/calendar.js?v=3"></script>
 <script type="module" src="/nav.js?v=4"></script>
 <script type="module" src="/feedback.js?v=4"></script>
 </body>
