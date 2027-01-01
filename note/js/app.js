@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011159";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011525";
 import {
   KIND_NAME, safeColor, kstDay, isDay, isMonth, shiftMonth, plainText, textStats, num,
   RICH_MARK, postFields, sameFields, isBlank, draftKey, readLocalDraft, pickResume, filterPosts, monthReport,
-} from "./note.js?v=202701011159";
-import { richEditor, toHtml, sanitize } from "./richtext.js?v=202701011159";
-import { docId, docToHtml } from "./gdoc.js?v=202701011159";
+} from "./note.js?v=202701011525";
+import { richEditor, toHtml, sanitize } from "./richtext.js?v=202701011525";
+import { docId, docToHtml } from "./gdoc.js?v=202701011525";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const BUCKET = "diary-photos"; // 일기장과 같은 사진 저장소 (내 폴더 안 note/ 아래)
@@ -80,24 +80,14 @@ const TABS = [
 const brand = () => "MEIRO<span>NOTE</span>";
 
 function shell(current, inner) {
-  const name = state.profile?.nickname || state.user.email;
   return `<main class="wrap">
     <header class="top">
       <h1 class="note-mark"><a href="#/">${brand()}</a></h1>
-      <div class="who">
-        <a class="btn ghost sm meiro-btn" href="/" title="meiro.kr 처음으로">MEIRO</a>
-        <span>${esc(name)}</span>
-        <a class="btn ghost sm" href="/account/?from=note">회원 관리</a>
-        ${themeButton()}
-        <button class="btn ghost sm" type="button" data-act="logout">로그아웃</button>
-      </div>
+      <meiro-account></meiro-account>
     </header>
     <nav class="tabs" aria-label="노트 메뉴">${TABS.map((t) => `<a href="#${t.path}" ${t.path === current ? 'aria-current="page"' : ""}>${icon(t.icon)}${t.label}</a>`).join("")}</nav>
     ${inner}
   </main>`;
-}
-function bindShell() {
-  $('[data-act="logout"]')?.addEventListener("click", async () => { await sb.auth.signOut(); go("#/login", true); });
 }
 const waiting = () => `<div class="paper notice"><h2>승인을 기다리고 있습니다</h2><p>관리자가 가입을 승인하면 글을 쓸 수 있습니다.</p></div>`;
 const loading = () => '<p class="muted">불러오는 중…</p>';
@@ -163,7 +153,6 @@ function renderLogin() {
 async function renderList(params) {
   document.title = "MEIRONOTE";
   app.innerHTML = shell("/", loading());
-  bindShell();
   const [posts] = await Promise.all([loadPosts(), loadFolders()]);
   const folder = params.get("folder") ?? "";
   const count = (key) => filterPosts(posts, { folder: key }).length;
@@ -280,7 +269,6 @@ async function fillPhotos(el, photos) {
 /* ---------- 글 읽기 ---------- */
 async function renderPost(id) {
   app.innerHTML = shell("", loading());
-  bindShell();
   const [{ data: post, error }, { data: versions }] = await Promise.all([
     sb.from("writing_posts").select("*").eq("id", id).maybeSingle(),
     sb.from("writing_versions").select("id, kind, updated_at").eq("post_id", id),
@@ -384,7 +372,6 @@ async function versionsDialog(postId, onLoad) {
 /* ---------- 쓰기 / 고치기: 자동 저장, 임시저장, 올리기 ---------- */
 async function renderEdit(id, params) {
   app.innerHTML = shell(id ? "" : "/write", loading());
-  bindShell();
   const uid = state.user.id;
   let post = null, versions = [];
   if (id) {
@@ -623,7 +610,6 @@ async function renderEdit(id, params) {
 async function renderReports(params) {
   document.title = "월간 리포트 — MEIRONOTE";
   app.innerHTML = shell("/reports", loading());
-  bindShell();
   const [posts] = await Promise.all([loadPosts(), loadFolders()]);
   let month = isMonth(params.get("month")) ? params.get("month") : kstDay().slice(0, 7);
   $("main").lastElementChild.outerHTML = `<div class="page-head">
@@ -678,7 +664,6 @@ function dayChart(r) {
 async function renderSearch() {
   document.title = "검색 — MEIRONOTE";
   app.innerHTML = shell("/search", loading());
-  bindShell();
   const [posts] = await Promise.all([loadPosts(), loadFolders()]);
   $("main").lastElementChild.outerHTML = `
     <input class="input" id="q" type="search" placeholder="제목, 목적, 내용 검색" aria-label="글 검색">
@@ -711,7 +696,7 @@ async function route() {
     const { data } = await sb.from("profiles").select("nickname, approved").eq("id", state.user.id).maybeSingle();
     state.profile = data ?? { nickname: "", approved: false };
   }
-  if (!state.profile.approved) { app.innerHTML = shell("/", waiting()); bindShell(); return; }
+  if (!state.profile.approved) { app.innerHTML = shell("/", waiting()); return; }
   try {
     if (parts[0] === "write") return await renderEdit(null, params);
     if (parts[0] === "edit" && parts[1]) return await renderEdit(parts[1], params);
@@ -721,7 +706,6 @@ async function route() {
     return await renderList(params);
   } catch {
     app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오. 계속되면 데이터베이스 설정(note.sql)을 확인해 주십시오.</p></div>');
-    bindShell();
   }
 }
 

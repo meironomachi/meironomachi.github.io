@@ -28,6 +28,8 @@ export async function connect() {
     sb = globalThis.__MONEY_TEST_CLIENT__ ?? (await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm"))
       .createClient(SUPABASE_URL, SUPABASE_ANON_KEY,
         { auth: { flowType: "pkce", detectSessionInUrl: false, persistSession: true } });
+    globalThis.__meiroSb = sb; // 계정 단추(/nav.js)도 같은 로그인을 씀
+    globalThis.dispatchEvent?.(new Event("meiro-sb"));
     const { data } = await sb.auth.getSession();
     user = data?.session?.user ?? null;
   } catch { user = null; }

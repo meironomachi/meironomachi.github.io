@@ -1,9 +1,9 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011525";
 import {
   MIN_WAGE_2026, RATES, TAX_TYPES, DAILY_TAX_TYPES, taxName, taxTypesOf, isDaily, NO_TIME, hasTime, won, hoursText, hoursShort, isDay, isMonth, shiftMonth, monthCells, dow,
   shiftPay, monthSummary, compare, dayTotals, weeklyPlan, weeklyPick, addDays, bonusWhen,
-} from "./pay.js?v=202612260343";
+} from "./pay.js?v=202701011525";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -59,24 +59,14 @@ initTheme(); // 밝기 단추는 /meiro.js 가 맡음 ([data-act="theme"])
 const TABS = [{ path: "/", label: "달력", icon: "calendar" }, { path: "/places", label: "일하는 곳", icon: "store" }];
 const brand = () => "MEIRO<span>PAY</span>";
 function shell(current, inner) {
-  const name = state.profile?.nickname || state.user.email;
   return `<main class="wrap">
     <header class="top">
       <h1 class="pay-mark"><a href="#/">${brand()}</a></h1>
-      <div class="who">
-        <a class="btn ghost sm meiro-btn" href="/" title="meiro.kr 처음으로">MEIRO</a>
-        <span>${esc(name)}</span>
-        <a class="btn ghost sm" href="/account/?from=pay">회원 관리</a>
-        ${themeButton()}
-        <button class="btn ghost sm" type="button" data-act="logout">로그아웃</button>
-      </div>
+      <meiro-account></meiro-account>
     </header>
     <nav class="tabs" aria-label="MEIROPAY 메뉴">${TABS.map((t) => `<a href="#${t.path}" ${t.path === current ? 'aria-current="page"' : ""}>${icon(t.icon)}${t.label}</a>`).join("")}</nav>
     ${inner}
   </main>`;
-}
-function bindShell() {
-  $('[data-act="logout"]')?.addEventListener("click", async () => { await sb.auth.signOut(); go("#/login", true); });
 }
 const waiting = () => `<div class="paper notice"><h2>승인을 기다리고 있습니다</h2><p>관리자가 가입을 승인하면 쓸 수 있습니다.</p></div>`;
 
@@ -138,7 +128,6 @@ function renderCalendar(params) {
   if (!state.places.length) {
     app.innerHTML = shell("/", `<div class="paper notice"><h2>먼저 일하는 곳을 만들어 주십시오</h2>
       <p style="margin-top:20px"><a class="btn primary" href="#/places?new=1">일하는 곳 만들기</a></p></div>`);
-    bindShell();
     return;
   }
   const totals = dayTotals(state.shifts, state.places);
@@ -166,7 +155,6 @@ function renderCalendar(params) {
     </section>
     <aside class="summary" id="summary"></aside>
   </div>`);
-  bindShell();
   $$("[data-day]").forEach((b) => b.onclick = () => dayDialog(b.dataset.day));
   $("#bulk-btn").onclick = () => bulkDialog(month);
   drawSummary(month);
@@ -613,7 +601,6 @@ function renderPlaces(params) {
         <p class="muted small">${isDaily(p) ? "" : `${p.weekly ? "주휴수당 계산" : "주휴수당 없음"} · ${p.extra ? "연장수당" : "연장수당 없음"} · ${(p.night ?? p.extra) ? "야간수당" : "야간수당 없음"} · `}근무 ${count(p.id)}번</p></div>
       <span class="pl-acts"><button class="btn outline sm" type="button" data-edit="${p.id}">고치기</button></span>
     </li>`).join("")}</ul>` : '<p class="empty">아직 일하는 곳이 없습니다.</p>'}`);
-  bindShell();
   $("#add-place").onclick = () => placeDialog(null);
   $$("[data-edit]").forEach((b) => b.onclick = () => placeDialog(placeOf(b.dataset.edit)));
   if (params.get("new") && !state.places.length) placeDialog(null);
@@ -695,7 +682,7 @@ async function route() {
     const { data } = await sb.from("profiles").select("nickname, approved").eq("id", state.user.id).maybeSingle();
     state.profile = data ?? { nickname: "", approved: false };
   }
-  if (!state.profile.approved) { app.innerHTML = shell("/", waiting()); bindShell(); return; }
+  if (!state.profile.approved) { app.innerHTML = shell("/", waiting()); return; }
   try {
     await loadAll();
     if (path === "/places") return renderPlaces(params);
@@ -703,7 +690,6 @@ async function route() {
     return renderCalendar(params);
   } catch {
     app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오. 계속되면 데이터베이스 설정(pay.sql)을 확인해 주십시오.</p></div>');
-    bindShell();
   }
 }
 

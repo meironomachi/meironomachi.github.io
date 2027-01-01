@@ -1,10 +1,10 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011157";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011525";
 import {
   STATUSES, statusName, COLORS, colorOf, GENRES, QUESTIONS, parseHighlights, shelve, doneInYear,
   progressText, progressRatio, bigCover, spineHue, plainText, ymd,
   sessionMs, isPaused, minutesByDay, streak, readingLevel, clockOf, durationOf, dayKey, dayStartMs,
-} from "./library.js?v=202701011157";
-import { richEditor, toHtml } from "./richtext.js?v=202701011157";
+} from "./library.js?v=202701011525";
+import { richEditor, toHtml } from "./richtext.js?v=202701011525";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 const app = document.getElementById("app");
@@ -65,18 +65,10 @@ initTheme(); // 밝기 단추는 /meiro.js 가 맡음 ([data-act="theme"])
 const TABS = [{ path: "/", label: "서재", icon: "shelf" }, { path: "/add", label: "책 추가", icon: "plus" }];
 
 function shell(current, inner) {
-  const name = state.profile?.nickname || state.user.email;
   return `<main class="wrap">
     <header class="top">
       <h1 class="lib-mark"><a href="#/">MEIRO<span>BOOK</span></a></h1>
-      <div class="who">
-        <a class="btn ghost sm meiro-btn" href="/" title="meiro.kr 처음으로">MEIRO</a>
-        <span>${esc(name)}</span>
-        <a class="btn ghost sm" href="/saytqtul/">${icon("diary")}일기장</a>
-        <a class="btn ghost sm" href="/account/?from=library">회원 관리</a>
-        ${themeButton()}
-        <button class="btn ghost sm" type="button" data-act="logout">로그아웃</button>
-      </div>
+      <meiro-account></meiro-account>
     </header>
     <nav class="tabs" aria-label="서재 메뉴">${TABS.map((t) => `<a href="#${t.path}" ${t.path === current ? 'aria-current="page"' : ""}>${icon(t.icon)}${t.label}</a>`).join("")}</nav>
     ${runBar(current)}
@@ -107,9 +99,6 @@ setInterval(() => {
   $$("[data-run-clock]").forEach((el) => { el.textContent = t; });
 }, 1000);
 
-function bindShell() {
-  $('[data-act="logout"]')?.addEventListener("click", async () => { await sb.auth.signOut(); go("#/login", true); });
-}
 const waiting = () => `<div class="paper notice"><h2>승인을 기다리고 있습니다</h2><p>관리자가 가입을 승인하면 서재를 쓸 수 있습니다.</p></div>`;
 const loading = () => '<p class="muted">불러오는 중…</p>';
 
@@ -177,7 +166,6 @@ function renderLogin() {
 async function renderShelf() {
   document.title = "MEIROBOOK";
   app.innerHTML = shell("/", loading());
-  bindShell();
   const year = thisYear();
   const [books, { data: yearSessions }] = await Promise.all([
     loadBooks(),
@@ -234,7 +222,6 @@ function renderAdd(params) {
         <label class="field">출판사<input class="input" id="m-publisher"></label>
         <div class="add-as">${["reading", "done", "want"].map((s) => `<button class="btn ${s === "reading" ? "primary" : "outline"}" type="submit" value="${s}">${statusName(s)}(으)로 추가</button>`).join("")}</div>
       </form></details>`);
-  bindShell();
 
   const search = async (q) => {
     const box = $("#results");
@@ -453,7 +440,6 @@ function readingCalendar(byDay, year) {
 /* ---------- 책 한 권 ---------- */
 async function renderBook(id, params = new URLSearchParams()) {
   app.innerHTML = shell(`/book/${id}`, loading());
-  bindShell();
   const [{ data: b }, { data: hs }] = await Promise.all([
     sb.from("books").select("*").eq("id", id).maybeSingle(),
     sb.from("highlights").select("*").eq("book_id", id).order("page", { ascending: true, nullsFirst: false }),
@@ -553,7 +539,6 @@ async function renderBook(id, params = new URLSearchParams()) {
 /* ---------- 정리하기 ---------- */
 async function renderEdit(id) {
   app.innerHTML = shell("", loading());
-  bindShell();
   const { data: b } = await sb.from("books").select("*").eq("id", id).maybeSingle();
   if (!b) { $("main").lastElementChild.outerHTML = '<p class="empty">책을 찾을 수 없습니다.</p>'; return; }
   document.title = `정리하기: ${b.title} — MEIROBOOK`;
@@ -649,7 +634,6 @@ async function renderEdit(id) {
 /* ---------- 밑줄 붙여넣기 ---------- */
 async function renderHighlights(id) {
   app.innerHTML = shell("", loading());
-  bindShell();
   const { data: b } = await sb.from("books").select("id, title, authors, cover_url").eq("id", id).maybeSingle();
   if (!b) { $("main").lastElementChild.outerHTML = '<p class="empty">책을 찾을 수 없습니다.</p>'; return; }
   document.title = `밑줄 추가: ${b.title} — MEIROBOOK`;
@@ -702,7 +686,7 @@ async function route() {
     const { data } = await sb.from("profiles").select("nickname, approved").eq("id", state.user.id).maybeSingle();
     state.profile = data ?? { nickname: "", approved: false };
   }
-  if (!state.profile.approved) { app.innerHTML = shell("/", waiting()); bindShell(); return; }
+  if (!state.profile.approved) { app.innerHTML = shell("/", waiting()); return; }
   try {
     await loadRunning().catch(() => { running = null; });
     if (parts[0] === "add") return renderAdd(params);
@@ -714,7 +698,6 @@ async function route() {
     return await renderShelf();
   } catch {
     app.innerHTML = shell("/", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오. 계속되면 데이터베이스 설정(library.sql)을 확인해 주십시오.</p></div>');
-    bindShell();
   }
 }
 

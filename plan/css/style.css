@@ -69,12 +69,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .page-title { margin-top: 6px; }
 .page-sub { margin-top: -6px; }
 
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; justify-content: center; gap: 4px;
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--border); }
-.tabbar a { flex: 0 1 120px; display: grid; justify-items: center; gap: 1px; padding: 5px 0; border-radius: 10px; text-decoration: none; color: var(--muted-fg); font-size: 11.5px; font-weight: 600; }
-.tabbar a svg { width: 22px; height: 22px; }
-.tabbar a.on { color: var(--primary); }
-.fab { position: fixed; z-index: 7; right: max(18px, calc(50vw - 300px + 18px)); bottom: calc(76px + env(safe-area-inset-bottom)); width: 58px; height: 58px; border-radius: 50%; border: 0;
+.meiro-in .top .home-link { display: none; }
+.top .btn { margin-left: auto; }
+.tabbar { display: flex; gap: 4px; max-width: 600px; margin: 0 auto; padding: 0 16px 8px; }
+.tabbar a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border-radius: 10px; text-decoration: none; color: var(--muted-fg); font-size: 14px; font-weight: 600; }
+.tabbar a svg { width: 17px; height: 17px; }
+.tabbar a.on { background: var(--accent); color: var(--accent-fg); }
+.fab { position: fixed; z-index: 7; right: max(18px, calc(50vw - 300px + 18px)); bottom: calc(20px + var(--meiro-nav, env(safe-area-inset-bottom))); width: 58px; height: 58px; border-radius: 50%; border: 0;
   background: var(--primary); color: var(--primary-fg); box-shadow: 0 10px 24px -8px rgba(0, 49, 176, .55); cursor: pointer; display: grid; place-items: center; transition: transform .15s; }
 .fab svg { width: 28px; height: 28px; stroke-width: 2.4; }
 .fab:active { transform: scale(.94); }
@@ -241,7 +242,7 @@ dialog#sheet::backdrop { background: rgba(10, 14, 30, .45); }
 .sheet-btns .btn.ghost { min-height: 48px; }
 
 /* 알림 */
-#toasts { position: fixed; left: 0; right: 0; bottom: calc(150px + env(safe-area-inset-bottom)); z-index: 50; display: grid; justify-items: center; gap: 8px; pointer-events: none; padding: 0 16px; }
+#toasts { position: fixed; left: 0; right: 0; bottom: calc(94px + var(--meiro-nav, env(safe-area-inset-bottom))); z-index: 50; display: grid; justify-items: center; gap: 8px; pointer-events: none; padding: 0 16px; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; max-width: 520px; padding: 10px 14px 10px 16px; border-radius: 12px; background: #1d2230; color: #fff; font-size: 14px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .25); animation: up .2s ease-out; transition: opacity .3s, transform .3s; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .toast { background: #3b3c44; } }

@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202612260343";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011525";
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
 
 // meiro.kr의 로그인하는 사이트(일기장, MEIROBOOK, $TDL, MEIRONOTE, MEIROPAY)가 함께 쓰는 회원 관리
@@ -74,17 +74,12 @@ function shell(current, inner, counts = {}) {
       <h1 class="acc-mark"><a href="#/">회원 관리</a></h1>
       <div class="who">
         ${back ? `<a class="btn outline sm" href="${back.href}">${icon("left")}${esc(back.name)}</a>` : ""}
-        <a class="btn ghost sm meiro-btn" href="/" title="meiro.kr 처음으로">MEIRO</a>
-        ${themeButton()}
-        <button class="btn ghost sm" type="button" data-act="logout">로그아웃</button>
+        <meiro-account></meiro-account>
       </div>
     </header>
     <nav class="tabs" aria-label="회원 관리 메뉴">${tabs.map((t) => `<a href="#${t.path}" ${t.path === current ? 'aria-current="page"' : ""}>${icon(t.icon)}${t.label}${t.n ? `<span class="count">${t.n}</span>` : ""}</a>`).join("")}</nav>
     ${inner}
   </main>`;
-}
-function bindShell() {
-  $('[data-act="logout"]')?.addEventListener("click", async () => { await sb.auth.signOut(); go("#/login", true); });
 }
 
 async function loadMe() {
@@ -155,7 +150,6 @@ async function renderMe() {
         <div class="actions"><button class="btn primary" type="submit">비밀번호 바꾸기</button></div>
       </form>
     </section>`, counts);
-  bindShell();
 
   $("#nick-form").onsubmit = async (e) => {
     e.preventDefault();
@@ -164,6 +158,7 @@ async function renderMe() {
     const { error } = await sb.from("profiles").update({ nickname }).eq("id", state.user.id);
     if (error) { toast("닉네임을 바꾸지 못했습니다.", "error"); return; }
     state.profile.nickname = nickname;
+    dispatchEvent(new Event("meiro-nick")); // 위쪽 계정 단추도 따라 바뀜
     toast("닉네임을 바꿨습니다");
     renderMe();
   };
@@ -222,7 +217,7 @@ async function renderMembers() {
     sb.from("profiles").select("id, nickname, email, approved, created_at").order("created_at", { ascending: false }),
     sb.from("user_roles").select("user_id, role").eq("role", "admin"),
   ]);
-  if (error) { app.innerHTML = shell("/members", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오.</p></div>'); bindShell(); return; }
+  if (error) { app.innerHTML = shell("/members", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오.</p></div>'); return; }
   const admins = new Set((roles ?? []).map((r) => r.user_id));
   const list = (people ?? []).map((p) => ({ ...p, isAdmin: admins.has(p.id), self: p.id === state.user.id }))
     .sort((a, b) => Number(a.approved) - Number(b.approved)); // 승인 대기를 위로
@@ -240,7 +235,6 @@ async function renderMembers() {
         <button class="btn outline sm" type="button" data-edit="${p.id}">수정</button>
         ${p.self ? "" : `<button class="btn ghost sm danger" type="button" data-remove="${p.id}">계정 삭제</button>`}
       </span></li>`).join("")}</ul>`, counts);
-  bindShell();
   const byId = new Map(list.map((p) => [p.id, p]));
   $$("[data-approve]").forEach((b) => b.onclick = async () => {
     const approved = b.dataset.v === "true";
@@ -265,7 +259,7 @@ async function renderFeedback() {
   document.title = "피드백 — 회원 관리";
   if (!state.isAdmin) return go("#/", true);
   const { data, error } = await sb.from("feedback").select("*").order("created_at", { ascending: false });
-  if (error) { app.innerHTML = shell("/feedback", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오.</p></div>'); bindShell(); return; }
+  if (error) { app.innerHTML = shell("/feedback", '<div class="paper notice"><h2>불러오지 못했습니다</h2><p>잠시 뒤 새로고침해 주십시오.</p></div>'); return; }
   const list = data ?? [];
   const unread = list.filter((f) => !f.is_read).length;
   const counts = { ...(await adminCounts()), unread };
@@ -279,7 +273,6 @@ async function renderFeedback() {
       <div class="person-acts"><button class="btn ghost sm" type="button" data-read="${f.id}" data-v="${!f.is_read}">${f.is_read ? "안 읽음으로" : "읽음으로"}</button>
         <button class="btn ghost sm danger" type="button" data-del="${f.id}">삭제</button></div>
     </li>`).join("")}</ul>` : '<div class="paper notice"><h2>아직 피드백이 없습니다</h2> </div>'}`, counts);
-  bindShell();
   $$("[data-read]").forEach((b) => b.onclick = async () => {
     await sb.from("feedback").update({ is_read: b.dataset.v === "true" }).eq("id", b.dataset.read);
     renderFeedback();

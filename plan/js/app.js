@@ -140,12 +140,13 @@ function render() {
       ${setup ? "" : linked
         ? `<a class="btn ghost sm" href="${MONEY}#/accounts">잔액 ${won(state.balance)}</a>`
         : `<button class="btn ghost sm" type="button" data-act="balance">잔액 ${won(state.balance)}</button>`}
+      <meiro-account no-theme></meiro-account>
     </header>
-    <main class="wrap">${linked ? `<p class="linked-bar">$TDL 가계부와 연동 중 · 잔액과 내역은 <a href="${MONEY}">가계부</a>에서 가져옵니다</p>` : ""}${view}</main>
-    ${setup ? "" : `<button class="fab" type="button" data-act="add-spend" aria-label="지출 적기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}
     <nav class="tabbar" aria-label="메뉴">
       ${TABS.map(([h, label, icon]) => `<a href="#${h}" class="${path === h ? "on" : ""}" ${path === h ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span></a>`).join("")}
-    </nav>`;
+    </nav>
+    <main class="wrap">${linked ? `<p class="linked-bar">$TDL 가계부와 연동 중 · 잔액과 내역은 <a href="${MONEY}">가계부</a>에서 가져옵니다</p>` : ""}${view}</main>
+    ${setup ? "" : `<button class="fab" type="button" data-act="add-spend" aria-label="지출 적기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}`;
   bind(path);
 }
 

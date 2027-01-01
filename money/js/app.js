@@ -1,12 +1,12 @@
 import { initTheme, THEME_LABEL, client as meiroClient } from "../../meiro.js?v=1";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011241";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=202701011525";
 import {
   KINDS, kindName, DEFAULT_CATEGORIES, BANKS, kstDay, kstMonth, monthRange, shiftMonth, parseAmount, won, signedWon,
   parseBankRows, importKey, classify, normalizePlace, findCancelPairs, findTransferPairs, findManualMatch, fromScreenshotRows, parsePastedHistory, alignPdfRows, parseKstDateTime,
   isReal, debtText, ruleFits, debtBorrowings, monthSummary, budgetStatus, budgetAmount, debtTotal, debtPayments, debtCandidates, debtExcluded, changeRate, spendRate, accountBalance, savingDeposits, savingPlan, isSafebox, safeboxRows, safeboxBalance, safeboxByAccount, safeboxInterestRows, safeboxInterestTotal, effectiveKind, dailyFlow, debtStatus, frequentEntries,
-  recurringDay, recurringActive, recurringDueMonths, recurringTx, recurringTotals, goalStatus, inflowByCat, CARRY_CAT, withCarry, payNet, payPlan,
-} from "./money.js?v=202701011241";
-import { monthSummary as paySummary } from "../../pay/js/pay.js";
+  recurringDay, recurringActive, recurringTotals, goalStatus, inflowByCat, CARRY_CAT, withCarry,
+} from "./money.js?v=202701011525";
+import { selectAll, materializeRecurring, syncCarry, syncPay, forgetPay } from "./sync.js?v=202701011525";
 
 const app = document.getElementById("app");
 let sb = null;
@@ -90,17 +90,10 @@ const TABS = [
   { path: "/import", label: "가져오기", icon: "upload" },
 ];
 function shell(current, inner) {
-  const name = state.profile?.nickname || state.user.email;
   return `<main class="wrap">
     <header class="top">
       <h1 class="money-mark"><a href="#/"><span>$</span>TDL</a></h1>
-      <div class="who">
-        <a class="btn ghost sm meiro-btn" href="/" title="meiro.kr 처음으로">MEIRO</a>
-        <span>${esc(name)}</span>
-        <a class="btn ghost sm" href="/account/?from=money">회원 관리</a>
-        ${themeButton()}
-        <button class="btn ghost sm" type="button" data-act="logout">로그아웃</button>
-      </div>
+      <meiro-account></meiro-account>
     </header>
     <nav class="tabs" aria-label="가계부 메뉴">${TABS.map((t) => `<a href="#${t.path}" ${t.path === current ? 'aria-current="page"' : ""}>${icon(t.icon)}${t.label}</a>`).join("")}</nav>
     ${inner}
@@ -108,7 +101,6 @@ function shell(current, inner) {
   <button class="fab" type="button" id="fab" aria-label="빠른 입력">${icon("plus")}</button>`;
 }
 function bindShell() {
-  $('[data-act="logout"]')?.addEventListener("click", async () => { await sb.auth.signOut(); go("#/login", true); });
   $("#fab")?.addEventListener("click", () => txDialog(null));
 }
 const loading = () => '<p class="muted">불러오는 중…</p>';
@@ -143,27 +135,7 @@ async function loadBase() {
   // 고정 수입·지출 (표가 아직 없으면 건너뜀)
   const rec = await sb.from("money_recurring").select("*").order("created_at");
   base.recurring = rec.error ? [] : rec.data ?? [];
-  await materializeRecurring();
-}
-
-/** 날짜가 지난 고정 항목을 내역으로 만듦. 같은 달에 두 번 만들지 않음 (이미 있으면 건너뜀) */
-async function materializeRecurring() {
-  if (!base.recurring.length) return;
-  const today = kstDay(new Date().toISOString());
-  const data = await selectAll(() => sb.from("money_transactions").select("recurring_id, recurring_month").not("recurring_id", "is", null));
-  const made = new Set((data ?? []).map((t) => `${t.recurring_id}|${t.recurring_month}`));
-  const rows = base.recurring.flatMap((r) => recurringDueMonths(r, today).filter((m) => !made.has(`${r.id}|${m}`)).map((m) => recurringTx(r, m)));
-  if (rows.length) await sb.from("money_transactions").insert(rows);
-}
-// Supabase는 한 번에 최대 1,000줄만 돌려줌 → 다 받을 때까지 나눠서 읽음
-async function selectAll(build, size = 1000) {
-  const out = [];
-  for (let from = 0; ; from += size) {
-    const { data, error } = await build().order("id").range(from, from + size - 1);
-    if (error) throw error;
-    out.push(...(data ?? []));
-    if (!data || data.length < size) return out;
-  }
+  await materializeRecurring(sb, base);
 }
 
 async function loadMonth(m) {
@@ -216,64 +188,13 @@ function plannedSection(txs) {
 }
 
 /* ---------- 이번 달 ---------- */
-/* ---------- 전월 이월금 ----------
-   그 달 장부만 봐도 읽히도록, 달마다 계좌마다 '전월 이월금' 한 줄을 적어 둔다.
-   금액은 그 달 1일 0시(한국) 직전까지의 그 계좌 잔액.
-   이 줄은 계좌 잔액에 안 들어간다 (money.js 의 isReal 에서 뺌). 안 그러면 두 번 세진다.
-   월 수입 합계에는 withCarry 로 넣는다.
-   뒤늦게 지난달 내역을 가져오면 이월금도 달라지므로 그 달을 볼 때마다 다시 맞춘다. */
-async function syncCarry(m) {
-  const at = monthRange(m)[0];
-  const [before, have] = await Promise.all([
-    selectAll(() => sb.from("money_transactions").select("*").lt("occurred_at", at)),
-    selectAll(() => sb.from("money_transactions").select("*").eq("carry_month", m)),
-  ]);
-  const add = [], del = [], upd = [];
-  for (const a of base.accounts) {
-    const want = Math.round(accountBalance(a, before, base.categories));
-    const row = have.find((t) => t.kind === "carry" && t.carry_month === m && t.account_id === a.id);
-    // 0원이면 적을 것이 없다 (금액이 0인 내역은 애초에 못 넣는다)
-    if (!want) { if (row) del.push(row.id); continue; }
-    if (!row) add.push({ account_id: a.id, occurred_at: at, amount: want, kind: "carry", place: "전월 이월금", carry_month: m });
-    else if (row.amount !== want) upd.push({ id: row.id, amount: want });
-  }
-  if (!add.length && !del.length && !upd.length) return false;
-  if (add.length) await sb.from("money_transactions").insert(add);
-  if (del.length) await sb.from("money_transactions").delete().in("id", del);
-  for (const u of upd) await sb.from("money_transactions").update({ amount: u.amount }).eq("id", u.id);
-  return true;
-}
-
-/* ---------- PAY 급여 ----------
-   PAY(../pay)에서 계산한 전월 급여(세후)를 이 달의 '급여' 예정 한 줄로 넣고, PAY가 바뀌면 금액을 따라 맞춘다.
-   은행 파일을 가져오면 실제 입금으로 확정된다. 지운 달은 다시 만들지 않는다 */
-const payOff = (from) => `money-pay-off-${from}`;
-async function syncPay(m) {
-  const from = shiftMonth(m, -1);
-  const cat = base.categories.find((c) => c.kind === "income" && c.name === "급여");
-  if (!cat || !base.accounts.length || remember(payOff(from)) || base.recurring.some((r) => r.category_id === cat.id && recurringActive(r, m))) return false;
-  const since = kstDay(new Date(Date.parse(`${from}-01T00:00:00+09:00`) - 7 * 86400000).toISOString()); // 주휴수당은 전달 마지막 주부터 봄
-  const [places, shifts, months, bonuses, recent] = await Promise.all([
-    selectAll(() => sb.from("pay_places").select("*")),
-    selectAll(() => sb.from("pay_shifts").select("*").gte("work_date", since).lt("work_date", `${m}-01`)),
-    selectAll(() => sb.from("pay_months").select("*").eq("month", from)),
-    selectAll(() => sb.from("pay_bonuses").select("*")),
-    selectAll(() => sb.from("money_transactions").select("*").eq("category_id", cat.id).gte("occurred_at", monthRange(from)[0]).lt("occurred_at", monthRange(shiftMonth(m, 1))[1])),
-  ]);
-  const plan = payPlan({ month: m, net: payNet(paySummary(shifts, places, from, months, bonuses)), recent, categoryId: cat.id, accountId: base.accounts[0].id });
-  if (!plan) return false;
-  const q = sb.from("money_transactions");
-  const { error } = await (plan.insert ? q.insert(plan.insert) : plan.remove ? q.delete().eq("id", plan.remove) : q.update(plan.update).eq("id", plan.id));
-  return !error;
-}
-
 // 그려 둔 뒤에 맞추고, 달라졌을 때만 다시 그린다 (첫 화면이 늦어지지 않게).
 // 다시 그리기는 달마다 한 번까지. 쓰기가 막혀 '달라짐'이 계속 참이어도 맴돌지 않는다
 const carryDrew = new Set();
 function syncCarryLater(m, route) {
   const here = () => (location.hash.split("?")[0] || "#/");
   const was = here();
-  Promise.all([syncCarry(m), m === thisMonth() ? syncPay(m).catch(() => false) : false]).then((done) => {
+  Promise.all([syncCarry(sb, base, m), m === thisMonth() ? syncPay(sb, base, m).catch(() => false) : false]).then((done) => {
     if (!done.some(Boolean) || carryDrew.has(m)) return;
     carryDrew.add(m);
     if (here() === was && was === route) rerender();
@@ -627,7 +548,7 @@ async function renderList(params) {
       if (error) { toast("지우지 못했습니다. 다시 해 주십시오.", "error"); syncSel(); return; }
     }
     if (pairs.length) await sb.from("money_transactions").delete().in("pair_id", pairs);
-    for (const t of chosen) if (t.pay_month) remember(payOff(t.pay_month), "1");
+    for (const t of chosen) if (t.pay_month) forgetPay(t.pay_month);
     toast(`${ids.length}건을 지웠어요`);
     rerender();
   };
@@ -786,7 +707,7 @@ async function txDialog(tx) {
     const q = sb.from("money_transactions").delete();
     const { error } = await (tx.pair_id ? q.eq("pair_id", tx.pair_id) : q.eq("id", tx.id));
     if (error) { toast("지우지 못했습니다.", "error"); return; }
-    if (tx.pay_month) remember(payOff(tx.pay_month), "1");
+    if (tx.pay_month) forgetPay(tx.pay_month);
     dlg.close(); toast("지웠습니다"); rerender();
   });
   $("#t-confirm", dlg)?.addEventListener("click", () => { $("#t-planned", dlg).checked = false; $("#tx-form", dlg).requestSubmit(); });
@@ -1541,7 +1462,7 @@ function askPassword(what, first) {
 /** 엑셀·CSV 읽기. 비밀번호가 걸려 있으면 물어보고 풂 (xlsx는 직접 풀고, 옛 xls는 SheetJS에 비밀번호를 넘김) */
 async function readWorkbook(XLSX, file) {
   const data = new Uint8Array(await file.arrayBuffer());
-  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202701011241");
+  const { isEncryptedOffice, decryptOffice, WrongPassword } = await import("./office-crypto.js?v=202701011525");
   if (isEncryptedOffice(XLSX.CFB, data)) {
     for (let first = true; ; first = false) {
       const pw = askPassword("엑셀 파일", first);
