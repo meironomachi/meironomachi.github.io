@@ -921,7 +921,7 @@ const OLDN={'2호선|동대문역사문화공원':['서울운동장','Seoul Stad
 const oXp=s=>xpRow(s).replace(/([가-힣0-9]+)행/g,(m,n)=>oName(n,s.l)+'행');
 const old=(n,l)=>OLDN[l+'|'+n]||OLDN[n]||null;
 const oName=(n,l)=>{const o=old(n,l);return o?o[0]:n};
-const oHJ=(n,l)=>{const o=old(n,l);return o?o[2]:(HJ[n]||'')};
+const oHJ=(n,l)=>{const o=old(n,l);return o?o[2]:(HJ[l+'|'+n]||HJ[n]||'')};
 const oEN=(n,l,en)=>{const o=old(n,l);return o?o[1]:en};
 const enOf=(n,l)=>{const a=SIGNS[n]||[];const x=a.find(s=>s.l===l&&s.en)||a.find(s=>s.en);return x?x.en:''};
 // 레트로용 옛 부역명: 화면에 나오는 옛 역명을 쓰던 때, 또는 2005년까지 붙어 있던 것(서울교통공사_역명변경현황_20260903 기준). '노선|역'은 그 노선만

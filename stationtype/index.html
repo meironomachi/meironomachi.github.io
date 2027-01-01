@@ -194,7 +194,7 @@ const keys=s=>[...strip(s)].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n
 const bare=s=>{const a=strip(s);return a.length>2?a.replace(/역$/,''):a};
 
 // ---------- 자료 ----------
-const LNAME={'4호선|이수':'총신대입구'};
+const LNAME={'4호선|이수':'총신대입구'},PAIR={'4호선|이수':'이수','7호선|이수':'총신대입구'}; // PAIR: 판에 괄호로 같이 적는 이름. 치지는 않는다
 const lName=(n,l)=>(SV.reg?D.M.lname||{}:LNAME)[l+'|'+n]||(!SV.reg&&n==='서울'?'서울역':n);
 const HQ={'|2호선':'시청','|6호선':'응암','dj|2호선':'서대전역'}; // 고리로 시작해 첫 역이 따로 없는 노선
 // 노선 순서: 첫 역에서 다음 역으로 따라가고, 갈래는 본선을 끝까지 간 뒤 이어 간다
@@ -232,7 +232,7 @@ function show(){
   const s=document.createElement('div');s.className='sign go';
   s.style.cssText=`--c:${e.c};--t:${t};--nx:${t};--pv:${L>.17?'#33322f':'rgba(255,255,255,.72)'};--w:${w};--fs:${Math.min(3.8,36/z).toFixed(2)}cqw;--fm:${Math.min(7,52/z).toFixed(2)}cqw;--es:${Math.min(1.9,37/W).toFixed(2)}cqw;--em:${Math.min(3.1,51/W).toFixed(2)}cqw;--ns:${Math.min(3.8,9.6/Math.max(no.length,2)).toFixed(2)}cqw;--nm:${Math.min(5.6,16/Math.max(no.length,2)).toFixed(2)}cqw`;
   s.style.setProperty('--f',f);s.style.setProperty('--nf',w===600?f:'var(--ui)');
-  s.innerHTML=wing(e.prev,'l',e.l)+`<div class="pill">${no?`<span class="no">${esc(no)}</span>`:''}<div class="tx"><span class="nm" aria-label="${esc(nm)}">${[...nm].map(c=>`<span>${esc(c)}</span>`).join('')}</span>${en?`<small>${esc(en)}</small>`:''}${h?`<small lang="ko-Hani">${esc(h)}</small>`:''}</div></div>`+wing(e.next,'r',e.l);
+  s.innerHTML=wing(e.prev,'l',e.l)+`<div class="pill">${no?`<span class="no">${esc(no)}</span>`:''}<div class="tx"><span class="nm" aria-label="${esc(nm)}">${[...nm].map(c=>`<span>${esc(c)}</span>`).join('')}</span>${!SV.reg&&PAIR[e.l+'|'+n]?`<small class="pr">(${PAIR[e.l+'|'+n]})</small><small>${esc(en)} <span lang="ko-Hani">${esc(h)}</span></small>`:(en?`<small>${esc(en)}</small>`:'')+(h?`<small lang="ko-Hani">${esc(h)}</small>`:'')}</div></div>`+wing(e.next,'r',e.l);
   $('sign').replaceChildren(s);$('op').textContent=[oper(n,e),e.l,e.plan&&!opened(e.open)&&`${e.plan}년 개통 예정`].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' · ');
   const nb=a=>a.map(x=>esc(lName(x,e.l))).join(' · ');$('near').innerHTML=`<span>${e.prev.length?'◀ '+nb(e.prev):''}</span><b>${e.next.length?nb(e.next)+' ▶':''}</b>`;
   $('bar').style.setProperty('--c',e.c);
